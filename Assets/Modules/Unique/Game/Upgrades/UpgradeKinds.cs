@@ -27,8 +27,9 @@ namespace Vesolovsky.Game.Upgrades
         MoveSpeed,
 
         /// <summary>
-        /// "Set sense": in the album, the set button of every set the player is holding a card from
-        /// breathes gently. Read live by the album view.
+        /// "Set sense": in the album, the set button of every set the player is holding a card the
+        /// set still wants breathes gently - a duplicate of something already filed does not
+        /// count. Read live by the album view.
         /// </summary>
         HandSetSense,
     }

@@ -15,8 +15,26 @@ namespace Vesolovsky.Core.Services.Settings
         public const float DEFAULT_MOUSE_SENSITIVITY = 0.15f;
         public const float DEFAULT_AUTO_SAVE_INTERVAL_SECONDS = 300f;
 
+        // Vertical field of view, in degrees, and it has to stay that way: the game is played
+        // looking down at a floor of cards from close up, and a wide angle bends the near edge of
+        // the room enough to make judging where a card will land harder than it should be. The
+        // default is the angle the camera was framed with in the scene.
+        public const float MIN_FIELD_OF_VIEW = 45f;
+        public const float MAX_FIELD_OF_VIEW = 90f;
+        public const float DEFAULT_FIELD_OF_VIEW = 60f;
+
+        // How many cards one notch of the wheel carries. One is a card a notch, the way the game
+        // has always behaved; below that a notch is only part of a card and several are needed to
+        // move one, which is what a free-spinning wheel or a trackpad wants.
+        public const float MIN_WHEEL_SENSITIVITY = 0.2f;
+        public const float MAX_WHEEL_SENSITIVITY = 2f;
+        public const float DEFAULT_WHEEL_SENSITIVITY = 1f;
+
         public float MouseSensitivity;
         public bool InvertMouseX;
+        public bool InvertMouseY;
+        public float FieldOfView;
+        public float WheelSensitivity;
         public bool AutoSave;
         public float AutoSaveIntervalSeconds;
         public bool ShowHints;
@@ -45,6 +63,9 @@ namespace Vesolovsky.Core.Services.Settings
             {
                 MouseSensitivity = DEFAULT_MOUSE_SENSITIVITY,
                 InvertMouseX = false,
+                InvertMouseY = false,
+                FieldOfView = DEFAULT_FIELD_OF_VIEW,
+                WheelSensitivity = DEFAULT_WHEEL_SENSITIVITY,
                 AutoSave = true,
                 AutoSaveIntervalSeconds = DEFAULT_AUTO_SAVE_INTERVAL_SECONDS,
                 ShowHints = true,
@@ -75,6 +96,9 @@ namespace Vesolovsky.Core.Services.Settings
 
             return Mathf.Approximately(MouseSensitivity, other.MouseSensitivity)
                 && InvertMouseX == other.InvertMouseX
+                && InvertMouseY == other.InvertMouseY
+                && Mathf.Approximately(FieldOfView, other.FieldOfView)
+                && Mathf.Approximately(WheelSensitivity, other.WheelSensitivity)
                 && AutoSave == other.AutoSave
                 && Mathf.Approximately(AutoSaveIntervalSeconds, other.AutoSaveIntervalSeconds)
                 && ShowHints == other.ShowHints
@@ -97,6 +121,9 @@ namespace Vesolovsky.Core.Services.Settings
             {
                 MouseSensitivity = MouseSensitivity,
                 InvertMouseX = InvertMouseX,
+                InvertMouseY = InvertMouseY,
+                FieldOfView = FieldOfView,
+                WheelSensitivity = WheelSensitivity,
                 AutoSave = AutoSave,
                 AutoSaveIntervalSeconds = AutoSaveIntervalSeconds,
                 ShowHints = ShowHints,

@@ -14,15 +14,45 @@ namespace Vesolovsky.Core.Services
         public float Sensitivity = 0.15f;
 
         public bool Invert = false;
+
+        [Header("Look up")]
+        [Tooltip("Whether the drag tilts the view as well as turning it. Off is the older " +
+                 "behaviour: yaw only, on whatever tilt the shot was posed with in the scene.")]
+        public bool FreeLook = true;
+
+        [Tooltip("Vertical sensitivity as a fraction of the horizontal one. Below 1 makes the " +
+                 "tilt calmer than the turn, which suits a game played looking down at a floor.")]
+        public float VerticalSensitivity = 0.8f;
+
+        [Tooltip("Invert the vertical axis only - the horizontal one has its own toggle above.")]
+        public bool InvertVertical = false;
+
+        [Tooltip("How far above the tilt the shot was framed with the player may lift the view, " +
+                 "in degrees. This is the peek up from the floor, not a free camera: the scene " +
+                 "is posed looking down, so 45 is exactly the horizon and less stops short of it.")]
+        [Range(0f, 89f)]
+        public float LookUpRange = 30f;
+
+        [Tooltip("How far below the authored tilt the view may be pushed, in degrees. Small on " +
+                 "purpose - the floor is already most of the frame, and nothing down there is " +
+                 "worth a steeper angle.")]
+        [Range(0f, 89f)]
+        public float LookDownRange = 15f;
     }
 
     /// <summary>
-    /// Turns the camera left and right while the right mouse button is held.
+    /// Aims the camera while the right mouse button is held.
     ///
-    /// Yaw only. The tilt the camera was posed with in the scene is captured once and reapplied
-    /// every frame, and roll is pinned at zero - the room is read at a glance off a floor covered
-    /// in cards, and neither a horizon that tips nor a pitch the player has to correct would help
-    /// with that.
+    /// The heading is always the player's. The tilt is a lease rather than a gift: while
+    /// <see cref="CameraLookSettings.FreeLook"/> is on the player may lift the view a set number of
+    /// degrees off the tilt the shot was framed with and push it a smaller number back down, and
+    /// that window travels with the authored tilt rather than with the horizon. It is a peek up
+    /// from the floor - enough to see who is in the room and what is on the walls - not a free
+    /// camera. With the option off the authored tilt is captured once and held for the whole game,
+    /// which is how the camera turned before looking up was tried.
+    ///
+    /// Roll is pinned at zero either way - the room is read at a glance off a floor covered in
+    /// cards, and a horizon that tips would not help with that.
     ///
     /// The pointer is needed for picking cards, so it is only taken for the length of the drag
     /// and put back exactly where it was let go of.
@@ -30,6 +60,11 @@ namespace Vesolovsky.Core.Services
     public class CameraLookController : IInitializable, ITickable, IDisposable, ICameraHeading,
         ICameraPoseOverride
     {
+        // The steepest the view may ever end up, whatever the ranges are set to. Short of vertical
+        // both ways; see ClampPitch.
+        private const float MinPitch = -85f;
+        private const float MaxPitch = 85f;
+
         private readonly ICameraService _cameraService;
         private readonly IWorldInteractionLock _worldLock;
         private readonly CameraLookSettings _settings;
@@ -43,6 +78,14 @@ namespace Vesolovsky.Core.Services
         private float _pitch;
         private bool _dragging;
         private Vector2 _restorePosition;
+
+        // The tilt the scene was framed with, kept aside so turning free look back off puts the
+        // shot where it was authored instead of leaving it wherever the player last looked.
+        private float _authoredPitch;
+
+        // What the free look option read the last time it was acted on, so the switch can be
+        // noticed while the game is running.
+        private bool _freeLookApplied;
 
         // Whether the OS cursor was on before the drag hid it. Restored rather than forced back on,
         // because a game drawing its own cursor (CustomCursor) keeps the OS one off for good, and
@@ -83,12 +126,14 @@ namespace Vesolovsky.Core.Services
             if (camera == null)
                 return;
 
-            // Whatever tilt the shot was framed with in the editor is the tilt for the whole
-            // game; only the heading is the player's to change.
+            // The tilt the shot was framed with in the editor is where every session starts, and
+            // with free look off it is the tilt for the whole game.
             Vector3 euler = camera.transform.eulerAngles;
 
-            _pitch = euler.x;
+            _authoredPitch = Normalize(euler.x);
+            _pitch = _authoredPitch;
             _yaw = euler.y;
+            _freeLookApplied = _settings.FreeLook;
 
             Apply(camera);
         }
@@ -115,18 +160,41 @@ namespace Vesolovsky.Core.Services
             else if (_dragging && !mouse.rightButton.isPressed)
                 EndDrag(mouse);
 
+            // Toggling the option in the inspector mid-play is how it gets judged, so react to the
+            // switch itself: turning free look off leaves the view wherever it was last dragged,
+            // and the authored tilt has to be put back. Only on the switch, never every frame -
+            // the trailer tools pose the camera through SetPose and that pose has to hold.
+            if (_freeLookApplied != _settings.FreeLook)
+            {
+                _freeLookApplied = _settings.FreeLook;
+
+                if (!_freeLookApplied)
+                {
+                    _pitch = _authoredPitch;
+                    Apply(camera);
+                }
+            }
+
             if (!_dragging)
                 return;
 
-            float delta = mouse.delta.ReadValue().x;
-            if (delta == 0f)
+            Vector2 delta = mouse.delta.ReadValue();
+            if (delta == Vector2.zero)
                 return;
 
             // Slowed in proportion to how far the view is zoomed in: a narrowed view covers less
             // room per degree, so at full sensitivity the same flick of the hand would swing it
             // right past whatever the player leaned in to look at.
             float sensitivity = _settings.Sensitivity * (_zoom?.LookScale ?? 1f);
-            _yaw += (_settings.Invert ? -delta : delta) * sensitivity;
+            _yaw += (_settings.Invert ? -delta.x : delta.x) * sensitivity;
+
+            if (_settings.FreeLook && delta.y != 0f)
+            {
+                // Unity counts pitch positive downward, so pushing the mouse away has to subtract.
+                float step = -delta.y * sensitivity * _settings.VerticalSensitivity;
+
+                _pitch = ClampPitch(_pitch + (_settings.InvertVertical ? -step : step));
+            }
 
             Apply(camera);
         }
@@ -134,8 +202,7 @@ namespace Vesolovsky.Core.Services
         public float Heading => _yaw;
 
         /// <summary>
-        /// Points the camera at a saved heading on load. Pitch keeps the authored tilt captured in
-        /// <see cref="Initialize"/>, so only the yaw is taken from the save.
+        /// Points the camera at a heading and leaves the tilt where it is.
         /// </summary>
         public void SetHeading(float yawDegrees)
         {
@@ -147,14 +214,28 @@ namespace Vesolovsky.Core.Services
         }
 
         /// <summary>
+        /// Restores where the player was looking when they saved. The tilt is only taken while free
+        /// look is on: with it off the authored tilt captured in <see cref="Initialize"/> is the
+        /// tilt for the whole game, and a pitch left in a save from a free-look session would
+        /// otherwise strand the camera at an angle the player can no longer correct.
+        /// </summary>
+        public void SetAim(float yawDegrees, float pitchDegrees)
+        {
+            if (_settings.FreeLook)
+                _pitch = ClampPitch(Normalize(pitchDegrees));
+
+            SetHeading(yawDegrees);
+        }
+
+        /// <summary>
         /// Takes the tilt as well as the heading, for a tool that has posed the camera itself and
         /// needs this controller to agree with where the camera now is - see
-        /// <see cref="ICameraPoseOverride"/>. Gameplay never calls it: the authored tilt captured in
-        /// <see cref="Initialize"/> is the tilt for the whole game.
+        /// <see cref="ICameraPoseOverride"/>. Unclamped, so a shot framed steeper than the player
+        /// is allowed to look holds until the next drag pulls it back into range.
         /// </summary>
         public void SetPose(float yawDegrees, float pitchDegrees)
         {
-            _pitch = pitchDegrees;
+            _pitch = Normalize(pitchDegrees);
             SetHeading(yawDegrees);
         }
 
@@ -167,6 +248,38 @@ namespace Vesolovsky.Core.Services
         {
             _settings.Sensitivity = settings.MouseSensitivity;
             _settings.Invert = settings.InvertMouseX;
+            _settings.InvertVertical = settings.InvertMouseY;
+        }
+
+        /// <summary>
+        /// Holds the tilt inside the window the authored shot allows around itself. The two ranges
+        /// are read fresh every time so they can be dragged in the inspector while the game runs,
+        /// and the hard limits are there so a range typed in carelessly cannot tip the view past
+        /// vertical, where the horizon would pass overhead and walking would lose its forward.
+        /// </summary>
+        private float ClampPitch(float pitch)
+        {
+            float highest = Mathf.Max(_authoredPitch - _settings.LookUpRange, MinPitch);
+            float lowest = Mathf.Min(_authoredPitch + _settings.LookDownRange, MaxPitch);
+
+            return Mathf.Clamp(pitch, highest, lowest);
+        }
+
+        /// <summary>
+        /// Folds a euler angle into -180..180, where a tilt upward reads as a negative number.
+        /// Transform eulers come back in 0..360, and clamping one of those against a range written
+        /// around eye level would read a camera posed looking slightly up as looking far down.
+        /// </summary>
+        private static float Normalize(float degrees)
+        {
+            degrees %= 360f;
+
+            if (degrees > 180f)
+                degrees -= 360f;
+            else if (degrees < -180f)
+                degrees += 360f;
+
+            return degrees;
         }
 
         private void BeginDrag(Mouse mouse)

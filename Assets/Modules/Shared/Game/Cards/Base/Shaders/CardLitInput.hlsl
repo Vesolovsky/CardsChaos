@@ -19,8 +19,16 @@ CBUFFER_START(UnityPerMaterial)
     half   _MipBias;
     half   _InspectSharpen;
     half   _Grayscale;
+    half   _EnvOcclusion;
+    half4  _InspectFill;
     half   _Cutoff;
 CBUFFER_END
+
+// Deliberately outside the block above, and deliberately absent from the shader's Properties: it
+// is a global, set once for the whole room, so the gloss of 1,500 authored materials can be pulled
+// back without rewriting a single one of them. Written as a reduction rather than a scale because
+// a global nobody has set reads as zero, and zero has to mean "leave the materials alone".
+half _CardGlossReduction;
 
 TEXTURE2D(_FrontTex);
 SAMPLER(sampler_FrontTex);

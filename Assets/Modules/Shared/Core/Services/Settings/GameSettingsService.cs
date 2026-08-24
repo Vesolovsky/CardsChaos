@@ -75,6 +75,19 @@ namespace Vesolovsky.Core.Services.Settings
                     GameSettingsData.MAX_MOUSE_SENSITIVITY)
                 : defaults.MouseSensitivity;
 
+            // Zero is what a settings file written before these existed deserialises to, and zero
+            // would be a pinhole camera and a dead wheel. Both fall back to the default rather
+            // than clamping, so an old file reads as "never set" instead of "set to the minimum".
+            result.FieldOfView = IsFinite(result.FieldOfView) && result.FieldOfView > 0f
+                ? Mathf.Clamp(result.FieldOfView, GameSettingsData.MIN_FIELD_OF_VIEW,
+                    GameSettingsData.MAX_FIELD_OF_VIEW)
+                : defaults.FieldOfView;
+
+            result.WheelSensitivity = IsFinite(result.WheelSensitivity) && result.WheelSensitivity > 0f
+                ? Mathf.Clamp(result.WheelSensitivity, GameSettingsData.MIN_WHEEL_SENSITIVITY,
+                    GameSettingsData.MAX_WHEEL_SENSITIVITY)
+                : defaults.WheelSensitivity;
+
             result.AutoSaveIntervalSeconds = IsFinite(result.AutoSaveIntervalSeconds)
                 ? Mathf.Max(1f, result.AutoSaveIntervalSeconds)
                 : defaults.AutoSaveIntervalSeconds;

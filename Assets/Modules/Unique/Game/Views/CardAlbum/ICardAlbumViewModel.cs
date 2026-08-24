@@ -66,9 +66,11 @@ namespace Vesolovsky.Game.Views
 
         /// <summary>
         /// Whether a set's button down the left-hand side should breathe, because the player is
-        /// holding a card from it. Off entirely until the "Set sense" upgrade is bought, and always
-        /// off where there is no hand to read - the menu's display-case album. Cheap to ask for
-        /// every set whenever the hand changes.
+        /// holding a card the set still wants - a card already filed does not count, or a hand
+        /// carrying duplicates would leave half the list breathing at pages with nothing to do on
+        /// them. Off entirely until the "Set sense" upgrade is bought, and always off where there
+        /// is no hand to read - the menu's display-case album. Cheap to ask for every set whenever
+        /// the hand changes.
         /// </summary>
         bool ShouldPulseSet(string setId);
     }

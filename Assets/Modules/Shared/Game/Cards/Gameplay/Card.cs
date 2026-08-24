@@ -49,6 +49,9 @@ namespace CardsChaos.Cards
         private static readonly int MipBiasId = Shader.PropertyToID("_MipBias");
         private static readonly int InspectSharpenId = Shader.PropertyToID("_InspectSharpen");
         private static readonly int GrayscaleId = Shader.PropertyToID("_Grayscale");
+        private static readonly int EnvOcclusionId = Shader.PropertyToID("_EnvOcclusion");
+        private static readonly int InspectFillId = Shader.PropertyToID("_InspectFill");
+        private static readonly int GlossReductionId = Shader.PropertyToID("_CardGlossReduction");
 
         // Held (and piled) cards ride right in front of the camera and would otherwise clip into the
         // furniture. When a layer of this name exists they are moved onto it so an overlay camera can
@@ -93,6 +96,16 @@ namespace CardsChaos.Cards
 
         // The layer the card was authored on, restored whenever it leaves the hand.
         private int _defaultLayer;
+
+        // The rendering layers the card was authored with, restored when the close-up ends. A
+        // separate idea from the layer above: that one decides which camera draws the card, this
+        // one decides which lights are allowed to reach it.
+        private uint _defaultRenderingLayerMask;
+
+        // How a card in the player's hands is lit. One shared set of numbers for the whole room
+        // rather than a copy on each of 1,500 prefabs, and optional like everything else injected
+        // here: without it a card simply lights the way it did before any of this existed.
+        private CardInspectSettings _closeUp;
 
         private Tween _positionTween;
         private Tween _rotationTween;
@@ -159,6 +172,7 @@ namespace CardsChaos.Cards
             _renderer = GetComponent<MeshRenderer>();
             Identity = GetComponent<CardIdentity>();
             _defaultLayer = gameObject.layer;
+            _defaultRenderingLayerMask = _renderer != null ? _renderer.renderingLayerMask : 1u;
             _authoredMaterial = _renderer != null ? _renderer.sharedMaterial : null;
 
             // Joined here, left in OnDestroy: the registry is how the room answers "does this card
@@ -170,9 +184,12 @@ namespace CardsChaos.Cards
         // the container. A card that somehow misses injection simply plays no landing sound rather
         // than erroring - the sound is a flourish, never load-bearing.
         [Inject]
-        private void Inject([InjectOptional] IAudioService audioService)
+        private void Inject(
+            [InjectOptional] IAudioService audioService,
+            [InjectOptional] CardInspectSettings closeUp)
         {
             _audioService = audioService;
+            _closeUp = closeUp;
         }
 
         private void Start()
@@ -668,6 +685,33 @@ namespace CardsChaos.Cards
         }
 
         /// <summary>
+        /// Moves the card onto the close-up's rendering layer for as long as it is in the player's
+        /// hands - held or inspected - and back onto the one it was authored with afterwards.
+        ///
+        /// This is what makes a card in hand look the same wherever the player is standing. A card
+        /// in hand is pinned at a fixed angle to the camera, so as the player turns, the card turns
+        /// with them underneath lights that do not: the key light slides across its face, and the
+        /// room's shadows slide over it as well. Off the room's layer none of that reaches it any
+        /// more, and what replaces it - the two lamps at the camera, and a flat fill - is carried
+        /// along with the player and cannot change as they turn.
+        ///
+        /// Costs nothing: the mask is a per-draw constant, so unlike swapping a material it leaves
+        /// the SRP Batcher alone. It is also inert unless a URP asset has Use Rendering Layers on.
+        /// </summary>
+        private void ApplyLightLayer()
+        {
+            if (_renderer == null)
+                return;
+
+            uint target = (IsHeld || IsInspected) && _closeUp != null
+                ? 1u << _closeUp.RenderingLayer
+                : _defaultRenderingLayerMask;
+
+            if (_renderer.renderingLayerMask != target)
+                _renderer.renderingLayerMask = target;
+        }
+
+        /// <summary>
         /// Points the renderer at the grey twin of its material, or back at the authored one. The
         /// comparison keeps a re-assert from dirtying the renderer, which is what lets the shading
         /// pass simply state the answer for every card rather than work out which ones moved.
@@ -688,6 +732,7 @@ namespace CardsChaos.Cards
         private void ApplyMaterialOverrides()
         {
             ApplyRenderLayer();
+            ApplyLightLayer();
 
             // Clearing the block rather than zeroing values returns resting cards to the SRP
             // Batcher. Only the handful currently held or inspected carry per-renderer state.
@@ -709,12 +754,24 @@ namespace CardsChaos.Cards
                 _propertyBlock.SetFloat(SmoothnessId, inspectSmoothness);
                 _propertyBlock.SetFloat(MetallicId, inspectMetallic);
                 _propertyBlock.SetFloat(InspectSharpenId, inspectSharpen);
+
+                // The other half of the same job the rendering layer does: the layer takes the
+                // room's lamps off the card, this takes the room's ambient and its reflection of
+                // the sky off it. Both are indirect light read through a world direction, and a
+                // card this metallic mirrors the sky - sun disk included - straight at the player.
+                ApplyCloseUpLook(_closeUp?.Inspected);
             }
             else if (IsHeld)
             {
                 // Fanned out in hand a glossy card catches a specular sweep that sits right
                 // on top of the artwork; matte it out until it is looked at or put down.
                 _propertyBlock.SetFloat(SmoothnessId, heldSmoothness);
+
+                // Matte and flat on to the player, so the room's light on a card in hand came down
+                // to a single multiplier over the whole face - and that multiplier swung as the
+                // player turned, which is all the darkening ever was. A constant in its place is
+                // not a loss of shading; there was none to lose.
+                ApplyCloseUpLook(_closeUp?.InHand);
 
                 // Only in hand, and only outside the close-up: a shaded card goes back to full
                 // colour the moment it is held up to be read.
@@ -723,6 +780,25 @@ namespace CardsChaos.Cards
             }
 
             _renderer.SetPropertyBlock(_propertyBlock);
+        }
+
+        /// <summary>
+        /// Writes one of the two close-up looks into the block being built. Null - no settings
+        /// injected - leaves both properties out, and the card falls back to the material's own
+        /// values, which is the lighting it had before any of this.
+        /// </summary>
+        private void ApplyCloseUpLook(CardCloseUpLook look)
+        {
+            if (look == null)
+                return;
+
+            _propertyBlock.SetFloat(EnvOcclusionId, look.EnvironmentLight);
+            _propertyBlock.SetColor(InspectFillId, look.Fill);
+
+            // The room's gloss reduction is aimed at a floor of coplanar cards catching the sun all
+            // at once. A card in the player's hands has none of that problem and its own lighting
+            // besides, so it keeps the gloss its material was authored with.
+            _propertyBlock.SetFloat(GlossReductionId, 0f);
         }
 
         /// <summary>

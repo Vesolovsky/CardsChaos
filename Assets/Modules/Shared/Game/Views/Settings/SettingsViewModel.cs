@@ -32,6 +32,8 @@ namespace Vesolovsky.Game.Views
             GameSettingsData defaults = GameSettingsData.CreateDefaults();
             Draft.MouseSensitivity = defaults.MouseSensitivity;
             Draft.InvertMouseX = defaults.InvertMouseX;
+            Draft.InvertMouseY = defaults.InvertMouseY;
+            Draft.WheelSensitivity = defaults.WheelSensitivity;
             Draft.AutoSave = defaults.AutoSave;
             Draft.AutoSaveIntervalSeconds = defaults.AutoSaveIntervalSeconds;
             Draft.ShowHints = defaults.ShowHints;
@@ -40,6 +42,7 @@ namespace Vesolovsky.Game.Views
         public void ResetVideo()
         {
             GameSettingsData defaults = GameSettingsData.CreateDefaults();
+            Draft.FieldOfView = defaults.FieldOfView;
             Draft.QualityLevel = defaults.QualityLevel;
             Draft.FullScreenMode = defaults.FullScreenMode;
             Draft.ResolutionWidth = defaults.ResolutionWidth;

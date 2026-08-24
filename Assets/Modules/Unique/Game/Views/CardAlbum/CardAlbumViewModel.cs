@@ -220,8 +220,17 @@ namespace Vesolovsky.Game.Views
 
             foreach (Card card in _hand.Cards)
             {
-                if (card != null && card.Identity != null && card.Identity.SetId == setId)
-                    return true;
+                if (card == null || card.Identity == null || card.Identity.SetId != setId)
+                    continue;
+
+                // Only a card the set still wants. Roughly a third of the collection is authored
+                // twice, so a player walking around with a duplicate would otherwise have that
+                // set breathing at them for the rest of the game, pointing at a page where there
+                // is nothing left to do - and a mark that is always on stops being a mark.
+                if (_album != null && _album.Contains(CardRef.From(card.Identity)))
+                    continue;
+
+                return true;
             }
 
             return false;

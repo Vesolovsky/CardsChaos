@@ -49,6 +49,14 @@ namespace Vesolovsky.Core.Services.Input
         public const string MuscleMemory = "MuscleMemory";
         public const string Zoom = "Zoom";
 
+        /// <summary>
+        /// Turning the album's pages from the keyboard. Only ever read while the album is open, so
+        /// these two are free to sit on keys the room uses for nothing.
+        /// </summary>
+        public const string AlbumPreviousPage = "AlbumPreviousPage";
+
+        public const string AlbumNextPage = "AlbumNextPage";
+
         private static readonly string[] RebindableActionNamesInternal =
         {
             Throw,
@@ -64,6 +72,8 @@ namespace Vesolovsky.Core.Services.Input
             Levitate,
             MuscleMemory,
             Zoom,
+            AlbumPreviousPage,
+            AlbumNextPage,
         };
 
         public static IReadOnlyList<string> RebindableActionNames { get; } =

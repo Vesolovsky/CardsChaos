@@ -40,6 +40,10 @@ namespace Vesolovsky.Core.UISystem
 
         private bool _isShown = false;
 
+        // The open or close animation currently running, so the other direction can take it over
+        // instead of racing it. See PlayViewAnimation.
+        private CancellationTokenSource _animationCts;
+
         public bool IsShown => _isShown;
         
         /// <summary>
@@ -54,7 +58,13 @@ namespace Vesolovsky.Core.UISystem
         protected virtual void Start() { }
         protected virtual void OnEnable() { }
         protected virtual void OnDisable() { }
-        protected virtual void OnDestroy() { }
+        protected virtual void OnDestroy()
+        {
+            // destroyCancellationToken has already cancelled whatever was running; this only
+            // releases the source that was linked to it.
+            _animationCts?.Dispose();
+            _animationCts = null;
+        }
 
         [Inject]
         public void Inject(
@@ -126,36 +136,65 @@ namespace Vesolovsky.Core.UISystem
         {
             if (_isShown) return;
 
-            if (!immediately && _viewAnimation == null)
-            {
-                Debug.Log(
-                    $"Failed to play view '{GetType().Name}' (GameObject: '{gameObject.name}') open animation because '{nameof(IViewAnimation)}' is not assigned. If that's not intended ensure it is injected and present in the view object.", gameObject);
-                return;
-            }
-
-            if (_viewAnimation != null)
-            {
-                await _viewAnimation.Open(CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken, ct).Token, immediately);
-            }
+            // Set before the animation rather than after it. Held until the animation finished, a
+            // view shut again mid-open would find itself still marked hidden, Hide would return
+            // without doing anything, and the open animation would run on to completion - leaving
+            // a panel visible that everything else believes is closed, and that no key can shut
+            // because it is already, as far as the state is concerned, shut.
             _isShown = true;
+
+            await PlayViewAnimation(open: true, ct, immediately);
         }
 
         public virtual async UniTask Hide(CancellationToken ct, bool immediately = false)
         {
             if(_isShown == false) return;
 
-            if (!immediately && _viewAnimation == null)
+            _isShown = false;
+
+            await PlayViewAnimation(open: false, ct, immediately);
+        }
+
+        /// <summary>
+        /// Runs one of the two view animations, abandoning whichever one was still running.
+        ///
+        /// Opening and closing are opposite halves of the same tween, so two of them running at
+        /// once fight over the same alpha and the loser wins whenever it happens to finish last.
+        /// Cancelling the one in flight leaves the new direction starting from wherever the view
+        /// currently is, which is exactly what a panel toggled quickly should do.
+        /// </summary>
+        private async UniTask PlayViewAnimation(bool open, CancellationToken ct, bool immediately)
+        {
+            if (_viewAnimation == null)
             {
-                Debug.Log(
-                    $"Failed to play view '{GetType().Name}' (GameObject: '{gameObject.name}') hide animation because '{nameof(IViewAnimation)}' is not assigned. If that's not intended ensure it is injected and present in the view object.", gameObject);
+                if (!immediately)
+                {
+                    string phase = open ? "open" : "hide";
+                    Debug.Log(
+                        $"Failed to play view '{GetType().Name}' (GameObject: '{gameObject.name}') {phase} animation because '{nameof(IViewAnimation)}' is not assigned. If that's not intended ensure it is injected and present in the view object.", gameObject);
+                }
+
                 return;
             }
 
-            if (_viewAnimation != null)
+            _animationCts?.Cancel();
+            _animationCts?.Dispose();
+            _animationCts = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken, ct);
+
+            CancellationToken token = _animationCts.Token;
+
+            try
             {
-                await _viewAnimation.Close(CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken, ct).Token, immediately);
+                if (open)
+                    await _viewAnimation.Open(token, immediately);
+                else
+                    await _viewAnimation.Close(token, immediately);
             }
-            _isShown = false;
+            catch (OperationCanceledException)
+            {
+                // Either the view is going away or the other direction took over. Both are ordinary
+                // and both leave the state already written by the caller above.
+            }
         }
 
         public async UniTask Unload(bool immediately = false)

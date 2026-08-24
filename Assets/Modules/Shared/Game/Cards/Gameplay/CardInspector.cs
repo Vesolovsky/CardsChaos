@@ -32,6 +32,46 @@ namespace CardsChaos.Cards
 
         [Tooltip("How sharply the card chases the cursor and settles into the inspect pose.")]
         public float Smoothing = 14f;
+
+        [Header("Lighting")]
+        [Tooltip("Rendering layer a card is moved onto once it is in the player's hands, held or " +
+                 "inspected. The room's lights stay on the default layer and therefore stop " +
+                 "reaching it, while the two lamps at the camera are given this layer " +
+                 "automatically. Zero turns the whole arrangement off and cards in hand light the " +
+                 "way they did before. Needs Use Rendering Layers on in the URP asset.")]
+        [Range(0, 31)] public int RenderingLayer = 1;
+
+        [Tooltip("The close-up, where the two lamps do most of the work.")]
+        public CardCloseUpLook Inspected = new CardCloseUpLook();
+
+        [Tooltip("The fan of cards in hand, which the lamps are not lit for. Everything here is " +
+                 "flat by design: a card in hand is a matte rectangle facing the player, so its " +
+                 "whole shading is one multiplier, and a constant one reads the same wherever the " +
+                 "player is standing.")]
+        public CardCloseUpLook InHand = new CardCloseUpLook
+        {
+            Fill = new Color(0.9f, 0.86f, 0.78f)
+        };
+    }
+
+    /// <summary>
+    /// How a card is lit once the room's lights no longer reach it. Two of these: one for the
+    /// close-up, one for the hand.
+    /// </summary>
+    [System.Serializable]
+    public class CardCloseUpLook
+    {
+        [Tooltip("How much of the room's indirect light still reaches the card: the ambient probe " +
+                 "and the sky it mirrors. Both are read through a world direction, so both change " +
+                 "as the player turns - most of all on an inspected card, which is at its most " +
+                 "metallic exactly then. 1 keeps them, 0 cuts them and hands the job to Fill.")]
+        [Range(0f, 1f)] public float EnvironmentLight = 1f;
+
+        [Tooltip("Flat light added to the artwork, standing in for whatever the room no longer " +
+                 "contributes. A constant, so it reads the same from every direction the player " +
+                 "can face. Black adds nothing; white is the artwork at full strength. HDR, so " +
+                 "the picker's intensity slider can push it past white if a card still reads dark.")]
+        [ColorUsage(false, true)] public Color Fill = Color.black;
     }
 
     /// <summary>

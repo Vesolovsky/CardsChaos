@@ -3,6 +3,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using Vesolovsky.Core.Services;
 using Vesolovsky.Core.Services.Input;
+using Vesolovsky.Core.Services.Settings;
 using Zenject;
 
 namespace CardsChaos.Cards
@@ -22,7 +23,6 @@ namespace CardsChaos.Cards
     public class CardInputController : ITickable
     {
         private const float MaxPickDistance = 50f;
-        private const float ScrollDeadzone = 0.01f;
 
         private readonly ICameraService _cameraService;
         private readonly CardHand _hand;
@@ -33,6 +33,12 @@ namespace CardsChaos.Cards
         // Optional: the duplicate rewards live in the game module, and the card table is expected
         // to work in a test scene that has no upgrade system at all.
         private readonly IDuplicateCards _duplicates;
+
+        // Optional for the same reason the duplicates are: a test scene with no settings service
+        // still thumbs the pile, at the sensitivity the game ships with.
+        private readonly IGameSettingsService _gameSettings;
+
+        private readonly WheelStepper _wheel = new WheelStepper();
 
         private readonly InputAction _throw;
         private readonly InputAction _toggleHand;
@@ -49,7 +55,8 @@ namespace CardsChaos.Cards
             ICardOutlinePresenter outline,
             IWorldInteractionLock worldLock,
             IInputActions input,
-            [InjectOptional] IDuplicateCards duplicates)
+            [InjectOptional] IDuplicateCards duplicates,
+            [InjectOptional] IGameSettingsService gameSettings = null)
         {
             _cameraService = cameraService;
             _hand = hand;
@@ -57,6 +64,7 @@ namespace CardsChaos.Cards
             _outline = outline;
             _worldLock = worldLock;
             _duplicates = duplicates;
+            _gameSettings = gameSettings;
 
             _throw = input.Find(GameInputActions.Throw);
             _toggleHand = input.Find(GameInputActions.ToggleHand);
@@ -193,14 +201,18 @@ namespace CardsChaos.Cards
             if (_toggleHand != null && _toggleHand.WasPressedThisFrame())
                 _hand.ToggleLayout();
 
-            float scroll = mouse.scroll.ReadValue().y;
-            if (Mathf.Abs(scroll) > ScrollDeadzone)
-            {
-                // Read the way a stack of paper is thumbed through: pushing the wheel away sends
-                // the card on top under the rest and brings up the next one.
-                _hand.Step(scroll > 0f ? 1 : -1);
-            }
+            // Read the way a stack of paper is thumbed through: pushing the wheel away sends the
+            // card on top under the rest and brings up the next one. How much wheel that takes is
+            // the player's to set - see WheelStepper, which the album's fan reads the same way.
+            int steps = _wheel.Read(mouse.scroll.ReadValue().y, WheelSensitivity);
+            int direction = steps > 0 ? 1 : -1;
+
+            for (int i = 0; i < Mathf.Abs(steps); i++)
+                _hand.Step(direction);
         }
+
+        private float WheelSensitivity =>
+            _gameSettings?.Current?.WheelSensitivity ?? GameSettingsData.DEFAULT_WHEEL_SENSITIVITY;
 
         private static bool TryFindWorldHit(Ray ray, out RaycastHit hit)
         {

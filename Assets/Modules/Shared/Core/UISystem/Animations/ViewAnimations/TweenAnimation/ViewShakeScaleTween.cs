@@ -13,12 +13,12 @@ namespace Vesolovsky.Core.UISystem.Animations
 
         protected override async UniTask OpenAnimation(CancellationToken ct)
         {
-            await Tween.ShakeScale(transform, openSettings).WithCancellation(ct);
+            await Play(Tween.ShakeScale(transform, openSettings), ct);
         }
 
         protected override async UniTask CloseAnimation(CancellationToken ct)
         {
-            await Tween.ShakeScale(transform, closeSettings).WithCancellation(ct);
+            await Play(Tween.ShakeScale(transform, closeSettings), ct);
         }
 
         protected override void SetToOpenedState()

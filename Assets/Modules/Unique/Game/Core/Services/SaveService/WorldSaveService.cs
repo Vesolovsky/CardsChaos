@@ -496,7 +496,11 @@ namespace Vesolovsky.Game.Services.Save
                 return;
 
             camera.transform.position = world.PlayerPosition.ToVector3();
-            _cameraHeading?.SetHeading(r.ToQuaternion().eulerAngles.y);
+
+            // Heading and tilt both, though the tilt is only honoured while free look is on - the
+            // look controller decides that, because it owns whether the tilt is the player's at all.
+            Vector3 euler = r.ToQuaternion().eulerAngles;
+            _cameraHeading?.SetAim(euler.y, euler.x);
         }
 
         private void RestoreCooldowns(List<SkillCooldownState> cooldowns)

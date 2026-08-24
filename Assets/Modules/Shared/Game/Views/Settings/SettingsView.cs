@@ -50,6 +50,14 @@ namespace Vesolovsky.Game.Views
         [SerializeField] private VText mouseSensitivityValueText;
         [SerializeField] private Toggle invertMouseXToggle;
         [SerializeField] private VText invertMouseXValueText;
+        [SerializeField] private Toggle invertMouseYToggle;
+        [SerializeField] private VText invertMouseYValueText;
+
+        [Tooltip("How many cards one notch of the wheel carries, on the pile and in the album. " +
+                 "1 is a card per notch; below that a notch is only part of a card, which is what " +
+                 "a free-spinning wheel or a trackpad needs.")]
+        [SerializeField] private Slider wheelSensitivitySlider;
+        [SerializeField] private VText wheelSensitivityValueText;
         [SerializeField] private Toggle autoSaveToggle;
         [SerializeField] private VText autoSaveValueText;
         [SerializeField] private Toggle showHintsToggle;
@@ -61,6 +69,9 @@ namespace Vesolovsky.Game.Views
         [SerializeField] private VButton inputResetButton;
 
         [Header("Video")]
+        [Tooltip("Vertical field of view, in degrees.")]
+        [SerializeField] private Slider fieldOfViewSlider;
+        [SerializeField] private VText fieldOfViewValueText;
         [SerializeField] private GameObject qualityEntry;
         [SerializeField] private TMP_Dropdown qualityDropdown;
         [SerializeField] private TMP_Dropdown displayModeDropdown;
@@ -128,6 +139,23 @@ namespace Vesolovsky.Game.Views
             }
 
             invertMouseXToggle?.onValueChanged.AddListener(OnInvertMouseXChanged);
+            invertMouseYToggle?.onValueChanged.AddListener(OnInvertMouseYChanged);
+
+            if (wheelSensitivitySlider != null)
+            {
+                wheelSensitivitySlider.minValue = GameSettingsData.MIN_WHEEL_SENSITIVITY;
+                wheelSensitivitySlider.maxValue = GameSettingsData.MAX_WHEEL_SENSITIVITY;
+                wheelSensitivitySlider.onValueChanged.AddListener(OnWheelSensitivityChanged);
+            }
+
+            if (fieldOfViewSlider != null)
+            {
+                fieldOfViewSlider.minValue = GameSettingsData.MIN_FIELD_OF_VIEW;
+                fieldOfViewSlider.maxValue = GameSettingsData.MAX_FIELD_OF_VIEW;
+                fieldOfViewSlider.wholeNumbers = true;
+                fieldOfViewSlider.onValueChanged.AddListener(OnFieldOfViewChanged);
+            }
+
             autoSaveToggle?.onValueChanged.AddListener(OnAutoSaveChanged);
             showHintsToggle?.onValueChanged.AddListener(OnShowHintsChanged);
 
@@ -165,6 +193,8 @@ namespace Vesolovsky.Game.Views
             // Sliders hover off the handle only, so sweeping the cursor along the track stays quiet;
             // dropdowns sound off the whole control.
             AddSliderAudio(mouseSensitivitySlider);
+            AddSliderAudio(wheelSensitivitySlider);
+            AddSliderAudio(fieldOfViewSlider);
             AddSliderAudio(masterVolumeSlider);
             AddSliderAudio(musicVolumeSlider);
             AddSliderAudio(sfxVolumeSlider);
@@ -283,6 +313,21 @@ namespace Vesolovsky.Game.Views
             SetToggleText(invertMouseXValueText, value);
         }
 
+        private void OnInvertMouseYChanged(bool value)
+        {
+            ViewModel.Draft.InvertMouseY = value;
+            SetToggleText(invertMouseYValueText, value);
+        }
+
+        private void OnWheelSensitivityChanged(float value)
+        {
+            ViewModel.Draft.WheelSensitivity = Mathf.Clamp(
+                value,
+                GameSettingsData.MIN_WHEEL_SENSITIVITY,
+                GameSettingsData.MAX_WHEEL_SENSITIVITY);
+            RefreshWheelSensitivityText();
+        }
+
         private void OnAutoSaveChanged(bool value)
         {
             ViewModel.Draft.AutoSave = value;
@@ -307,11 +352,15 @@ namespace Vesolovsky.Game.Views
 
             mouseSensitivitySlider?.SetValueWithoutNotify(draft.MouseSensitivity);
             invertMouseXToggle?.SetIsOnWithoutNotify(draft.InvertMouseX);
+            invertMouseYToggle?.SetIsOnWithoutNotify(draft.InvertMouseY);
+            wheelSensitivitySlider?.SetValueWithoutNotify(draft.WheelSensitivity);
             autoSaveToggle?.SetIsOnWithoutNotify(draft.AutoSave);
             showHintsToggle?.SetIsOnWithoutNotify(draft.ShowHints);
 
             RefreshSensitivityText();
+            RefreshWheelSensitivityText();
             SetToggleText(invertMouseXValueText, draft.InvertMouseX);
+            SetToggleText(invertMouseYValueText, draft.InvertMouseY);
             SetToggleText(autoSaveValueText, draft.AutoSave);
             SetToggleText(showHintsValueText, draft.ShowHints);
         }
@@ -320,6 +369,12 @@ namespace Vesolovsky.Game.Views
         {
             mouseSensitivityValueText?.SetText(
                 ViewModel.Draft.MouseSensitivity.ToString("F2", CultureInfo.InvariantCulture));
+        }
+
+        private void RefreshWheelSensitivityText()
+        {
+            wheelSensitivityValueText?.SetText(
+                ViewModel.Draft.WheelSensitivity.ToString("F2", CultureInfo.InvariantCulture));
         }
 
         #endregion
@@ -610,6 +665,21 @@ namespace Vesolovsky.Game.Views
             }
         }
 
+        private void OnFieldOfViewChanged(float value)
+        {
+            ViewModel.Draft.FieldOfView = Mathf.Clamp(
+                value,
+                GameSettingsData.MIN_FIELD_OF_VIEW,
+                GameSettingsData.MAX_FIELD_OF_VIEW);
+            RefreshFieldOfViewText();
+        }
+
+        private void RefreshFieldOfViewText()
+        {
+            fieldOfViewValueText?.SetText(
+                Mathf.RoundToInt(ViewModel.Draft.FieldOfView).ToString(CultureInfo.InvariantCulture));
+        }
+
         private void OnQualityChanged(int index)
         {
             AudioService.Play(AudioSFXKey.ButtonClick);
@@ -678,6 +748,9 @@ namespace Vesolovsky.Game.Views
         private void RefreshVideoControls()
         {
             GameSettingsData draft = ViewModel.Draft;
+
+            fieldOfViewSlider?.SetValueWithoutNotify(draft.FieldOfView);
+            RefreshFieldOfViewText();
 
             qualityDropdown?.SetValueWithoutNotify(Mathf.Clamp(
                 draft.QualityLevel,
@@ -979,6 +1052,9 @@ namespace Vesolovsky.Game.Views
             {
                 mouseSensitivitySlider?.onValueChanged.RemoveListener(OnMouseSensitivityChanged);
                 invertMouseXToggle?.onValueChanged.RemoveListener(OnInvertMouseXChanged);
+                invertMouseYToggle?.onValueChanged.RemoveListener(OnInvertMouseYChanged);
+                wheelSensitivitySlider?.onValueChanged.RemoveListener(OnWheelSensitivityChanged);
+                fieldOfViewSlider?.onValueChanged.RemoveListener(OnFieldOfViewChanged);
                 autoSaveToggle?.onValueChanged.RemoveListener(OnAutoSaveChanged);
                 showHintsToggle?.onValueChanged.RemoveListener(OnShowHintsChanged);
                 qualityDropdown?.onValueChanged.RemoveListener(OnQualityChanged);

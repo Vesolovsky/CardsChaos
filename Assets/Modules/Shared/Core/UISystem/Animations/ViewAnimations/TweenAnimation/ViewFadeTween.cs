@@ -24,12 +24,12 @@ namespace Vesolovsky.Core.UISystem.Animations
         protected override async UniTask OpenAnimation(CancellationToken ct)
         {
             _canvasGroup.blocksRaycasts = true;
-            await Tween.Alpha(_canvasGroup, openSettings).WithCancellation(ct);
+            await Play(Tween.Alpha(_canvasGroup, openSettings), ct);
         }
 
         protected override async UniTask CloseAnimation(CancellationToken ct)
         {
-            await Tween.Alpha(_canvasGroup, closeSettings).WithCancellation(ct);
+            await Play(Tween.Alpha(_canvasGroup, closeSettings), ct);
             _canvasGroup.blocksRaycasts = false;
         }
 

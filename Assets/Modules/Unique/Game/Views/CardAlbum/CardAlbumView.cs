@@ -10,11 +10,13 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Vesolovsky.Core.Audio;
 using Vesolovsky.Core.Services.Input;
+using Vesolovsky.Core.Services.Settings;
 using Vesolovsky.Core.UISystem;
 using Vesolovsky.Core.UISystem.UIComponents;
 using Vesolovsky.Game.Services.Hud;
 using Vesolovsky.Game.Services.Skills;
 using Vesolovsky.Game.Services.Stats;
+using Vesolovsky.Game.Services.Upgrades;
 using Vesolovsky.Game.Views.Album;
 using VInspector;
 using Zenject;
@@ -100,10 +102,16 @@ namespace Vesolovsky.Game.Views
                  "than a buzz. This is the vibrato.")]
         [SerializeField] private float progressPunchFrequency = 3f;
 
-        // Matches the room's table and the fan, so the wheel has the same dead spot everywhere.
-        private const float ScrollDeadzone = 0.01f;
+        [Header("Skill points")]
+        [Tooltip("Optional. The line that drops into the top panel to say a skill point has just " +
+                 "been earned. Left empty the points are still paid, just never announced here.")]
+        [SerializeField] private AlbumSkillPointLabel skillPointLabel;
 
         private readonly List<AlbumSetButton> _setButtons = new List<AlbumSetButton>();
+
+        // The same accumulate-then-step rule the pile out in the room uses, so one notch means one
+        // card in both places and one setting governs both.
+        private readonly WheelStepper _wheel = new WheelStepper();
 
         // Reused each scroll to find what the cursor is over, so a wheel notch over a scrolling
         // list is not also spent cycling the hand.
@@ -113,9 +121,13 @@ namespace Vesolovsky.Game.Views
         private IAlbumFocusRequest _albumFocus;
         private IGameplayPanels _panels;
         private IPlayerStats _playerStats;
+        private ISkillPointAwards _skillPointAwards;
         private IInputActions _input;
+        private IGameSettingsService _gameSettings;
         private InputAction _toggleAction;
         private InputAction _flipCardAction;
+        private InputAction _previousPageAction;
+        private InputAction _nextPageAction;
         private AlbumSetButton _openSet;
 
         // The scroll view found above the buttons container when none was authored. NonSerialized
@@ -144,13 +156,17 @@ namespace Vesolovsky.Game.Views
             [InjectOptional] IAlbumFocusRequest albumFocus,
             [InjectOptional] IGameplayPanels panels,
             [InjectOptional] IPlayerStats playerStats,
-            [InjectOptional] IInputActions input)
+            [InjectOptional] ISkillPointAwards skillPointAwards,
+            [InjectOptional] IInputActions input,
+            [InjectOptional] IGameSettingsService gameSettings)
         {
             _container = container;
             _albumFocus = albumFocus;
             _panels = panels;
             _playerStats = playerStats;
+            _skillPointAwards = skillPointAwards;
             _input = input;
+            _gameSettings = gameSettings;
         }
 
         protected override void InitialViewSetup(IViewInitData viewInitData)
@@ -189,6 +205,12 @@ namespace Vesolovsky.Game.Views
             if (ViewModel.Hand != null)
                 ViewModel.Hand.Changed += RefreshSetPulses;
 
+            // Announced by whoever pays the points rather than worked out here from a finished
+            // page: what a page or a set is worth is the rewarder's business, and this only reads
+            // the number out.
+            if (_skillPointAwards != null)
+                _skillPointAwards.Awarded += OnSkillPointsAwarded;
+
             if (_albumFocus != null)
                 _albumFocus.OpenRequested += OnAlbumFocusRequested;
 
@@ -207,6 +229,12 @@ namespace Vesolovsky.Game.Views
 
                 // Turning a card over in the close-up works however the album was opened.
                 _flipCardAction = _input.Find(GameInputActions.FlipCard);
+
+                // Paging from the keyboard, so the hand can stay on the wheel and the cards
+                // instead of travelling to the arrows at the edge of the spread. Read only while
+                // the album is open and the close-up is not, so they cost the room nothing.
+                _previousPageAction = _input.Find(GameInputActions.AlbumPreviousPage);
+                _nextPageAction = _input.Find(GameInputActions.AlbumNextPage);
             }
 
             ViewModel.IsOpen
@@ -275,6 +303,7 @@ namespace Vesolovsky.Game.Views
                 // album is shut (this view holds the world lock while it is open), so the two never
                 // both act on one notch.
                 HandleHandScroll();
+                HandlePagingKeys();
 
                 // Escape only ever closes. Bound the other way round it would fight every other
                 // panel that wants the same key to back out of itself. Refused once the endgame has
@@ -307,17 +336,55 @@ namespace Vesolovsky.Game.Views
                 return;
 
             float scroll = mouse.scroll.ReadValue().y;
-            if (Mathf.Abs(scroll) < ScrollDeadzone)
+            if (Mathf.Approximately(scroll, 0f))
                 return;
 
             // A wheel notch over a list that scrolls itself - the set list down the side - belongs
             // to that list. Cycling the hand as well would have the wheel doing two things at once,
             // which is the irritating part, so when the cursor is over any ScrollRect the hand
-            // keeps still and the list scrolls alone.
+            // keeps still and the list scrolls alone. Asked before the movement is counted, so a
+            // notch spent on the list is not also half a card banked towards the next flick.
             if (IsPointerOverScrollRect(mouse.position.ReadValue()))
                 return;
 
-            ViewModel.Hand.Cycle(scroll > 0f ? 1 : -1);
+            // Accumulated rather than acted on frame by frame, so one notch is one card however
+            // finely the wheel reports - and at whatever the player has set a notch to be worth.
+            // Shared with the pile out in the room; see WheelStepper.
+            int steps = _wheel.Read(scroll, WheelSensitivity);
+            if (steps == 0)
+                return;
+
+            int direction = steps > 0 ? 1 : -1;
+
+            for (int i = 0; i < Mathf.Abs(steps); i++)
+                ViewModel.Hand.Cycle(direction);
+        }
+
+        private float WheelSensitivity =>
+            _gameSettings?.Current?.WheelSensitivity ?? GameSettingsData.DEFAULT_WHEEL_SENSITIVITY;
+
+        /// <summary>
+        /// Turns the page from the keyboard. The same two calls the arrows at the edge of the
+        /// spread make, and refused at the ends of the set for the same reason they are: paging
+        /// past the last page would only shake an empty spread at the player.
+        ///
+        /// Not read while the close-up is open - the caller returns before this - so the keys mean
+        /// one thing at a time.
+        /// </summary>
+        private void HandlePagingKeys()
+        {
+            if (pages == null)
+                return;
+
+            if (_previousPageAction != null && _previousPageAction.WasPressedThisFrame()
+                                            && pages.CanGoPrevious)
+            {
+                pages.GoToPreviousPage();
+                return;
+            }
+
+            if (_nextPageAction != null && _nextPageAction.WasPressedThisFrame() && pages.CanGoNext)
+                pages.GoToNextPage();
         }
 
         /// <summary>
@@ -752,6 +819,16 @@ namespace Vesolovsky.Game.Views
             }
         }
 
+        /// <summary>
+        /// Says a skill point has just been earned, over the album the player earned it in. Nothing
+        /// to do when no label is authored - the points are paid either way.
+        /// </summary>
+        private void OnSkillPointsAwarded(int points)
+        {
+            if (skillPointLabel != null)
+                skillPointLabel.Announce(points);
+        }
+
         private void OnIsOpenChanged(bool isOpen)
         {
             // The display case is put up by whoever added the view and taken away by unloading it,
@@ -814,6 +891,9 @@ namespace Vesolovsky.Game.Views
                 if (ViewModel.Hand != null)
                     ViewModel.Hand.Changed -= RefreshSetPulses;
             }
+
+            if (_skillPointAwards != null)
+                _skillPointAwards.Awarded -= OnSkillPointsAwarded;
 
             if (_albumFocus != null)
                 _albumFocus.OpenRequested -= OnAlbumFocusRequested;

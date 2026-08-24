@@ -18,7 +18,7 @@ namespace Vesolovsky.Core.Audio
         // The music low-pass sweeps between "off" (well above hearing, so it colours nothing) and a
         // muffled cutoff that reads as the music dropping behind glass while the pause menu is up.
         private const float MusicLowPassOpen = 22000f;
-        private const float MusicLowPassMuffled = 700f;
+        private const float MusicLowPassMuffled = 300f;
 
         // Framerate-independent exponential approach for the muffle sweep, run on unscaled time so it
         // still animates while the pause menu has the game clock stopped.
@@ -49,6 +49,26 @@ namespace Vesolovsky.Core.Audio
         private AudioLowPassFilter _musicLowPass;
         private float _musicLowPassTarget = MusicLowPassOpen;
         private AudioMusicKey _currentMusicKey;
+
+        // The tracks the current state plays, the order this round through them was dealt in, and
+        // how far down that order we are. The order is held rather than re-rolled per track so
+        // every track is heard once before any repeats - see ShuffleMusicOrder.
+        private List<AudioClip> _musicPlaylist;
+        private readonly List<int> _musicOrder = new List<int>();
+        private int _musicTrack;
+
+        // The track that is playing, or played last. Only so the next deal can avoid opening on it.
+        private int _lastMusicIndex = -1;
+
+        // Whether the playlist has just been dealt for a state that asked for it. Read once by
+        // NextMusicTrack, so a scene that brings its own music is not skipped past its first track.
+        private bool _musicStartedFresh;
+        // A factor on top of the volume settings, ridden by FadeMusic when a scene change wipes
+        // the screen. One means the music is at whatever the player set it to.
+        private float _musicFade = 1f;
+        private float _musicFadeTarget = 1f;
+        private float _musicFadeSpeed;
+
         private float _musicBaseVolume = 1f;
         private float _masterVolume = 1f;
         private float _musicVolume = 1f;
@@ -177,6 +197,70 @@ namespace Vesolovsky.Core.Audio
             _musicLowPassTarget = muffled ? MusicLowPassMuffled : MusicLowPassOpen;
         }
 
+        public void FadeMusic(float target, float seconds)
+        {
+            if (_disposed)
+                return;
+
+            EnsureInitialized();
+
+            _musicFadeTarget = Mathf.Clamp01(target);
+
+            // Linear and timed rather than an exponential approach: a fade tied to a wipe has to
+            // arrive when the wipe does, and an exponential one never quite arrives at all.
+            _musicFadeSpeed = seconds > 0f ? 1f / seconds : 0f;
+
+            if (_musicFadeSpeed <= 0f)
+            {
+                _musicFade = _musicFadeTarget;
+                RefreshMusicVolume();
+            }
+        }
+
+        /// <summary>
+        /// Walks the fade factor to wherever <see cref="FadeMusic"/> last pointed it. Volume is
+        /// only written while it is actually moving, so an untouched mix costs nothing.
+        /// </summary>
+        private void UpdateMusicFade()
+        {
+            if (Mathf.Approximately(_musicFade, _musicFadeTarget))
+                return;
+
+            _musicFade = _musicFadeSpeed > 0f
+                ? Mathf.MoveTowards(_musicFade, _musicFadeTarget,
+                    _musicFadeSpeed * Time.unscaledDeltaTime)
+                : _musicFadeTarget;
+
+            RefreshMusicVolume();
+        }
+
+        public void NextMusicTrack()
+        {
+            if (_disposed)
+                return;
+
+            EnsureInitialized();
+
+            // The scene being entered brought its own music, so it is already a different piece
+            // than the player was listening to; skipping on top of that would swallow the first
+            // track of the new playlist every time.
+            if (_musicStartedFresh)
+            {
+                _musicStartedFresh = false;
+                return;
+            }
+
+            if (_musicPlaylist == null || _musicPlaylist.Count < 2)
+                return;
+
+            _musicTrack++;
+
+            if (_musicTrack >= _musicOrder.Count)
+                ShuffleMusicOrder();
+
+            PlayCurrentTrack();
+        }
+
         public void SetState(AudioStateKey stateKey)
         {
             if (_disposed)
@@ -190,10 +274,24 @@ namespace Vesolovsky.Core.Audio
                 return;
             }
 
-            if (_catalog == null || !_catalog.TryGetMusic(stateKey, out var musicKey, out var clip, out var baseVolume))
+            if (_catalog == null)
                 return;
 
-            if (_currentMusicKey == musicKey && _musicSource.clip == clip && _musicSource.isPlaying)
+            // Said out loud rather than passed over. A state with nothing behind it in the catalog
+            // used to leave whatever was playing exactly as it was, which reads in game as "the
+            // music simply does not start here" - and that is a hard thing to go looking for.
+            if (!_catalog.TryGetMusic(stateKey, out var musicKey, out var clips, out var baseVolume))
+            {
+                Debug.LogWarning(
+                    $"[{nameof(UnityAudioService)}] The audio catalog has no music for state " +
+                    $"'{stateKey}'. Nothing will play here until that state is given a music key.");
+
+                return;
+            }
+
+            // Already on this state: the playlist keeps its place rather than starting over. Coming
+            // back from the pause menu should not send the player back to track one.
+            if (_currentMusicKey == musicKey && _musicSource.isPlaying)
             {
                 _musicBaseVolume = baseVolume;
                 RefreshMusicVolume();
@@ -203,9 +301,99 @@ namespace Vesolovsky.Core.Audio
             _musicSource.Stop();
             _currentMusicKey = musicKey;
             _musicBaseVolume = baseVolume;
-            _musicSource.clip = clip;
+            _musicPlaylist = clips;
+            _musicStartedFresh = true;
+            ShuffleMusicOrder();
             RefreshMusicVolume();
+            PlayCurrentTrack();
+        }
+
+        /// <summary>
+        /// Deals the playlist into a fresh random order.
+        ///
+        /// A shuffled bag rather than a random pick per track: every track is played once before
+        /// any of them is played twice, which is the difference between "random" and what a
+        /// listener actually wants from random. Picking freely each time would let one track come
+        /// up three times in an evening while another never did.
+        ///
+        /// The one seam a bag has is its edges - the last track of one deal can be dealt first in
+        /// the next, and back to back it sounds like a bug rather than chance - so the new deal
+        /// swaps its opening track away when it matches the one just finished.
+        /// </summary>
+        private void ShuffleMusicOrder()
+        {
+            _musicOrder.Clear();
+            _musicTrack = 0;
+
+            if (_musicPlaylist == null || _musicPlaylist.Count == 0)
+                return;
+
+            int lastPlayed = _lastMusicIndex;
+
+            for (int i = 0; i < _musicPlaylist.Count; i++)
+                _musicOrder.Add(i);
+
+            // Fisher-Yates, so every ordering is equally likely and no track is ever dropped.
+            for (int i = _musicOrder.Count - 1; i > 0; i--)
+            {
+                int swap = UnityEngine.Random.Range(0, i + 1);
+                (_musicOrder[i], _musicOrder[swap]) = (_musicOrder[swap], _musicOrder[i]);
+            }
+
+            if (_musicOrder.Count > 1 && _musicOrder[0] == lastPlayed)
+            {
+                int swap = UnityEngine.Random.Range(1, _musicOrder.Count);
+                (_musicOrder[0], _musicOrder[swap]) = (_musicOrder[swap], _musicOrder[0]);
+            }
+        }
+
+        /// <summary>
+        /// Puts the track the shuffled order is pointing at on the source and starts it.
+        ///
+        /// A playlist of one is looped by the source itself, which is what music here has always
+        /// done and is the only way to get a seam-free repeat. Several tracks cannot loop that way -
+        /// the source would repeat the one track forever - so they run once each and <see cref="Tick"/>
+        /// moves on when the source falls silent.
+        /// </summary>
+        private void PlayCurrentTrack()
+        {
+            if (_musicSource == null || _musicPlaylist == null || _musicPlaylist.Count == 0)
+                return;
+
+            if (_musicOrder.Count != _musicPlaylist.Count)
+                ShuffleMusicOrder();
+
+            _musicTrack = Mathf.Clamp(_musicTrack, 0, _musicOrder.Count - 1);
+            _lastMusicIndex = _musicOrder[_musicTrack];
+
+            _musicSource.loop = _musicPlaylist.Count == 1;
+            _musicSource.clip = _musicPlaylist[_lastMusicIndex];
             _musicSource.Play();
+        }
+
+        /// <summary>
+        /// Steps on when the current track ends, and deals the playlist again once the last track
+        /// of this round has played - so the whole set is heard, in a different order each time
+        /// round. A single looping track never falls silent, so it never reaches this.
+        /// </summary>
+        private void AdvanceMusicPlaylist()
+        {
+            if (_musicSource == null || _musicPlaylist == null || _musicPlaylist.Count < 2)
+                return;
+
+            if (_musicSource.clip == null || _musicSource.isPlaying)
+                return;
+
+            // Whatever the last state change started has now played itself out, so it is no longer
+            // the track a scene change is asked not to skip past.
+            _musicStartedFresh = false;
+
+            _musicTrack++;
+
+            if (_musicTrack >= _musicOrder.Count)
+                ShuffleMusicOrder();
+
+            PlayCurrentTrack();
         }
 
         public void Tick()
@@ -214,6 +402,8 @@ namespace Vesolovsky.Core.Audio
                 return;
 
             UpdateMusicLowPass();
+            UpdateMusicFade();
+            AdvanceMusicPlaylist();
 
             if (_activeSfx.Count == 0)
                 return;
@@ -367,6 +557,12 @@ namespace Vesolovsky.Core.Audio
 
             _currentMusicKey = AudioMusicKey.None;
             _musicBaseVolume = 1f;
+            _musicPlaylist = null;
+            _musicOrder.Clear();
+            _musicTrack = 0;
+
+            // Deliberately kept: coming back to the same music later should not open on the track
+            // it was last stopped on.
         }
 
         private void RefreshAllVolumes()
@@ -378,7 +574,8 @@ namespace Vesolovsky.Core.Audio
         private void RefreshMusicVolume()
         {
             if (_musicSource != null)
-                _musicSource.volume = Mathf.Clamp01(_musicBaseVolume * _musicVolume * _masterVolume);
+                _musicSource.volume =
+                    Mathf.Clamp01(_musicBaseVolume * _musicVolume * _masterVolume * _musicFade);
         }
 
         private void RefreshSfxVolumes()

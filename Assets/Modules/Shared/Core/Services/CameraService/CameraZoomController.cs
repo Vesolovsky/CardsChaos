@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Vesolovsky.Core.Services.Input;
+using Vesolovsky.Core.Services.Settings;
 using Zenject;
 
 namespace Vesolovsky.Core.Services
@@ -9,9 +10,10 @@ namespace Vesolovsky.Core.Services
     [System.Serializable]
     public class CameraZoomSettings
     {
-        [Tooltip("Field of view while the Zoom action is held. Lower is closer in; the camera's " +
-                 "own authored field of view is what it eases back to, so the base lives on the " +
-                 "camera and is not repeated here.")]
+        [Tooltip("Field of view while the Zoom action is held, against the camera's authored one. " +
+                 "The two are read once as a ratio, so a player who widens or narrows their own " +
+                 "field of view keeps the same lean-in rather than a zoom that is suddenly no " +
+                 "zoom at all or a telescope.")]
         public float ZoomedFieldOfView = 30f;
 
         [Tooltip("How sharply the view eases in and out of the zoom. Higher is snappier; 0 snaps " +
@@ -38,7 +40,7 @@ namespace Vesolovsky.Core.Services
     /// there; and once it is fully out the controller stops writing the field of view at all, so
     /// nothing else that poses the camera has to fight a controller that is doing nothing.
     /// </summary>
-    public class CameraZoomController : IInitializable, ITickable, ICameraZoom
+    public class CameraZoomController : IInitializable, ITickable, IDisposable, ICameraZoom
     {
         // Below this the ease is close enough to be called arrived; without it the exponential
         // approach never quite reaches its target and the controller would write the field of view
@@ -48,10 +50,17 @@ namespace Vesolovsky.Core.Services
         private readonly ICameraService _cameraService;
         private readonly IWorldInteractionLock _worldLock;
         private readonly CameraZoomSettings _settings;
+        private readonly IGameSettingsService _gameSettings;
         private readonly InputAction _zoom;
 
         private Camera[] _cameras = Array.Empty<Camera>();
         private float _baseFieldOfView;
+
+        // How narrow the zoom is as a fraction of the wide view, taken from the two authored
+        // numbers once. The player can now widen or narrow the base, and a zoom fixed at an
+        // absolute angle would be barely a zoom at one end of that slider and a telescope at the
+        // other; held as a ratio it is the same lean-in wherever they set the base.
+        private float _zoomRatio = 1f;
 
         // How far in the view is, 0 out and 1 fully zoomed. The eased value rather than the key's
         // state, so everything reading the zoom sees the view that is actually being drawn.
@@ -66,11 +75,13 @@ namespace Vesolovsky.Core.Services
             ICameraService cameraService,
             IWorldInteractionLock worldLock,
             CameraZoomSettings settings,
-            IInputActions input)
+            IInputActions input,
+            [InjectOptional] IGameSettingsService gameSettings = null)
         {
             _cameraService = cameraService;
             _worldLock = worldLock;
             _settings = settings;
+            _gameSettings = gameSettings;
             _zoom = input.Find(GameInputActions.Zoom);
         }
 
@@ -98,6 +109,41 @@ namespace Vesolovsky.Core.Services
             // already in the list.
             _cameras = camera.GetComponentsInChildren<Camera>(includeInactive: true);
             _baseFieldOfView = camera.fieldOfView;
+
+            // Taken from the shot as authored, before the player's own field of view is applied
+            // over it, so the ratio is the one the zoom was tuned at.
+            _zoomRatio = _baseFieldOfView > 0f && _settings.ZoomedFieldOfView > 0f
+                ? Mathf.Clamp01(_settings.ZoomedFieldOfView / _baseFieldOfView)
+                : 1f;
+
+            if (_gameSettings == null)
+                return;
+
+            ApplySettings(_gameSettings.Current);
+            _gameSettings.Applied += ApplySettings;
+        }
+
+        public void Dispose()
+        {
+            if (_gameSettings != null)
+                _gameSettings.Applied -= ApplySettings;
+        }
+
+        /// <summary>
+        /// Takes the player's field of view as the new wide view. Written to the rig straight away
+        /// when the view is not zoomed in - the tick stands aside once the ease has arrived, so
+        /// without this the change would not show until the next time the player zoomed.
+        /// </summary>
+        private void ApplySettings(GameSettingsData settings)
+        {
+            float requested = settings.FieldOfView;
+            if (requested <= 0f)
+                return;
+
+            _baseFieldOfView = requested;
+
+            if (_amount <= 0f)
+                ApplyFieldOfView(_baseFieldOfView);
         }
 
         public void Tick()
@@ -138,7 +184,7 @@ namespace Vesolovsky.Core.Services
         {
             get
             {
-                float zoomed = _settings.ZoomedFieldOfView;
+                float zoomed = _baseFieldOfView * _zoomRatio;
                 if (zoomed <= 0f || zoomed >= _baseFieldOfView)
                     return _baseFieldOfView;
 

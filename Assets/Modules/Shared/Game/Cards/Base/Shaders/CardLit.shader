@@ -18,6 +18,8 @@ Shader "CardsChaos/Card Lit"
         _MipBias ("Close View Mip Bias", Range(-1,0)) = 0
         _InspectSharpen ("Inspect Sharpen", Range(0,0.35)) = 0
         _Grayscale ("Grayscale", Range(0,1)) = 0
+        _EnvOcclusion ("Environment Light", Range(0,1)) = 1
+        _InspectFill ("Close-up Fill", Color) = (0,0,0,1)
 
     }
 
@@ -45,6 +47,10 @@ Shader "CardsChaos/Card Lit"
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _FORWARD_PLUS
+            // Only compiled at all while a URP asset has Use Rendering Layers on. It is what lets
+            // the card under inspection step off the room's lights and be lit by the close-up
+            // lamps alone - see Card.ApplyLightLayer.
+            #pragma multi_compile _ _LIGHT_LAYERS
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
@@ -297,8 +303,18 @@ Shader "CardsChaos/Card Lit"
                 SurfaceData surfaceData = (SurfaceData)0;
                 surfaceData.albedo = albedo;
                 surfaceData.metallic = _Metallic;
-                surfaceData.smoothness = _Smoothness;
-                surfaceData.occlusion = 1.0h;
+                // A card lying on the floor at the authored 0.55 is a mirror at the angle where the
+                // sun lines up with the eye, and since every card on the floor is coplanar they all
+                // reach that angle in the same band of the screen at once - a stripe of blank white
+                // rectangles that moves as the player turns. The room pulls the gloss back with one
+                // global; a card in the player's hands overrides it back to nothing.
+                surfaceData.smoothness = _Smoothness * saturate(1.0h - _CardGlossReduction);
+                // One for every card in the room. The close-up turns it down instead, which is the
+                // whole of URP's indirect light - the ambient probe and the sky the card mirrors -
+                // and both of those are read through a world direction, so both swing as the
+                // player turns. Direct lights are untouched by it, which is the point: the two
+                // lamps at the camera keep lighting the card exactly as they did.
+                surfaceData.occlusion = _EnvOcclusion;
                 surfaceData.alpha = 1.0h;
                 surfaceData.normalTS = half3(0.0h, 0.0h, 1.0h);
 
@@ -322,6 +338,15 @@ Shader "CardsChaos/Card Lit"
                 inputData.shadowMask = SAMPLE_SHADOWMASK(input.lightmapUV);
 
                 half4 color = UniversalFragmentPBR(inputData, surfaceData);
+
+                // Flat light, in place of the room ambient and sky reflection the close-up turns
+                // off with _EnvOcclusion. It is a constant, so unlike the two things it replaces
+                // it cannot change with which way the player happens to be facing. Zero for every
+                // card but the one being inspected, and the branch is uniform for the whole draw.
+                UNITY_BRANCH
+                if (any(_InspectFill.rgb > 0.0001h))
+                    color.rgb += albedo * _InspectFill.rgb;
+
                 color.rgb = MixFog(color.rgb, inputData.fogCoord);
                 color.a = 1.0h;
                 return color;

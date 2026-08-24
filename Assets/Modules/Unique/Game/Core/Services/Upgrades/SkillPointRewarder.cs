@@ -18,14 +18,22 @@ namespace Vesolovsky.Game.Services.Upgrades
     /// permanently the first time it is correct, and neither event can fire again for something
     /// already on that list - so there is nothing to de-duplicate here. A set emptied and refilled
     /// is a single event and a single payout.
+    ///
+    /// It also announces what it pays, so the album can say so on screen. See
+    /// <see cref="ISkillPointAwards"/> for why that is one announcement rather than one per payout.
     /// </summary>
-    public class SkillPointRewarder : IInitializable, IDisposable
+    public class SkillPointRewarder : ISkillPointAwards, IInitializable, ITickable, IDisposable
     {
         private const int PointsPerPage = 1;
         private const int PointsPerSet = 2;
 
         private readonly ICollectionProgress _progress;
         private readonly IWalletService _wallet;
+
+        // Paid this frame and not yet announced. See Tick.
+        private int _pending;
+
+        public event Action<int> Awarded;
 
         [Inject]
         public SkillPointRewarder(ICollectionProgress progress, IWalletService wallet)
@@ -46,14 +54,39 @@ namespace Vesolovsky.Game.Services.Upgrades
             _progress.SetCompleted -= OnSetCompleted;
         }
 
+        /// <summary>
+        /// Announces whatever was paid, once, on the frame after it was paid.
+        ///
+        /// The wait is the whole point. A single filed card can raise several payouts inside one
+        /// call - the page it completed, and the set bonus behind it - and announcing each as it
+        /// lands would put two notices on screen for one thing the player did. Held to the end of
+        /// the frame they are one number.
+        /// </summary>
+        public void Tick()
+        {
+            if (_pending == 0)
+                return;
+
+            int points = _pending;
+            _pending = 0;
+
+            Awarded?.Invoke(points);
+        }
+
         private void OnPageCompleted(string setId, int pageIndex)
         {
-            _wallet.AddRealCurrency(CurrencyType.SkillPoints, PointsPerPage);
+            Pay(PointsPerPage);
         }
 
         private void OnSetCompleted(string setId)
         {
-            _wallet.AddRealCurrency(CurrencyType.SkillPoints, PointsPerSet);
+            Pay(PointsPerSet);
+        }
+
+        private void Pay(int points)
+        {
+            _wallet.AddRealCurrency(CurrencyType.SkillPoints, points);
+            _pending += points;
         }
     }
 }

@@ -466,6 +466,9 @@ MonoBehaviour:
   openingShapes:
   - {fileID: 21300000, guid: 95fd0643860c144458379ce4a8d5750a, type: 3}
   fadeDuration: 1
+  fadeMusic: 1
+  musicFadeShare: 0.8
+  changeTrackOnSceneChange: 1
 --- !u!1001 &6916066557610379830
 PrefabInstance:
   m_ObjectHideFlags: 0
