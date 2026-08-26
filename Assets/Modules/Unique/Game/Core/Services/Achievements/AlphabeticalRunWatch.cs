@@ -1,0 +1,206 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using CardsChaos.Cards;
+using CardsChaos.Cards.Album;
+using Cysharp.Threading.Tasks;
+using Vesolovsky.Core.Services.Save;
+using Vesolovsky.Game.Services.Progress;
+using Vesolovsky.Game.Services.Save;
+using Vesolovsky.Game.Services.Upgrades;
+using Zenject;
+
+namespace Vesolovsky.Game.Services.Achievements
+{
+    /// <summary>
+    /// How the save's alphabetical run stands. Saved as a number, so the values must not be
+    /// reordered.
+    /// </summary>
+    public enum AlphabeticalRunState
+    {
+        /// <summary>
+        /// Not settled yet - what a save written before the run was tracked reads as. Resolved
+        /// once, the first time the run is asked about, by <see cref="AlphabeticalRunWatch"/>.
+        /// </summary>
+        Unknown = 0,
+
+        /// <summary>Every card so far went into the album in alphabetical order.</summary>
+        Intact = 1,
+
+        /// <summary>A card was filed out of order; this save can no longer earn the achievement.</summary>
+        Broken = 2,
+    }
+
+    /// <summary>Whether this save is still filing the album strictly A to Z.</summary>
+    public interface IAlphabeticalRun
+    {
+        /// <summary>
+        /// True while every card ever filed went into the set the player was meant to be on. False
+        /// the moment one did not - and false as well before the save is in, so nothing awards on
+        /// a run that has not been read yet.
+        /// </summary>
+        bool IsIntact { get; }
+    }
+
+    /// <summary>
+    /// Watches the album for the one thing the A-Z achievement asks: that a card is never filed
+    /// into a set while an earlier set is still unfinished.
+    ///
+    /// The sets are the album's own A-to-Z order (<see cref="IAlbumSetOrder"/>), so what the player
+    /// reads down the side of the album is exactly the order this asks for. Within a set the order
+    /// is free - the rule is only about which set is being worked on. Duplicates never come into
+    /// it: they go in a box, not the album.
+    ///
+    /// Only a card that lands in its own slot counts. A card dropped in a slot it does not belong
+    /// in is a misfile the player can lift straight back out, and it has never been "filed" into
+    /// anything.
+    ///
+    /// The run is a latch in the save rather than a state read back off the album, because the
+    /// album cannot tell the difference between a collection built in order and one built at random
+    /// and then finished. Once broken it stays broken for that save; only a new game starts a fresh
+    /// run.
+    /// </summary>
+    public class AlphabeticalRunWatch : IAlphabeticalRun, IInitializable, IDisposable
+    {
+        private readonly ICardAlbum _album;
+        private readonly IAlbumSetOrder _setOrder;
+        private readonly ICollectionProgress _progress;
+        private readonly ISaveService<GameSave> _saveService;
+        private readonly ISaveCoordinator _saveCoordinator;
+
+        private readonly CancellationTokenSource _loadCts = new CancellationTokenSource();
+
+        // The collection's sets in the album's order, ids only. Built once: the catalog is authored
+        // content and cannot change while the game is running.
+        private List<string> _orderedSetIds;
+
+        [Inject]
+        public AlphabeticalRunWatch(
+            ICardAlbum album,
+            IAlbumSetOrder setOrder,
+            ICollectionProgress progress,
+            ISaveService<GameSave> saveService,
+            ISaveCoordinator saveCoordinator)
+        {
+            _album = album;
+            _setOrder = setOrder;
+            _progress = progress;
+            _saveService = saveService;
+            _saveCoordinator = saveCoordinator;
+        }
+
+        public bool IsIntact => State == AlphabeticalRunState.Intact;
+
+        public void Initialize()
+        {
+            _album.CardPlaced += OnCardPlaced;
+
+            // Nothing can be filed before the save is in, so subscribing above is enough for the
+            // watching itself. This is only to settle an old save's run as soon as the file lands,
+            // rather than leaving it to whoever asks first.
+            ResolveWhenLoaded(_loadCts.Token).Forget();
+        }
+
+        public void Dispose()
+        {
+            _loadCts.Cancel();
+            _loadCts.Dispose();
+
+            _album.CardPlaced -= OnCardPlaced;
+        }
+
+        private async UniTaskVoid ResolveWhenLoaded(CancellationToken token)
+        {
+            bool canceled = await UniTask
+                .WaitUntil(() => _saveService?.CurrentSave != null, cancellationToken: token)
+                .SuppressCancellationThrow();
+
+            if (canceled)
+                return;
+
+            _ = State;
+        }
+
+        /// <summary>
+        /// The run as the save has it, settling an unrecorded one on the way.
+        ///
+        /// A save written before the run was tracked cannot say how its album was filled, so an
+        /// album with anything at all in it is taken as broken. Only an untouched one keeps the
+        /// run - which is the same thing the achievement asks for anyway: build it from the start,
+        /// in order.
+        /// </summary>
+        private AlphabeticalRunState State
+        {
+            get
+            {
+                GameSave save = _saveService.CurrentSave;
+                if (save == null)
+                    return AlphabeticalRunState.Unknown;
+
+                if (save.AlphabeticalRun != AlphabeticalRunState.Unknown)
+                    return save.AlphabeticalRun;
+
+                bool untouched = save.Album == null || save.Album.Count == 0;
+
+                save.AlphabeticalRun = untouched
+                    ? AlphabeticalRunState.Intact
+                    : AlphabeticalRunState.Broken;
+
+                _saveCoordinator.MarkDirty();
+                return save.AlphabeticalRun;
+            }
+        }
+
+        private void OnCardPlaced(CardRef card, bool correct)
+        {
+            // A misfile is not a filing. Only a card in its own slot - which is always a slot on
+            // its own set's page - can move the run.
+            if (!correct || State != AlphabeticalRunState.Intact)
+                return;
+
+            int index = OrderedSetIds.IndexOf(card.SetId);
+
+            // A set outside the collection - the one-card endgame set - is no part of the A-to-Z
+            // and cannot break it.
+            if (index < 0)
+                return;
+
+            for (int i = 0; i < index; i++)
+            {
+                if (_progress.IsSetCompleted(OrderedSetIds[i]))
+                    continue;
+
+                Break();
+                return;
+            }
+        }
+
+        private void Break()
+        {
+            GameSave save = _saveService.CurrentSave;
+            if (save == null)
+                return;
+
+            save.AlphabeticalRun = AlphabeticalRunState.Broken;
+            _saveCoordinator.MarkDirty();
+        }
+
+        private List<string> OrderedSetIds
+        {
+            get
+            {
+                if (_orderedSetIds != null)
+                    return _orderedSetIds;
+
+                _orderedSetIds = new List<string>();
+                foreach (CardSetDefinition set in _setOrder.GetOrderedSets())
+                {
+                    if (set != null && set.CountsTowardCollection)
+                        _orderedSetIds.Add(set.SetId);
+                }
+
+                return _orderedSetIds;
+            }
+        }
+    }
+}

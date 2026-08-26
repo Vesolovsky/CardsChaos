@@ -21,8 +21,9 @@ namespace Vesolovsky.Game.Services.Achievements
     /// Nothing here keeps state of its own. Every condition is a question asked of a service that
     /// already knows the answer and already persists it - the progress tally for finished sets, the
     /// player stats for the filed and boxed high-water marks, the upgrade service for claimed tasks
-    /// and bought levels, the letter collection for what has been read. The two that are moments
-    /// rather than states - a house of cards coming down - ride the collapse event.
+    /// and bought levels, the letter collection for what has been read, the alphabetical run for
+    /// whether the album is still going in A-to-Z. The two that are moments rather than states - a
+    /// house of cards coming down - ride the collapse event.
     ///
     /// That is why re-checking everything is safe and is in fact what happens on every load: Steam
     /// is the record of what has been earned, so a condition already met just reads back as earned
@@ -39,7 +40,7 @@ namespace Vesolovsky.Game.Services.Achievements
         private readonly IUpgradeService _upgrades;
         private readonly UpgradeCatalog _upgradeCatalog;
         private readonly ILetterCollection _letters;
-        private readonly IEndgameRecord _endgame;
+        private readonly IAlphabeticalRun _alphabeticalRun;
 
         private readonly CancellationTokenSource _loadCts = new CancellationTokenSource();
 
@@ -54,8 +55,8 @@ namespace Vesolovsky.Game.Services.Achievements
             IPlayerStats stats,
             IUpgradeService upgrades,
             UpgradeCatalog upgradeCatalog,
-            [InjectOptional] ILetterCollection letters,
-            [InjectOptional] IEndgameRecord endgame)
+            IAlphabeticalRun alphabeticalRun,
+            [InjectOptional] ILetterCollection letters)
         {
             _achievements = achievements;
             _saveService = saveService;
@@ -65,7 +66,7 @@ namespace Vesolovsky.Game.Services.Achievements
             _upgrades = upgrades;
             _upgradeCatalog = upgradeCatalog;
             _letters = letters;
-            _endgame = endgame;
+            _alphabeticalRun = alphabeticalRun;
         }
 
         public void Initialize()
@@ -92,7 +93,6 @@ namespace Vesolovsky.Game.Services.Achievements
             _stats.Changed -= OnStatsChanged;
             _upgrades.Changed -= OnUpgradesChanged;
             if (_letters != null) _letters.Collected -= OnLetterCollected;
-            if (_endgame != null) _endgame.Recorded -= OnEndgameRecorded;
         }
 
         private async UniTaskVoid SubscribeWhenLoaded(CancellationToken token)
@@ -112,7 +112,6 @@ namespace Vesolovsky.Game.Services.Achievements
             _stats.Changed += OnStatsChanged;
             _upgrades.Changed += OnUpgradesChanged;
             if (_letters != null) _letters.Collected += OnLetterCollected;
-            if (_endgame != null) _endgame.Recorded += OnEndgameRecorded;
             _subscribed = true;
 
             // Catch up on everything this save already satisfies. Anything Steam has recorded is
@@ -122,7 +121,6 @@ namespace Vesolovsky.Game.Services.Achievements
             EvaluateCounts();
             EvaluateLetters();
             EvaluateUpgrades();
-            EvaluateEndgame(_endgame?.Summary);
         }
 
         // --- Live sources ---
@@ -134,8 +132,6 @@ namespace Vesolovsky.Game.Services.Achievements
         private void OnUpgradesChanged(UpgradeDefinition _) => EvaluateUpgrades();
 
         private void OnLetterCollected(LetterId _) => EvaluateLetters();
-
-        private void OnEndgameRecorded(EndgameSummary summary) => EvaluateEndgame(summary);
 
         private void OnHouseCollapsed(CardHouse house, HouseCollapseCause cause)
         {
@@ -154,9 +150,9 @@ namespace Vesolovsky.Game.Services.Achievements
         // --- Conditions ---
 
         /// <summary>
-        /// The set-group achievements, and the endgame card. Each group asks for every one of its
-        /// sets to be finished; the tally behind that is permanent, so a group once satisfied stays
-        /// satisfied even if the player empties a page afterwards.
+        /// The set-group achievements, the endgame card, and the A-Z. Each group asks for every one
+        /// of its sets to be finished; the tally behind that is permanent, so a group once satisfied
+        /// stays satisfied even if the player empties a page afterwards.
         /// </summary>
         private void EvaluateCollections()
         {
@@ -165,6 +161,12 @@ namespace Vesolovsky.Game.Services.Achievements
                 if (AreAllCompleted(group.Value))
                     _achievements.Unlock(group.Key);
             }
+
+            // The whole collection, filed in the album's own A-to-Z order. The order half of it is
+            // the run watch's business - it has been latching every card the player filed since the
+            // save began; all this adds is that the collection is actually finished.
+            if (_alphabeticalRun != null && _alphabeticalRun.IsIntact && IsCollectionComplete())
+                _achievements.Unlock(AchievementId.AlbumAlphabetical);
 
             // The one-card endgame set. Filing its card is the last move in the game, which is what
             // this marks - not the "all cards filed" moment that slid the card out in the first place.
@@ -181,6 +183,30 @@ namespace Vesolovsky.Game.Services.Achievements
             }
 
             return setIds.Length > 0;
+        }
+
+        /// <summary>
+        /// Whether every set that counts toward the collection is finished. Read off the catalog
+        /// rather than a written-down list, so a set added or retired cannot leave this asking for
+        /// a collection the game no longer has. The endgame set is left out: its card is the move
+        /// that follows a finished collection, not part of one.
+        /// </summary>
+        private bool IsCollectionComplete()
+        {
+            bool any = false;
+
+            foreach (CardSetDefinition set in _cardCatalog.Sets)
+            {
+                if (set == null || !set.CountsTowardCollection)
+                    continue;
+
+                any = true;
+
+                if (!_progress.IsSetCompleted(set.SetId))
+                    return false;
+            }
+
+            return any;
         }
 
         /// <summary>
@@ -275,24 +301,6 @@ namespace Vesolovsky.Game.Services.Achievements
             }
 
             return anyBuyable;
-        }
-
-        /// <summary>
-        /// The speed run. Read off the frozen ending rather than the live clock, because the
-        /// playtime counter keeps running after the last card goes in - the player is free to walk
-        /// back into the room, and the credits themselves take a while. Only the tally as it stood
-        /// at the moment the game was finished can answer how long it took to finish.
-        ///
-        /// Called both when an ending is recorded and once on load, so a game finished in time
-        /// while Steam was closed - or finished before this achievement existed - is still awarded.
-        /// </summary>
-        private void EvaluateEndgame(EndgameSummary summary)
-        {
-            if (summary?.Stats == null)
-                return;
-
-            if (summary.Stats.PlaytimeSeconds < GameAchievements.SwiftCollectorMaxSeconds)
-                _achievements.Unlock(AchievementId.SwiftCollector);
         }
 
         // --- Awarding ---

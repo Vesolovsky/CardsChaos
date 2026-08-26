@@ -161,9 +161,9 @@ MonoBehaviour:
   m_fontSize: 29.26
   m_fontSizeBase: 29.26
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 0
-  m_fontSizeMax: 0
+  m_fontSizeMax: 29.26
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -182,7 +182,7 @@ MonoBehaviour:
   m_enableKerning: 1
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
-  m_isRichText: 0
+  m_isRichText: 1
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -336,7 +336,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -544,9 +544,9 @@ MonoBehaviour:
   m_fontSize: 29.26
   m_fontSizeBase: 29.26
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 0
-  m_fontSizeMax: 0
+  m_fontSizeMax: 29.26
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -565,7 +565,7 @@ MonoBehaviour:
   m_enableKerning: 1
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
-  m_isRichText: 0
+  m_isRichText: 1
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -885,6 +885,8 @@ MonoBehaviour:
   label: {fileID: 6880804176304888995}
   readyPunchTarget: {fileID: 7373691545588235377}
   labelFormat: Muscle memory [{0}]
+  readyAnnouncementFormat: Muscle Memory is ready <b>[{0}]</b>
+  readyAnnouncementDuration: 2
   readyPunch: {x: 0.12, y: 0.12, z: 0}
   readyPunchDuration: 0.3
   readyPunchFrequency: 3
@@ -1168,6 +1170,8 @@ MonoBehaviour:
   label: {fileID: 303605472342516355}
   readyPunchTarget: {fileID: 6523226172176753272}
   labelFormat: Card magnet [{0}]
+  readyAnnouncementFormat: Card Magnet is ready <b>[{0}]</b>
+  readyAnnouncementDuration: 2
   readyPunch: {x: 0.12, y: 0.12, z: 0}
   readyPunchDuration: 0.3
   readyPunchFrequency: 3
@@ -2191,6 +2195,8 @@ MonoBehaviour:
   label: {fileID: 4013287213197619258}
   readyPunchTarget: {fileID: 2704031906856113084}
   labelFormat: Hand sort [{0}]
+  readyAnnouncementFormat: Hand Sort is ready <b>[{0}]</b>
+  readyAnnouncementDuration: 2
   readyPunch: {x: 0.12, y: 0.12, z: 0}
   readyPunchDuration: 0.3
   readyPunchFrequency: 3
@@ -2460,6 +2466,8 @@ MonoBehaviour:
   label: {fileID: 7107459487053784282}
   readyPunchTarget: {fileID: 3876382462450117579}
   labelFormat: Levitate [{0}]
+  readyAnnouncementFormat: Levitate is ready <b>[{0}]</b>
+  readyAnnouncementDuration: 2
   readyPunch: {x: 0.12, y: 0.12, z: 0}
   readyPunchDuration: 0.3
   readyPunchFrequency: 3
@@ -2568,9 +2576,9 @@ MonoBehaviour:
   m_fontSize: 29.26
   m_fontSizeBase: 29.26
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 0
-  m_fontSizeMax: 0
+  m_fontSizeMax: 29.26
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -2589,7 +2597,7 @@ MonoBehaviour:
   m_enableKerning: 1
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
-  m_isRichText: 0
+  m_isRichText: 1
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -2731,6 +2739,8 @@ MonoBehaviour:
   label: {fileID: 6014275972342741333}
   readyPunchTarget: {fileID: 5189528477645073443}
   labelFormat: Smart album open [{0}]
+  readyAnnouncementFormat: Smart Album Open is ready <b>[{0}]</b>
+  readyAnnouncementDuration: 2
   readyPunch: {x: 0.12, y: 0.12, z: 0}
   readyPunchDuration: 0.3
   readyPunchFrequency: 3
@@ -2914,9 +2924,9 @@ MonoBehaviour:
   m_fontSize: 29.26
   m_fontSizeBase: 29.26
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 0
-  m_fontSizeMax: 0
+  m_fontSizeMax: 29.26
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -2935,7 +2945,7 @@ MonoBehaviour:
   m_enableKerning: 1
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
-  m_isRichText: 0
+  m_isRichText: 1
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -4110,9 +4120,9 @@ MonoBehaviour:
   m_fontSize: 29.26
   m_fontSizeBase: 29.26
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 0
-  m_fontSizeMax: 0
+  m_fontSizeMax: 29.26
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -4131,7 +4141,7 @@ MonoBehaviour:
   m_enableKerning: 1
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
-  m_isRichText: 0
+  m_isRichText: 1
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -4306,11 +4316,11 @@ RectTransform:
   - {fileID: 3393511826620880970}
   m_Father: {fileID: 3270610068833373604}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -100}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 50}
   m_SizeDelta: {x: 0, y: 354.0418}
-  m_Pivot: {x: 0.5, y: 1}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &3458986301343716804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4345,33 +4355,6 @@ MonoBehaviour:
     OneTime: 1
     Disableable: 1
     Important: 0
-  - Id: 3
-    Text: Card Magnet is ready - press <b>[{0}]</b> to use it
-    ActionName: CardMagnet
-    Icon: {fileID: 21300000, guid: d457f8d42d659e848b3259d2c30a52d0, type: 3}
-    StartDelay: 0
-    HoldDuration: 1
-    OneTime: 0
-    Disableable: 0
-    Important: 0
-  - Id: 5
-    Text: Hand Sort is ready - press <b>[{0}]</b> to use it
-    ActionName: HandSort
-    Icon: {fileID: 21300000, guid: 8ad5aacb4708cfd4592a33afaaf75a40, type: 3}
-    StartDelay: 0
-    HoldDuration: 1
-    OneTime: 0
-    Disableable: 0
-    Important: 0
-  - Id: 4
-    Text: Smart Album Open is ready - press <b>[{0}]</b> to use it
-    ActionName: SmartAlbumOpen
-    Icon: {fileID: 21300000, guid: 0a39a068e9b21f94e9d5dcc3a6b183b2, type: 3}
-    StartDelay: 0
-    HoldDuration: 1
-    OneTime: 0
-    Disableable: 0
-    Important: 0
   - Id: 2
     Text: Scroll the <b>mouse wheel</b> to cycle through your cards
     ActionName: 
@@ -4380,15 +4363,6 @@ MonoBehaviour:
     HoldDuration: 3
     OneTime: 1
     Disableable: 1
-    Important: 0
-  - Id: 6
-    Text: Levitate is ready - press <b>[{0}]</b> to use it
-    ActionName: Levitate
-    Icon: {fileID: 21300000, guid: 27dde2391a24d494dbd4b71eec526618, type: 3}
-    StartDelay: 0
-    HoldDuration: 1
-    OneTime: 0
-    Disableable: 0
     Important: 0
   - Id: 7
     Text: New letter arrived near one of the doors
@@ -4435,15 +4409,6 @@ MonoBehaviour:
     OneTime: 0
     Disableable: 0
     Important: 0
-  - Id: 12
-    Text: Muscle memory is ready - press <b>[{0}]</b> to use it
-    ActionName: MuscleMemory
-    Icon: {fileID: 0}
-    StartDelay: 0
-    HoldDuration: 1
-    OneTime: 0
-    Disableable: 0
-    Important: 0
   - Id: 13
     Text: Press <b>[{0}]</b> to open the album
     ActionName: ToggleAlbum
@@ -4452,6 +4417,15 @@ MonoBehaviour:
     HoldDuration: 3
     OneTime: 1
     Disableable: 1
+    Important: 0
+  - Id: 14
+    Text: Task finished! Get your reward in upgrades panel.
+    ActionName: 
+    Icon: {fileID: 0}
+    StartDelay: 0
+    HoldDuration: 3
+    OneTime: 0
+    Disableable: 0
     Important: 0
   fadeInDuration: 0.4
   fadeOutDuration: 0.5
@@ -5399,8 +5373,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 28.9
-  m_fontSizeBase: 28.9
+  m_fontSize: 40
+  m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0

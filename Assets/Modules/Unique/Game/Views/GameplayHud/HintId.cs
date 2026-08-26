@@ -16,16 +16,22 @@ namespace Vesolovsky.Game.Views.GameplayHud
         /// <summary>Shown the first time the hand holds more than one card: the wheel cycles them.</summary>
         CycleCards,
 
-        /// <summary>Shown when the Card Magnet skill is first unlocked.</summary>
+        /// <summary>
+        /// Retired. A skill now says it is ready on its own HUD button, in the label that slides
+        /// out from behind it - see <see cref="HudSkillButton"/>. Kept, along with the three below
+        /// and <see cref="MuscleMemoryReady"/>, because the values are what the HUD prefab stores
+        /// against its authored hints: taking one out would slide every hint after it onto the
+        /// wrong id. Nothing raises them.
+        /// </summary>
         CardMagnetReady,
 
-        /// <summary>Shown when the Smart Album Open skill is first unlocked.</summary>
+        /// <summary>Retired - see <see cref="CardMagnetReady"/>.</summary>
         SmartAlbumOpenReady,
 
-        /// <summary>Shown when the Hand Sort skill is first unlocked.</summary>
+        /// <summary>Retired - see <see cref="CardMagnetReady"/>.</summary>
         HandSortReady,
 
-        /// <summary>Shown when the Levitate skill is first unlocked (its "Is this magic?..." task claimed).</summary>
+        /// <summary>Retired - see <see cref="CardMagnetReady"/>.</summary>
         LevitateReady,
 
         /// <summary>Shown when a letter slides into the room. Always-on (not silenced by "Show hints").</summary>
@@ -47,7 +53,7 @@ namespace Vesolovsky.Game.Views.GameplayHud
         /// </summary>
         LevitateNothingNearby,
 
-        /// <summary>Shown when the Muscle memory skill has recovered and can be cast again.</summary>
+        /// <summary>Retired - see <see cref="CardMagnetReady"/>.</summary>
         MuscleMemoryReady,
 
         /// <summary>
@@ -55,5 +61,12 @@ namespace Vesolovsky.Game.Views.GameplayHud
         /// the first thing a new player needs, so it takes the moment the throw hint used to have.
         /// </summary>
         OpenAlbum,
+
+        /// <summary>
+        /// Shown when a task's condition has just been met, so the reward waiting in the upgrades
+        /// screen is not left to be discovered. Raised by the task announcer beside the upgrade
+        /// service, once per task.
+        /// </summary>
+        TaskFinished,
     }
 }

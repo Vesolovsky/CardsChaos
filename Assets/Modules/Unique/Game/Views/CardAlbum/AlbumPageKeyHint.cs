@@ -1,0 +1,118 @@
+using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using UnityEngine;
+using Vesolovsky.Core.UISystem.UIComponents;
+
+namespace Vesolovsky.Game.Views.Album
+{
+    /// <summary>
+    /// Types the key that turns the page onto one of the album's paging labels for a moment, then
+    /// types it back off.
+    ///
+    /// The label reads what it was authored to read - "Previous page" - all the time; this is only
+    /// a nudge that the arrows at the edge of the spread have keys behind them, and it takes itself
+    /// back down rather than leaving the label saying something longer for good. The key is drawn
+    /// live from the binding, so a rebind is picked up with no authoring.
+    ///
+    /// Which side the key goes on is authored: it trails the words on the left-hand label and leads
+    /// them on the right-hand one, so on both sides it sits on the outside, nearest its arrow.
+    /// </summary>
+    [AddComponentMenu("CardsChaos/Album/Album Page Key Hint")]
+    public class AlbumPageKeyHint : MonoBehaviour
+    {
+        [Tooltip("The label to type onto. Must be the TypewriterText on the paging label itself - " +
+                 "it types onto whatever that label already reads.")]
+        [SerializeField] private TypewriterText typewriter;
+
+        [Tooltip("What the key is wrapped in, with {0} where the key goes. The space is part of it: " +
+                 "it is what separates the key from the words beside it.")]
+        [SerializeField] private string keyFormat = " [{0}]";
+
+        [Tooltip("On for a key that leads the line - \"[E] Next page\". Off for one that trails it - " +
+                 "\"Previous page [Q]\".")]
+        [SerializeField] private bool keyLeadsTheLine;
+
+        [Tooltip("Seconds the key stays on the label, once it has finished typing itself in, " +
+                 "before it starts typing itself back off.")]
+        [SerializeField, Min(0f)] private float holdDuration = 2f;
+
+        [Tooltip("Optional. What the label reads with no key on it. Left empty it keeps whatever " +
+                 "the label was authored with, which is what it should normally do.")]
+        [SerializeField] private string line;
+
+        // What the label reads with nothing typed onto it. Captured before anything is typed, so
+        // the label always has its own words to go back to.
+        private string _line;
+
+        // Which run is the current one. A run cancelled to make way for another only finds out on
+        // the next frame, by which time the new one is already typing - so it checks whether it is
+        // still the current one before putting the label back.
+        private int _runId;
+
+        private CancellationTokenSource _cts;
+
+        private void Awake()
+        {
+            _line = !string.IsNullOrEmpty(line) ? line
+                : typewriter != null ? typewriter.CurrentText
+                : string.Empty;
+        }
+
+        /// <summary>
+        /// Types the key on, holds it, and types it off again. Called each time the album opens,
+        /// while it is still worth saying. A second call while one is still running takes over from
+        /// it, so the label cannot end up with two keys on it.
+        /// </summary>
+        public void Announce(string keyDisplay)
+        {
+            if (typewriter == null || string.IsNullOrEmpty(keyDisplay))
+                return;
+
+            Cancel();
+
+            _cts = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
+            RunAsync(string.Format(keyFormat, keyDisplay), ++_runId, _cts.Token).Forget();
+        }
+
+        private async UniTaskVoid RunAsync(string affix, int runId, CancellationToken token)
+        {
+            try
+            {
+                float typed = typewriter.ShowAffix(_line, affix, keyLeadsTheLine);
+
+                await UniTask.Delay(
+                    TimeSpan.FromSeconds(typed + holdDuration), cancellationToken: token);
+
+                float untyped = typewriter.HideAffix(_line, affix, keyLeadsTheLine);
+
+                await UniTask.Delay(TimeSpan.FromSeconds(untyped), cancellationToken: token);
+            }
+            catch (OperationCanceledException)
+            {
+                // The album went away, or another announcement took over. Either way the label is
+                // put back below.
+            }
+            finally
+            {
+                // Whatever happened - finished, cancelled, interrupted - the label is left reading
+                // its own words with every character of them drawn. Not when another run has since
+                // taken over: that one owns the label now.
+                if (runId == _runId && typewriter != null)
+                    typewriter.SetImmediate(_line);
+            }
+        }
+
+        private void Cancel()
+        {
+            if (_cts == null)
+                return;
+
+            _cts.Cancel();
+            _cts.Dispose();
+            _cts = null;
+        }
+
+        private void OnDestroy() => Cancel();
+    }
+}

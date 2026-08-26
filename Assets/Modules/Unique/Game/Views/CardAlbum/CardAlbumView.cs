@@ -57,6 +57,13 @@ namespace Vesolovsky.Game.Views
 
         [SerializeField] private VButton previousPageButton;
 
+        [Tooltip("Optional. The two paging labels, which type their key onto themselves for a " +
+                 "moment when the album opens - see AlbumPageKeyHint. Left empty the labels simply " +
+                 "read what they were authored to read.")]
+        [SerializeField] private AlbumPageKeyHint previousPageKeyHint;
+
+        [SerializeField] private AlbumPageKeyHint nextPageKeyHint;
+
         [Tooltip("Optional. Shuts the album, the same as Escape does. Only ever shown on the " +
                  "album opened from the main menu, where there is no HUD button and no key the " +
                  "player has been taught yet - in the room the album is a panel the player " +
@@ -148,6 +155,17 @@ namespace Vesolovsky.Game.Views
         // the closing animation is still running.
         private bool _isUnloading;
 
+        // How many opens still get the paging keys typed onto their labels. It is a nudge for a
+        // player who has not found the keys yet, so it is spent over the first few opens and then
+        // never seen again.
+        private const int KeyHintOpens = 3;
+
+        // Static, and so counted across the whole run rather than per album: walking out to the
+        // menu and back in builds a new view, and three more announcements would then follow every
+        // trip. Deliberately not saved - a session is exactly the span over which the player either
+        // notices the keys or does not.
+        private static int _keyHintOpensSpent;
+
         // The focus channel is optional so the album still builds while the upgrade system is
         // being wired up; Smart Album Open simply does nothing until its installer is present.
         [Inject]
@@ -168,6 +186,14 @@ namespace Vesolovsky.Game.Views
             _input = input;
             _gameSettings = gameSettings;
         }
+
+        /// <summary>
+        /// Starts the key-hint budget over with each run of the game. Statics outlive a play
+        /// session in the editor when domain reloading is switched off, which would have the hints
+        /// already spent the second time Play is pressed.
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetKeyHintBudget() => _keyHintOpensSpent = 0;
 
         protected override void InitialViewSetup(IViewInitData viewInitData)
         {
@@ -270,6 +296,31 @@ namespace Vesolovsky.Game.Views
 
             if (pages != null)
                 pages.SetFullResolutionEnabled(true);
+
+            AnnouncePagingKeys();
+        }
+
+        /// <summary>
+        /// Types the paging keys onto their labels for a moment, for the first few opens of the
+        /// session. Skipped once the budget is spent, and skipped for an album that has opened onto
+        /// the closing spread, where the paging labels are not even on screen - an announcement
+        /// nobody can see should not be one of the three.
+        /// </summary>
+        private void AnnouncePagingKeys()
+        {
+            if (_input == null || _keyHintOpensSpent >= KeyHintOpens)
+                return;
+
+            if (previousPageKeyHint == null && nextPageKeyHint == null)
+                return;
+
+            if (normalLayout != null && !normalLayout.activeSelf)
+                return;
+
+            _keyHintOpensSpent++;
+
+            previousPageKeyHint?.Announce(_input.Display(GameInputActions.AlbumPreviousPage));
+            nextPageKeyHint?.Announce(_input.Display(GameInputActions.AlbumNextPage));
         }
 
         private void Update()
@@ -858,6 +909,9 @@ namespace Vesolovsky.Game.Views
 
                 // After the endgame swap, so the list is only measured while it is actually up.
                 ScrollToOpenSet();
+
+                // Also after the swap, which settles whether the paging labels are on screen at all.
+                AnnouncePagingKeys();
 
                 Show(destroyCancellationToken).Forget();
             }

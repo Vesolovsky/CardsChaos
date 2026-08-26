@@ -11,6 +11,9 @@ namespace Vesolovsky.Core.UISystem.UIComponents
     /// string up character by character: the whole text is set once and laid out once, and only
     /// how much of it is drawn changes. That keeps the line from reflowing - a name built up
     /// letter by letter would re-wrap and jump around as it grew.
+    ///
+    /// The same trick types a piece onto a line that is already up without disturbing it - see
+    /// <see cref="ShowAffix"/>.
     /// </summary>
     [RequireComponent(typeof(TMP_Text))]
     [AddComponentMenu("Vesolovsky/UI/Typewriter Text")]
@@ -37,11 +40,22 @@ namespace Vesolovsky.Core.UISystem.UIComponents
         /// </summary>
         public float RevealDuration { get; private set; }
 
+        /// <summary>
+        /// What the line reads right now, tags and all - however much of it is currently drawn.
+        /// For a caller that wants to type something onto the line the label was authored with,
+        /// rather than replacing it with a line of its own.
+        /// </summary>
+        public string CurrentText => Text.text;
+
         /// <summary>Sets the text and types it out from nothing.</summary>
         public void Play(string value)
         {
             StopTween();
             Text.text = value ?? string.Empty;
+
+            // A previous affix reveal may have left part of the front hidden; this line is being
+            // typed from its own beginning.
+            Text.firstVisibleCharacter = 0;
 
             // Force the layout so the count is the glyphs TMP will actually draw, not the raw
             // string length - rich-text tags and combined characters make the two differ.
@@ -78,7 +92,93 @@ namespace Vesolovsky.Core.UISystem.UIComponents
             StopTween();
             RevealDuration = 0f;
             Text.text = value ?? string.Empty;
+            Text.firstVisibleCharacter = 0;
             Text.maxVisibleCharacters = int.MaxValue;
+        }
+
+        /// <summary>
+        /// Types an extra piece onto a line that is already up, and returns how long that takes.
+        ///
+        /// The line itself does not move. The whole of it - body and affix together - is laid out
+        /// once, and only how much of it is drawn changes, so a key label appearing beside "Next
+        /// page" cannot shove "Next page" sideways as it grows. Which end the affix goes on is
+        /// <paramref name="leading"/>: leading for "[E] Next page", trailing for "Previous page [Q]".
+        ///
+        /// The affix must be plain text - it is counted in characters, so a rich-text tag inside it
+        /// would be counted as several. The body may carry all the tags it likes.
+        /// </summary>
+        public float ShowAffix(string body, string affix, bool leading) =>
+            PlayAffix(body, affix, leading, show: true);
+
+        /// <summary>
+        /// Types the affix back off again, character by character, and returns how long that takes.
+        /// The exact reverse of <see cref="ShowAffix"/>, so the line reads as it was authored once
+        /// this has finished.
+        /// </summary>
+        public float HideAffix(string body, string affix, bool leading) =>
+            PlayAffix(body, affix, leading, show: false);
+
+        private float PlayAffix(string body, string affix, bool leading, bool show)
+        {
+            StopTween();
+
+            body ??= string.Empty;
+            affix ??= string.Empty;
+
+            Text.text = leading ? affix + body : body + affix;
+
+            // Laid out before anything is measured, for the same reason Play does it: the count has
+            // to be the glyphs TMP will actually draw.
+            Text.ForceMeshUpdate();
+
+            int total = Text.textInfo.characterCount;
+            int affixCount = Mathf.Clamp(affix.Length, 0, total);
+            int bodyCount = total - affixCount;
+
+            float duration = affixCount > 0 && charactersPerSecond > 0f
+                ? Mathf.Min(maxDuration, affixCount / charactersPerSecond)
+                : 0f;
+
+            RevealDuration = duration;
+
+            int from = show ? 0 : affixCount;
+            int to = show ? affixCount : 0;
+
+            if (duration <= 0f)
+            {
+                ApplyAffix(leading, bodyCount, affixCount, to);
+                return 0f;
+            }
+
+            ApplyAffix(leading, bodyCount, affixCount, from);
+
+            // Ceil going out and floor coming back, so the first character appears the instant the
+            // reveal starts and the last one leaves the instant it is asked to.
+            _tween = Tween.Custom(from, to, duration, v => ApplyAffix(
+                leading, bodyCount, affixCount, show ? Mathf.CeilToInt(v) : Mathf.FloorToInt(v)));
+
+            return duration;
+        }
+
+        /// <summary>
+        /// Draws the line with the first <paramref name="shown"/> characters of the affix visible
+        /// and the rest of it not. A leading affix is hidden from the front of the line, a trailing
+        /// one from the back - either way the body is always drawn in full.
+        /// </summary>
+        private void ApplyAffix(bool leading, int bodyCount, int affixCount, int shown)
+        {
+            shown = Mathf.Clamp(shown, 0, affixCount);
+
+            if (leading)
+            {
+                Text.maxVisibleCharacters = int.MaxValue;
+                Text.firstVisibleCharacter = affixCount - shown;
+            }
+            else
+            {
+                Text.firstVisibleCharacter = 0;
+                Text.maxVisibleCharacters = bodyCount + shown;
+            }
         }
 
         private void StopTween()

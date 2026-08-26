@@ -16,6 +16,13 @@ namespace Vesolovsky.Game.Views.GameplayHud
     /// it fires only when ready; on cooldown the button goes dim and un-clickable, and clicking it
     /// anyway flinches the ring to say "not yet". The moment it comes back it gives the little kick
     /// that says so.
+    ///
+    /// It also announces itself: a skill the player has actually used slides its label out for a
+    /// moment as the cooldown ends, saying it is ready and which key casts it. That used to be a
+    /// hint on the shared HUD queue, which put a skill's private business in the one place the game
+    /// teaches from; here it is said where the player would look for it. The announcement is only
+    /// ever a nudge - hovering during it hands the label straight back to the normal hover text and
+    /// it stops timing out.
     /// </summary>
     [AddComponentMenu("CardsChaos/HUD/Hud Skill Button")]
     public class HudSkillButton : MonoBehaviour,
@@ -36,6 +43,16 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
         [Tooltip("The hint when ready, with {0} where the trigger key goes. e.g. \"Card magnet [{0}]\".")]
         [SerializeField] private string labelFormat = "Card magnet [{0}]";
+
+        [Header("Ready announcement")]
+        [Tooltip("What the label says for a moment when the skill comes off cooldown, with {0} " +
+                 "where the trigger key goes - e.g. \"Card Magnet is ready <b>[{0}]</b>\". Left " +
+                 "empty it announces itself with the hover text above.")]
+        [SerializeField] private string readyAnnouncementFormat;
+
+        [Tooltip("Seconds the announcement stays out before it slides away again. It is a nudge, " +
+                 "not a message - long enough to catch, short enough not to sit there.")]
+        [SerializeField, Min(0f)] private float readyAnnouncementDuration = 2f;
 
         [Header("Ready kick")]
         [Tooltip("The kick the ring takes the moment the skill comes off cooldown. Kept the same " +
@@ -83,6 +100,16 @@ namespace Vesolovsky.Game.Views.GameplayHud
         private bool _wasActive;
         private int _shownSeconds = -1;
 
+        // Set when the player fires this skill, spent when it announces itself ready. So a skill
+        // sitting ready since the room loaded, or one just unlocked, says nothing - only one the
+        // player has used and waited for calls out.
+        private bool _armed;
+
+        // The announcement on screen right now, and the unscaled moment it slides away. Unscaled
+        // because it is feedback rather than anything happening in the room, like the pulse below.
+        private bool _announcing;
+        private float _announceUntil;
+
         private Tween _punch;
         private Tween _shake;
         private Vector3 _shakeRest;
@@ -98,7 +125,19 @@ namespace Vesolovsky.Game.Views.GameplayHud
         public void Initialize(IGameplayHudViewModel viewModel)
         {
             _viewModel = viewModel;
+
+            // Heard here rather than polled: a cooldown running out is something this button can
+            // see for itself, but whether the player ever cast the skill is not.
+            _viewModel.SkillActivated += OnSkillActivated;
+
             RefreshOwned();
+        }
+
+        // Only this button's own skill arms it; the HUD raises the event for every skill there is.
+        private void OnSkillActivated(SkillId id)
+        {
+            if (id == skillId)
+                _armed = true;
         }
 
         /// <summary>
@@ -115,8 +154,14 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
             if (!owned)
             {
-                // A skill that just went un-owned (a cleared save, say) must not be left mid-pulse.
+                // A skill that just went un-owned (a cleared save, say) must not be left mid-pulse,
+                // nor mid-announcement with a line about a skill the player no longer has.
                 StopPulse();
+                EndAnnouncement();
+
+                // Nothing is owed to a skill that is not owned: whatever was armed belonged to the
+                // game that has just been thrown away.
+                _armed = false;
                 return;
             }
 
@@ -153,13 +198,32 @@ namespace Vesolovsky.Game.Views.GameplayHud
                     button.interactable = ready;
 
                 if (ready)
+                {
                     PlayReadyPunch();
+
+                    // A used skill has earned its call-out. Not while the cursor is already on the
+                    // button: the hover text says the same thing, and it would be talked over.
+                    bool announce = _armed && !_hovered;
+                    _armed = false;
+
+                    if (announce)
+                        StartAnnouncement();
+                }
+                else
+                {
+                    // Cast again while it was still announcing itself - the line is no longer true,
+                    // so it goes rather than sitting out its two seconds.
+                    EndAnnouncement();
+                }
 
                 // The label flips between the name and the countdown on this same edge, but only
                 // matters while it is actually out; hidden, the next hover rebuilds it.
                 if (_hovered)
                     RefreshLabel();
             }
+
+            if (_announcing && Time.unscaledTime >= _announceUntil)
+                EndAnnouncement();
 
             // The window closing is its own edge: the skill is not ready either side of it, so the
             // check above never sees it, and the label has to stop saying "active".
@@ -240,6 +304,11 @@ namespace Vesolovsky.Game.Views.GameplayHud
         public void OnPointerEnter(PointerEventData eventData)
         {
             _hovered = true;
+
+            // The cursor takes the label over from any announcement: it now reads what hovering
+            // always shows, and it stays out until the cursor leaves rather than timing out.
+            _announcing = false;
+
             RefreshLabel();
 
             if (label != null)
@@ -249,8 +318,50 @@ namespace Vesolovsky.Game.Views.GameplayHud
         public void OnPointerExit(PointerEventData eventData)
         {
             _hovered = false;
+            _announcing = false;
 
             if (label != null)
+                label.Hide();
+        }
+
+        /// <summary>
+        /// Slides the label out to say the skill is ready and which key casts it, for a moment.
+        /// Only ever reached from the frame the cooldown ends on, for a skill the player has used.
+        /// </summary>
+        private void StartAnnouncement()
+        {
+            if (label == null)
+                return;
+
+            // A button with no announcement authored says the same thing its hover text does,
+            // which is already the skill's name and its key - so there is always something to say.
+            string format = string.IsNullOrEmpty(readyAnnouncementFormat)
+                ? labelFormat
+                : readyAnnouncementFormat;
+
+            label.SetText(string.Format(format, _viewModel.GetSkillKeyDisplay(skillId)));
+
+            // The countdown must not believe it has already drawn whatever number comes next.
+            _shownSeconds = -1;
+
+            _announcing = true;
+            _announceUntil = Time.unscaledTime + readyAnnouncementDuration;
+
+            label.Show();
+        }
+
+        /// <summary>
+        /// Takes the announcement back down. A no-op when none is up, and it leaves a hovered label
+        /// alone - the cursor has already taken it over.
+        /// </summary>
+        private void EndAnnouncement()
+        {
+            if (!_announcing)
+                return;
+
+            _announcing = false;
+
+            if (!_hovered && label != null)
                 label.Hide();
         }
 
@@ -370,6 +481,9 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
         private void OnDestroy()
         {
+            if (_viewModel != null)
+                _viewModel.SkillActivated -= OnSkillActivated;
+
             if (_punch.isAlive)
                 _punch.Stop();
 

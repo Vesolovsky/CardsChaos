@@ -1,6 +1,4 @@
-using Steamworks;
 using UnityEngine;
-using Vesolovsky.Core.Services.Steam;
 using Vesolovsky.Core.UISystem.UIComponents;
 
 namespace Vesolovsky.Core
@@ -22,19 +20,8 @@ namespace Vesolovsky.Core
         {
             _button.Bind(OpenURL);
         }
-        private void OpenURL()
-        {
-            // The static read rather than an injected ISteamService: this component is dropped into
-            // UI prefabs that are not always built through a Zenject factory, so there is no context
-            // guaranteed to inject it - and whether Steam is running is process state anyway.
-            if (SteamService.IsRunning)
-            {
-                SteamFriends.ActivateGameOverlayToWebPage(URL);
-            }
-            else
-            {
-                Application.OpenURL(URL);
-            }
-        }
+        // How a page is opened - overlay or browser - is WebLink's business, so every link in the
+        // game goes the same way.
+        private void OpenURL() => WebLink.Open(URL);
     }
 }

@@ -20,8 +20,8 @@ namespace Vesolovsky.Game.Views.GameplayHud
     /// "how to" can linger while a "ready" flashes by, and a hint can wait before it first shows.
     ///
     /// A hint is either a one-time teaching nudge - shown at most once a scene - or a recurring one
-    /// that may play again each time it is raised (a skill announcing itself ready as its cooldown
-    /// ends). Either way the same hint is never queued twice at once.
+    /// that may play again each time it is raised (a letter arriving, a task being finished).
+    /// Either way the same hint is never queued twice at once.
     /// </summary>
     [AddComponentMenu("CardsChaos/HUD/Hud Hint")]
     public class HudHint : MonoBehaviour
@@ -55,12 +55,12 @@ namespace Vesolovsky.Game.Views.GameplayHud
             public float HoldDuration = 3.5f;
 
             [Tooltip("On for a one-time teaching nudge, shown at most once a scene; off for a hint " +
-                     "that may recur, like a skill announcing itself ready each time it comes off cooldown.")]
+                     "that may recur, like a letter arriving or a task being finished.")]
             public bool OneTime = true;
 
             [Tooltip("On (the default) for a hint the 'Show hints' setting can silence - the teaching " +
-                     "nudges and skill-ready calls. Off for a hint that must always show whatever the " +
-                     "setting says, like a letter arriving.")]
+                     "nudges. Off for a hint that must always show whatever the setting says, like a " +
+                     "letter arriving or a task being finished.")]
             public bool Disableable = true;
 
             [Tooltip("On for a hint that matters more than the rest: it breathes gently the whole " +

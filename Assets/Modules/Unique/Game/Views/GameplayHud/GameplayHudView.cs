@@ -2,7 +2,6 @@ using CardsChaos.Cards;
 using UnityEngine;
 using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.UISystem;
-using Vesolovsky.Game.Upgrades;
 using Vesolovsky.Game.Views.GameplayHud;
 
 namespace Vesolovsky.Game.Views
@@ -16,7 +15,10 @@ namespace Vesolovsky.Game.Views
     /// hand each one what it needs and to translate the hand's comings and goings into the counter's
     /// kick, its flinch, and the hints it raises on the shared <see cref="HudHint"/> queue - camera
     /// rotation at the start, the album on the first pickup, the wheel once the hand holds more
-    /// than one, throwing once the hand is full, and each skill as it becomes ready.
+    /// than one, and throwing once the hand is full.
+    ///
+    /// A skill coming off cooldown is not among them: each skill says that on its own button, in
+    /// the label that slides out from behind it. See <see cref="HudSkillButton"/>.
     /// </summary>
     public class GameplayHudView : View<IGameplayHudViewModel>
     {
@@ -35,25 +37,6 @@ namespace Vesolovsky.Game.Views
 
         [Header("Skills")]
         [SerializeField] private HudSkillButton[] skillButtons;
-
-        // The skills that can announce themselves ready, and the hint each raises. The hint plays
-        // only after the player has actually used the skill and its cooldown then ends: using it
-        // arms the skill, the poll fires (and disarms) the hint on the next turn to ready. So an
-        // already-ready skill on entry, or a fresh unlock, stays silent - only a used-then-cooled
-        // skill calls out.
-        private static readonly (SkillId Skill, HintId Hint)[] SkillHints =
-        {
-            (SkillId.CardMagnet, HintId.CardMagnetReady),
-            (SkillId.SmartAlbumOpen, HintId.SmartAlbumOpenReady),
-            (SkillId.HandSort, HintId.HandSortReady),
-            (SkillId.Levitate, HintId.LevitateReady),
-            (SkillId.MuscleMemory, HintId.MuscleMemoryReady),
-        };
-
-        private readonly bool[] _skillReady = new bool[SkillHints.Length];
-
-        // Set when a skill fires, cleared when its ready hint plays - so the hint is tied to a use.
-        private readonly bool[] _skillArmed = new bool[SkillHints.Length];
 
         private int _shownCount = -1;
         private int _shownMax = -1;
@@ -89,8 +72,6 @@ namespace Vesolovsky.Game.Views
                 hint.Show(HintId.RotateCamera);
             }
 
-            SeedSkillReady();
-
             if (skillButtons != null)
             {
                 foreach (HudSkillButton skill in skillButtons)
@@ -112,20 +93,9 @@ namespace Vesolovsky.Game.Views
             ViewModel.SkillsChanged += OnSkillsChanged;
             ViewModel.BindingsChanged += RefreshBindings;
             ViewModel.HintsEnabledChanged += OnHintsEnabledChanged;
-            ViewModel.SkillActivated += OnSkillActivated;
             ViewModel.HintRaised += OnHintRaised;
 
             _wired = true;
-        }
-
-        // A used skill arms its ready hint; the poll fires it once the cooldown ends.
-        private void OnSkillActivated(SkillId id)
-        {
-            for (int i = 0; i < SkillHints.Length; i++)
-            {
-                if (SkillHints[i].Skill == id)
-                    _skillArmed[i] = true;
-            }
         }
 
         // A scene service (e.g. a letter arriving) asked for a hint; put it on the shared queue.
@@ -142,10 +112,6 @@ namespace Vesolovsky.Game.Views
             // sets it - so it is polled. It moves seldom, and the check is a single int compare.
             if (ViewModel.Hand != null && ViewModel.Hand.SlotCount != _shownMax)
                 RefreshCounts(punch: false);
-
-            // Skill readiness has no event either - a cooldown simply runs out - so the transition
-            // to ready is watched here and turned into the skill's "ready" hint.
-            PollSkillReady();
         }
 
         private void OnHandChanged()
@@ -197,40 +163,6 @@ namespace Vesolovsky.Game.Views
             }
         }
 
-        /// <summary>
-        /// Records each skill's ready state as the scene loads, so the first poll sees no phantom
-        /// turn-to-ready. Nothing is armed yet, so this alone never raises a hint.
-        /// </summary>
-        private void SeedSkillReady()
-        {
-            for (int i = 0; i < SkillHints.Length; i++)
-                _skillReady[i] = ViewModel.IsSkillReady(SkillHints[i].Skill);
-        }
-
-        /// <summary>
-        /// Raises a skill's "ready" hint on the frame its cooldown ends - but only for a skill the
-        /// player has used since (armed on activation). Firing disarms it, so each use earns one
-        /// "ready" call and an unused or freshly-unlocked skill stays quiet.
-        /// </summary>
-        private void PollSkillReady()
-        {
-            if (hint == null)
-                return;
-
-            for (int i = 0; i < SkillHints.Length; i++)
-            {
-                bool ready = ViewModel.IsSkillReady(SkillHints[i].Skill);
-
-                if (ready && !_skillReady[i] && _skillArmed[i])
-                {
-                    hint.Show(SkillHints[i].Hint);
-                    _skillArmed[i] = false;
-                }
-
-                _skillReady[i] = ready;
-            }
-        }
-
         private void RefreshBindings()
         {
             albumButton?.SetKeyDisplay(
@@ -275,7 +207,6 @@ namespace Vesolovsky.Game.Views
                 ViewModel.SkillsChanged -= OnSkillsChanged;
                 ViewModel.BindingsChanged -= RefreshBindings;
                 ViewModel.HintsEnabledChanged -= OnHintsEnabledChanged;
-                ViewModel.SkillActivated -= OnSkillActivated;
                 ViewModel.HintRaised -= OnHintRaised;
             }
 

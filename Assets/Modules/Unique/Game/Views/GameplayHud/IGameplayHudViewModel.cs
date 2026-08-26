@@ -26,9 +26,9 @@ namespace Vesolovsky.Game.Views
         event Action BindingsChanged;
 
         /// <summary>
-        /// Raised each time a skill actually fires. The HUD uses it to arm that skill's "ready" hint,
-        /// so the hint only plays once the player has used the skill and its cooldown then ends -
-        /// never on entry or unlock.
+        /// Raised each time a skill actually fires. Each skill button uses it to arm its own "ready"
+        /// announcement, so the label only slides out once the player has used that skill and its
+        /// cooldown then ends - never on entry or unlock.
         /// </summary>
         event Action<SkillId> SkillActivated;
 

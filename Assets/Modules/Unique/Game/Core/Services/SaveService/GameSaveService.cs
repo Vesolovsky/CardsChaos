@@ -3,6 +3,7 @@ using UnityEngine;
 using Vesolovsky.Core;
 using Vesolovsky.Core.Services.Save;
 using Vesolovsky.Core.Services.Wallet;
+using Vesolovsky.Game.Services.Achievements;
 using Vesolovsky.Game.Services.Album;
 
 namespace Vesolovsky.Game.Services.Save
@@ -93,6 +94,15 @@ namespace Vesolovsky.Game.Services.Save
         public EndgameSummary Endgame { get; set; }
 
         /// <summary>
+        /// Whether this game is still being filed strictly A to Z - the A-Z achievement's one
+        /// condition, latched here because the album cannot be asked after the fact how it was
+        /// filled. <see cref="AlphabeticalRunState.Unknown"/> on a save written before it was
+        /// tracked, which <see cref="Vesolovsky.Game.Services.Achievements.AlphabeticalRunWatch"/>
+        /// settles once on load.
+        /// </summary>
+        public AlphabeticalRunState AlphabeticalRun { get; set; }
+
+        /// <summary>
         /// Deep copy for the off-thread write. Every collection is a fresh instance so the writer
         /// thread never shares one with gameplay code; the elements are safe to share because none
         /// of them (AlbumPlacement, the saved-card records) is mutated in place after it is created.
@@ -129,6 +139,7 @@ namespace Vesolovsky.Game.Services.Save
                     : new List<string>(PendingLetters),
                 EpilogueCardReleased = EpilogueCardReleased,
                 Endgame = Endgame?.Clone(),
+                AlphabeticalRun = AlphabeticalRun,
             };
         }
 
@@ -180,6 +191,11 @@ namespace Vesolovsky.Game.Services.Save
 
                 // No ending behind a game that has not been played.
                 Endgame = null,
+
+                // A game with an empty album has broken nothing yet, so it starts able to earn
+                // the A-Z. Written explicitly rather than left at the enum's zero, which means
+                // "a save from before this was tracked".
+                AlphabeticalRun = AlphabeticalRunState.Intact,
             };
         }
 
@@ -249,6 +265,10 @@ namespace Vesolovsky.Game.Services.Save
             // been finished, so it has no closing tally and no completion date - and when it is
             // finished, it will record its own.
             CurrentSave.Endgame = null;
+
+            // An empty album has broken no order, so a new game may earn the A-Z however the last
+            // one was filed.
+            CurrentSave.AlphabeticalRun = AlphabeticalRunState.Intact;
         }
     }
 }

@@ -52,7 +52,10 @@ namespace Vesolovsky.Game.Services.Achievements
         /// <summary>Every buyable skill at its top level.</summary>
         AllSkillsMaxed,
 
-        /// <summary>The whole collection finished inside the time limit.</summary>
-        SwiftCollector,
+        /// <summary>
+        /// The whole album filled in alphabetical order: no card was ever filed into a set while
+        /// an earlier one was still unfinished.
+        /// </summary>
+        AlbumAlphabetical,
     }
 }

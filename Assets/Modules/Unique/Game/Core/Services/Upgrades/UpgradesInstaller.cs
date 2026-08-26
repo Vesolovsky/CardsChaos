@@ -117,6 +117,15 @@ namespace Vesolovsky.Game.Services.Upgrades
 
             Container.BindInterfacesTo<UpgradeEffectsBootstrap>().AsSingle().NonLazy();
 
+            // The one achievement condition that cannot be asked after the fact - whether the album
+            // was filled A to Z - so it latches every card as it is filed. NonLazy: it has to be
+            // watching from the first frame, before the first card can be filed.
+            Container.BindInterfacesTo<AlphabeticalRunWatch>().AsSingle().NonLazy();
+
+            // Announces a finished task on the HUD, so a player who is not in the upgrades screen
+            // still hears that there is a reward waiting. NonLazy for the same reason.
+            Container.BindInterfacesTo<TaskCompletionAnnouncer>().AsSingle().NonLazy();
+
             // Awards the Steam achievements. It belongs here rather than in an installer of its own
             // because every condition it watches is bound in this file or beside it - the progress
             // tally, the stats, the upgrade service - and it needs no authored settings, so a

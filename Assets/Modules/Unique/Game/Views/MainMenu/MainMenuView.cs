@@ -3,6 +3,7 @@ using System.Globalization;
 using Cysharp.Threading.Tasks;
 using RoboRyanTron.SceneReference;
 using UnityEngine;
+using Vesolovsky.Core;
 using Vesolovsky.Core.Audio;
 using Vesolovsky.Core.UISystem;
 using Vesolovsky.Core.UISystem.UIComponents;
@@ -12,7 +13,7 @@ using Zenject;
 namespace Vesolovsky.Game.Views
 {
     /// <summary>
-    /// The main menu. Seven cards spread in a fan, and each one is a way out of this screen.
+    /// The main menu. A fan of cards, and each one is a way out of this screen.
     ///
     /// The cards are authored in the prefab, one object each, and this only says what a click on
     /// each of them means. Two of the seven are conditional rather than fixed:
@@ -55,10 +56,14 @@ namespace Vesolovsky.Game.Views
         private string newGameDescription =
             "This will erase your current progress and start a new save. This cannot be undone.";
 
-        [Header("Discord")]
-        [Tooltip("Opened in the player's browser by the Discord card. Left empty the card does " +
-                 "nothing but say so in the log - which is where it stands until the server exists.")]
+        [Header("Links")]
+        [Tooltip("Opened by the Discord card. Left empty the card does nothing but say so in the " +
+                 "log - which is where it stands until the server exists.")]
         [SerializeField] private string discordUrl = string.Empty;
+
+        [Tooltip("Opened by the Feedback card - the form the player is asked to fill in. Filled " +
+                 "in here so the card works out of the box; change it and the card follows.")]
+        [SerializeField] private string feedbackUrl = "https://forms.gle/rGMr3Z3yW263bL8U9";
 
         private ISceneTransition _sceneTransition;
         private DynamicViewsCanvas _dynamicViewsCanvas;
@@ -169,7 +174,11 @@ namespace Vesolovsky.Game.Views
                     break;
 
                 case MainMenuAction.Discord:
-                    OpenDiscord();
+                    OpenLink(discordUrl, "Discord");
+                    break;
+
+                case MainMenuAction.Feedback:
+                    OpenLink(feedbackUrl, "feedback form");
                     break;
 
                 case MainMenuAction.Quit:
@@ -342,17 +351,23 @@ namespace Vesolovsky.Game.Views
             return false;
         }
 
-        private void OpenDiscord()
+        /// <summary>
+        /// Sends the player to one of the menu's outside links. Through <see cref="WebLink"/>, so
+        /// it lands in the Steam overlay rather than dropping a fullscreen game to raise a browser
+        /// behind it. An address that has not been filled in is a line in the log and nothing else -
+        /// a card that has nowhere to send anyone should sit there quietly, not throw.
+        /// </summary>
+        private void OpenLink(string url, string what)
         {
-            if (string.IsNullOrWhiteSpace(discordUrl))
+            if (string.IsNullOrWhiteSpace(url))
             {
-                Debug.Log($"[{nameof(MainMenuView)}] No Discord URL set yet, so the card has " +
+                Debug.Log($"[{nameof(MainMenuView)}] No {what} address set yet, so the card has " +
                           "nowhere to send the player.", this);
 
                 return;
             }
 
-            Application.OpenURL(discordUrl);
+            WebLink.Open(url);
         }
 
         protected override void OnDestroy()

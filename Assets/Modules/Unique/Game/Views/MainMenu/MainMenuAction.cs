@@ -25,5 +25,12 @@ namespace Vesolovsky.Game.Views.MainMenu
         Discord,
 
         Quit,
+
+        /// <summary>
+        /// Opens the feedback form in the Steam overlay, or the browser without one. New entries go
+        /// on the end: the cards store this by value, so inserting one in the middle would hand
+        /// every card after it somebody else's job.
+        /// </summary>
+        Feedback,
     }
 }
