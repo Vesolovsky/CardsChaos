@@ -1,5 +1,8 @@
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
+using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.UISystem;
 using Vesolovsky.Core.UISystem.UIComponents;
 
@@ -93,7 +96,42 @@ namespace Vesolovsky.Game.Views
                 }
             }
 
+            TakeGamepadFocusAwayFromTheNote();
+
             base.InitialViewSetup(viewInitData);
+        }
+
+        /// <summary>
+        /// Puts an open letter beyond the reach of the pad's focus, in both directions.
+        ///
+        /// On a pad this note has no cursor on it: the letter is driven by
+        /// <see cref="Letters.LetterInspector"/>, which reads the buttons directly - the flip
+        /// button swaps the font, Back and Start close. Its two controls are still perfectly
+        /// ordinary buttons though, and the backdrop is one of them: a full-screen button whose
+        /// whole job is to close the letter when a mouse clicks it. Left findable, the focus keeper
+        /// lands on it and the one press that swaps the font is also a press of Submit on the
+        /// backdrop - the letter changes font and shuts in the same frame, which is exactly how
+        /// this was reported.
+        ///
+        /// Two halves, because either one alone leaves the other hole open. The marker keeps the
+        /// focus off the note's own controls; the modal claim keeps it off everything behind the
+        /// note, which is where it would otherwise go looking next - and a button lit up somewhere
+        /// under an open letter, answering a button press the player thinks is turning a page, is
+        /// the worse of the two bugs.
+        /// </summary>
+        private void TakeGamepadFocusAwayFromTheNote()
+        {
+            if (GetComponent<GamepadFocusIgnore>() == null)
+                gameObject.AddComponent<GamepadFocusIgnore>();
+
+            GamepadModalFocus.Claim(transform);
+        }
+
+        public override async UniTask Hide(CancellationToken ct, bool immediately = false)
+        {
+            GamepadModalFocus.Release(transform);
+
+            await base.Hide(ct, immediately);
         }
 
         /// <summary>
@@ -104,7 +142,12 @@ namespace Vesolovsky.Game.Views
         /// hands that turn out to be too much work. A player who wants it every time only has to
         /// press one button they are already looking at.
         /// </summary>
-        private void TogglePlainFont()
+        /// <summary>
+        /// Swaps between the author's hand and a plain reading font - what the button on the note
+        /// does. Public so a pad, which has no cursor to put on that button, can ask for the same
+        /// thing from its own button.
+        /// </summary>
+        public void TogglePlainFont()
         {
             _showingPlainFont = !_showingPlainFont;
 
@@ -136,6 +179,11 @@ namespace Vesolovsky.Game.Views
         {
             if (plainFontButton != null)
                 plainFontButton.onClick.RemoveListener(TogglePlainFont);
+
+            // Also here: a letter can be torn down without ever being hidden - the inspector drops
+            // a view that finished loading after its session ended - and a claim nothing releases
+            // would leave every menu after it unselectable.
+            GamepadModalFocus.Release(transform);
 
             base.OnDestroy();
         }

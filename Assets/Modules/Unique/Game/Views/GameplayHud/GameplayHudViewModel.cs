@@ -123,6 +123,12 @@ namespace Vesolovsky.Game.Views
             if (action == null)
                 return "?";
 
+            // Asked for by name through the input service rather than off the action, because
+            // GetBindingDisplayString has no idea which hardware the player is on and answers with
+            // every binding at once - "4 | Y" on a keyboard, once the pad bindings exist.
+            if (_input != null)
+                return _input.Display(action.name);
+
             string display = action.GetBindingDisplayString().ToUpperInvariant();
             return string.IsNullOrWhiteSpace(display) ? "-" : display;
         }

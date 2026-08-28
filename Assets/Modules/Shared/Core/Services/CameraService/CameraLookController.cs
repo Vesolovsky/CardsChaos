@@ -15,6 +15,26 @@ namespace Vesolovsky.Core.Services
 
         public bool Invert = false;
 
+        [Header("Gamepad")]
+        [Tooltip("Degrees per second the right stick turns the view at its fastest, before the " +
+                 "player''s own sensitivity setting scales it down. A stick reports how hard it is " +
+                 "held rather than how far a hand moved, so it is measured in speed and the mouse " +
+                 "number above cannot stand in for it.")]
+        public float GamepadDegreesPerSecond = 260f;
+
+        [Tooltip("How much of the stick''s travel is spent on slow, fine turns. 1 is a straight " +
+                 "response; higher bends the curve so the middle of the stick is gentler and the " +
+                 "edge is still quick, which is what aiming a crosshair at a card wants.")]
+        [Range(1f, 3f)] public float GamepadResponseCurve = 2f;
+
+        [Tooltip("Turn speed as a fraction of the maximum above. Overwritten by the player''s " +
+                 "setting at runtime.")]
+        [Range(0.1f, 1f)] public float GamepadSensitivity = 0.5f;
+
+        public bool GamepadInvert = false;
+
+        public bool GamepadInvertVertical = false;
+
         [Header("Look up")]
         [Tooltip("Whether the drag tilts the view as well as turning it. Off is the older " +
                  "behaviour: yaw only, on whatever tilt the shot was posed with in the scene.")]
@@ -73,6 +93,7 @@ namespace Vesolovsky.Core.Services
         // Optional: the camera rig is expected to work in a scene with no zoom bound at all, and
         // without one every turn is simply at full sensitivity.
         private readonly ICameraZoom _zoom;
+        private readonly InputAction _look;
 
         private float _yaw;
         private float _pitch;
@@ -99,13 +120,15 @@ namespace Vesolovsky.Core.Services
             IWorldInteractionLock worldLock,
             CameraLookSettings settings,
             [InjectOptional] ICameraZoom zoom = null,
-            [InjectOptional] IGameSettingsService gameSettings = null)
+            [InjectOptional] IGameSettingsService gameSettings = null,
+            [InjectOptional] IInputActions input = null)
         {
             _cameraService = cameraService;
             _worldLock = worldLock;
             _settings = settings;
             _zoom = zoom;
             _gameSettings = gameSettings;
+            _look = input?.Find(GameInputActions.Look);
 
             if (_gameSettings == null)
                 return;
@@ -140,25 +163,20 @@ namespace Vesolovsky.Core.Services
 
         public void Tick()
         {
-            Mouse mouse = Mouse.current;
             Camera camera = _cameraService.MainCamera;
 
-            if (mouse == null || camera == null)
+            if (camera == null)
                 return;
+
+            Mouse mouse = Mouse.current;
 
             if (_worldLock.IsLocked)
             {
-                EndDrag(mouse);
+                if (mouse != null)
+                    EndDrag(mouse);
+
                 return;
             }
-
-            // Only a fresh press starts a drag. Right button also leaves the close-up, and
-            // without this the button still being down afterwards would swing the camera round
-            // as a parting gift.
-            if (mouse.rightButton.wasPressedThisFrame)
-                BeginDrag(mouse);
-            else if (_dragging && !mouse.rightButton.isPressed)
-                EndDrag(mouse);
 
             // Toggling the option in the inspector mid-play is how it gets judged, so react to the
             // switch itself: turning free look off leaves the view wherever it was last dragged,
@@ -174,6 +192,28 @@ namespace Vesolovsky.Core.Services
                     Apply(camera);
                 }
             }
+
+            if (ActiveInputScheme.IsGamepad)
+            {
+                // A drag the player left open by putting the mouse down mid-turn would keep the
+                // pointer locked away for as long as they stayed on the pad.
+                if (mouse != null)
+                    EndDrag(mouse);
+
+                TickGamepadLook(camera);
+                return;
+            }
+
+            if (mouse == null)
+                return;
+
+            // Only a fresh press starts a drag. Right button also leaves the close-up, and
+            // without this the button still being down afterwards would swing the camera round
+            // as a parting gift.
+            if (mouse.rightButton.wasPressedThisFrame)
+                BeginDrag(mouse);
+            else if (_dragging && !mouse.rightButton.isPressed)
+                EndDrag(mouse);
 
             if (!_dragging)
                 return;
@@ -197,6 +237,55 @@ namespace Vesolovsky.Core.Services
             }
 
             Apply(camera);
+        }
+
+        /// <summary>
+        /// Turning with the right stick. Nothing is held down and the pointer is never taken away:
+        /// on a pad the camera is simply always the player's to move, the way it is in any other
+        /// game played with one.
+        ///
+        /// A stick reports a rate rather than a distance, so the turn is per second and has to be
+        /// scaled by the frame time - unlike the mouse path above, where the delta is already the
+        /// distance travelled since the last frame. The response curve spends most of the stick's
+        /// travel on slow turns, which is what lining a crosshair up on a card needs; the edge of
+        /// the stick still whips round.
+        /// </summary>
+        private void TickGamepadLook(Camera camera)
+        {
+            if (_look == null)
+                return;
+
+            Vector2 stick = _look.ReadValue<Vector2>();
+            if (stick == Vector2.zero)
+                return;
+
+            float speed = _settings.GamepadDegreesPerSecond
+                          * Mathf.Clamp01(_settings.GamepadSensitivity)
+                          * (_zoom?.LookScale ?? 1f)
+                          * Time.deltaTime;
+
+            float x = Curve(stick.x) * speed;
+            _yaw += _settings.GamepadInvert ? -x : x;
+
+            if (_settings.FreeLook && !Mathf.Approximately(stick.y, 0f))
+            {
+                // Pushing the stick away from the player looks up, so the sign is flipped the same
+                // way the mouse path flips it - Unity counts pitch positive downward.
+                float step = -Curve(stick.y) * speed;
+
+                _pitch = ClampPitch(_pitch + (_settings.GamepadInvertVertical ? -step : step));
+            }
+
+            Apply(camera);
+        }
+
+        /// <summary>
+        /// Bends the stick's travel so the middle is gentle and the edge is not, keeping the sign.
+        /// </summary>
+        private float Curve(float value)
+        {
+            float shaped = Mathf.Pow(Mathf.Abs(value), Mathf.Max(1f, _settings.GamepadResponseCurve));
+            return value < 0f ? -shaped : shaped;
         }
 
         public float Heading => _yaw;
@@ -249,6 +338,9 @@ namespace Vesolovsky.Core.Services
             _settings.Sensitivity = settings.MouseSensitivity;
             _settings.Invert = settings.InvertMouseX;
             _settings.InvertVertical = settings.InvertMouseY;
+            _settings.GamepadSensitivity = settings.GamepadSensitivity;
+            _settings.GamepadInvert = settings.InvertGamepadX;
+            _settings.GamepadInvertVertical = settings.InvertGamepadY;
         }
 
         /// <summary>

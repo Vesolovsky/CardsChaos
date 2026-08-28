@@ -1,5 +1,6 @@
 using CardsChaos.Cards;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.UISystem;
 using Vesolovsky.Game.Views.GameplayHud;
@@ -22,6 +23,11 @@ namespace Vesolovsky.Game.Views
     /// </summary>
     public class GameplayHudView : View<IGameplayHudViewModel>
     {
+        // How long the reveal button has to be held before the labels come out. Long enough that a
+        // tap - which switches the hand between its pile and its fan - never flashes them, short
+        // enough that a deliberate hold still feels immediate.
+        private const float LabelRevealDelay = 0.2f;
+
         [Header("Hand counter")]
         [SerializeField] private HudHandCounter handCounter;
 
@@ -103,6 +109,23 @@ namespace Vesolovsky.Game.Views
 
         private void OnHintsEnabledChanged() => hint?.SetEnabled(ViewModel.HintsEnabled);
 
+        private InputAction _revealAction;
+        private float _revealHeldFor;
+        private bool _labelsRevealed;
+
+        [Zenject.Inject]
+        private void InjectHudInput([Zenject.InjectOptional] IInputActions input)
+        {
+            _revealAction = input?.Find(GameInputActions.RevealHudLabels);
+
+            // On a pad the HUD is read, not operated - every skill on it has its own button on the
+            // controller. Its buttons are still ordinary interactable buttons though, so without
+            // this the focus keeper would find one behind an open panel and light it up. Added from
+            // code so the prefab does not have to carry a component about a device.
+            if (gameObject.GetComponent<GamepadFocusIgnore>() == null)
+                gameObject.AddComponent<GamepadFocusIgnore>();
+        }
+
         private void Update()
         {
             if (!_wired)
@@ -112,6 +135,45 @@ namespace Vesolovsky.Game.Views
             // sets it - so it is polled. It moves seldom, and the check is a single int compare.
             if (ViewModel.Hand != null && ViewModel.Hand.SlotCount != _shownMax)
                 RefreshCounts(punch: false);
+
+            TickLabelReveal();
+        }
+
+        /// <summary>
+        /// A pad has no cursor to rest on one button at a time, so instead it holds one button and
+        /// every label in the HUD comes out together.
+        ///
+        /// The hold has to outlast <see cref="LabelRevealDelay"/> before anything appears, because
+        /// the same physical button also switches the hand between its pile and its fan on a quick
+        /// tap - without the wait, every one of those taps would flash the whole HUD. The delay is
+        /// shorter than the labels' own slide, so a real hold still reads as instant.
+        /// </summary>
+        private void TickLabelReveal()
+        {
+            bool held = ActiveInputScheme.IsGamepad
+                        && _revealAction != null
+                        && _revealAction.IsPressed();
+
+            if (held)
+                _revealHeldFor += Time.unscaledDeltaTime;
+            else
+                _revealHeldFor = 0f;
+
+            bool revealed = held && _revealHeldFor >= LabelRevealDelay;
+            if (revealed == _labelsRevealed)
+                return;
+
+            _labelsRevealed = revealed;
+
+            albumButton?.SetLabelRevealed(revealed);
+            upgradesButton?.SetLabelRevealed(revealed);
+            handSwitchButton?.SetLabelRevealed(revealed);
+
+            if (skillButtons == null)
+                return;
+
+            foreach (HudSkillButton skill in skillButtons)
+                skill?.SetLabelRevealed(revealed);
         }
 
         private void OnHandChanged()

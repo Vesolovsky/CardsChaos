@@ -147,7 +147,9 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 7d63ba6e1fc29514eb7b45f18631f50a, type: 3}
     volume: 1
   musicStates:
-  - state: 315060
-    music: 697484
   - state: 757156
     music: 697484
+    openingTrack: {fileID: 8300000, guid: 8dadd13f5213b654d9dbc9a872bea68f, type: 3}
+  - state: 481293
+    music: 697484
+    openingTrack: {fileID: 8300000, guid: c2cba689beb900b46a2d8d63efd63af6, type: 3}

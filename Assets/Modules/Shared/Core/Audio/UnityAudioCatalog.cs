@@ -53,8 +53,17 @@ namespace Vesolovsky.Core.Audio
             [SerializeField] private AudioStateKey state;
             [SerializeField] private AudioMusicKey music;
 
+            [Tooltip("Optional. The track this state always opens on - so a scene can be relied " +
+                     "on to greet the player with the same piece every time. Left empty the " +
+                     "playlist is dealt at random as it always has been.\n\n" +
+                     "Must be one of the tracks listed under the music key above: it sets which " +
+                     "of them comes first, not what is in the list. The rest of the round follows " +
+                     "in a random order behind it.")]
+            [SerializeField] private AudioClip openingTrack;
+
             public AudioStateKey State => state;
             public AudioMusicKey Music => music;
+            public AudioClip OpeningTrack => openingTrack;
         }
 
         [SerializeField] private List<SfxEntry> sfx = new List<SfxEntry>();
@@ -93,13 +102,21 @@ namespace Vesolovsky.Core.Audio
         /// The tracks a state plays, in the order they are listed. Several of them is a playlist
         /// the service walks through and then starts again; one is the single looping track music
         /// here used to be.
+        ///
+        /// <paramref name="openingTrack"/> is the one the state is authored to always start on, or
+        /// null where it is free to start on any of them.
         /// </summary>
         public bool TryGetMusic(
-            AudioStateKey state, out AudioMusicKey key, out List<AudioClip> clips, out float volume)
+            AudioStateKey state,
+            out AudioMusicKey key,
+            out List<AudioClip> clips,
+            out float volume,
+            out AudioClip openingTrack)
         {
             key = AudioMusicKey.None;
             clips = null;
             volume = 0f;
+            openingTrack = null;
 
             for (var stateIndex = 0; stateIndex < musicStates.Count; stateIndex++)
             {
@@ -108,6 +125,7 @@ namespace Vesolovsky.Core.Audio
                     continue;
 
                 key = stateEntry.Music;
+                openingTrack = stateEntry.OpeningTrack;
                 break;
             }
 

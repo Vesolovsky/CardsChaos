@@ -32,7 +32,12 @@ namespace Vesolovsky.Core.Services.Input
         public string ActionName { get; }
         public string ConflictingActionName { get; }
         public string CandidatePath { get; }
-        public string CandidateDisplay => InputBindingDisplay.Format(CandidatePath);
+        /// <summary>
+        /// The button the player just pressed, drawn the way the row they pressed it for draws it.
+        /// A conflict popup asks them to compare it against a binding they are reading off that
+        /// list, and comparing a picture to a picture is easier than to the words for it.
+        /// </summary>
+        public string CandidateDisplay => GamepadGlyphs.Format(CandidatePath);
 
         internal RebindConflictInfo(
             string actionName,
@@ -57,6 +62,38 @@ namespace Vesolovsky.Core.Services.Input
     /// </summary>
     public sealed class InputRebindDraft : IDisposable
     {
+        /// <summary>
+        /// The way out of a capture on a pad.
+        ///
+        /// Start, and not the button that backs out of everything else, for the same reason Escape
+        /// is the keyboard's: whatever cancels a prompt cannot also be a thing the prompt might
+        /// capture, and B is a perfectly ordinary binding here - it is what opens the album by
+        /// default. Start is the one button on the pad the player may not re-bind.
+        ///
+        /// Public because the prompt has to say so, and a prompt naming a different button from
+        /// the one that works is worse than no prompt at all.
+        /// </summary>
+        public const string GamepadCancelPath = "<Gamepad>/start";
+
+        /// <summary>The way out of a capture on the keyboard. See <see cref="GamepadCancelPath"/>.</summary>
+        public const string KeyboardCancelPath = "<Keyboard>/escape";
+
+        /// <summary>
+        /// Whether the player has just asked to back out of a capture on their pad.
+        ///
+        /// The capture already cancels through <see cref="GamepadCancelPath"/> by itself, and this
+        /// is a second reading of the same button rather than a replacement for it. A rebind prompt
+        /// is the one screen in the game with no button on it to press: if that wiring ever stops
+        /// answering - a control the running pad does not have, an event the operation never sees -
+        /// the player is stuck in a popup with no way out at all, which is not a failure worth
+        /// leaving one path wide.
+        /// </summary>
+        public static bool GamepadCancelPressedThisFrame()
+        {
+            Gamepad pad = Gamepad.current;
+            return pad != null && pad.startButton.wasPressedThisFrame;
+        }
+
         private readonly IInputActions _inputActions;
         private readonly List<InputRebindDraftEntry> _entries =
             new List<InputRebindDraftEntry>();
@@ -79,12 +116,21 @@ namespace Vesolovsky.Core.Services.Input
         public IReadOnlyList<InputRebindDraftEntry> Entries => _readOnlyEntries;
         public bool IsCapturing => _rebindOperation != null;
 
+        /// <summary>Which kind of hardware this draft edits. One draft never spans both.</summary>
+        public InputScheme Scheme { get; }
+
         public InputRebindDraft(IInputActions inputActions)
+            : this(inputActions, InputScheme.KeyboardMouse)
+        {
+        }
+
+        public InputRebindDraft(IInputActions inputActions, InputScheme scheme)
         {
             _inputActions = inputActions ?? throw new ArgumentNullException(nameof(inputActions));
             _readOnlyEntries = _entries.AsReadOnly();
+            Scheme = scheme;
 
-            IReadOnlyList<GameInputBindingInfo> liveBindings = inputActions.RebindableBindings;
+            IReadOnlyList<GameInputBindingInfo> liveBindings = inputActions.RebindableFor(scheme);
             for (int i = 0; i < liveBindings.Count; i++)
                 _entries.Add(new InputRebindDraftEntry(liveBindings[i]));
 
@@ -122,9 +168,15 @@ namespace Vesolovsky.Core.Services.Input
                 _baselinePaths[_entries[i].BindingId] = _entries[i].Path;
         }
 
+        /// <summary>
+        /// What one row of the rebinding list reads: the button drawn, exactly as it is drawn
+        /// everywhere else in the game. A player checking what a key is bound to is looking for the
+        /// same picture the HUD showed them, and matching a picture against a picture is easier
+        /// than matching a picture against the words for it.
+        /// </summary>
         public string GetDisplay(string actionName)
         {
-            return InputBindingDisplay.Format(GetEntry(actionName).Path);
+            return GamepadGlyphs.Format(GetEntry(actionName).Path);
         }
 
         public string GetPath(string actionName)
@@ -171,16 +223,38 @@ namespace Vesolovsky.Core.Services.Input
 
             try
             {
-                _rebindOperation = action
-                    .PerformInteractiveRebinding(entry.BindingIndex)
-                    .WithControlsHavingToMatchPath("<Keyboard>")
-                    .WithControlsHavingToMatchPath("<Mouse>")
-                    .WithControlsExcluding("<Gamepad>")
-                    .WithControlsExcluding("<Pointer>/position")
-                    .WithControlsExcluding("<Pointer>/delta")
-                    .WithControlsExcluding("<Mouse>/scroll")
-                    .WithControlsExcluding("<Mouse>/clickCount")
-                    .WithCancelingThrough("<Keyboard>/escape")
+                InputActionRebindingExtensions.RebindingOperation operation =
+                    action.PerformInteractiveRebinding(entry.BindingIndex);
+
+                if (Scheme == InputScheme.Gamepad)
+                {
+                    // Only the pad, and only the parts of it a player can press. The sticks are
+                    // movement and camera rather than buttons, and letting one be captured would
+                    // hand a player a binding that fires every time they walk.
+                    //
+                    // Cancelled through Start, which is what the pad's own prompt says. It is not
+                    // a bindable button here for the same reason Escape is not on the keyboard:
+                    // the way out of a prompt cannot be the thing the prompt might capture.
+                    operation = operation
+                        .WithControlsHavingToMatchPath("<Gamepad>")
+                        .WithControlsExcluding("<Gamepad>/leftStick")
+                        .WithControlsExcluding("<Gamepad>/rightStick")
+                        .WithCancelingThrough(GamepadCancelPath);
+                }
+                else
+                {
+                    operation = operation
+                        .WithControlsHavingToMatchPath("<Keyboard>")
+                        .WithControlsHavingToMatchPath("<Mouse>")
+                        .WithControlsExcluding("<Gamepad>")
+                        .WithControlsExcluding("<Pointer>/position")
+                        .WithControlsExcluding("<Pointer>/delta")
+                        .WithControlsExcluding("<Mouse>/scroll")
+                        .WithControlsExcluding("<Mouse>/clickCount")
+                        .WithCancelingThrough(KeyboardCancelPath);
+                }
+
+                _rebindOperation = operation
                     .OnApplyBinding((_, path) => _capturedPath = path)
                     .OnCancel(_ => CompleteCanceled())
                     .OnComplete(_ => CompleteCandidate());
@@ -235,6 +309,14 @@ namespace Vesolovsky.Core.Services.Input
                         StringComparison.Ordinal))
                     continue;
 
+                // Sharing a button is only a clash where both actions are actually being read at
+                // the same time. On a pad, opening a card's close-up and turning that card over sit
+                // on one button on purpose: the first is read out in the room and the second only
+                // inside the close-up it opened, so there is no moment at which the button is
+                // ambiguous. See GameInputActions.MayShareBinding.
+                if (GameInputActions.MayShareBinding(actionName, entry.ActionName))
+                    continue;
+
                 return new RebindConflictInfo(actionName, entry.ActionName, candidatePath);
             }
 
@@ -263,6 +345,12 @@ namespace Vesolovsky.Core.Services.Input
                             InputBindingConflict.Normalize(entry.Path),
                             candidateKey,
                             StringComparison.Ordinal))
+                        continue;
+
+                    // The same rule the conflict was reported under. Without it, confirming an
+                    // override would unbind an action that was never in the way - taking Flip Card
+                    // off the pad's Inspect Card button, which is the pairing this is here for.
+                    if (GameInputActions.MayShareBinding(actionName, entry.ActionName))
                         continue;
 
                     if (!string.IsNullOrEmpty(entry.Path))
@@ -369,7 +457,7 @@ namespace Vesolovsky.Core.Services.Input
             CleanupCapture();
 
             if (string.IsNullOrEmpty(path))
-                failed?.Invoke("No supported keyboard or mouse button was captured.");
+                failed?.Invoke("No supported button was captured.");
             else
                 candidate?.Invoke(path);
         }
@@ -422,7 +510,7 @@ namespace Vesolovsky.Core.Services.Input
             }
 
             throw new ArgumentException(
-                $"Action '{actionName}' is not part of the rebindable keyboard-and-mouse set.",
+                $"Action '{actionName}' is not part of the rebindable set for {Scheme}.",
                 nameof(actionName));
         }
 

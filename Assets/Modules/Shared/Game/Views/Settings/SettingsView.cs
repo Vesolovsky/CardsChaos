@@ -4,6 +4,8 @@ using System.Globalization;
 using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Vesolovsky.Core.Audio;
 using Vesolovsky.Core.Services.Input;
@@ -42,6 +44,11 @@ namespace Vesolovsky.Game.Views
         [SerializeField] private SettingsTabButton inputTab;
         [SerializeField] private SettingsTabButton audioTab;
 
+        [Tooltip("The pad's own tab: its bindings and the four numbers that go with them. Kept " +
+                 "apart from Input because the two are separate lists over separate hardware, and " +
+                 "one screen with both on it would not fit.")]
+        [SerializeField] private SettingsTabButton gamepadTab;
+
         [Tooltip("The single ScrollRect wrapping the tab body; its Content follows the active tab.")]
         [SerializeField] private ScrollRect settingsScrollRect;
 
@@ -66,6 +73,30 @@ namespace Vesolovsky.Game.Views
 
         [Header("Input")]
         [SerializeField] private KeyBindEntry[] keyBindEntries;
+
+        [Header("Gamepad")]
+        [Tooltip("One KeyBind row per action the pad can re-bind, same prefab as the Input tab. " +
+                 "Each row's Action Name must match one of GameInputActions.GamepadRebindableActionNames.")]
+        [SerializeField] private KeyBindEntry[] gamepadKeyBindEntries;
+
+        [Tooltip("How fast the right stick turns the camera.")]
+        [SerializeField] private Slider gamepadSensitivitySlider;
+
+        [SerializeField] private Toggle invertGamepadXToggle;
+        [SerializeField] private Toggle invertGamepadYToggle;
+
+        [Tooltip("How far a stick has to leave the middle before the game listens.")]
+        [SerializeField] private Slider gamepadDeadzoneSlider;
+
+        [SerializeField] private Toggle vibrationToggle;
+
+        [SerializeField] private VText gamepadSensitivityValueText;
+        [SerializeField] private VText gamepadDeadzoneValueText;
+        [SerializeField] private VText invertGamepadXValueText;
+        [SerializeField] private VText invertGamepadYValueText;
+        [SerializeField] private VText vibrationValueText;
+
+        [SerializeField] private VButton gamepadResetButton;
         [SerializeField] private VButton inputResetButton;
 
         [Header("Video")]
@@ -103,10 +134,226 @@ namespace Vesolovsky.Game.Views
         private DynamicViewsCanvas _dynamicViewsCanvas;
         private IView _activePopup;
         private KeyBindEntry _pendingRebindEntry;
+
+        // The row to hand the pad's focus back to once its rebind prompt is out of the way. Kept
+        // apart from _pendingRebindEntry, which is cleared the moment a binding is settled - the
+        // focus still has to go somewhere after that.
+        private KeyBindEntry _rebindFocusRow;
         private bool _listenersBound;
         private bool _isClosing;
         private bool _popupFlowBusy;
         private int _popupRequestVersion;
+
+        private InputAction _backAction;
+        private InputAction _leaveAction;
+        private InputAction _tabNextAction;
+        private InputAction _tabPreviousAction;
+        private int _activeTab;
+
+        // Which tabs exist and where they sit on the strip; see BuildTabOrder.
+        private readonly List<int> _tabOrder = new List<int>();
+        private readonly List<Selectable> _tabSelectables = new List<Selectable>();
+        private readonly List<TMP_Dropdown> _dropdowns = new List<TMP_Dropdown>();
+
+        [Inject]
+        private void InjectSettingsInput([InjectOptional] IInputActions input)
+        {
+            if (input == null)
+                return;
+
+            _backAction = input.Find(GameInputActions.Back);
+            _leaveAction = input.Find(GameInputActions.Cancel);
+
+            // The shoulder buttons walk the tabs. They carry a card across the hand out in the
+            // room, which this screen has nothing to do with, so they are free here - and reaching
+            // for a new pair of buttons when two obvious ones are idle is how a pad ends up with
+            // more bindings than a player can hold in their head.
+            _tabNextAction = input.Find(GameInputActions.HandStepUp);
+            _tabPreviousAction = input.Find(GameInputActions.HandStepDown);
+        }
+
+        /// <summary>
+        /// The pad's way around the screen: the shoulder buttons change tab, Back leaves. Both
+        /// stand down while a popup is up - a rebind prompt owns the whole pad while it waits for
+        /// a button, and backing out of the screen behind it would be a surprise.
+        /// </summary>
+        private void Update()
+        {
+            if (!ActiveInputScheme.IsGamepad || _isClosing)
+                return;
+
+            // Backing out of a rebind prompt, which is the one popup in this screen with no button
+            // on it to press. Read ahead of the guard below precisely because that guard is what
+            // stands the rest of this down while a popup is up.
+            if (IsCapturing && InputRebindDraft.GamepadCancelPressedThisFrame())
+            {
+                CancelPendingRebind();
+                return;
+            }
+
+            if (_activePopup != null || _popupFlowBusy)
+                return;
+
+            // The prompt has gone; give the row it belonged to the focus back. Without this the
+            // focus keeper picks the screen up again from the top, and a player who has just
+            // rebound the last row is walked all the way back down to it.
+            if (_rebindFocusRow != null && !IsCapturing)
+                RestoreRebindFocus();
+
+            // An open dropdown list is a layer over this screen and gets the buttons first. Cancel
+            // reaches its options through the event system on its own; this is what stops the same
+            // press from also walking off the tab or closing the screen behind it.
+            TMP_Dropdown expanded = ExpandedDropdown();
+            if (expanded != null)
+            {
+                if ((_backAction != null && _backAction.WasPressedThisFrame())
+                    || (_leaveAction != null && _leaveAction.WasPressedThisFrame()))
+                    expanded.Hide();
+
+                return;
+            }
+
+            if (_tabNextAction != null && _tabNextAction.WasPressedThisFrame())
+            {
+                StepTab(1);
+                return;
+            }
+
+            if (_tabPreviousAction != null && _tabPreviousAction.WasPressedThisFrame())
+            {
+                StepTab(-1);
+                return;
+            }
+
+            if ((_backAction != null && _backAction.WasPressedThisFrame())
+                || (_leaveAction != null && _leaveAction.WasPressedThisFrame()))
+                OnClose();
+        }
+
+        /// <summary>How many tabs this screen knows about, whether or not each one was authored.</summary>
+        private const int TabSlots = 5;
+
+        /// <summary>
+        /// Walks to the next tab along the strip.
+        ///
+        /// Along the strip, not down the list of fields. The two are not the same thing and nothing
+        /// keeps them in step: the fields are declared in the order the tabs were written, while the
+        /// strip is in whatever order they were laid out, and moving one in the prefab does not
+        /// touch the other. Stepping by field order sends the shoulder buttons jumping about the
+        /// strip - and where the mismatch is at the end of it, the last tab reads as simply
+        /// unreachable, which is exactly how this was reported.
+        /// </summary>
+        private void StepTab(int delta)
+        {
+            if (_tabOrder.Count == 0)
+                return;
+
+            int position = _tabOrder.IndexOf(_activeTab);
+            if (position < 0)
+                position = 0;
+
+            position = (position + delta + _tabOrder.Count) % _tabOrder.Count;
+
+            SelectTab(_tabOrder[position]);
+        }
+
+        /// <summary>
+        /// The tabs that exist, in the order they sit on screen.
+        ///
+        /// Read off the hierarchy rather than written down here, because the hierarchy is where the
+        /// answer actually lives - the strip is laid out left to right by sibling order, so that is
+        /// what the player sees and what the shoulder buttons should follow. Re-ordering the tabs
+        /// in the prefab, or adding one in the middle, then needs nothing here at all.
+        /// </summary>
+        private void BuildTabOrder()
+        {
+            _tabOrder.Clear();
+
+            for (int slot = 0; slot < TabSlots; slot++)
+            {
+                if (TabAt(slot) != null)
+                    _tabOrder.Add(slot);
+            }
+
+            _tabOrder.Sort((left, right) =>
+                SiblingIndexOf(TabAt(left)).CompareTo(SiblingIndexOf(TabAt(right))));
+
+            WarnIfTabsAreNotOneStrip();
+        }
+
+        /// <summary>
+        /// Sibling order only says anything about tabs that share a parent. They do, and are meant
+        /// to - the strip is one row - but if one is ever moved out into a container of its own the
+        /// ordering above quietly becomes nonsense, which is the same shape of bug this ordering
+        /// was written to fix. Better to say so than to reorder the strip at random.
+        /// </summary>
+        private void WarnIfTabsAreNotOneStrip()
+        {
+            Transform strip = null;
+
+            for (int i = 0; i < _tabOrder.Count; i++)
+            {
+                SettingsTabButton tab = TabAt(_tabOrder[i]);
+                if (tab == null)
+                    continue;
+
+                Transform parent = tab.transform.parent;
+
+                if (strip == null)
+                {
+                    strip = parent;
+                    continue;
+                }
+
+                if (parent == strip)
+                    continue;
+
+                Debug.LogWarning(
+                    $"[{nameof(SettingsView)}] The tab buttons are not all children of one object, " +
+                    "so the order the shoulder buttons walk them in may not match the order they " +
+                    "appear in. Keep the strip as one row of siblings.", this);
+
+                return;
+            }
+        }
+
+        private static int SiblingIndexOf(SettingsTabButton tab) =>
+            tab != null ? tab.transform.GetSiblingIndex() : int.MaxValue;
+
+        /// <summary>
+        /// Says which tabs were found, once, when the screen is built. A tab left unassigned is
+        /// otherwise indistinguishable from one the shoulder buttons refuse to reach.
+        /// </summary>
+        private void ReportTabs()
+        {
+            var missing = new List<string>();
+
+            if (generalTab == null) missing.Add("General");
+            if (videoTab == null) missing.Add("Video");
+            if (inputTab == null) missing.Add("Input");
+            if (audioTab == null) missing.Add("Audio");
+            if (gamepadTab == null) missing.Add("Gamepad");
+
+            if (missing.Count > 0)
+            {
+                Debug.LogWarning(
+                    $"[{nameof(SettingsView)}] These tabs have no button assigned and cannot be " +
+                    $"reached at all: {string.Join(", ", missing)}.", this);
+            }
+        }
+
+        private SettingsTabButton TabAt(int index)
+        {
+            switch (index)
+            {
+                case 0: return generalTab;
+                case 1: return videoTab;
+                case 2: return inputTab;
+                case 3: return audioTab;
+                case 4: return gamepadTab;
+                default: return null;
+            }
+        }
 
         [Inject]
         private void InjectSettings(DynamicViewsCanvas dynamicViewsCanvas)
@@ -121,7 +368,12 @@ namespace Vesolovsky.Game.Views
             BuildVideoOptions();
             BindControls();
             RefreshAllControls();
-            SelectTab(0);
+            ReportTabs();
+            BuildTabOrder();
+
+            // The leftmost tab rather than the first field, for the same reason the stepping
+            // follows the strip.
+            SelectTab(_tabOrder.Count > 0 ? _tabOrder[0] : 0);
         }
 
         private void BindControls()
@@ -130,6 +382,7 @@ namespace Vesolovsky.Game.Views
             videoTab?.Bind(() => SelectTab(1));
             inputTab?.Bind(() => SelectTab(2));
             audioTab?.Bind(() => SelectTab(3));
+            gamepadTab?.Bind(() => SelectTab(4));
 
             if (mouseSensitivitySlider != null)
             {
@@ -172,6 +425,34 @@ namespace Vesolovsky.Game.Views
 
             inputResetButton?.Bind(OnResetInput);
 
+            if (gamepadKeyBindEntries != null)
+            {
+                foreach (KeyBindEntry entry in gamepadKeyBindEntries)
+                {
+                    if (entry != null)
+                        entry.Bind(OnRebindRequested, OnSingleBindResetRequested);
+                }
+            }
+
+            if (gamepadSensitivitySlider != null)
+            {
+                gamepadSensitivitySlider.minValue = GameSettingsData.MIN_GAMEPAD_SENSITIVITY;
+                gamepadSensitivitySlider.maxValue = GameSettingsData.MAX_GAMEPAD_SENSITIVITY;
+                gamepadSensitivitySlider.onValueChanged.AddListener(OnGamepadSensitivityChanged);
+            }
+
+            if (gamepadDeadzoneSlider != null)
+            {
+                gamepadDeadzoneSlider.minValue = GameSettingsData.MIN_GAMEPAD_DEADZONE;
+                gamepadDeadzoneSlider.maxValue = GameSettingsData.MAX_GAMEPAD_DEADZONE;
+                gamepadDeadzoneSlider.onValueChanged.AddListener(OnGamepadDeadzoneChanged);
+            }
+
+            invertGamepadXToggle?.onValueChanged.AddListener(OnInvertGamepadXChanged);
+            invertGamepadYToggle?.onValueChanged.AddListener(OnInvertGamepadYChanged);
+            vibrationToggle?.onValueChanged.AddListener(OnVibrationChanged);
+            gamepadResetButton?.Bind(OnResetGamepad);
+
             qualityDropdown?.onValueChanged.AddListener(OnQualityChanged);
             displayModeDropdown?.onValueChanged.AddListener(OnDisplayModeChanged);
             resolutionDropdown?.onValueChanged.AddListener(OnResolutionChanged);
@@ -204,8 +485,16 @@ namespace Vesolovsky.Game.Views
             AddControlAudio(resolutionDropdown);
             AddControlAudio(fpsLimitDropdown);
 
+            AddGamepadNavigation(qualityDropdown);
+            AddGamepadNavigation(displayModeDropdown);
+            AddGamepadNavigation(resolutionDropdown);
+            AddGamepadNavigation(fpsLimitDropdown);
+
             if (ViewModel.InputDraft != null)
                 ViewModel.InputDraft.BindingChanged += OnDraftBindingChanged;
+
+            if (ViewModel.GamepadDraft != null)
+                ViewModel.GamepadDraft.BindingChanged += OnGamepadDraftBindingChanged;
 
             _listenersBound = true;
         }
@@ -215,6 +504,39 @@ namespace Vesolovsky.Game.Views
         /// prefab does not have to carry the component on every slider and dropdown by hand.
         /// </summary>
         /// <summary>Hover + click sound on the whole control - fine for compact controls like dropdowns.</summary>
+        /// <summary>
+        /// Lets a pad reach inside an open dropdown. TextMeshPro links the options to each other but
+        /// never selects one, because a mouse selects them by passing over them - see
+        /// <see cref="DropdownGamepadNavigation"/>. Attached here rather than on the prefab so the
+        /// four dropdowns cannot be left half-wired.
+        /// </summary>
+        private void AddGamepadNavigation(TMP_Dropdown dropdown)
+        {
+            if (dropdown == null)
+                return;
+
+            _dropdowns.Add(dropdown);
+
+            if (dropdown.GetComponent<DropdownGamepadNavigation>() == null)
+                dropdown.gameObject.AddComponent<DropdownGamepadNavigation>();
+        }
+
+        /// <summary>
+        /// The dropdown whose list is open, if one is. While a list is up it owns the whole pad:
+        /// the buttons that would change tab or leave the screen have to back out of the list
+        /// first, the way clicking off an open list does nothing but close it.
+        /// </summary>
+        private TMP_Dropdown ExpandedDropdown()
+        {
+            for (int i = 0; i < _dropdowns.Count; i++)
+            {
+                if (_dropdowns[i] != null && _dropdowns[i].IsExpanded)
+                    return _dropdowns[i];
+            }
+
+            return null;
+        }
+
         private void AddControlAudio(Component control)
         {
             if (control == null)
@@ -260,23 +582,203 @@ namespace Vesolovsky.Game.Views
             slider.onValueChanged.AddListener(listener);
         }
 
+        /// <summary>
+        /// Wires the pad's way around this screen by hand, rather than letting Unity work it out.
+        ///
+        /// Automatic navigation picks whatever is nearest in the direction pushed, which on a screen
+        /// laid out like this one means the stick wanders sideways onto the tab strip, skips rows
+        /// whose controls happen to sit at different widths, and can never reach Apply at all
+        /// because it is outside the scrolling list. Written out, the screen reads as one column:
+        /// down the settings of the open tab, off the end of them onto Apply, across to Close.
+        ///
+        /// Rebuilt on every tab change because each tab has its own rows, and they only exist while
+        /// their tab is the one switched on.
+        /// </summary>
+        private void BuildTabNavigation(SettingsTabButton tab)
+        {
+            // The tabs belong to the shoulder buttons. Left out of the stick's reach entirely, so
+            // there is no way to steer onto them and get stranded off the list.
+            SetNavigationNone(generalTab?.Button);
+            SetNavigationNone(videoTab?.Button);
+            SetNavigationNone(inputTab?.Button);
+            SetNavigationNone(audioTab?.Button);
+            SetNavigationNone(gamepadTab?.Button);
+
+            // The scrollbar and its two arrows are a mouse affordance. On a pad the list scrolls
+            // itself to follow the focus and the right stick moves it freely, so they are nothing
+            // the stick should ever be able to land on - and they sit outside the tab, where the
+            // column written below could never reach them anyway.
+            ExcludeFromNavigation(settingsScrollRect != null
+                ? settingsScrollRect.verticalScrollbar
+                : null);
+
+            _tabSelectables.Clear();
+
+            if (tab != null && tab.ContentRect != null)
+            {
+                tab.ContentRect.GetComponentsInChildren(false, _tabSelectables);
+
+                // A keybinding row carries its rebind button and its reset button side by side, and
+                // both belong in the walk - but so does everything else, in the order the screen is
+                // authored in, which is the order the player reads it.
+                for (int i = _tabSelectables.Count - 1; i >= 0; i--)
+                {
+                    Selectable candidate = _tabSelectables[i];
+                    if (candidate == null || !candidate.IsActive() || !candidate.IsInteractable())
+                        _tabSelectables.RemoveAt(i);
+                }
+            }
+
+            for (int i = 0; i < _tabSelectables.Count; i++)
+            {
+                Selectable current = _tabSelectables[i];
+
+                // Sideways within a row: two controls that sit on the same line are reachable from
+                // each other, and everything else is a single column.
+                Selectable left = null;
+                Selectable right = null;
+
+                if (i > 0 && SameRow(_tabSelectables[i - 1], current))
+                    left = _tabSelectables[i - 1];
+
+                if (i < _tabSelectables.Count - 1 && SameRow(current, _tabSelectables[i + 1]))
+                    right = _tabSelectables[i + 1];
+
+                Selectable up = FindNeighbour(i, -1);
+                Selectable down = FindNeighbour(i, 1) ?? applyButton;
+
+                Apply(current, up, down, left, right);
+            }
+
+            Selectable last = _tabSelectables.Count > 0
+                ? _tabSelectables[_tabSelectables.Count - 1]
+                : null;
+
+            // Apply and Close sit under the list rather than in it, so they are the one place the
+            // column forks: down off the last row lands on Apply, right crosses to Close, and up
+            // from either goes back to where the player came from.
+            Apply(applyButton, last, null, null, closeButton);
+            Apply(closeButton, last, null, applyButton, null);
+        }
+
+        /// <summary>
+        /// Whether two controls sit on the same line of the screen, which is what decides if left
+        /// and right should reach between them. Measured against the taller of the two, so a small
+        /// reset button beside a wide row still counts as being on it.
+        /// </summary>
+        private static bool SameRow(Selectable a, Selectable b)
+        {
+            if (a == null || b == null)
+                return false;
+
+            var rectA = a.transform as RectTransform;
+            var rectB = b.transform as RectTransform;
+            if (rectA == null || rectB == null)
+                return false;
+
+            float tolerance = Mathf.Max(rectA.rect.height, rectB.rect.height) * 0.5f;
+
+            return Mathf.Abs(rectA.position.y - rectB.position.y) <= tolerance;
+        }
+
+        /// <summary>
+        /// The next control up or down the column from <paramref name="index"/>, skipping over
+        /// anything that shares its row - those are reached sideways, not vertically.
+        /// </summary>
+        private Selectable FindNeighbour(int index, int step)
+        {
+            Selectable from = _tabSelectables[index];
+
+            for (int i = index + step; i >= 0 && i < _tabSelectables.Count; i += step)
+            {
+                if (!SameRow(from, _tabSelectables[i]))
+                    return _tabSelectables[i];
+            }
+
+            return null;
+        }
+
+        private static void Apply(
+            Selectable target, Selectable up, Selectable down, Selectable left, Selectable right)
+        {
+            if (target == null)
+                return;
+
+            target.navigation = new Navigation
+            {
+                mode = Navigation.Mode.Explicit,
+                selectOnUp = up,
+                selectOnDown = down,
+                selectOnLeft = left,
+                selectOnRight = right,
+            };
+        }
+
+        private static void SetNavigationNone(Selectable target)
+        {
+            if (target == null)
+                return;
+
+            target.navigation = new Navigation { mode = Navigation.Mode.None };
+        }
+
+        /// <summary>Takes a control and everything under it out of the stick's reach.</summary>
+        private static void ExcludeFromNavigation(Component root)
+        {
+            if (root == null)
+                return;
+
+            Selectable[] selectables = root.GetComponentsInChildren<Selectable>(true);
+
+            for (int i = 0; i < selectables.Length; i++)
+                SetNavigationNone(selectables[i]);
+        }
+
+        /// <summary>
+        /// Puts the focus on the first row of the tab that has just opened. A tab change on a pad is
+        /// a move to a different screenful, and leaving the focus wherever it happened to be - or
+        /// nowhere - would make the player hunt for it every time they pressed a shoulder button.
+        /// </summary>
+        private void FocusFirstOfTab()
+        {
+            if (!ActiveInputScheme.IsGamepad || EventSystem.current == null)
+                return;
+
+            Selectable first = _tabSelectables.Count > 0 ? _tabSelectables[0] : applyButton;
+
+            EventSystem.current.SetSelectedGameObject(first != null ? first.gameObject : null);
+        }
+
         private void SelectTab(int index)
         {
+            _activeTab = index;
+
             generalTab?.SetSelected(index == 0);
             videoTab?.SetSelected(index == 1);
             inputTab?.SetSelected(index == 2);
             audioTab?.SetSelected(index == 3);
+            gamepadTab?.SetSelected(index == 4);
 
             // All tabs share one ScrollRect and viewport; SetSelected only toggles which group is
             // visible, so the ScrollRect's Content must be pointed at that group too - otherwise the
             // scrollbar keeps sizing itself against whichever group it was authored with.
-            SettingsTabButton activeTab =
-                index == 0 ? generalTab :
-                index == 1 ? videoTab :
-                index == 2 ? inputTab :
-                index == 3 ? audioTab : null;
+            SettingsTabButton activeTab = TabAt(index);
+
+            if (activeTab != null && activeTab.ContentRect == null)
+            {
+                Debug.LogError(
+                    $"[{nameof(SettingsView)}] Tab {index} has no content group assigned, so " +
+                    "switching to it shows nothing. Assign its Content on the SettingsTabButton.",
+                    this);
+            }
 
             BindScrollContentToActiveTab(activeTab);
+
+            // After the groups have been switched over, so the rows being wired are the ones now
+            // on screen, and after the layout rebuild inside BindScrollContentToActiveTab, so the
+            // positions the row test reads are the ones the player will see.
+            BuildTabNavigation(activeTab);
+            FocusFirstOfTab();
         }
 
         private void BindScrollContentToActiveTab(SettingsTabButton tab)
@@ -381,9 +883,33 @@ namespace Vesolovsky.Game.Views
 
         #region Input
 
+        /// <summary>
+        /// Which set of bindings a row edits. The two tabs are two separate lists over two separate
+        /// kinds of hardware - a key taken on one says nothing about a button taken on the other -
+        /// so every rebind, conflict check and reset has to be asked of the right one.
+        /// </summary>
+        private InputRebindDraft DraftFor(KeyBindEntry entry)
+        {
+            return IsGamepadRow(entry) ? ViewModel.GamepadDraft : ViewModel.InputDraft;
+        }
+
+        private bool IsGamepadRow(KeyBindEntry entry)
+        {
+            if (entry == null || gamepadKeyBindEntries == null)
+                return false;
+
+            for (int i = 0; i < gamepadKeyBindEntries.Length; i++)
+            {
+                if (gamepadKeyBindEntries[i] == entry)
+                    return true;
+            }
+
+            return false;
+        }
+
         private void OnRebindRequested(KeyBindEntry entry)
         {
-            if (entry == null || ViewModel.InputDraft == null || _isClosing)
+            if (entry == null || DraftFor(entry) == null || _isClosing)
                 return;
 
             OpenRebindPrompt(entry).Forget();
@@ -397,14 +923,20 @@ namespace Vesolovsky.Game.Views
             try
             {
                 _pendingRebindEntry = entry;
+                _rebindFocusRow = entry;
                 await CloseActivePopup(immediately: true);
 
                 if (_isClosing || this == null)
                     return;
 
+                bool gamepadRow = IsGamepadRow(entry);
+
                 IView popup = await ShowPopup(
                     $"Rebind {entry.DisplayName}",
-                    $"Press any button to rebind {entry.DisplayName}. Press Escape to cancel.",
+                    gamepadRow
+                        ? $"Press any button to rebind {entry.DisplayName}. " +
+                          $"Press {GamepadGlyphs.Format(InputRebindDraft.GamepadCancelPath)} to cancel."
+                        : $"Press any key to rebind {entry.DisplayName}. Press Escape to cancel.",
                     ConfirmationPopupButtons.None);
 
                 if (popup == null)
@@ -417,7 +949,7 @@ namespace Vesolovsky.Game.Views
                 if (_isClosing || this == null || _pendingRebindEntry != entry)
                     return;
 
-                ViewModel.InputDraft.BeginCapture(
+                DraftFor(entry).BeginCapture(
                     entry.ActionName,
                     path => OnRebindCandidate(entry, path).Forget(),
                     OnRebindCanceled,
@@ -431,7 +963,7 @@ namespace Vesolovsky.Game.Views
 
         private async UniTask OnRebindCandidate(KeyBindEntry entry, string candidatePath)
         {
-            if (_isClosing || ViewModel.InputDraft == null)
+            if (_isClosing || DraftFor(entry) == null)
                 return;
 
             if (!TryBeginPopupFlow())
@@ -439,10 +971,10 @@ namespace Vesolovsky.Game.Views
 
             try
             {
-                RebindConflictInfo conflict = ViewModel.InputDraft.FindConflict(entry.ActionName, candidatePath);
+                RebindConflictInfo conflict = DraftFor(entry).FindConflict(entry.ActionName, candidatePath);
                 if (!conflict.HasConflict)
                 {
-                    ViewModel.InputDraft.CommitCandidate(entry.ActionName, candidatePath);
+                    DraftFor(entry).CommitCandidate(entry.ActionName, candidatePath);
                     _pendingRebindEntry = null;
                     await CloseActivePopup();
                     return;
@@ -455,6 +987,51 @@ namespace Vesolovsky.Game.Views
             {
                 _popupFlowBusy = false;
             }
+        }
+
+        /// <summary>
+        /// Puts the focus back on the row whose prompt has just closed, and forgets it either way -
+        /// a row that has gone, or a screen the player is no longer driving with a pad, is not
+        /// something to keep trying at.
+        /// </summary>
+        private void RestoreRebindFocus()
+        {
+            KeyBindEntry row = _rebindFocusRow;
+            _rebindFocusRow = null;
+
+            if (EventSystem.current == null || row == null)
+                return;
+
+            Selectable target = row.FocusTarget;
+            if (target == null || !target.gameObject.activeInHierarchy || !target.IsInteractable())
+                return;
+
+            EventSystem.current.SetSelectedGameObject(target.gameObject);
+        }
+
+        /// <summary>Whether either draft is currently waiting for a button.</summary>
+        private bool IsCapturing =>
+            ViewModel != null
+            && ((ViewModel.InputDraft != null && ViewModel.InputDraft.IsCapturing)
+                || (ViewModel.GamepadDraft != null && ViewModel.GamepadDraft.IsCapturing));
+
+        /// <summary>
+        /// Drops whatever capture is running and takes the prompt down with it. Cancelling a draft
+        /// normally arrives back here through <see cref="OnRebindCanceled"/>; the popup is closed
+        /// again afterwards regardless, so this also gets the player out of a prompt whose capture
+        /// has already ended without anyone hearing about it.
+        /// </summary>
+        private void CancelPendingRebind()
+        {
+            _pendingRebindEntry = null;
+
+            if (ViewModel?.InputDraft != null && ViewModel.InputDraft.IsCapturing)
+                ViewModel.InputDraft.CancelCapture();
+
+            if (ViewModel?.GamepadDraft != null && ViewModel.GamepadDraft.IsCapturing)
+                ViewModel.GamepadDraft.CancelCapture();
+
+            CloseActivePopup().Forget();
         }
 
         private void OnRebindCanceled()
@@ -477,10 +1054,10 @@ namespace Vesolovsky.Game.Views
 
         private void OnSingleBindResetRequested(KeyBindEntry entry)
         {
-            if (entry == null || ViewModel.InputDraft == null || _isClosing)
+            if (entry == null || DraftFor(entry) == null || _isClosing)
                 return;
 
-            RebindConflictInfo conflict = ViewModel.InputDraft.Reset(entry.ActionName);
+            RebindConflictInfo conflict = DraftFor(entry).Reset(entry.ActionName);
             if (conflict.HasConflict)
                 ShowResetConflict(entry, conflict).Forget();
         }
@@ -506,8 +1083,14 @@ namespace Vesolovsky.Game.Views
             RebindConflictInfo conflict,
             bool resumeCaptureOnCancel)
         {
-            string conflictingName = FindInputEntry(conflict.ConflictingActionName)?.DisplayName
-                                     ?? conflict.ConflictingActionName;
+            // Looked up on the tab the clash is on. The two lists name the same actions but are
+            // separate rows with separate labels, and asking the keyboard list about a pad conflict
+            // simply misses - which showed the player the raw action name instead of its label.
+            KeyBindEntry conflicting = IsGamepadRow(entry)
+                ? FindGamepadEntry(conflict.ConflictingActionName)
+                : FindInputEntry(conflict.ConflictingActionName);
+
+            string conflictingName = conflicting?.DisplayName ?? conflict.ConflictingActionName;
 
             await ShowPopup(
                 "Binding conflict",
@@ -517,7 +1100,7 @@ namespace Vesolovsky.Game.Views
                 confirmAction: () =>
                 {
                     _activePopup = null; // The popup unloads itself after this callback.
-                    ViewModel.InputDraft.CommitCandidate(entry.ActionName, conflict.CandidatePath);
+                    DraftFor(entry).CommitCandidate(entry.ActionName, conflict.CandidatePath);
                     _pendingRebindEntry = null;
                 },
                 declineAction: () =>
@@ -543,6 +1126,121 @@ namespace Vesolovsky.Game.Views
         {
             ViewModel.ResetInput();
             RefreshInputControls();
+
+            // The mouse rows sit on this tab now, and they are drawn by the General refresh
+            // because that is where their fields have always been declared.
+            RefreshGeneralControls();
+        }
+
+        private void OnGamepadSensitivityChanged(float value)
+        {
+            ViewModel.Draft.GamepadSensitivity = Mathf.Clamp(
+                value,
+                GameSettingsData.MIN_GAMEPAD_SENSITIVITY,
+                GameSettingsData.MAX_GAMEPAD_SENSITIVITY);
+
+            RefreshGamepadValueTexts();
+        }
+
+        private void OnGamepadDeadzoneChanged(float value)
+        {
+            ViewModel.Draft.GamepadDeadzone = Mathf.Clamp(
+                value,
+                GameSettingsData.MIN_GAMEPAD_DEADZONE,
+                GameSettingsData.MAX_GAMEPAD_DEADZONE);
+
+            RefreshGamepadValueTexts();
+        }
+
+        private void OnInvertGamepadXChanged(bool value)
+        {
+            ViewModel.Draft.InvertGamepadX = value;
+            SetToggleText(invertGamepadXValueText, value);
+        }
+
+        private void OnInvertGamepadYChanged(bool value)
+        {
+            ViewModel.Draft.InvertGamepadY = value;
+            SetToggleText(invertGamepadYValueText, value);
+        }
+
+        private void OnVibrationChanged(bool value)
+        {
+            ViewModel.Draft.Vibration = value;
+            SetToggleText(vibrationValueText, value);
+        }
+
+        /// <summary>
+        /// The numbers beside the two pad sliders. Both are fractions the player never sees in
+        /// their own units, so they read as percentages - which is what "half sensitivity" and "a
+        /// dead zone of an eighth" actually mean to someone setting them.
+        /// </summary>
+        private void RefreshGamepadValueTexts()
+        {
+            GameSettingsData draft = ViewModel.Draft;
+
+            gamepadSensitivityValueText?.SetText(
+                Mathf.RoundToInt(draft.GamepadSensitivity * 100f) + "%");
+
+            gamepadDeadzoneValueText?.SetText(
+                Mathf.RoundToInt(draft.GamepadDeadzone * 100f) + "%");
+        }
+
+        private void OnResetGamepad()
+        {
+            ViewModel.ResetGamepad();
+            RefreshGamepadControls();
+        }
+
+        /// <summary>
+        /// Writes the pad tab back from the draft: its four numbers and every one of its bindings.
+        /// The same shape as RefreshInputControls, over the other list.
+        /// </summary>
+        private void RefreshGamepadControls()
+        {
+            GameSettingsData draft = ViewModel.Draft;
+
+            SetSliderWithoutNotify(gamepadSensitivitySlider, draft.GamepadSensitivity);
+            SetSliderWithoutNotify(gamepadDeadzoneSlider, draft.GamepadDeadzone);
+            SetToggleWithoutNotify(invertGamepadXToggle, draft.InvertGamepadX);
+            SetToggleWithoutNotify(invertGamepadYToggle, draft.InvertGamepadY);
+            SetToggleWithoutNotify(vibrationToggle, draft.Vibration);
+
+            RefreshGamepadValueTexts();
+            SetToggleText(invertGamepadXValueText, draft.InvertGamepadX);
+            SetToggleText(invertGamepadYValueText, draft.InvertGamepadY);
+            SetToggleText(vibrationValueText, draft.Vibration);
+
+            if (gamepadKeyBindEntries == null || ViewModel.GamepadDraft == null)
+                return;
+
+            foreach (KeyBindEntry entry in gamepadKeyBindEntries)
+            {
+                if (entry == null || string.IsNullOrWhiteSpace(entry.ActionName))
+                    continue;
+
+                try
+                {
+                    entry.SetBindingText(ViewModel.GamepadDraft.GetDisplay(entry.ActionName));
+                }
+                catch (ArgumentException exception)
+                {
+                    Debug.LogError($"[{nameof(SettingsView)}] {exception.Message}", entry);
+                    entry.SetBindingText("-");
+                }
+            }
+        }
+
+        private static void SetSliderWithoutNotify(Slider slider, float value)
+        {
+            if (slider != null)
+                slider.SetValueWithoutNotify(Mathf.Clamp(value, slider.minValue, slider.maxValue));
+        }
+
+        private static void SetToggleWithoutNotify(Toggle toggle, bool value)
+        {
+            if (toggle != null)
+                toggle.SetIsOnWithoutNotify(value);
         }
 
         private void OnDraftBindingChanged(string actionName)
@@ -550,6 +1248,27 @@ namespace Vesolovsky.Game.Views
             KeyBindEntry entry = FindInputEntry(actionName);
             if (entry != null)
                 entry.SetBindingText(ViewModel.InputDraft.GetDisplay(actionName));
+        }
+
+        private void OnGamepadDraftBindingChanged(string actionName)
+        {
+            KeyBindEntry entry = FindGamepadEntry(actionName);
+            if (entry != null)
+                entry.SetBindingText(ViewModel.GamepadDraft.GetDisplay(actionName));
+        }
+
+        private KeyBindEntry FindGamepadEntry(string actionName)
+        {
+            if (gamepadKeyBindEntries == null)
+                return null;
+
+            foreach (KeyBindEntry entry in gamepadKeyBindEntries)
+            {
+                if (entry != null && entry.ActionName == actionName)
+                    return entry;
+            }
+
+            return null;
         }
 
         private void RefreshInputControls()
@@ -941,6 +1660,9 @@ namespace Vesolovsky.Game.Views
             if (ViewModel.InputDraft != null && ViewModel.InputDraft.IsCapturing)
                 ViewModel.InputDraft.CancelCapture();
 
+            if (ViewModel.GamepadDraft != null && ViewModel.GamepadDraft.IsCapturing)
+                ViewModel.GamepadDraft.CancelCapture();
+
             CloseActivePopup(immediately: true).Forget();
             Unload().Forget();
         }
@@ -951,6 +1673,7 @@ namespace Vesolovsky.Game.Views
             RefreshInputControls();
             RefreshVideoControls();
             RefreshAudioControls();
+            RefreshGamepadControls();
         }
 
         private static void SetToggleText(VText text, bool enabled)
@@ -1046,6 +1769,13 @@ namespace Vesolovsky.Game.Views
                 ViewModel.InputDraft.BindingChanged -= OnDraftBindingChanged;
                 if (ViewModel.InputDraft.IsCapturing)
                     ViewModel.InputDraft.CancelCapture();
+            }
+
+            if (ViewModel.GamepadDraft != null)
+            {
+                ViewModel.GamepadDraft.BindingChanged -= OnGamepadDraftBindingChanged;
+                if (ViewModel.GamepadDraft.IsCapturing)
+                    ViewModel.GamepadDraft.CancelCapture();
             }
 
             if (_listenersBound)

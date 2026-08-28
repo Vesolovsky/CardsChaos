@@ -53,6 +53,9 @@ namespace Vesolovsky.Game.MainMenu
             {
                 Container.BindInstance(inputActions);
                 Container.BindInterfacesTo<InputActions>().AsSingle().NonLazy();
+
+                // The menu is all UI, so a pad needs something selected the whole time it is up.
+                Container.BindInterfacesTo<GamepadUiNavigator>().AsSingle().NonLazy();
             }
 
             // Read-only by construction: nothing in this scene counts anything, it only reports

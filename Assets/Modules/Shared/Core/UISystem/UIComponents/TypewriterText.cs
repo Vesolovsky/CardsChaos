@@ -51,7 +51,7 @@ namespace Vesolovsky.Core.UISystem.UIComponents
         public void Play(string value)
         {
             StopTween();
-            Text.text = value ?? string.Empty;
+            Write(value);
 
             // A previous affix reveal may have left part of the front hidden; this line is being
             // typed from its own beginning.
@@ -91,7 +91,7 @@ namespace Vesolovsky.Core.UISystem.UIComponents
         {
             StopTween();
             RevealDuration = 0f;
-            Text.text = value ?? string.Empty;
+            Write(value);
             Text.firstVisibleCharacter = 0;
             Text.maxVisibleCharacters = int.MaxValue;
         }
@@ -104,8 +104,10 @@ namespace Vesolovsky.Core.UISystem.UIComponents
         /// page" cannot shove "Next page" sideways as it grows. Which end the affix goes on is
         /// <paramref name="leading"/>: leading for "[E] Next page", trailing for "Previous page [Q]".
         ///
-        /// The affix must be plain text - it is counted in characters, so a rich-text tag inside it
-        /// would be counted as several. The body may carry all the tags it likes.
+        /// The affix may carry rich text, including an inline button glyph: it is measured by
+        /// laying it out and asking TextMeshPro how many characters that came to, rather than by
+        /// the length of the string, so a tag counts as the one glyph it draws instead of as its
+        /// thirty-odd characters of markup. The body may carry all the tags it likes.
         /// </summary>
         public float ShowAffix(string body, string affix, bool leading) =>
             PlayAffix(body, affix, leading, show: true);
@@ -118,6 +120,15 @@ namespace Vesolovsky.Core.UISystem.UIComponents
         public float HideAffix(string body, string affix, bool leading) =>
             PlayAffix(body, affix, leading, show: false);
 
+        /// <summary>
+        /// Sets the text, switching rich text on first if the line carries an inline button glyph.
+        /// A label typing out a prompt has no reason to have been authored with rich text on until
+        /// the moment a glyph appears in it - see GlyphText.
+        /// </summary>
+        private void Write(string value)
+        {
+            GlyphText.Write(Text, value);
+        }
         private float PlayAffix(string body, string affix, bool leading, bool show)
         {
             StopTween();
@@ -125,14 +136,21 @@ namespace Vesolovsky.Core.UISystem.UIComponents
             body ??= string.Empty;
             affix ??= string.Empty;
 
-            Text.text = leading ? affix + body : body + affix;
+            // The affix on its own first, purely to be counted. Its length as a string is not the
+            // answer once it can carry a glyph - "<sprite=..>" is one drawn character and about
+            // thirty written ones - so it is laid out and TextMeshPro is asked.
+            Write(affix);
+            Text.ForceMeshUpdate();
+            int affixCount = Text.textInfo.characterCount;
+
+            Write(leading ? affix + body : body + affix);
 
             // Laid out before anything is measured, for the same reason Play does it: the count has
             // to be the glyphs TMP will actually draw.
             Text.ForceMeshUpdate();
 
             int total = Text.textInfo.characterCount;
-            int affixCount = Mathf.Clamp(affix.Length, 0, total);
+            affixCount = Mathf.Clamp(affixCount, 0, total);
             int bodyCount = total - affixCount;
 
             float duration = affixCount > 0 && charactersPerSecond > 0f

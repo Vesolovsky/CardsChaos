@@ -4,6 +4,7 @@ using PrimeTween;
 using RoboRyanTron.SceneReference;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Vesolovsky.Core.Services.Input;
 using UnityEngine.UI;
 using Vesolovsky.Core.Utils;
 using VInspector;
@@ -436,6 +437,9 @@ namespace Vesolovsky.Game.SplashScreen
 
         private static bool WasSkipPressed()
         {
+            if (ActiveInputScheme.AnyButtonPressedThisFrame())
+                return true;
+
             if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
                 return true;
 

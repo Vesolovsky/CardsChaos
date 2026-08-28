@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Vesolovsky.Core.Services;
 using Vesolovsky.Core.Services.Input;
 
 namespace Vesolovsky.Game.CommonUI
@@ -23,6 +24,15 @@ namespace Vesolovsky.Game.CommonUI
         [Tooltip("Click point in texture pixels, measured from the top-left. For an arrow this is the tip.")]
         [SerializeField] private Vector2 hotspot = new Vector2(4, 3);
 
+        [Header("Gamepad")]
+        [Tooltip("The dot drawn in the middle of the screen while the player is on a pad. There is " +
+                 "no cursor to move there, so the whole camera is the aim and this marks where it " +
+                 "points. Left empty, a pad simply gets no crosshair.")]
+        [SerializeField] private Texture2D crosshairTexture;
+
+        [Tooltip("On-screen crosshair height in pixels; width scales to keep aspect ratio.")]
+        [SerializeField] private float crosshairHeight = 24f;
+
         [Tooltip("Logs each warp and how many frames Mouse.position took to agree with it. For " +
                  "diagnosing a cursor that still jumps; leave off otherwise.")]
         [SerializeField] private bool logWarpSettling;
@@ -39,7 +49,24 @@ namespace Vesolovsky.Game.CommonUI
 
         private Canvas _canvas;
         private RectTransform _cursorRect;
+        private RawImage _cursorImage;
+        private RectTransform _crosshairRect;
+        private RawImage _crosshairImage;
         private bool _hasFocus = true;
+
+        /// <summary>
+        /// Draws the pointer even while the player is on a pad. The album asks for this: there the
+        /// cursor is still the thing being moved, it simply jumps between the slots rather than
+        /// being carried. Everywhere else a pad shows the crosshair instead.
+        /// </summary>
+        public static bool ShowPointerOnGamepad { get; set; }
+
+        /// <summary>
+        /// Where to draw the pointer instead of reading the mouse. Set by a screen that moves the
+        /// pointer itself - the album, which carries it from one card slot to the next rather than
+        /// letting it wander. Null hands the pointer back to the mouse.
+        /// </summary>
+        public static Vector2? PointerOverridePosition { get; set; }
 
         // Where the pointer has been sent but Mouse.position does not yet say so. Null whenever the
         // live reading can simply be believed, which is almost always.
@@ -58,6 +85,7 @@ namespace Vesolovsky.Game.CommonUI
             Cursor.visible = false;
             BuildCursor();
         }
+
 
         private void OnEnable() => PointerWarp.Warped += OnPointerWarped;
 
@@ -87,17 +115,16 @@ namespace Vesolovsky.Game.CommonUI
 
         private void LateUpdate()
         {
-            Mouse mouse = Mouse.current;
-            if (mouse == null || _canvas == null)
+            if (_canvas == null)
                 return;
 
             // While a camera-look drag locks the pointer (CameraLookController) there is no real
             // pointer position to draw at - the OS has taken it away and the reading left behind
             // means nothing. Hide our overlay for the duration rather than drawing it somewhere
             // arbitrary; likewise hide it when the window isn't focused.
-            bool shouldShow = Cursor.lockState == CursorLockMode.None && _hasFocus;
+            bool usable = Cursor.lockState == CursorLockMode.None && _hasFocus;
 
-            if (!shouldShow)
+            if (!usable)
             {
                 if (_canvas.enabled)
                     _canvas.enabled = false;
@@ -109,12 +136,41 @@ namespace Vesolovsky.Game.CommonUI
             // it); re-hide it every frame so ours stays the only cursor.
             Cursor.visible = false;
 
-            _cursorRect.position = ResolvePosition(mouse);
+            Mouse mouse = Mouse.current;
+            bool onGamepad = ActiveInputScheme.IsGamepad;
 
-            // Enabled only after the rect has been moved. The other order is what produced the
+            // The pointer belongs to the mouse, except where a screen has asked for it anyway -
+            // the album, where a pad still moves a cursor, it just jumps between slots.
+            bool showPointer = (mouse != null || PointerOverridePosition.HasValue)
+                               && (!onGamepad || ShowPointerOnGamepad);
+
+            // The crosshair is where a pad aims, so it is on screen exactly while the room is the
+            // thing being aimed at: not in the menu, which has no room, and not behind an open
+            // panel. It also stands down wherever the pointer is being drawn instead.
+            bool showCrosshair = onGamepad
+                                 && !showPointer
+                                 && _crosshairRect != null
+                                 && WorldInteractionLock.RoomIsLive;
+
+            if (showPointer)
+            {
+                _cursorRect.position = PointerOverridePosition.HasValue
+                    ? PointerOverridePosition.Value
+                    : ResolvePosition(mouse);
+            }
+
+            if (_cursorImage != null && _cursorImage.enabled != showPointer)
+                _cursorImage.enabled = showPointer;
+
+            if (_crosshairImage != null && _crosshairImage.enabled != showCrosshair)
+                _crosshairImage.enabled = showCrosshair;
+
+            bool anything = showPointer || showCrosshair;
+
+            // Enabled only after the rects have been moved. The other order is what produced the
             // flicker: the canvas would light up and draw one frame at wherever it still sat.
-            if (!_canvas.enabled)
-                _canvas.enabled = true;
+            if (_canvas.enabled != anything)
+                _canvas.enabled = anything;
         }
 
         /// <summary>
@@ -178,11 +234,11 @@ namespace Vesolovsky.Game.CommonUI
             var imageGo = new GameObject("CursorImage");
             imageGo.transform.SetParent(canvasGo.transform, false);
 
-            var image = imageGo.AddComponent<RawImage>();
-            image.texture = cursorTexture;
-            image.raycastTarget = false;
+            _cursorImage = imageGo.AddComponent<RawImage>();
+            _cursorImage.texture = cursorTexture;
+            _cursorImage.raycastTarget = false;
 
-            _cursorRect = image.rectTransform;
+            _cursorRect = _cursorImage.rectTransform;
 
             float aspect = (float)cursorTexture.width / cursorTexture.height;
             _cursorRect.sizeDelta = new Vector2(height * aspect, height);
@@ -192,6 +248,39 @@ namespace Vesolovsky.Game.CommonUI
             _cursorRect.pivot = new Vector2(
                 hotspot.x / cursorTexture.width,
                 1f - hotspot.y / cursorTexture.height);
+
+            BuildCrosshair(canvasGo.transform);
+        }
+
+        /// <summary>
+        /// The pad's aim marker: pinned to the middle of the screen and never moved, because on a
+        /// pad the middle of the screen is the aim - the player turns the whole camera to point at
+        /// a card rather than carrying a cursor to it.
+        /// </summary>
+        private void BuildCrosshair(Transform parent)
+        {
+            if (crosshairTexture == null)
+                return;
+
+            var crosshairGo = new GameObject("CrosshairImage");
+            crosshairGo.transform.SetParent(parent, false);
+
+            _crosshairImage = crosshairGo.AddComponent<RawImage>();
+            _crosshairImage.texture = crosshairTexture;
+            _crosshairImage.raycastTarget = false;
+            _crosshairImage.enabled = false;
+
+            _crosshairRect = _crosshairImage.rectTransform;
+
+            float aspect = (float)crosshairTexture.width / crosshairTexture.height;
+            _crosshairRect.sizeDelta = new Vector2(crosshairHeight * aspect, crosshairHeight);
+
+            // Anchored to the middle of the screen with its own middle, so it stays centred at any
+            // resolution without anything having to move it per frame.
+            _crosshairRect.anchorMin = new Vector2(0.5f, 0.5f);
+            _crosshairRect.anchorMax = new Vector2(0.5f, 0.5f);
+            _crosshairRect.pivot = new Vector2(0.5f, 0.5f);
+            _crosshairRect.anchoredPosition = Vector2.zero;
         }
     }
 }

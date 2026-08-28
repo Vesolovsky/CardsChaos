@@ -19,8 +19,11 @@ namespace Vesolovsky.Game.Views.GameplayHud
         [SerializeField] private VButton button;
         [SerializeField] private HudSlideLabel label;
 
-        [Tooltip("The hint, with {0} where the trigger key goes. e.g. \"Album [{0}]\".")]
-        [SerializeField] private string labelFormat = "Album [{0}]";
+        private bool _hovered;
+        private bool _revealed;
+
+        [Tooltip("The hint, with {0} where the trigger key goes. e.g. \"Album {0}\".")]
+        [SerializeField] private string labelFormat = "Album {0}";
 
         private string _keyDisplay;
 
@@ -46,13 +49,37 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
         public void OnPointerEnter(PointerEventData eventData)
         {
-            if (label != null)
-                label.Show();
+            _hovered = true;
+            Refresh();
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
-            if (label != null)
+            _hovered = false;
+            Refresh();
+        }
+
+        /// <summary>
+        /// Brings the label out without a cursor. A pad has no way to hover one button at a time,
+        /// so it holds one button and every label in the HUD comes out at once.
+        /// </summary>
+        public void SetLabelRevealed(bool revealed)
+        {
+            if (_revealed == revealed)
+                return;
+
+            _revealed = revealed;
+            Refresh();
+        }
+
+        private void Refresh()
+        {
+            if (label == null)
+                return;
+
+            if (_hovered || _revealed)
+                label.Show();
+            else
                 label.Hide();
         }
     }

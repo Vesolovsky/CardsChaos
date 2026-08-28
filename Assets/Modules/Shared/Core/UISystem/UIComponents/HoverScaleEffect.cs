@@ -3,6 +3,7 @@ using RoboRyanTron.SearchableEnum;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Vesolovsky.Core.Services.Input;
 
 namespace Vesolovsky.Core.UISystem.UIComponents
 {
@@ -24,7 +25,8 @@ namespace Vesolovsky.Core.UISystem.UIComponents
         IPointerDownHandler,
         IPointerUpHandler,
         ISelectHandler,
-        IDeselectHandler
+        IDeselectHandler,
+        IGamepadFocusVisual
     {
         [Tooltip("Transform to scale. Leave empty to use this GameObject's transform.")]
         [SerializeField] private Transform scaleTarget;
@@ -103,15 +105,34 @@ namespace Vesolovsky.Core.UISystem.UIComponents
 
         // ── Gamepad / keyboard focus handlers ────────────────────────────────────
 
+        /// <summary>
+        /// Only a real gamepad focus counts. The event system also selects on click, so without the
+        /// guard a mouse click would set the focus flag, and moving the cursor away afterwards would
+        /// leave the target stuck at its highlight scale with nothing to bring it back down.
+        /// </summary>
         public void OnSelect(BaseEventData _)
         {
-            _isGamepadFocused = true;
-            if (!_isPressed) Highlight();
+            if (ActiveInputScheme.IsGamepad) SetGamepadFocused(true);
         }
 
-        public void OnDeselect(BaseEventData _)
+        public void OnDeselect(BaseEventData _) => SetGamepadFocused(false);
+
+        /// <summary>
+        /// Driven from above when the focused control is a child of this one. Selection events do
+        /// not bubble - see <see cref="IGamepadFocusVisual"/>.
+        /// </summary>
+        public void SetGamepadFocused(bool focused)
         {
-            _isGamepadFocused = false;
+            if (_isGamepadFocused == focused) return;
+
+            _isGamepadFocused = focused;
+
+            if (focused)
+            {
+                if (!_isPressed) Highlight();
+                return;
+            }
+
             if (!_isPointerOver && !_isPressed) Restore();
         }
 

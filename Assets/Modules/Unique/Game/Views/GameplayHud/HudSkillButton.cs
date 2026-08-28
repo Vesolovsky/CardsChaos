@@ -41,12 +41,12 @@ namespace Vesolovsky.Game.Views.GameplayHud
         [Tooltip("What the little ready-kick scales. Usually the ring.")]
         [SerializeField] private RectTransform readyPunchTarget;
 
-        [Tooltip("The hint when ready, with {0} where the trigger key goes. e.g. \"Card magnet [{0}]\".")]
-        [SerializeField] private string labelFormat = "Card magnet [{0}]";
+        [Tooltip("The hint when ready, with {0} where the trigger key goes. e.g. \"Card magnet {0}\".")]
+        [SerializeField] private string labelFormat = "Card magnet {0}";
 
         [Header("Ready announcement")]
         [Tooltip("What the label says for a moment when the skill comes off cooldown, with {0} " +
-                 "where the trigger key goes - e.g. \"Card Magnet is ready <b>[{0}]</b>\". Left " +
+                 "where the trigger key goes - e.g. \"Card Magnet is ready <b>{0}</b>\". Left " +
                  "empty it announces itself with the hover text above.")]
         [SerializeField] private string readyAnnouncementFormat;
 
@@ -108,6 +108,7 @@ namespace Vesolovsky.Game.Views.GameplayHud
         // The announcement on screen right now, and the unscaled moment it slides away. Unscaled
         // because it is feedback rather than anything happening in the room, like the pulse below.
         private bool _announcing;
+        private bool _revealed;
         private float _announceUntil;
 
         private Tween _punch;
@@ -320,7 +321,33 @@ namespace Vesolovsky.Game.Views.GameplayHud
             _hovered = false;
             _announcing = false;
 
-            if (label != null)
+            if (!_revealed && label != null)
+                label.Hide();
+        }
+
+        /// <summary>See <see cref="HudPanelButton.SetLabelRevealed"/>.</summary>
+        public void SetLabelRevealed(bool revealed)
+        {
+            if (_revealed == revealed)
+                return;
+
+            _revealed = revealed;
+
+            if (label == null)
+                return;
+
+            if (_revealed)
+            {
+                // Whatever the label was in the middle of saying - a cooldown, a "ready" - is
+                // replaced by what the button is for, which is the question the player is asking
+                // by holding the button down.
+                _announcing = false;
+                RefreshLabel();
+                label.Show();
+                return;
+            }
+
+            if (!_hovered)
                 label.Hide();
         }
 
@@ -361,7 +388,7 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
             _announcing = false;
 
-            if (!_hovered && label != null)
+            if (!_hovered && !_revealed && label != null)
                 label.Hide();
         }
 

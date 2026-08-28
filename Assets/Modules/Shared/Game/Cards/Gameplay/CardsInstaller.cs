@@ -66,6 +66,11 @@ namespace CardsChaos.Cards
                 Container.Bind<ICardInspectLight>().FromInstance(inspectLight).AsSingle();
             }
 
+            // Keeps a menu selection alive on a pad and scrolls long panels. Bound per scene rather
+            // than on the project context because it needs this scene's input asset; it stands
+            // down by itself while the player is out in the room. NonLazy - nothing resolves it.
+            Container.BindInterfacesTo<GamepadUiNavigator>().AsSingle().NonLazy();
+
             Container.BindInterfacesTo<CardInputController>().AsSingle();
             Container.BindInterfacesTo<CardInspector>().AsSingle();
 

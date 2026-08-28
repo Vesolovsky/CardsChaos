@@ -70,6 +70,9 @@ namespace Vesolovsky.Core.Services
         // return without touching them, and guarantees the one write that puts them back.
         private bool _applied;
 
+        // See ReadZoomWanted: the pad toggles the zoom rather than holding it.
+        private bool _latched;
+
         [Inject]
         public CameraZoomController(
             ICameraService cameraService,
@@ -146,19 +149,48 @@ namespace Vesolovsky.Core.Services
                 ApplyFieldOfView(_baseFieldOfView);
         }
 
+        /// <summary>
+        /// Held on the keyboard, latched on a pad - holding a clicked stick down while also aiming
+        /// with it is not a thing a hand wants to do. Anything that takes the room drops the latch,
+        /// so the player never comes back out of the album still zoomed in.
+        /// </summary>
+        private bool ReadZoomWanted()
+        {
+            if (_zoom == null)
+                return false;
+
+            // Anything that takes the room ends the zoom, and clears the latch with it - otherwise
+            // closing the album would snap the view back in on a zoom nobody asked for again.
+            if (_worldLock.IsLocked)
+            {
+                _latched = false;
+                return false;
+            }
+
+            if (!ActiveInputScheme.IsGamepad)
+            {
+                _latched = false;
+                return _zoom.IsPressed();
+            }
+
+            if (_zoom.WasPressedThisFrame())
+                _latched = !_latched;
+
+            return _latched;
+        }
+
         public void Tick()
         {
             // Whoever holds the room owns the view - the album, a close-up. Letting go of the room
             // is not a reason to snap back, so the ease runs either way.
-            bool held = !_worldLock.IsLocked && _zoom != null && _zoom.IsPressed();
-            float target = held ? 1f : 0f;
+            float targetAmount = ReadZoomWanted() ? 1f : 0f;
 
             _amount = _settings.Smoothing > 0f
-                ? Mathf.Lerp(_amount, target, 1f - Mathf.Exp(-_settings.Smoothing * Time.deltaTime))
-                : target;
+                ? Mathf.Lerp(_amount, targetAmount, 1f - Mathf.Exp(-_settings.Smoothing * Time.deltaTime))
+                : targetAmount;
 
-            if (Mathf.Abs(_amount - target) < RestEpsilon)
-                _amount = target;
+            if (Mathf.Abs(_amount - targetAmount) < RestEpsilon)
+                _amount = targetAmount;
 
             if (_amount <= 0f)
             {

@@ -56,13 +56,24 @@ namespace Vesolovsky.Core.Services
         // Enough to round an inside corner; past that the leftover step is small enough to drop.
         private const int MaxSlides = 3;
 
+        // How far the stick has to fall back before a latched sprint counts as having stopped.
+        // Above a resting stick's wander, below anything a player means as a nudge.
+        private const float SprintReleaseThreshold = 0.15f;
+
         private readonly ICameraService _cameraService;
         private readonly IWorldInteractionLock _worldLock;
         private readonly CameraPanSettings _settings;
         private readonly IAudioService _audioService;
         private readonly InputAction _sprint;
+        private readonly InputAction _move;
 
         private Vector3 _velocity;
+
+        // Sprint is a hold on the keyboard and a latch on a pad - holding a clicked stick down
+        // while also pushing it is not something a hand wants to do. The latch drops on its own
+        // once the player comes to a stop, so nobody is left sprinting because they forgot.
+        private bool _sprintLatched;
+        private bool _sprintLatchHasMoved;
 
         // Distance walked since the last footstep sound, reset whenever the camera stops so the
         // next step after a pause lands on a fresh stride rather than one begun before the stop.
@@ -119,6 +130,7 @@ namespace Vesolovsky.Core.Services
             _settings = settings;
             _audioService = audioService;
             _sprint = input.Find(GameInputActions.Sprint);
+            _move = input.Find(GameInputActions.Move);
 
             Speed = settings.Speed;
         }
@@ -139,10 +151,9 @@ namespace Vesolovsky.Core.Services
                 return;
             }
 
-            Keyboard keyboard = Keyboard.current;
             Camera camera = _cameraService.MainCamera;
 
-            if (keyboard == null || camera == null)
+            if (camera == null)
             {
                 _footstepDistance = 0f;
                 return;
@@ -150,12 +161,14 @@ namespace Vesolovsky.Core.Services
 
             Transform pivot = camera.transform;
 
+            Vector2 steer = ReadSteer();
+
             // Sprint scales the target speed while its action is held, so the ease still carries the
             // camera up to and down from the faster pace rather than snapping between the two.
-            bool sprinting = SprintUnlocked && _sprint != null && _sprint.IsPressed();
+            bool sprinting = SprintUnlocked && ReadSprinting(steer);
             float speed = sprinting ? Speed * _settings.SprintMultiplier : Speed;
 
-            Vector3 target = ReadDirection(keyboard, pivot) * speed;
+            Vector3 target = Steer(steer, pivot) * speed;
 
             // Framerate independent exponential approach, so the ease does not change
             // with the refresh rate.
@@ -263,8 +276,20 @@ namespace Vesolovsky.Core.Services
             return vector;
         }
 
-        private static Vector3 ReadDirection(Keyboard keyboard, Transform pivot)
+        /// <summary>
+        /// How hard the player is pushing, and in which screen-relative direction. The stick reads
+        /// analogue, so a pad player can walk slowly across a floor covered in cards; the keyboard
+        /// is the same eight directions it always was.
+        /// </summary>
+        private Vector2 ReadSteer()
         {
+            if (ActiveInputScheme.IsGamepad)
+                return _move != null ? _move.ReadValue<Vector2>() : Vector2.zero;
+
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard == null)
+                return Vector2.zero;
+
             float x = 0f;
             float z = 0f;
 
@@ -279,6 +304,52 @@ namespace Vesolovsky.Core.Services
 
             if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed)
                 z += 1f;
+
+            return new Vector2(x, z);
+        }
+
+        /// <summary>
+        /// Held on the keyboard, latched on a pad. The latch is dropped as soon as the player comes
+        /// to a stop after having actually moved with it on, so it never carries over into the next
+        /// time they set off - and clicking the stick before pushing it still works, because the
+        /// drop waits for movement to have happened first.
+        /// </summary>
+        private bool ReadSprinting(Vector2 steer)
+        {
+            if (_sprint == null)
+                return false;
+
+            if (!ActiveInputScheme.IsGamepad)
+            {
+                _sprintLatched = false;
+                return _sprint.IsPressed();
+            }
+
+            if (_sprint.WasPressedThisFrame())
+            {
+                _sprintLatched = !_sprintLatched;
+                _sprintLatchHasMoved = false;
+            }
+
+            if (!_sprintLatched)
+                return false;
+
+            if (steer.sqrMagnitude > SprintReleaseThreshold * SprintReleaseThreshold)
+                _sprintLatchHasMoved = true;
+            else if (_sprintLatchHasMoved)
+                _sprintLatched = false;
+
+            return _sprintLatched;
+        }
+
+        /// <summary>
+        /// Turns the push into a world direction that follows wherever the camera is facing, so
+        /// "forward" is up the screen rather than a fixed world axis.
+        /// </summary>
+        private static Vector3 Steer(Vector2 steer, Transform pivot)
+        {
+            float x = steer.x;
+            float z = steer.y;
 
             if (x == 0f && z == 0f)
                 return Vector3.zero;

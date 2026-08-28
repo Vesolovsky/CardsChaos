@@ -88,6 +88,19 @@ namespace Vesolovsky.Core.Services.Settings
                     GameSettingsData.MAX_WHEEL_SENSITIVITY)
                 : defaults.WheelSensitivity;
 
+            // Same "zero means never set" reading as the two above. A settings file written before
+            // the pad existed has neither of these, and zero would be a camera that cannot turn and
+            // a stick with no dead zone at all - which is drift, not sensitivity.
+            result.GamepadSensitivity = IsFinite(result.GamepadSensitivity) && result.GamepadSensitivity > 0f
+                ? Mathf.Clamp(result.GamepadSensitivity, GameSettingsData.MIN_GAMEPAD_SENSITIVITY,
+                    GameSettingsData.MAX_GAMEPAD_SENSITIVITY)
+                : defaults.GamepadSensitivity;
+
+            result.GamepadDeadzone = IsFinite(result.GamepadDeadzone) && result.GamepadDeadzone > 0f
+                ? Mathf.Clamp(result.GamepadDeadzone, GameSettingsData.MIN_GAMEPAD_DEADZONE,
+                    GameSettingsData.MAX_GAMEPAD_DEADZONE)
+                : defaults.GamepadDeadzone;
+
             result.AutoSaveIntervalSeconds = IsFinite(result.AutoSaveIntervalSeconds)
                 ? Mathf.Max(1f, result.AutoSaveIntervalSeconds)
                 : defaults.AutoSaveIntervalSeconds;

@@ -9,6 +9,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Vesolovsky.Core.Audio;
+using Vesolovsky.Core.Services;
 using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.Services.Settings;
 using Vesolovsky.Core.UISystem;
@@ -135,6 +136,52 @@ namespace Vesolovsky.Game.Views
         private InputAction _flipCardAction;
         private InputAction _previousPageAction;
         private InputAction _nextPageAction;
+        private InputAction _cancelAction;
+        private InputAction _backAction;
+        private InputAction _handStepUpAction;
+        private InputAction _handStepDownAction;
+        private InputAction _categoryScrollAction;
+
+        private AlbumGamepadCursor _gamepadCursor;
+        private InputAction _categoryPreviousAction;
+        private InputAction _categoryNextAction;
+
+        // The room was the player's on the previous frame; see Toggle.
+        private bool _roomFreeLastFrame = true;
+
+        // The frame the album last came up on. Whatever opened it is still reported as pressed for
+        // the rest of that frame, and some of the buttons the album reads are buttons the room
+        // reads too - see the guard in Update.
+        private int _openedFrame = -1;
+
+        // How long the stick has been held over, which is what the acceleration below is built on.
+        private float _categoryHeldFor;
+
+        // True while this view is the one holding the skills quiet; see ApplySkillGate.
+        private bool _skillsHeldByAlbum;
+        private ISkillGate _skillGate;
+
+        // How far the stick has to go over before the set list starts moving.
+        private const float CategoryStickDeadzone = 0.25f;
+
+        // Sets stepped per second at full deflection, before the stick has been held long enough
+        // to start winding up.
+        private const float CategoryStepsPerSecond = 7f;
+
+        // Seconds of holding before the wind-up starts, so a nudge stays a nudge.
+        private const float CategoryWindUpDelay = 0.25f;
+
+        // Seconds from there to full speed.
+        private const float CategoryWindUpDuration = 0.9f;
+
+        // How much faster the wound-up list runs. Seven a second becomes forty-two, which crosses
+        // fifty-one sets in about a second and a half of holding.
+        private const float CategoryMaxWindUp = 6f;
+
+        // The right stick walks the set list. It is analogue, so it accelerates on its own the
+        // longer it is held over - which is what fifty-one sets needs and what a d-pad tapped
+        // fifty-one times does not give.
+        private float _categoryScrollCharge;
         private AlbumSetButton _openSet;
 
         // The scroll view found above the buttons container when none was authored. NonSerialized
@@ -176,6 +223,7 @@ namespace Vesolovsky.Game.Views
             [InjectOptional] IPlayerStats playerStats,
             [InjectOptional] ISkillPointAwards skillPointAwards,
             [InjectOptional] IInputActions input,
+            [InjectOptional] ISkillGate skillGate,
             [InjectOptional] IGameSettingsService gameSettings)
         {
             _container = container;
@@ -184,6 +232,7 @@ namespace Vesolovsky.Game.Views
             _playerStats = playerStats;
             _skillPointAwards = skillPointAwards;
             _input = input;
+            _skillGate = skillGate;
             _gameSettings = gameSettings;
         }
 
@@ -261,6 +310,23 @@ namespace Vesolovsky.Game.Views
                 // the album is open and the close-up is not, so they cost the room nothing.
                 _previousPageAction = _input.Find(GameInputActions.AlbumPreviousPage);
                 _nextPageAction = _input.Find(GameInputActions.AlbumNextPage);
+
+                // Backing out, from either kind of hardware: Escape on the keyboard, Start on a pad.
+                _cancelAction = _input.Find(GameInputActions.Cancel);
+                _backAction = _input.Find(GameInputActions.Back);
+
+                // What the wheel does for a mouse: carry a card across the hand.
+                _handStepUpAction = _input.Find(GameInputActions.HandStepUp);
+                _handStepDownAction = _input.Find(GameInputActions.HandStepDown);
+                _categoryScrollAction = _input.Find(GameInputActions.UiScroll);
+                _categoryPreviousAction = _input.Find(GameInputActions.AlbumCategoryPrevious);
+                _categoryNextAction = _input.Find(GameInputActions.AlbumCategoryNext);
+            }
+
+            if (drag != null && pages != null)
+            {
+                _gamepadCursor = new AlbumGamepadCursor(
+                    drag, pages, handPile, inspector, GetComponentInParent<Canvas>(), _input);
             }
 
             ViewModel.IsOpen
@@ -325,9 +391,7 @@ namespace Vesolovsky.Game.Views
 
         private void Update()
         {
-            Keyboard keyboard = Keyboard.current;
-
-            if (keyboard == null || ViewModel == null)
+            if (ViewModel == null)
                 return;
 
             // The inspect is a layer over the album, so while it is open it owns the input: the
@@ -336,18 +400,40 @@ namespace Vesolovsky.Game.Views
             // can never close the card and the album in one frame - only one place reads it.
             if (inspector != null && inspector.IsOpen)
             {
-                DriveInspector(keyboard);
+                DriveInspector();
                 return;
             }
 
             if (_toggleAction != null && _toggleAction.WasPressedThisFrame())
             {
                 Toggle();
+                _roomFreeLastFrame = WorldInteractionLock.RoomIsLive;
                 return;
             }
 
-            if (ViewModel.IsOpen.Value)
+            // Nothing at all on the frame the album came up on.
+            //
+            // Whatever opened it is still reported as pressed for the rest of that frame, and the
+            // album deliberately reads buttons the room also reads - the two are never listening at
+            // once, which is exactly what lets them share. The seam is the moment one hands over to
+            // the other, and one action crosses it: Smart Album Open shares the pad's d-pad right
+            // with turning to the next page, so the skill's own press arrived here and paged
+            // straight off the spread it had just picked out. Right set, wrong page.
+            //
+            // A frame rather than the one action, because the pairing is not fixed - a player may
+            // re-bind either side onto the other, which the conflict check now allows on purpose
+            // (see GameInputActions.MayShareBinding). Anything that opens this screen is spent by
+            // the time it is open.
+            if (ViewModel.IsOpen.Value && Time.frameCount != _openedFrame)
             {
+                // The pad drives the album through a pointer that jumps between the pile and the
+                // slots; see AlbumGamepadCursor. Ticked before the paging below so a card being
+                // carried can hold the pages still while it is in the air.
+                _gamepadCursor?.Tick();
+
+                HandleGamepadHandStep();
+                HandleGamepadCategories();
+
                 // The wheel reorders the hand from anywhere on the album, not only while the cursor
                 // rests on the fan - the order is the whole point of the screen, so it stays to
                 // hand however far the cursor has wandered. The room owns the wheel only while the
@@ -366,13 +452,167 @@ namespace Vesolovsky.Game.Views
                 // destroys the view, so there it keeps Escape and its close button. The camera only
                 // ever starts a turn on a fresh press and it ticks before this view does, so by the
                 // time the room is listening again the press spent here is already stale.
-                bool closePressed = keyboard.escapeKey.wasPressedThisFrame
-                                    || (!_readOnly && Mouse.current != null
+                bool closePressed = (_cancelAction != null && _cancelAction.WasPressedThisFrame())
+                                    || (ActiveInputScheme.IsGamepad && _backAction != null
+                                        && _backAction.WasPressedThisFrame())
+                                    || (!_readOnly && !ActiveInputScheme.IsGamepad
+                                        && Mouse.current != null
                                         && Mouse.current.rightButton.wasPressedThisFrame);
 
                 if (closePressed)
                     TryClose();
             }
+            else if (!ViewModel.IsOpen.Value)
+            {
+                // The album is shut; the pointer belongs to the room again. Asked explicitly rather
+                // than left as a bare else, which the guard above would otherwise send the opening
+                // frame down - handing the pointer back on the very frame the album took it.
+                _gamepadCursor?.Deactivate();
+            }
+
+            ApplySkillGate(ViewModel.IsOpen.Value);
+            _roomFreeLastFrame = WorldInteractionLock.RoomIsLive;
+        }
+
+        /// <summary>
+        /// Holds the skills quiet while the album is open on a pad.
+        ///
+        /// Every skill but Hand Sort already refuses while something holds the room, and Hand Sort
+        /// deliberately does not - it is meant to be usable from inside the album. That is right for
+        /// a keyboard, where sorting sits on its own key. On a pad it is on the d-pad, and the d-pad
+        /// is how the set list is stepped here, so one press would both change the set and reshuffle
+        /// the hand. Sorting is still a button away out in the room.
+        /// </summary>
+        private void ApplySkillGate(bool albumOpen)
+        {
+            bool shouldHold = albumOpen && ActiveInputScheme.IsGamepad && _skillGate != null;
+
+            if (shouldHold == _skillsHeldByAlbum)
+                return;
+
+            _skillsHeldByAlbum = shouldHold;
+
+            // Only ever released by whoever set it: the pause menu uses the same gate, and it can
+            // never be up at the same time as this view, which holds the room while it is open.
+            if (_skillGate != null)
+                _skillGate.Blocked = shouldHold;
+        }
+
+        /// <summary>
+        /// The menu''s album closes by destroying itself, so nothing else would ever hand the
+        /// pointer and the menu''s own focus back. Without this the main menu comes back with no
+        /// card selected and a pad that appears to do nothing.
+        /// </summary>
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+
+            _gamepadCursor?.Deactivate();
+            ApplySkillGate(false);
+        }
+
+        /// <summary>
+        /// The shoulder buttons carry a card across the hand, exactly as the wheel does above and
+        /// as the same two buttons do out in the room - so reordering the hand is one gesture
+        /// wherever the player happens to be doing it.
+        /// </summary>
+        private void HandleGamepadHandStep()
+        {
+            if (!ActiveInputScheme.IsGamepad || ViewModel.Hand == null)
+                return;
+
+            if (_handStepUpAction != null && _handStepUpAction.WasPressedThisFrame())
+                ViewModel.Hand.Cycle(1);
+            else if (_handStepDownAction != null && _handStepDownAction.WasPressedThisFrame())
+                ViewModel.Hand.Cycle(-1);
+        }
+
+        /// <summary>
+        /// Walks the set list with the right stick.
+        ///
+        /// It is a stick rather than the d-pad for two reasons. The d-pad is already the pages, and
+        /// its up is Hand Sort out in the room - a skill that deliberately keeps working while the
+        /// album is open, so pressing up here would sort the hand as well as change the set. And
+        /// with fifty-one sets, an analogue push that speeds up the further it is held over covers
+        /// the list in a way that tapping ever cannot.
+        /// </summary>
+        private void HandleGamepadCategories()
+        {
+            if (!ActiveInputScheme.IsGamepad || _categoryScrollAction == null
+                || _setButtons.Count == 0)
+            {
+                _categoryScrollCharge = 0f;
+                return;
+            }
+
+            // The d-pad steps one set at a time, for picking out a neighbour without leaning on a
+            // stick. It is free here because the album takes the skills off it - see ApplySkillGate.
+            if (_categoryPreviousAction != null && _categoryPreviousAction.WasPressedThisFrame())
+            {
+                StepCategory(-1);
+                return;
+            }
+
+            if (_categoryNextAction != null && _categoryNextAction.WasPressedThisFrame())
+            {
+                StepCategory(1);
+                return;
+            }
+
+            float push = _categoryScrollAction.ReadValue<Vector2>().y;
+
+            if (Mathf.Abs(push) < CategoryStickDeadzone)
+            {
+                // Reset rather than decay, and pre-charged so the very first push steps at once
+                // instead of making the player wait out the interval before anything happens.
+                _categoryScrollCharge = 1f;
+                _categoryHeldFor = 0f;
+                return;
+            }
+
+            _categoryHeldFor += Time.unscaledDeltaTime;
+
+            // Held over, the list winds up. A player who nudges the stick wants the next set along;
+            // a player who pushes it and keeps pushing wants the far end of fifty-one of them, and
+            // making them wait out the same rate for both is what made it feel stuck. The ramp is
+            // on how long the stick has been held rather than on how far it is pushed, because the
+            // stick is already at the stop by the time the intent is obvious.
+            float windUp = Mathf.Lerp(
+                1f,
+                CategoryMaxWindUp,
+                Mathf.Clamp01((_categoryHeldFor - CategoryWindUpDelay) / CategoryWindUpDuration));
+
+            // Squared, so easing the stick over walks the list one set at a time.
+            _categoryScrollCharge +=
+                push * push * CategoryStepsPerSecond * windUp * Time.unscaledDeltaTime;
+
+            if (_categoryScrollCharge < 1f)
+                return;
+
+            // Whole steps only, and however many the wind-up earned this frame - at the top speed
+            // one frame is worth more than one set, and dropping the remainder would cap it.
+            int steps = Mathf.FloorToInt(_categoryScrollCharge);
+            _categoryScrollCharge -= steps;
+
+            // Down the stick is down the list, which is the way the list is drawn.
+            StepCategory(push < 0f ? steps : -steps);
+        }
+
+        private void StepCategory(int delta)
+        {
+            if (delta == 0 || _setButtons.Count == 0)
+                return;
+
+            int current = _openSet != null ? _setButtons.IndexOf(_openSet) : -1;
+            if (current < 0)
+                current = 0;
+
+            int next = Mathf.Clamp(current + delta, 0, _setButtons.Count - 1);
+            if (next == current)
+                return;
+
+            OpenSet(_setButtons[next]);
+            ScrollToOpenSet();
         }
 
         /// <summary>
@@ -471,8 +711,17 @@ namespace Vesolovsky.Game.Views
                 return;
 
             if (ViewModel.IsOpen.Value)
+            {
                 TryClose();
-            else
+                return;
+            }
+
+            // The room has to have been the player's on the previous frame as well as this one.
+            // On a pad the same button leaves the card close-up and opens the album, and the
+            // close-up gives the room back on the very frame it is left - so without the frame in
+            // arrears, one press would back out of the card and open the album behind it. The
+            // pause menu guards its own key the same way and for the same reason.
+            if (WorldInteractionLock.RoomIsLive && _roomFreeLastFrame)
                 ViewModel.Open();
         }
 
@@ -569,12 +818,17 @@ namespace Vesolovsky.Game.Views
         /// same however it was opened: the right button and Escape close it, the Flip Card action
         /// turns it over, and the left button flips on-card or leaves when it lands off-card.
         /// </summary>
-        private void DriveInspector(Keyboard keyboard)
+        private void DriveInspector()
         {
             Mouse mouse = Mouse.current;
 
-            bool rightClick = mouse != null && mouse.rightButton.wasPressedThisFrame;
-            if (rightClick || keyboard.escapeKey.wasPressedThisFrame)
+            bool rightClick = !ActiveInputScheme.IsGamepad && mouse != null
+                              && mouse.rightButton.wasPressedThisFrame;
+
+            if (rightClick
+                || (_cancelAction != null && _cancelAction.WasPressedThisFrame())
+                || (ActiveInputScheme.IsGamepad && _backAction != null
+                    && _backAction.WasPressedThisFrame()))
             {
                 inspector.Close();
                 return;
@@ -882,6 +1136,12 @@ namespace Vesolovsky.Game.Views
 
         private void OnIsOpenChanged(bool isOpen)
         {
+            // Stamped before anything else, and for every way in - the toggle, the HUD button, Smart
+            // Album Open - because the guard in Update is about the frame rather than about who
+            // opened it.
+            if (isOpen)
+                _openedFrame = Time.frameCount;
+
             // The display case is put up by whoever added the view and taken away by unloading it,
             // so showing and hiding from here as well would race that and play the open animation
             // twice. Its own setup is done once, in OpenAsDisplayCase.

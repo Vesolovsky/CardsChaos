@@ -132,6 +132,11 @@ namespace Vesolovsky.Game.Views.MainMenu
                 button.Bind(OnClicked);
                 button.PointerEnter += OnPointerEnter;
                 button.PointerExit += OnPointerExit;
+
+                // On a pad there is no cursor to land on a card, so the focus raises it instead -
+                // same event out to the fan, same card lifted, same glow.
+                button.Selected += OnPointerEnter;
+                button.Deselected += OnPointerExit;
             }
             else
             {
@@ -295,6 +300,8 @@ namespace Vesolovsky.Game.Views.MainMenu
             {
                 button.PointerEnter -= OnPointerEnter;
                 button.PointerExit -= OnPointerExit;
+                button.Selected -= OnPointerEnter;
+                button.Deselected -= OnPointerExit;
                 button.Unbind();
             }
 

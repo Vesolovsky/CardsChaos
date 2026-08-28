@@ -6,6 +6,8 @@ using PrimeTween;
 using RoboRyanTron.SearchableEnum;
 using TMPro;
 using UnityEngine;
+using Vesolovsky.Core.UISystem.UIComponents;
+using Vesolovsky.Core.Services.Input;
 using UnityEngine.UI;
 
 namespace Vesolovsky.Game.Views.GameplayHud
@@ -38,13 +40,36 @@ namespace Vesolovsky.Game.Views.GameplayHud
             [TextArea]
             public string Text;
 
+            [Tooltip("Optional. What the hint reads while the player is on a gamepad. Only needed " +
+                     "for a hint whose wording is about the mouse or keyboard itself - \"scroll " +
+                     "the mouse wheel\" - which no {0} can rescue. Left empty, Text is used for " +
+                     "both, which is right for every hint that names its key through {0}.")]
+            [TextArea]
+            public string TextGamepad;
+
             [Tooltip("Optional. A GameInputActions name whose current key is written into the {0} " +
                      "of Text - e.g. Throw. Leave empty for a hint that names no key.")]
             public string ActionName;
 
+            [Tooltip("Optional. A second action, written into the {1} of Text. For a hint that " +
+                     "names a pair rather than a single control - the two shoulder buttons that " +
+                     "carry a card against the hand, say, which read as the two buttons themselves " +
+                     "rather than as the words \"the shoulder buttons\".")]
+            public string SecondActionName;
+
+            [Tooltip("Optional. A third, written into the {2} of Text. Mostly for a hint whose " +
+                     "keyboard line and gamepad line want different pictures - the keyboard one " +
+                     "takes {2} and leaves {0} and {1} to the pad.")]
+            public string ThirdActionName;
+
             [Tooltip("Optional. Shown in the icon slot beside the text; the slot is hidden for " +
                      "hints with none. An inline <sprite> in Text is the other way to carry an icon.")]
             public Sprite Icon;
+
+            [Tooltip("Optional. Replaces Icon while the player is on a gamepad. A hint carrying a " +
+                     "picture of a mouse wants no picture at all on a pad, so leaving this empty " +
+                     "hides the icon rather than falling back to the mouse one.")]
+            public Sprite IconGamepad;
 
             [Tooltip("Seconds to wait once this hint reaches the front of the queue before it fades " +
                      "in. Let the scene settle before the very first nudge; leave 0 for the rest.")]
@@ -320,20 +345,79 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
         private void Apply(HintDefinition definition)
         {
-            if (text != null)
-                text.SetText(Compose(definition));
+            GlyphText.Write(text, Compose(definition));
 
-            SetIcon(definition.Icon);
+            SetIcon(IconFor(definition));
+        }
+
+        /// <summary>
+        /// A hint carrying a picture of a mouse has nothing to say to a player on a pad, so an
+        /// icon authored for one kind of hardware is dropped rather than shown on the other. A hint
+        /// with no gamepad icon simply loses its icon there.
+        /// </summary>
+        private static Sprite IconFor(HintDefinition definition)
+        {
+            return ActiveInputScheme.IsGamepad ? definition.IconGamepad : definition.Icon;
         }
 
         private string Compose(HintDefinition definition)
         {
-            string body = definition.Text ?? string.Empty;
+            // Most hints name their key through {0} and read correctly on either kind of hardware
+            // once that is filled in. The few whose wording is about the device itself - scrolling
+            // a wheel, holding a mouse button - carry a second line for the pad.
+            string body = ActiveInputScheme.IsGamepad
+                          && !string.IsNullOrWhiteSpace(definition.TextGamepad)
+                ? definition.TextGamepad
+                : definition.Text ?? string.Empty;
 
-            if (string.IsNullOrEmpty(definition.ActionName) || _keyDisplayResolver == null)
+            if (_keyDisplayResolver == null)
                 return body;
 
-            return string.Format(body, _keyDisplayResolver(definition.ActionName));
+            string first = Resolve(definition.ActionName);
+            string second = Resolve(definition.SecondActionName);
+            string third = Resolve(definition.ThirdActionName);
+
+            // Both are always passed, whichever the line asks for - a line with no placeholder at
+            // all comes back unchanged, and one naming a pair fills in both without the two texts
+            // having to agree on how many they use. Guarded because a stray brace in an authored
+            // line would otherwise take the hint down with it.
+            try
+            {
+                return string.Format(body, first, second, third);
+            }
+            catch (FormatException exception)
+            {
+                Debug.LogError(
+                    $"[{nameof(HudHint)}] Hint '{definition.Id}' has a line the key cannot be " +
+                    $"written into: {exception.Message}", this);
+
+                return body;
+            }
+        }
+
+        /// <summary>
+        /// What to write into one of the placeholders.
+        ///
+        /// Normally the name of an action, whose current binding is looked up and drawn. Prefixed
+        /// with "glyph:" it is handed straight to the glyph table instead, which lets a line ask
+        /// for a picture that is not a binding at all: the right mouse button being dragged to
+        /// turn the camera is a gesture rather than a button, and there is no action to name for
+        /// it - but there is a picture of it.
+        ///
+        /// A binding path works there too, so "glyph:&lt;Gamepad&gt;/rightStick" draws the stick
+        /// without going through an action.
+        /// </summary>
+        private string Resolve(string actionName)
+        {
+            if (string.IsNullOrEmpty(actionName))
+                return string.Empty;
+
+            const string glyphPrefix = "glyph:";
+
+            if (actionName.StartsWith(glyphPrefix, StringComparison.OrdinalIgnoreCase))
+                return GamepadGlyphs.Format(actionName.Substring(glyphPrefix.Length));
+
+            return _keyDisplayResolver(actionName);
         }
 
         private void SetIcon(Sprite sprite)

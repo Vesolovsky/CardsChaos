@@ -50,7 +50,10 @@ namespace Vesolovsky.Game.Views
         private DiContainer _container;
         private IGameplayPanels _panels;
         private IInputActions _input;
+        private IRumble _rumble;
         private InputAction _toggleAction;
+        private InputAction _cancelAction;
+        private InputAction _backAction;
 
         private Tween _skillPointsShake;
         private Vector3 _skillPointsShakeRest;
@@ -60,11 +63,13 @@ namespace Vesolovsky.Game.Views
         private void InjectContainer(
             DiContainer container,
             [InjectOptional] IGameplayPanels panels,
-            [InjectOptional] IInputActions input)
+            [InjectOptional] IInputActions input,
+            [InjectOptional] IRumble rumble = null)
         {
             _container = container;
             _panels = panels;
             _input = input;
+            _rumble = rumble;
         }
 
         protected override void InitialViewSetup(IViewInitData viewInitData)
@@ -85,6 +90,10 @@ namespace Vesolovsky.Game.Views
 
             if (_input != null)
                 _toggleAction = _input.Find(GameInputActions.ToggleUpgrades);
+
+                // Backing out, from either kind of hardware: Escape on the keyboard, Start on a pad.
+                _cancelAction = _input.Find(GameInputActions.Cancel);
+                _backAction = _input.Find(GameInputActions.Back);
 
             ViewModel.IsOpen
                 .Subscribe(OnIsOpenChanged)
@@ -109,6 +118,10 @@ namespace Vesolovsky.Game.Views
         /// </summary>
         private void PlayInsufficientPointsShake()
         {
+            // The same refusal the room gives for a full hand, so "no" reads the same wherever the
+            // game says it.
+            _rumble?.Play(RumbleId.Denied);
+
             if (skillPointsText == null)
                 return;
 
@@ -132,8 +145,7 @@ namespace Vesolovsky.Game.Views
 
         private void Update()
         {
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard == null || ViewModel == null)
+            if (ViewModel == null)
                 return;
 
             if (_toggleAction != null && _toggleAction.WasPressedThisFrame())
@@ -142,8 +154,17 @@ namespace Vesolovsky.Game.Views
                 return;
             }
 
-            // Escape only ever closes, so it never fights other panels for the key.
-            if (ViewModel.IsOpen.Value && keyboard.escapeKey.wasPressedThisFrame)
+            // Cancel only ever closes, so it never fights other panels for the key. Back is the
+            // pad's way of saying the same thing, and it is only read while this screen is up -
+            // out in the room the same button belongs to the album.
+            if (!ViewModel.IsOpen.Value)
+                return;
+
+            bool closePressed = (_cancelAction != null && _cancelAction.WasPressedThisFrame())
+                                || (ActiveInputScheme.IsGamepad && _backAction != null
+                                    && _backAction.WasPressedThisFrame());
+
+            if (closePressed)
                 ViewModel.Close();
         }
 

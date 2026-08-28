@@ -18022,7 +18022,7 @@ MonoBehaviour:
   RevealHiderInFadeOutZonePercentage: 0.5
   EyeOffset: 0
   ShaderEyeOffset: 0
-  VisionHeight: 0.3
+  VisionHeight: 1
   VisionHeightSoftenDistance: 0.28
   SampleHidersAtRevealerHeight: 1
   CalculateHidersAtHiderHeight: 0
@@ -142795,11 +142795,16 @@ MonoBehaviour:
   lookSettings:
     Sensitivity: 0.15
     Invert: 0
+    GamepadDegreesPerSecond: 260
+    GamepadResponseCurve: 2
+    GamepadSensitivity: 0.5
+    GamepadInvert: 0
+    GamepadInvertVertical: 0
     FreeLook: 1
     VerticalSensitivity: 1
     InvertVertical: 0
-    LookUpRange: 15
-    LookDownRange: 15
+    LookUpRange: 45
+    LookDownRange: 45
   zoomSettings:
     ZoomedFieldOfView: 30
     Smoothing: 12

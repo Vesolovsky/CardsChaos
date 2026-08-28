@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CardsChaos.Cards;
+using Vesolovsky.Game.Letters;
 using Vesolovsky.Game.Upgrades;
 using Zenject;
 
@@ -16,21 +17,49 @@ namespace Vesolovsky.Game.Services.Skills
     /// within reach. Ties between equal-sized runs are broken by set id, only so the result is
     /// stable rather than wandering from one press to the next.
     ///
-    /// This is the one skill that also works inside the album, so it never checks the world lock.
+    /// This is the one skill that also works inside the album, so it never checks the world lock -
+    /// which is what the two close-up checks below are for. See <see cref="CanActivate"/>.
     /// </summary>
     public class HandSortSkill : ISkillHandler
     {
         private readonly CardHand _hand;
+        private readonly ICardInspector _cardCloseUp;
+        private readonly ILetterInspector _letterCloseUp;
 
         [Inject]
-        public HandSortSkill(CardHand hand)
+        public HandSortSkill(
+            CardHand hand,
+            [InjectOptional] ICardInspector cardCloseUp = null,
+            [InjectOptional] ILetterInspector letterCloseUp = null)
         {
             _hand = hand;
+            _cardCloseUp = cardCloseUp;
+            _letterCloseUp = letterCloseUp;
         }
 
         public SkillId Id => SkillId.HandSort;
 
-        public bool CanActivate() => _hand.Cards.Count > 1;
+        /// <summary>
+        /// Needs two cards to have anything to do, and a player who is not looking at one.
+        ///
+        /// Every other skill is kept out of a close-up by the world lock. This one deliberately
+        /// looks past that lock so it keeps working inside the album, where tidying the hand is
+        /// half the point of being there - and looking past the lock let it through the close-ups
+        /// as well, which is not the same thing at all. Inside one the player is reading a single
+        /// card or a letter; the hand they cannot see reshuffling behind it, possibly out from
+        /// under the very card they are looking at, is not something any press should do.
+        ///
+        /// Asked of the close-ups directly rather than through <c>ISkillGate</c>: the gate is one
+        /// shared flag, and a close-up opened inside the album would release the album's hold on it
+        /// when it shut. The two questions here are the whole of what this skill needs, and asking
+        /// them costs nothing.
+        /// </summary>
+        public bool CanActivate() => _hand.Cards.Count > 1 && !InsideACloseUp;
+
+        /// <summary>Whether the player is currently reading one card, or a letter.</summary>
+        private bool InsideACloseUp =>
+            (_cardCloseUp != null && _cardCloseUp.IsInspecting)
+            || (_letterCloseUp != null && _letterCloseUp.IsInspecting);
 
         public bool Activate(SkillDefinition definition, int level)
         {

@@ -249,6 +249,8 @@ MonoBehaviour:
   cursorTexture: {fileID: 2800000, guid: 399a5eb64f193af49a412d145e4208cc, type: 3}
   height: 32
   hotspot: {x: 4, y: 3}
+  crosshairTexture: {fileID: 2800000, guid: 9bdb42b19c3794e18b3b72422b3b4624, type: 3}
+  crosshairHeight: 10
   logWarpSettling: 0
 --- !u!1 &4800076008279667550
 GameObject:

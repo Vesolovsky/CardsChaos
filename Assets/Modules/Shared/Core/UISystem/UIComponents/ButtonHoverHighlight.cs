@@ -12,6 +12,11 @@ namespace Vesolovsky.Core.UISystem.UIComponents
     /// The highlight's authored alpha is the target it fades up to, read once at start, so the
     /// look is set on the prefab and not in numbers here. It hooks the button's own pointer
     /// events, which only fire while the button is interactable, so a disabled button never lights.
+    ///
+    /// The gamepad's focus lights the same graphic the same way - on a pad there is no cursor to
+    /// rest on a button, so the focus is the hover. Both are tracked separately and the highlight
+    /// is lit while either is on, so a focused button under the cursor does not go dark the moment
+    /// the cursor slides off it.
     /// </summary>
     [AddComponentMenu("Vesolovsky/UI/Button Hover Highlight")]
     public class ButtonHoverHighlight : MonoBehaviour
@@ -30,7 +35,11 @@ namespace Vesolovsky.Core.UISystem.UIComponents
 
         private float _litAlpha;
         private bool _lastInteractable = true;
+        private bool _hovered;
+        private bool _focused;
         private Tween _tween;
+
+        private bool ShouldBeLit => _hovered || _focused;
 
         private void Awake()
         {
@@ -54,6 +63,8 @@ namespace Vesolovsky.Core.UISystem.UIComponents
 
             button.PointerEnter += OnPointerEnter;
             button.PointerExit += OnPointerExit;
+            button.Selected += OnSelected;
+            button.Deselected += OnDeselected;
         }
 
         private void OnDisable()
@@ -62,7 +73,12 @@ namespace Vesolovsky.Core.UISystem.UIComponents
             {
                 button.PointerEnter -= OnPointerEnter;
                 button.PointerExit -= OnPointerExit;
+                button.Selected -= OnSelected;
+                button.Deselected -= OnDeselected;
             }
+
+            _hovered = false;
+            _focused = false;
 
             // Snapped off rather than left mid-fade: a button hidden while lit would come back lit.
             if (_tween.isAlive)
@@ -88,13 +104,43 @@ namespace Vesolovsky.Core.UISystem.UIComponents
             if (_lastInteractable)
             {
                 _lastInteractable = false;
+                _hovered = false;
+                _focused = false;
                 FadeTo(0f, fadeOutDuration);
             }
         }
 
-        private void OnPointerEnter() => FadeTo(_litAlpha, fadeInDuration);
+        private void OnPointerEnter()
+        {
+            _hovered = true;
+            Refresh();
+        }
 
-        private void OnPointerExit() => FadeTo(0f, fadeOutDuration);
+        private void OnPointerExit()
+        {
+            _hovered = false;
+            Refresh();
+        }
+
+        private void OnSelected()
+        {
+            _focused = true;
+            Refresh();
+        }
+
+        private void OnDeselected()
+        {
+            _focused = false;
+            Refresh();
+        }
+
+        private void Refresh()
+        {
+            if (ShouldBeLit)
+                FadeTo(_litAlpha, fadeInDuration);
+            else
+                FadeTo(0f, fadeOutDuration);
+        }
 
         private void FadeTo(float alpha, float duration)
         {

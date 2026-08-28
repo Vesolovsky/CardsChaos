@@ -49,11 +49,20 @@ namespace Vesolovsky.Core.Audio
         // landing - complains once and then stays quiet rather than filling the console every frame.
         private readonly HashSet<AudioSFXKey> _missingSfxReported = new HashSet<AudioSFXKey>();
 
+        // The same courtesy for music states: a scene left without music of its own says so once
+        // rather than on every visit. See SetState and OpenPlaylistOn.
+        private readonly HashSet<AudioStateKey> _missingMusicStatesReported = new HashSet<AudioStateKey>();
+        private readonly HashSet<AudioStateKey> _badOpeningTracksReported = new HashSet<AudioStateKey>();
+
         private GameObject _root;
         private AudioSource _musicSource;
         private AudioLowPassFilter _musicLowPass;
         private float _musicLowPassTarget = MusicLowPassOpen;
         private AudioMusicKey _currentMusicKey;
+
+        // Which state put that key on. Held alongside the key because two states may share one set
+        // of tracks and still be two separate arrivals - see SetState.
+        private AudioStateKey _currentMusicState;
 
         // The tracks the current state plays, the order this round through them was dealt in, and
         // how far down that order we are. The order is held rather than re-rolled per track so
@@ -352,13 +361,22 @@ namespace Vesolovsky.Core.Audio
                 return;
 
             // Said out loud rather than passed over. A state with nothing behind it in the catalog
-            // used to leave whatever was playing exactly as it was, which reads in game as "the
-            // music simply does not start here" - and that is a hard thing to go looking for.
-            if (!_catalog.TryGetMusic(stateKey, out var musicKey, out var clips, out var baseVolume))
+            // leaves whatever was playing exactly as it was, which reads in game as "the music
+            // simply does not start here" - and that is a hard thing to go looking for.
+            //
+            // Once per state, though. A scene the author has deliberately left without music of
+            // its own would otherwise say so every time it is opened, and a warning that repeats
+            // is a warning nobody reads.
+            if (!_catalog.TryGetMusic(
+                    stateKey, out var musicKey, out var clips, out var baseVolume, out var opening))
             {
-                Debug.LogWarning(
-                    $"[{nameof(UnityAudioService)}] The audio catalog has no music for state " +
-                    $"'{stateKey}'. Nothing will play here until that state is given a music key.");
+                if (_missingMusicStatesReported.Add(stateKey))
+                {
+                    Debug.LogWarning(
+                        $"[{nameof(UnityAudioService)}] The audio catalog has no music for state " +
+                        $"'{stateKey}'. Whatever is playing carries on through it until that state " +
+                        "is given a music key.");
+                }
 
                 return;
             }
@@ -367,7 +385,11 @@ namespace Vesolovsky.Core.Audio
             // back from the pause menu should not send the player back to track one. A track still
             // opening counts as playing here, or a state re-entered inside that window would deal
             // the playlist again and lose the place after all.
-            if (_currentMusicKey == musicKey && (_musicSource.isPlaying || _musicStarting))
+            //
+            // The state and not the music key, so two states pointed at one key - a menu and the
+            // credits sharing a set of tracks, each opening on a different one of them - are still
+            // two arrivals, and each gets its own opening track.
+            if (_currentMusicState == stateKey && (_musicSource.isPlaying || _musicStarting))
             {
                 _musicBaseVolume = baseVolume;
                 RefreshMusicVolume();
@@ -375,13 +397,57 @@ namespace Vesolovsky.Core.Audio
             }
 
             _musicSource.Stop();
+            _currentMusicState = stateKey;
             _currentMusicKey = musicKey;
             _musicBaseVolume = baseVolume;
             _musicPlaylist = clips;
             _musicStartedFresh = true;
             ShuffleMusicOrder();
+
+            // Only this first deal. Once the round has been played out the state's later shuffles
+            // are free, so a player who stays put does not hear the same piece open every round.
+            OpenPlaylistOn(stateKey, opening);
+
             RefreshMusicVolume();
             PlayCurrentTrack();
+        }
+
+        /// <summary>
+        /// Brings the state's authored opening track to the front of the deal it has just been
+        /// given, so a scene greets the player with the same piece every time they arrive.
+        ///
+        /// Swapped to the front rather than lifted out and re-inserted: what is behind it is still
+        /// a fair shuffle either way, and the swap cannot disturb the deal's contents.
+        ///
+        /// A clip that is not one of the state's own tracks is refused rather than played. The
+        /// field sets which of the listed tracks comes first; it is not a second way of putting a
+        /// track into a playlist, and a clip that has drifted out of the list - renamed, replaced,
+        /// moved to another key - is a mistake worth naming rather than a track worth inventing.
+        /// </summary>
+        private void OpenPlaylistOn(AudioStateKey stateKey, AudioClip opening)
+        {
+            if (opening == null || _musicPlaylist == null || _musicOrder.Count == 0)
+                return;
+
+            int clipIndex = _musicPlaylist.IndexOf(opening);
+            if (clipIndex < 0)
+            {
+                if (_badOpeningTracksReported.Add(stateKey))
+                {
+                    Debug.LogWarning(
+                        $"[{nameof(UnityAudioService)}] State '{stateKey}' is set to open on " +
+                        $"'{opening.name}', which is not one of the tracks under its music key. " +
+                        "The playlist will open wherever the shuffle puts it.");
+                }
+
+                return;
+            }
+
+            int position = _musicOrder.IndexOf(clipIndex);
+            if (position <= 0)
+                return;
+
+            (_musicOrder[0], _musicOrder[position]) = (_musicOrder[position], _musicOrder[0]);
         }
 
         /// <summary>
@@ -679,6 +745,7 @@ namespace Vesolovsky.Core.Audio
             }
 
             _currentMusicKey = AudioMusicKey.None;
+            _currentMusicState = AudioStateKey.None;
             _musicBaseVolume = 1f;
             _musicStarting = false;
             _musicPlaylist = null;

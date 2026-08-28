@@ -94,8 +94,8 @@ namespace Vesolovsky.Game.Letters
             // A HUD button can sit right over a letter; when the pointer rests on interactable UI the
             // click belongs to the button, so aim at nothing - that hides the outline and stops the
             // open below, which needs a target.
-            bool pointerOverUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
-            _hovered = pointerOverUi ? null : FindLetterUnderCursor(mouse);
+            bool pointerOverUi = AimPoint.IsOverUi();
+            _hovered = pointerOverUi ? null : FindLetterUnderCursor();
 
             if (_hovered != null && _interact != null && _interact.WasPressedThisFrame())
             {
@@ -150,9 +150,9 @@ namespace Vesolovsky.Game.Letters
                 probeAnchor: null, lightProbeUsage: LightProbeUsage.Off);
         }
 
-        private Letter FindLetterUnderCursor(Mouse mouse)
+        private Letter FindLetterUnderCursor()
         {
-            Ray ray = _cameraService.SceenPointToRay(mouse.position.ReadValue());
+            Ray ray = _cameraService.SceenPointToRay(AimPoint.Screen);
 
             if (!Physics.Raycast(ray, out RaycastHit hit, MaxPickDistance, Physics.DefaultRaycastLayers,
                     QueryTriggerInteraction.Collide))

@@ -9,6 +9,9 @@ namespace Vesolovsky.Game.Views
         GameSettingsData Draft { get; }
         InputRebindDraft InputDraft { get; }
 
+        /// <summary>The pad's own bindings. Edited on its own tab and applied with everything else.</summary>
+        InputRebindDraft GamepadDraft { get; }
+
         /// <summary>True when the draft (settings or bindings) differs from the applied state.</summary>
         bool HasUnsavedChanges { get; }
 
@@ -16,6 +19,10 @@ namespace Vesolovsky.Game.Views
         void ResetVideo();
         void ResetAudio();
         void ResetInput();
+
+        void ResetGamepadInput();
+
+        void ResetGamepad();
         void Apply();
     }
 }

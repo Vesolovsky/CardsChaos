@@ -2,6 +2,7 @@ using PrimeTween;
 using RoboRyanTron.SearchableEnum;
 using TMPro;
 using UnityEngine;
+using Vesolovsky.Core.UISystem.UIComponents;
 
 namespace Vesolovsky.Game.Views.GameplayHud
 {
@@ -44,8 +45,9 @@ namespace Vesolovsky.Game.Views.GameplayHud
         /// <summary>Sets what the label reads. Safe to call while hidden.</summary>
         public void SetText(string value)
         {
-            if (text != null)
-                text.SetText(value ?? string.Empty);
+            // Through GlyphText because these labels name a button, and on a pad that name is an
+            // inline picture of the button rather than a word.
+            GlyphText.Write(text, value);
         }
 
         /// <summary>Slides the label out from behind the mask.</summary>

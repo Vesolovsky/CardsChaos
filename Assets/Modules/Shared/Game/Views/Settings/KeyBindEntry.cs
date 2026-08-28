@@ -18,6 +18,13 @@ namespace Vesolovsky.Game.Views
         [SerializeField] private VText currentBindingText;
 
         public string ActionName => actionName;
+
+        /// <summary>
+        /// Where the pad's focus belongs for this row. A rebind prompt has no button of its own to
+        /// focus, so while it is up nothing at all is selected; the screen needs to know what to
+        /// put the focus back on afterwards, and it is the button they pressed to get there.
+        /// </summary>
+        public UnityEngine.UI.Selectable FocusTarget => rebindButton;
         public string DisplayName => actionLabel != null && !string.IsNullOrWhiteSpace(actionLabel.text)
             ? actionLabel.text
             : actionName;
@@ -33,8 +40,10 @@ namespace Vesolovsky.Game.Views
 
         public void SetBindingText(string value)
         {
-            if (currentBindingText != null)
-                currentBindingText.SetText(string.IsNullOrWhiteSpace(value) ? "-" : value);
+            // Through GlyphText because this row names a button, and a button is drawn rather than
+            // spelled out - which needs rich text switched on for the label carrying it.
+            GlyphText.Write(
+                currentBindingText, string.IsNullOrWhiteSpace(value) ? "-" : value);
         }
     }
 }

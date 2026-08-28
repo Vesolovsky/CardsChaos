@@ -97,6 +97,32 @@ namespace Vesolovsky.Game.Views.Album
         private void OnCycled(Card traveller) => _pendingTraveller = traveller;
 
         /// <summary>Brings the pile back in line with the hand, animating the difference.</summary>
+        /// <summary>
+        /// The card the player would pick up off the pile - the one the hand has selected, or the
+        /// front of the fan if the hand has no opinion. What the pad grabs, since it cannot point
+        /// at a particular card the way a cursor can.
+        /// </summary>
+        public AlbumHandCard TopCard
+        {
+            get
+            {
+                if (_cards.Count == 0)
+                    return null;
+
+                Card selected = _hand != null ? _hand.SelectedCard : null;
+                if (selected != null)
+                {
+                    for (int i = 0; i < _cards.Count; i++)
+                    {
+                        if (_cards[i] != null && _cards[i].WorldCard == selected)
+                            return _cards[i];
+                    }
+                }
+
+                return _cards[0];
+            }
+        }
+
         public void Refresh() => Reconcile(immediately: false);
 
         /// <summary>

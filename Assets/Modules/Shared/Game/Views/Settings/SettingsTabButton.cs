@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.UI;
 using Vesolovsky.Core.UISystem.UIComponents;
 
 namespace Vesolovsky.Game.Views
@@ -15,6 +16,14 @@ namespace Vesolovsky.Game.Views
 
         /// <summary>The tab's scrollable group, so the shared ScrollRect can follow the active tab.</summary>
         public RectTransform ContentRect => content != null ? content.transform as RectTransform : null;
+
+        /// <summary>
+        /// The tab's own button. Handed out so the view can take it out of the gamepad's navigation
+        /// entirely - the tabs are changed with the shoulder buttons, and a stick that could also
+        /// step sideways onto them would give the player two ways to do one thing and a way to lose
+        /// the focus out of the list they were reading.
+        /// </summary>
+        public Selectable Button => button;
 
         public void Bind(Action clicked)
         {

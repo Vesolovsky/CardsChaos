@@ -61,6 +61,11 @@ namespace Vesolovsky.Game.Services.Upgrades
             // announcing "New letter arrived"). Bound beside the panels channel for the same reason.
             Container.Bind<IHudHints>().To<HudHints>().AsSingle();
 
+            // NonLazy: nothing resolves it, it only listens. Bound here rather than beside the card
+            // table because the room's events it watches - the hint channel above, a house coming
+            // down - are gathered on this context.
+            Container.BindInterfacesTo<GameplayRumbleHooks>().AsSingle().NonLazy();
+
             // Read by the skill input, set by the upgrades view while it is open.
             Container.Bind<ISkillGate>().To<SkillGate>().AsSingle();
 

@@ -27,15 +27,19 @@ namespace Vesolovsky.Game.Views.Album
 
         [Tooltip("What the key is wrapped in, with {0} where the key goes. The space is part of it: " +
                  "it is what separates the key from the words beside it.")]
-        [SerializeField] private string keyFormat = " [{0}]";
+        [SerializeField] private string keyFormat = " {0}";
 
         [Tooltip("On for a key that leads the line - \"[E] Next page\". Off for one that trails it - " +
                  "\"Previous page [Q]\".")]
         [SerializeField] private bool keyLeadsTheLine;
 
         [Tooltip("Seconds the key stays on the label, once it has finished typing itself in, " +
-                 "before it starts typing itself back off.")]
+                 "before it starts typing itself back off. Ignored while Keep Key Shown is on.")]
         [SerializeField, Min(0f)] private float holdDuration = 2f;
+
+        [Tooltip("On (the default) for a key that simply stays on the label. Off for the older " +
+                 "behaviour, where it typed itself on for a moment and then away again.")]
+        [SerializeField] private bool keepKeyShown = true;
 
         [Tooltip("Optional. What the label reads with no key on it. Left empty it keeps whatever " +
                  "the label was authored with, which is what it should normally do.")]
@@ -71,8 +75,21 @@ namespace Vesolovsky.Game.Views.Album
 
             Cancel();
 
+            string affix = string.Format(keyFormat, keyDisplay);
+
+            // The key is part of what the label says rather than something it announces, so it is
+            // simply written on and left there. Still routed through here rather than authored into
+            // the label, because what it says depends on the binding, which the player can change
+            // and which is a different picture on a pad than on a keyboard.
+            if (keepKeyShown)
+            {
+                _runId++;
+                typewriter.SetImmediate(keyLeadsTheLine ? affix + _line : _line + affix);
+                return;
+            }
+
             _cts = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
-            RunAsync(string.Format(keyFormat, keyDisplay), ++_runId, _cts.Token).Forget();
+            RunAsync(affix, ++_runId, _cts.Token).Forget();
         }
 
         private async UniTaskVoid RunAsync(string affix, int runId, CancellationToken token)

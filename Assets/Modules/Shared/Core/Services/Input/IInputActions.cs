@@ -26,6 +26,15 @@ namespace Vesolovsky.Core.Services.Input
         InputRebindDraft CreateRebindDraft();
 
         /// <summary>
+        /// A draft over one kind of hardware's bindings. The keyboard and the pad are edited
+        /// separately - they are separate lists on separate tabs, and a key taken on one has
+        /// nothing to say about a button taken on the other.
+        /// </summary>
+        InputRebindDraft CreateRebindDraft(InputScheme scheme);
+
+        IReadOnlyList<GameInputBindingInfo> RebindableFor(InputScheme scheme);
+
+        /// <summary>
         /// Applies a complete draft, persists it and raises <see cref="BindingsChanged"/>. This is
         /// primarily called by <see cref="InputRebindDraft.Apply"/>.
         /// </summary>
@@ -57,6 +66,70 @@ namespace Vesolovsky.Core.Services.Input
 
         public const string AlbumNextPage = "AlbumNextPage";
 
+        /// <summary>
+        /// Backing out of whatever the player is inside: a card close-up, the album, the upgrades
+        /// screen, a rebind prompt - and, when none of them holds the room, raising the pause menu.
+        /// Escape on the keyboard, Start on a pad.
+        ///
+        /// Deliberately absent from <see cref="RebindableActionNames"/>. It was never rebindable
+        /// when it was a bare Escape read, every panel in the game leans on it to get out, and a
+        /// player who bound it to something already taken would have no way back to the settings
+        /// screen to undo that.
+        /// </summary>
+        public const string Cancel = "Cancel";
+
+        /// <summary>
+        /// Backing out of one layer without touching what is behind it - B on a pad. Where
+        /// <see cref="Cancel"/> is read by everything that can be inside something,
+        /// <see cref="Back"/> is read only by the layer that is actually open, so in the room it
+        /// falls through to whatever else that button does.
+        ///
+        /// Gamepad only: on the keyboard Escape already backs out of everything, and there is no
+        /// second key that would want to.
+        /// </summary>
+        public const string Back = "Back";
+
+        /// <summary>
+        /// Raising and dismissing the pause menu, and nothing else. Escape on the keyboard, where
+        /// it has always shared the key with backing out; Start on a pad, where it does not - a pad
+        /// has a button for backing out and a separate one for "menu", and using them the other way
+        /// round is the sort of thing a player notices immediately.
+        /// </summary>
+        public const string Pause = "Pause";
+
+        /// <summary>Stepping the album's set list. Gamepad only - the mouse clicks the set it wants.</summary>
+        public const string AlbumCategoryPrevious = "AlbumCategoryPrevious";
+
+        public const string AlbumCategoryNext = "AlbumCategoryNext";
+
+        /// <summary>
+        /// Opening the close-up on the card in hand. Gamepad only, and it exists because the pad
+        /// aims down the middle of the screen: the hand is authored well below that, so a pad player
+        /// can never look at their own cards and the mouse's "click the card you are holding" has
+        /// no equivalent.
+        /// </summary>
+        public const string InspectCard = "InspectCard";
+
+        /// <summary>Carrying a card across the hand - what the wheel does on a mouse.</summary>
+        public const string HandStepUp = "HandStepUp";
+
+        public const string HandStepDown = "HandStepDown";
+
+        /// <summary>
+        /// Held to bring out every HUD button's label at once, the way hovering brings out one.
+        /// Shares its button with <see cref="ToggleHand"/>, which only answers a quick tap.
+        /// </summary>
+        public const string RevealHudLabels = "RevealHudLabels";
+
+        /// <summary>Walking the room. Gamepad only - the keyboard keeps its own WASD reading.</summary>
+        public const string Move = "Move";
+
+        /// <summary>Turning the camera. Gamepad only, for the same reason as <see cref="Move"/>.</summary>
+        public const string Look = "Look";
+
+        /// <summary>Scrolling a panel, and stepping the album's set list. Gamepad only.</summary>
+        public const string UiScroll = "UiScroll";
+
         private static readonly string[] RebindableActionNamesInternal =
         {
             Throw,
@@ -78,6 +151,146 @@ namespace Vesolovsky.Core.Services.Input
 
         public static IReadOnlyList<string> RebindableActionNames { get; } =
             Array.AsReadOnly(RebindableActionNamesInternal);
+
+        /// <summary>
+        /// What a player may re-bind on a pad.
+        ///
+        /// The room's actions, plus the three that only exist on a pad: opening the close-up on a
+        /// card, and the two shoulder buttons that carry a card across the hand. Everything else a
+        /// pad does is deliberately absent - the sticks, which are movement and camera rather than
+        /// buttons; backing out and the pause menu, which every screen leans on to get out; and
+        /// bringing up the HUD labels, which shares its button with switching the hand and only
+        /// works as a pair with it.
+        /// </summary>
+        private static readonly string[] GamepadRebindableActionNamesInternal =
+        {
+            Interact,
+            Throw,
+            InspectCard,
+            ToggleHand,
+            HandStepUp,
+            HandStepDown,
+            ToggleAlbum,
+            ToggleUpgrades,
+            Sprint,
+            Zoom,
+            FlipCard,
+            CardMagnet,
+            HandSort,
+            SmartAlbumOpen,
+            Levitate,
+            MuscleMemory,
+            AlbumPreviousPage,
+            AlbumNextPage,
+        };
+
+        public static IReadOnlyList<string> GamepadRebindableActionNames { get; } =
+            Array.AsReadOnly(GamepadRebindableActionNamesInternal);
+
+        /// <summary>The actions a given kind of hardware lets the player re-bind.</summary>
+        public static IReadOnlyList<string> RebindableFor(InputScheme scheme) =>
+            scheme == InputScheme.Gamepad ? GamepadRebindableActionNames : RebindableActionNames;
+
+        /// <summary>
+        /// Where each action is listened to. Written down here because it is the one thing the
+        /// input asset cannot say for itself: every action in the game lives in one map, and which
+        /// of them are awake at any moment is decided by the code that reads them.
+        ///
+        /// Kept alongside the reader it describes:
+        /// <list type="bullet">
+        /// <item><description><see cref="InputActionContext.Room"/> - CardInputController, the
+        /// camera controllers, the skill buttons.</description></item>
+        /// <item><description><see cref="InputActionContext.CloseUp"/> - CardInspector and
+        /// LetterInspector, and the album's own close-up, which share their controls.</description></item>
+        /// <item><description><see cref="InputActionContext.Album"/> - CardAlbumView and
+        /// AlbumGamepadCursor, while the close-up over them is not up.</description></item>
+        /// <item><description><see cref="InputActionContext.Upgrades"/> - UpgradesView.</description></item>
+        /// </list>
+        /// </summary>
+        private static readonly Dictionary<string, InputActionContext> ContextsByAction =
+            new Dictionary<string, InputActionContext>(StringComparer.Ordinal)
+            {
+                { Throw, InputActionContext.Room },
+                { ToggleHand, InputActionContext.Room },
+                { ToggleAlbum, InputActionContext.Room | InputActionContext.Album },
+                { ToggleUpgrades, InputActionContext.Room | InputActionContext.Upgrades },
+                { Sprint, InputActionContext.Room },
+                { Zoom, InputActionContext.Room },
+                { CardMagnet, InputActionContext.Room },
+                { HandSort, InputActionContext.Room },
+                { SmartAlbumOpen, InputActionContext.Room },
+                { Levitate, InputActionContext.Room },
+                { MuscleMemory, InputActionContext.Room },
+
+                // Picking a card up, in the room and off the album's page.
+                { Interact, InputActionContext.Room | InputActionContext.Album },
+
+                // Opening the close-up, from the hand and from the album's page. Never read by the
+                // close-up itself, which is why it may share a button with FlipCard.
+                { InspectCard, InputActionContext.Room | InputActionContext.Album },
+
+                // Turning a card over, and only ever inside the close-up that is showing it.
+                { FlipCard, InputActionContext.CloseUp },
+
+                { AlbumPreviousPage, InputActionContext.Album },
+                { AlbumNextPage, InputActionContext.Album },
+
+                // Carrying a card across the hand, which the hand answers wherever it is drawn.
+                { HandStepUp, InputActionContext.Everywhere },
+                { HandStepDown, InputActionContext.Everywhere },
+            };
+
+        /// <summary>
+        /// Where an action can fire. An action nobody has written down counts as being live
+        /// everywhere, so a newly added one conflicts with everything until someone says otherwise -
+        /// the safe way round, since the cost of that is one binding refused and the cost of the
+        /// other is two actions quietly answering the same button.
+        /// </summary>
+        public static InputActionContext ContextsOf(string actionName)
+        {
+            return actionName != null
+                   && ContextsByAction.TryGetValue(actionName, out InputActionContext contexts)
+                ? contexts
+                : InputActionContext.Everywhere;
+        }
+
+        /// <summary>
+        /// Whether two actions may sit on the same button. They may exactly when there is no moment
+        /// in the game at which both are being read - the pad's Inspect Card and Flip Card being
+        /// the case this exists for: one opens the close-up and the other only works inside it, so
+        /// one button doing both is not a clash but the point.
+        /// </summary>
+        public static bool MayShareBinding(string actionName, string otherActionName)
+        {
+            if (string.Equals(actionName, otherActionName, StringComparison.Ordinal))
+                return true;
+
+            return (ContextsOf(actionName) & ContextsOf(otherActionName)) == InputActionContext.None;
+        }
+    }
+
+    /// <summary>
+    /// The parts of the game that read input, as a set of flags. Two actions clash only where their
+    /// sets overlap; see <see cref="GameInputActions.MayShareBinding"/>.
+    /// </summary>
+    [Flags]
+    public enum InputActionContext
+    {
+        None = 0,
+
+        /// <summary>Out in the room with nothing over it.</summary>
+        Room = 1 << 0,
+
+        /// <summary>Inside a card or a letter close-up.</summary>
+        CloseUp = 1 << 1,
+
+        /// <summary>The album, while no close-up is up over it.</summary>
+        Album = 1 << 2,
+
+        /// <summary>The upgrades screen.</summary>
+        Upgrades = 1 << 3,
+
+        Everywhere = Room | CloseUp | Album | Upgrades,
     }
 
     /// <summary>A snapshot of one keyboard-and-mouse binding in the live input asset.</summary>
@@ -109,11 +322,15 @@ namespace Vesolovsky.Core.Services.Input
         private const string BindingOverridesPlayerPrefsKey =
             "Vesolovsky.GameControls.BindingOverrides.v1";
         private const string KeyboardMouseBindingGroup = "Keyboard&Mouse";
+        private const string GamepadBindingGroup = "Gamepad";
 
         private readonly InputActionAsset _asset;
         private readonly List<GameInputBindingInfo> _rebindableBindings =
             new List<GameInputBindingInfo>();
+        private readonly List<GameInputBindingInfo> _gamepadBindings =
+            new List<GameInputBindingInfo>();
         private readonly ReadOnlyCollection<GameInputBindingInfo> _readOnlyRebindableBindings;
+        private readonly ReadOnlyCollection<GameInputBindingInfo> _readOnlyGamepadBindings;
 
         public event Action BindingsChanged;
 
@@ -126,6 +343,7 @@ namespace Vesolovsky.Core.Services.Input
         {
             _asset = asset;
             _readOnlyRebindableBindings = _rebindableBindings.AsReadOnly();
+            _readOnlyGamepadBindings = _gamepadBindings.AsReadOnly();
 
             if (_asset == null)
             {
@@ -137,7 +355,18 @@ namespace Vesolovsky.Core.Services.Input
             LoadSavedBindingOverrides();
             RefreshBindingInfo();
             _asset.Enable();
+
+            // Every label in the game that names a key asks this service for the text, and every
+            // one of them has to change the moment the player picks up a pad. They already redraw
+            // on BindingsChanged - rebinding a key is the same problem - so the scheme switch is
+            // reported the same way rather than through a second channel nobody is listening on.
+            ActiveInputScheme.Changed += OnSchemeChanged;
+            GamepadGlyphs.Changed += OnGlyphsChanged;
         }
+
+        private void OnSchemeChanged(InputScheme scheme) => BindingsChanged?.Invoke();
+
+        private void OnGlyphsChanged() => BindingsChanged?.Invoke();
 
         public InputAction Find(string actionName)
         {
@@ -171,18 +400,63 @@ namespace Vesolovsky.Core.Services.Input
 
         public string Display(string actionName)
         {
+            // Whatever the player is actually holding, and only that. Showing both at once - which
+            // is what Unity does when asked for an action with two bindings - reads as "4 | Y" on a
+            // keyboard, which is a worse answer than either half of it.
+            if (ActiveInputScheme.IsGamepad)
+            {
+                string gamepadPath = FindGamepadPath(actionName);
+                if (!string.IsNullOrEmpty(gamepadPath))
+                    return GamepadGlyphs.Format(gamepadPath);
+            }
+
             if (!TryGetBindingInfo(actionName, out GameInputBindingInfo bindingInfo))
                 return "?";
 
-            // Gameplay hints have historically used keycap-like upper-case labels. Settings drafts
-            // use InputRebindDraft.GetDisplay(), which keeps Unity's friendly title casing.
-            return InputBindingDisplay.Format(bindingInfo.EffectivePath).ToUpperInvariant();
+            // Keys are drawn as keycaps for the same reason buttons are drawn as buttons: a picture
+            // of the thing under the player's finger is read faster than its name. Where the sheet
+            // has no icon this falls back to the upper-case label these hints have always used;
+            // settings drafts go through InputRebindDraft.GetDisplay(), which keeps Unity's own
+            // friendly title casing and no glyphs, because that list is read rather than glanced at.
+            return GamepadGlyphs.Format(bindingInfo.EffectivePath);
         }
 
-        public InputRebindDraft CreateRebindDraft()
+        /// <summary>
+        /// The path of an action's gamepad binding, or empty when it has none. Read off the asset
+        /// rather than from the cached list, which only ever held the keyboard side - see
+        /// <see cref="RefreshBindingInfo"/>.
+        /// </summary>
+        private string FindGamepadPath(string actionName)
         {
-            return new InputRebindDraft(this);
+            if (_asset == null)
+                return string.Empty;
+
+            InputAction action = _asset.FindAction(actionName);
+            if (action == null)
+                return string.Empty;
+
+            for (int i = 0; i < action.bindings.Count; i++)
+            {
+                InputBinding binding = action.bindings[i];
+                if (binding.isComposite || binding.isPartOfComposite)
+                    continue;
+
+                if (BindingBelongsToGroup(binding.groups, GamepadBindingGroup))
+                    return binding.effectivePath;
+            }
+
+            return string.Empty;
         }
+
+        public InputRebindDraft CreateRebindDraft() => CreateRebindDraft(InputScheme.KeyboardMouse);
+
+        public InputRebindDraft CreateRebindDraft(InputScheme scheme)
+        {
+            return new InputRebindDraft(this, scheme);
+        }
+
+        public IReadOnlyList<GameInputBindingInfo> RebindableFor(InputScheme scheme) =>
+            scheme == InputScheme.Gamepad ? _readOnlyGamepadBindings : _readOnlyRebindableBindings;
 
         public void ApplyBindingOverrides(IReadOnlyDictionary<Guid, string> effectivePathsByBindingId)
         {
@@ -201,28 +475,11 @@ namespace Vesolovsky.Core.Services.Input
                 // service was constructed.
                 RefreshBindingInfo();
 
-                for (int i = 0; i < _rebindableBindings.Count; i++)
-                {
-                    GameInputBindingInfo bindingInfo = _rebindableBindings[i];
-                    if (!effectivePathsByBindingId.TryGetValue(bindingInfo.BindingId, out string path))
-                        continue;
-
-                    InputAction action = _asset.FindAction(bindingInfo.ActionName);
-                    if (action == null || bindingInfo.BindingIndex >= action.bindings.Count)
-                        continue;
-
-                    action.RemoveBindingOverride(bindingInfo.BindingIndex);
-
-                    string requestedPath = path ?? string.Empty;
-                    if (!string.Equals(
-                            requestedPath,
-                            bindingInfo.DefaultPath,
-                            StringComparison.OrdinalIgnoreCase))
-                    {
-                        // An empty override deliberately disables the binding and is displayed as '-'.
-                        action.ApplyBindingOverride(bindingInfo.BindingIndex, requestedPath);
-                    }
-                }
+                // Both lists, because a draft only ever carries one kind of hardware and either can
+                // be the one being applied. A binding id belongs to exactly one of them, so walking
+                // both simply finds whichever it was.
+                ApplyTo(_rebindableBindings, effectivePathsByBindingId);
+                ApplyTo(_gamepadBindings, effectivePathsByBindingId);
 
                 PlayerPrefs.SetString(
                     BindingOverridesPlayerPrefsKey,
@@ -241,6 +498,9 @@ namespace Vesolovsky.Core.Services.Input
 
         public void Dispose()
         {
+            ActiveInputScheme.Changed -= OnSchemeChanged;
+            GamepadGlyphs.Changed -= OnGlyphsChanged;
+
             if (_asset != null)
                 _asset.Disable();
         }
@@ -271,11 +531,20 @@ namespace Vesolovsky.Core.Services.Input
 
         private void RefreshBindingInfo()
         {
-            _rebindableBindings.Clear();
+            Collect(_rebindableBindings, GameInputActions.RebindableActionNames,
+                KeyboardMouseBindingGroup);
+
+            Collect(_gamepadBindings, GameInputActions.GamepadRebindableActionNames,
+                GamepadBindingGroup);
+        }
+
+        private void Collect(
+            List<GameInputBindingInfo> into, IReadOnlyList<string> actionNames, string group)
+        {
+            into.Clear();
             if (_asset == null)
                 return;
 
-            IReadOnlyList<string> actionNames = GameInputActions.RebindableActionNames;
             for (int actionIndex = 0; actionIndex < actionNames.Count; actionIndex++)
             {
                 string actionName = actionNames[actionIndex];
@@ -287,16 +556,16 @@ namespace Vesolovsky.Core.Services.Input
                     continue;
                 }
 
-                if (!TryFindKeyboardMouseBinding(action, out int bindingIndex))
+                if (!TryFindBinding(action, group, out int bindingIndex))
                 {
                     Debug.LogError(
                         $"[{nameof(InputActions)}] Rebindable action '{actionName}' has no " +
-                        $"'{KeyboardMouseBindingGroup}' binding.");
+                        $"'{group}' binding.");
                     continue;
                 }
 
                 InputBinding binding = action.bindings[bindingIndex];
-                _rebindableBindings.Add(new GameInputBindingInfo(
+                into.Add(new GameInputBindingInfo(
                     actionName,
                     binding.id,
                     bindingIndex,
@@ -305,14 +574,45 @@ namespace Vesolovsky.Core.Services.Input
             }
         }
 
-        private static bool TryFindKeyboardMouseBinding(InputAction action, out int bindingIndex)
+        /// <summary>
+        /// Writes whatever of a draft belongs to this list. A binding id belongs to exactly one
+        /// kind of hardware, so both lists are offered the same dictionary and each takes its own.
+        /// </summary>
+        private void ApplyTo(
+            List<GameInputBindingInfo> bindings,
+            IReadOnlyDictionary<Guid, string> effectivePathsByBindingId)
+        {
+            for (int i = 0; i < bindings.Count; i++)
+            {
+                GameInputBindingInfo bindingInfo = bindings[i];
+                if (!effectivePathsByBindingId.TryGetValue(bindingInfo.BindingId, out string path))
+                    continue;
+
+                InputAction action = _asset.FindAction(bindingInfo.ActionName);
+                if (action == null || bindingInfo.BindingIndex >= action.bindings.Count)
+                    continue;
+
+                action.RemoveBindingOverride(bindingInfo.BindingIndex);
+
+                string requestedPath = path ?? string.Empty;
+                if (!string.Equals(
+                        requestedPath,
+                        bindingInfo.DefaultPath,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    // An empty override deliberately disables the binding and is displayed as '-'.
+                    action.ApplyBindingOverride(bindingInfo.BindingIndex, requestedPath);
+                }
+            }
+        }
+        private static bool TryFindBinding(InputAction action, string group, out int bindingIndex)
         {
             for (int i = 0; i < action.bindings.Count; i++)
             {
                 InputBinding binding = action.bindings[i];
                 if (binding.isComposite || binding.isPartOfComposite)
                     continue;
-                if (!BindingBelongsToGroup(binding.groups, KeyboardMouseBindingGroup))
+                if (!BindingBelongsToGroup(binding.groups, group))
                     continue;
 
                 bindingIndex = i;

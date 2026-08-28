@@ -27,24 +27,53 @@ namespace Vesolovsky.Core.Services
         IDisposable Acquire(object owner);
     }
 
-    public sealed class WorldInteractionLock : IWorldInteractionLock
+    public sealed class WorldInteractionLock : IWorldInteractionLock, IDisposable
     {
         private readonly HashSet<Handle> _holders = new HashSet<Handle>();
 
+        /// <summary>
+        /// Whether the player is out in the room with nothing on top of it, readable without a
+        /// container. It exists for the crosshair, which is drawn by a component on the project
+        /// context and therefore cannot be handed a scene-scoped service: on a pad the crosshair is
+        /// where the player aims, so it belongs on screen exactly while the room is theirs to aim
+        /// at - not in the menu, which has no lock at all, and not behind an open album.
+        ///
+        /// False whenever no lock exists, which is the honest answer for a scene that has no room.
+        /// </summary>
+        public static bool RoomIsLive { get; private set; }
+
         public bool IsLocked => _holders.Count > 0;
+
+        public WorldInteractionLock()
+        {
+            RefreshRoomIsLive();
+        }
+
+        public void Dispose()
+        {
+            // The scene holding the room is going away; the next one has no room until its own
+            // lock says otherwise.
+            RoomIsLive = false;
+        }
 
         public IDisposable Acquire(object owner)
         {
             var handle = new Handle(this, owner);
             _holders.Add(handle);
+            RefreshRoomIsLive();
 
             return handle;
         }
 
+        private void RefreshRoomIsLive() => RoomIsLive = _holders.Count == 0;
+
         private void Release(Handle handle)
         {
             if (_holders.Remove(handle))
+            {
+                RefreshRoomIsLive();
                 return;
+            }
 
             // Getting here means a handle outlived the lock it came from, which in practice means
             // two locks exist where the container was meant to provide one.

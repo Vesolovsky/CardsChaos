@@ -30,9 +30,28 @@ namespace Vesolovsky.Core.Services.Settings
         public const float MAX_WHEEL_SENSITIVITY = 2f;
         public const float DEFAULT_WHEEL_SENSITIVITY = 1f;
 
+        // How fast the right stick turns the camera, as a fraction of the fastest the game allows
+        // (see CameraLookSettings.GamepadDegreesPerSecond). Its own setting rather than a share of
+        // the mouse one because the two are not the same measurement at all: a mouse reports how far
+        // the hand moved, a stick reports how hard it is being held, so one number cannot serve both.
+        public const float MIN_GAMEPAD_SENSITIVITY = 0.1f;
+        public const float MAX_GAMEPAD_SENSITIVITY = 1f;
+        public const float DEFAULT_GAMEPAD_SENSITIVITY = 0.5f;
+
+        // How far a stick has to leave the middle before the game listens. Worn sticks wander, and
+        // a camera that drifts on its own while nobody is touching it is the result.
+        public const float MIN_GAMEPAD_DEADZONE = 0.05f;
+        public const float MAX_GAMEPAD_DEADZONE = 0.4f;
+        public const float DEFAULT_GAMEPAD_DEADZONE = 0.125f;
+
         public float MouseSensitivity;
         public bool InvertMouseX;
         public bool InvertMouseY;
+        public float GamepadSensitivity;
+        public bool InvertGamepadX;
+        public bool InvertGamepadY;
+        public float GamepadDeadzone;
+        public bool Vibration;
         public float FieldOfView;
         public float WheelSensitivity;
         public bool AutoSave;
@@ -64,6 +83,11 @@ namespace Vesolovsky.Core.Services.Settings
                 MouseSensitivity = DEFAULT_MOUSE_SENSITIVITY,
                 InvertMouseX = false,
                 InvertMouseY = false,
+                GamepadSensitivity = DEFAULT_GAMEPAD_SENSITIVITY,
+                InvertGamepadX = false,
+                InvertGamepadY = false,
+                GamepadDeadzone = DEFAULT_GAMEPAD_DEADZONE,
+                Vibration = true,
                 FieldOfView = DEFAULT_FIELD_OF_VIEW,
                 WheelSensitivity = DEFAULT_WHEEL_SENSITIVITY,
                 AutoSave = true,
@@ -97,6 +121,11 @@ namespace Vesolovsky.Core.Services.Settings
             return Mathf.Approximately(MouseSensitivity, other.MouseSensitivity)
                 && InvertMouseX == other.InvertMouseX
                 && InvertMouseY == other.InvertMouseY
+                && Mathf.Approximately(GamepadSensitivity, other.GamepadSensitivity)
+                && InvertGamepadX == other.InvertGamepadX
+                && InvertGamepadY == other.InvertGamepadY
+                && Mathf.Approximately(GamepadDeadzone, other.GamepadDeadzone)
+                && Vibration == other.Vibration
                 && Mathf.Approximately(FieldOfView, other.FieldOfView)
                 && Mathf.Approximately(WheelSensitivity, other.WheelSensitivity)
                 && AutoSave == other.AutoSave
@@ -122,6 +151,11 @@ namespace Vesolovsky.Core.Services.Settings
                 MouseSensitivity = MouseSensitivity,
                 InvertMouseX = InvertMouseX,
                 InvertMouseY = InvertMouseY,
+                GamepadSensitivity = GamepadSensitivity,
+                InvertGamepadX = InvertGamepadX,
+                InvertGamepadY = InvertGamepadY,
+                GamepadDeadzone = GamepadDeadzone,
+                Vibration = Vibration,
                 FieldOfView = FieldOfView,
                 WheelSensitivity = WheelSensitivity,
                 AutoSave = AutoSave,

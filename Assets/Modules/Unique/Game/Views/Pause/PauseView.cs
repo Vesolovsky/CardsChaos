@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Vesolovsky.Core.Audio;
 using Vesolovsky.Core.Services;
+using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.Services.Save;
 using Vesolovsky.Core.Services.Settings;
 using Vesolovsky.Core.UISystem;
@@ -70,6 +71,9 @@ namespace Vesolovsky.Game.Views
         private DynamicViewsCanvas _dynamicViewsCanvas;
         private IPlayerStats _playerStats;
         private ISceneTransition _sceneTransition;
+        private InputAction _cancelAction;
+        private InputAction _backAction;
+        private InputAction _leaveAction;
 
         private IDisposable _worldHandle;
         private bool _isOpen;
@@ -94,7 +98,8 @@ namespace Vesolovsky.Game.Views
             [InjectOptional] IGameSettingsService gameSettings,
             [InjectOptional] DynamicViewsCanvas dynamicViewsCanvas,
             [InjectOptional] IPlayerStats playerStats,
-            [InjectOptional] ISceneTransition sceneTransition)
+            [InjectOptional] ISceneTransition sceneTransition,
+            [InjectOptional] IInputActions input = null)
         {
             _worldLock = worldLock;
             _skillGate = skillGate;
@@ -104,6 +109,11 @@ namespace Vesolovsky.Game.Views
             _dynamicViewsCanvas = dynamicViewsCanvas;
             _playerStats = playerStats;
             _sceneTransition = sceneTransition;
+            // Pause rather than Cancel: on a pad the two are different buttons, and only Start
+            // raises the menu. Back is left to mean "out of whatever I am inside".
+            _cancelAction = input?.Find(GameInputActions.Pause);
+            _backAction = input?.Find(GameInputActions.Back);
+            _leaveAction = input?.Find(GameInputActions.Cancel);
         }
 
         protected override void InitialViewSetup(IViewInitData viewInitData)
@@ -139,13 +149,24 @@ namespace Vesolovsky.Game.Views
             if (_isLeaving)
                 return;
 
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard == null)
-                return;
-
             bool worldFree = _worldLock == null || !_worldLock.IsLocked;
 
-            if (keyboard.escapeKey.wasPressedThisFrame)
+            // Two ways out, neither of which is a way in. B is the album out in the room and Back
+            // means "out of whatever I am inside" - pressing either of them out there must not
+            // raise the pause menu, which is Start's job and only Start's.
+            bool backPressed = _isOpen
+                               && ActiveInputScheme.IsGamepad
+                               && ((_backAction != null && _backAction.WasPressedThisFrame())
+                                   || (_leaveAction != null && _leaveAction.WasPressedThisFrame()));
+
+            if (backPressed && !HasSettingsOverlay())
+            {
+                Close();
+                _worldFreeLastFrame = worldFree;
+                return;
+            }
+
+            if (CancelPressed())
             {
                 // Settings and its rebinding popup own Escape while they are on top of Pause.
                 // In particular, canceling a rebind must not also close the pause menu behind it.
@@ -162,6 +183,24 @@ namespace Vesolovsky.Game.Views
             }
 
             _worldFreeLastFrame = worldFree;
+        }
+
+        /// <summary>
+        /// Escape on the keyboard, Start on a pad. On the keyboard the key is shared with backing
+        /// out of a panel, which is why the room-is-free checks around the call site exist; on a pad
+        /// it is not shared at all, and Start means only this.
+        ///
+        /// The bare Escape read is kept as a fallback rather than dropped: this view is the player's
+        /// only way to save and leave, and a scene that somehow came up without the input asset must
+        /// not strand them in a room they cannot pause.
+        /// </summary>
+        private bool CancelPressed()
+        {
+            if (_cancelAction != null)
+                return _cancelAction.WasPressedThisFrame();
+
+            Keyboard keyboard = Keyboard.current;
+            return keyboard != null && keyboard.escapeKey.wasPressedThisFrame;
         }
 
         /// <summary>Brings the pause menu up and pauses the game behind it.</summary>

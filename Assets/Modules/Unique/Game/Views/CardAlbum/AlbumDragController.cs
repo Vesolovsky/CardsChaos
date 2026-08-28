@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Vesolovsky.Core.Audio;
+using Vesolovsky.Core.Services.Input;
 using Zenject;
 
 namespace Vesolovsky.Game.Views.Album
@@ -120,6 +121,7 @@ namespace Vesolovsky.Game.Views.Album
         public event System.Action<AlbumCardSlot> CardFiledCorrectly;
 
         private DiContainer _container;
+        private IRumble _rumble;
         private IAudioService _audioService;
         private IAlbumMoves _moves;
         private CardArtworkResolver _artwork;
@@ -149,10 +151,14 @@ namespace Vesolovsky.Game.Views.Album
         public bool Interactive { get; private set; } = true;
 
         [Inject]
-        private void Inject(DiContainer container, IAudioService audioService)
+        private void Inject(
+            DiContainer container,
+            IAudioService audioService,
+            [InjectOptional] IRumble rumble = null)
         {
             _container = container;
             _audioService = audioService;
+            _rumble = rumble;
         }
 
         public void Initialize(IAlbumMoves moves, CardArtworkResolver artwork)
@@ -258,10 +264,23 @@ namespace Vesolovsky.Game.Views.Album
             ghostRect.localRotation = Quaternion.Euler(0f, 0f, _swayAngle);
         }
 
-        public void End(IAlbumCardSource source, PointerEventData eventData)
+        /// <summary>
+        /// Finishes a drag, and says whether the card went into the slot it belongs in.
+        ///
+        /// Not merely whether a slot took it. A slot can refuse the card altogether, and it can
+        /// equally take one that does not belong there - the album lets a card be filed wrong and
+        /// says so with a sound and a flinch rather than by refusing. Only the first of those three
+        /// endings is a card the player is finished with, and none of them can be told apart from
+        /// outside until the landing animation has run.
+        ///
+        /// The mouse has no use for the answer and ignores it; the pad's cursor moves itself back
+        /// to the pile on it. See <see cref="Settle"/>, which draws the same distinction a few
+        /// frames later for the sound.
+        /// </summary>
+        public bool End(IAlbumCardSource source, PointerEventData eventData)
         {
             if (_source != source)
-                return;
+                return false;
 
             AlbumCardSlot slot = _droppedOnSlot;
             bool ontoPile = _droppedOnPile;
@@ -276,7 +295,7 @@ namespace Vesolovsky.Game.Views.Album
             if (slot != null && _moves.TryFile(source, slot))
             {
                 LandOn(slot, card);
-                return;
+                return card.BelongsAt(slot.PageSetId, slot.SlotIndex);
             }
 
             // Only a card that came out of a slot has a hand to go back to; one already in the
@@ -286,10 +305,11 @@ namespace Vesolovsky.Game.Views.Album
                 // The pile rebuilds itself off the hand, so the card is already drawn there by
                 // the time the ghost would arrive. Anything else would show it twice.
                 Release(taken: true);
-                return;
+                return false;
             }
 
             GoHome();
+            return false;
         }
 
         /// <summary>Called by a slot the pointer was released over.</summary>
@@ -373,6 +393,13 @@ namespace Vesolovsky.Game.Views.Album
             {
                 _audioService.Play(AudioSFXKey.AlbumCardWrong);
                 slot.PlayShake();
+
+                // The same buzz a full hand gives a card it will not take, and deliberately the
+                // same id rather than a pattern of its own: both are the game saying no to a move
+                // the player has just committed to, and two refusals that felt different would be
+                // read as two different things having gone wrong. Sharing the id also means they
+                // cannot drift apart when either is next tuned.
+                _rumble?.Play(RumbleId.Denied);
             }
         }
 
