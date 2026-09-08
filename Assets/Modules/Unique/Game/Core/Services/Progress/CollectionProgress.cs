@@ -17,6 +17,13 @@ namespace Vesolovsky.Game.Services.Progress
     /// correct in full for the first time, records it and announces it. Recording is one-way: a
     /// page that has ever been completed is never taken off the list, so the events fire exactly
     /// once each and the counts only ever grow.
+    ///
+    /// Sets are recorded the same way but judged differently: a set counts only once every one of
+    /// its cards is in its own slot at the same moment. Read off the page tally instead it would
+    /// count a set the player never actually had - finish page one, lift that card straight back
+    /// out and file it into page two, and both pages sit on the permanent list while the album is
+    /// still a card short. So the pages are asked how they stand right now, and only the answer
+    /// "all of them, together" is written down - permanently, exactly as a page is.
     /// </summary>
     public class CollectionProgress : ICollectionProgress, IDisposable
     {
@@ -34,6 +41,7 @@ namespace Vesolovsky.Game.Services.Progress
         private static readonly HashSet<string> Empty = new HashSet<string>();
 
         private HashSet<string> _completedPages;
+        private HashSet<string> _completedSets;
 
         [Inject]
         public CollectionProgress(
@@ -74,6 +82,21 @@ namespace Vesolovsky.Game.Services.Progress
             }
         }
 
+        // The same lazy, save-backed tally as Completed above, and lazy for the same reasons.
+        private HashSet<string> CompletedSets
+        {
+            get
+            {
+                if (_completedSets != null)
+                    return _completedSets;
+
+                if (_saveService.CurrentSave == null)
+                    return Empty;
+
+                return _completedSets = LoadCompletedSets();
+            }
+        }
+
         public int CompletedPageCount => Completed.Count;
 
         public int CompletedSetCount
@@ -100,20 +123,17 @@ namespace Vesolovsky.Game.Services.Progress
         public int StoredDuplicateCount =>
             _saveService.CurrentSave?.PlayerStats?.PeakDuplicatesStored ?? 0;
 
+        /// <summary>
+        /// Read off the recorded list rather than worked out from the pages - see the note on the
+        /// class. The catalog is still asked first: an id the game no longer has is not a set the
+        /// player can have finished, whatever an older save has written down about it.
+        /// </summary>
         public bool IsSetCompleted(string setId)
         {
-            CardSetDefinition set = _catalog.FindSet(setId);
-            if (set == null)
+            if (_catalog.FindSet(setId) == null)
                 return false;
 
-            int pages = AlbumLayout.PageCount(set.CardCount);
-            for (int page = 0; page < pages; page++)
-            {
-                if (!Completed.Contains(PageKey(setId, page)))
-                    return false;
-            }
-
-            return true;
+            return CompletedSets.Contains(setId);
         }
 
         public void Dispose()
@@ -150,7 +170,13 @@ namespace Vesolovsky.Game.Services.Progress
                 PageCompleted?.Invoke(setId, page);
             }
 
-            if (!anyNewPage)
+            // Asked on every change, not only when a page has just been finished. The card that
+            // completes a set is not always a card that completes a page: a page emptied and
+            // refilled is already on the tally, so the move that finally puts the whole set
+            // together raises nothing above - and the set would never be recorded.
+            bool newSet = TryRecordSet(set);
+
+            if (!anyNewPage && !newSet)
                 return;
 
             _saveCoordinator.MarkDirty();
@@ -158,8 +184,36 @@ namespace Vesolovsky.Game.Services.Progress
 
             // Announced after the page events and the flush, so a listener that reacts to a set
             // finishing sees a fully written-through tally.
-            if (IsSetCompleted(setId))
+            if (newSet)
                 SetCompleted?.Invoke(setId);
+        }
+
+        /// <summary>
+        /// Writes a set down as completed the first time every one of its cards is in its own slot
+        /// at once, and says whether that has just happened. Once written down it stays, exactly as
+        /// a page does, so everything that rewards a finished set keeps its answer afterwards.
+        /// </summary>
+        private bool TryRecordSet(CardSetDefinition set)
+        {
+            if (CompletedSets.Contains(set.SetId) || !IsSetFullyFiled(set))
+                return false;
+
+            CompletedSets.Add(set.SetId);
+            _saveService.CurrentSave.CompletedSets.Add(set.SetId);
+            return true;
+        }
+
+        /// <summary>Whether every page of a set is correct right now, all at the same time.</summary>
+        private bool IsSetFullyFiled(CardSetDefinition set)
+        {
+            int pages = AlbumLayout.PageCount(set.CardCount);
+            for (int page = 0; page < pages; page++)
+            {
+                if (!IsPageCorrect(set.SetId, page, set.CardCount))
+                    return false;
+            }
+
+            return true;
         }
 
         /// <summary>
@@ -202,6 +256,48 @@ namespace Vesolovsky.Game.Services.Progress
             }
 
             return saved == null ? new HashSet<string>() : new HashSet<string>(saved);
+        }
+
+        private HashSet<string> LoadCompletedSets()
+        {
+            GameSave save = _saveService.CurrentSave;
+            List<string> saved = save?.CompletedSets;
+
+            // A save written before sets were recorded in their own right. Every set it counted as
+            // finished under the old rule - every page of it on the page tally - is carried across
+            // as finished, silently. Judging those afresh would take a set back off a player who
+            // has already been paid for it, and pay them again for putting the card back.
+            if (save != null && saved == null)
+            {
+                saved = save.CompletedSets = new List<string>();
+                SeedSetsFromCompletedPages(saved);
+            }
+
+            return saved == null ? new HashSet<string>() : new HashSet<string>(saved);
+        }
+
+        private void SeedSetsFromCompletedPages(List<string> into)
+        {
+            foreach (CardSetDefinition set in _catalog.Sets)
+            {
+                if (set == null)
+                    continue;
+
+                bool all = true;
+                int pages = AlbumLayout.PageCount(set.CardCount);
+
+                for (int page = 0; page < pages; page++)
+                {
+                    if (Completed.Contains(PageKey(set.SetId, page)))
+                        continue;
+
+                    all = false;
+                    break;
+                }
+
+                if (all)
+                    into.Add(set.SetId);
+            }
         }
 
         private void SeedFromCurrentAlbum(List<string> into)

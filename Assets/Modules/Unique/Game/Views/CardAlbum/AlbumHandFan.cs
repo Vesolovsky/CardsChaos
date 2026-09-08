@@ -123,6 +123,16 @@ namespace Vesolovsky.Game.Views.Album
             }
         }
 
+        /// <summary>
+        /// The pile itself, card or no card: where a card taken back out of the album lands. The
+        /// container rather than this rect, because the fan is centred on it - so this is where the
+        /// cards actually sit, however the pile is anchored on the screen.
+        ///
+        /// The pointer needs it even with an empty hand, which has no <see cref="TopCard"/> to aim
+        /// at; see <see cref="AlbumGamepadCursor"/>.
+        /// </summary>
+        public RectTransform PileRect => container != null ? container : transform as RectTransform;
+
         public void Refresh() => Reconcile(immediately: false);
 
         /// <summary>

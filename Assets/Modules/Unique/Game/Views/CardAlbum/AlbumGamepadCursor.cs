@@ -13,9 +13,10 @@ namespace Vesolovsky.Game.Views.Album
     ///
     /// The screen keeps a pointer - the same one a mouse would move, drawn in the same place - but
     /// the player never carries it anywhere. It jumps between the only places it could usefully be:
-    /// the card on top of the pile, and each slot on the spread. That is the whole reason aiming a
-    /// card into a slot needs no help here, which the free-moving version would have: there is
-    /// nowhere in between two slots for the pointer to be, so it cannot miss one.
+    /// the pile - the card on top of it, or the bare pile when the hand is empty and a card is only
+    /// going back there - and each slot on the spread. That is the whole reason aiming a card into
+    /// a slot needs no help here, which the free-moving version would have: there is nowhere in
+    /// between two slots for the pointer to be, so it cannot miss one.
     ///
     /// Everything below drives the album's existing drag controller through the same three calls a
     /// mouse makes - begin, move, end - so filing a card, taking one back and every animation
@@ -44,6 +45,7 @@ namespace Vesolovsky.Game.Views.Album
         private readonly AlbumDragController _drag;
         private readonly AlbumPageStrip _pages;
         private readonly AlbumHandFan _fan;
+        private readonly AlbumFinalCardLayout _finalLayout;
         private readonly IAlbumCardInspector _inspector;
         private readonly Canvas _canvas;
 
@@ -54,9 +56,20 @@ namespace Vesolovsky.Game.Views.Album
         private readonly List<AlbumCardSlot> _slots = new List<AlbumCardSlot>();
         private readonly List<IAlbumCardSource> _anchors = new List<IAlbumCardSource>();
 
+        // Kept for the life of the cursor rather than made each rebuild, so the focus can be held
+        // on it across one - see RebuildAnchors, which recognises the anchor it was on by identity.
+        private readonly EmptyPileAnchor _emptyPile = new EmptyPileAnchor();
+
+        // Where the slots begin in the anchor list, read by FocusPile - which must not park the
+        // pointer on a pile with nothing on it.
+        private int _firstSlot;
+
         private int _focus;
         private bool _stepArmed = true;
         private bool _active;
+
+        // The frame this cursor last took the screen over. See Tick.
+        private int _activatedFrame = -1;
 
         private IAlbumCardSource _dragSource;
         private Vector2 _carriedAt;
@@ -65,6 +78,7 @@ namespace Vesolovsky.Game.Views.Album
             AlbumDragController drag,
             AlbumPageStrip pages,
             AlbumHandFan fan,
+            AlbumFinalCardLayout finalLayout,
             IAlbumCardInspector inspector,
             Canvas canvas,
             IInputActions input)
@@ -72,6 +86,7 @@ namespace Vesolovsky.Game.Views.Album
             _drag = drag;
             _pages = pages;
             _fan = fan;
+            _finalLayout = finalLayout;
             _inspector = inspector;
             _canvas = canvas;
 
@@ -90,6 +105,16 @@ namespace Vesolovsky.Game.Views.Album
         public void Tick()
         {
             if (!ActiveInputScheme.IsGamepad || _drag == null)
+            {
+                Deactivate();
+                return;
+            }
+
+            // The finale seals the album: a full-screen blocker goes up and nothing in it may be
+            // touched again. That blocker stops raycasts, which means a mouse - and means nothing
+            // to this cursor, which drives the drag controller directly. So the seal is honoured
+            // here by hand, or a pad could still shuffle cards about over the ending.
+            if (_finalLayout != null && _finalLayout.IsSealed)
             {
                 Deactivate();
                 return;
@@ -120,11 +145,22 @@ namespace Vesolovsky.Game.Views.Album
                 FocusPile();
 
                 _carriedAt = FocusPosition();
+                _activatedFrame = Time.frameCount;
             }
 
             StepFocus();
-            DriveDrag();
-            DriveInspect();
+
+            // No buttons on the frame this cursor took the screen over. Whatever press brought it
+            // here is still being reported for the rest of that frame, and on a pad the inspect
+            // button is the button the UI submits with - so coming back to the collection from the
+            // finished album's closing spread, the very press that worked the button opened the
+            // close-up on whichever slot the pointer had just landed on. The album spends the
+            // frame it opens on for the same reason, one level up in CardAlbumView.
+            if (Time.frameCount != _activatedFrame)
+            {
+                DriveDrag();
+                DriveInspect();
+            }
 
             // Drawn where the focus is, or where the carried card has got to on its way there.
             CustomCursor.PointerOverridePosition = IsCarrying ? _carriedAt : FocusPosition();
@@ -154,9 +190,10 @@ namespace Vesolovsky.Game.Views.Album
         }
 
         /// <summary>
-        /// The places the pointer is allowed to be: the card on top of the pile, then the slots of
-        /// the spread on screen. Rebuilt every frame because both change underneath it - a page
-        /// turns, the last card leaves the hand - and ten slots is nothing to gather.
+        /// The places the pointer is allowed to be: the pile, then the slots of the spread on
+        /// screen - the page being read, or the closing spread's one slot. Rebuilt every frame
+        /// because all of it changes underneath - a page turns, the last card leaves the hand - and
+        /// ten slots is nothing to gather.
         /// </summary>
         private void RebuildAnchors()
         {
@@ -167,8 +204,29 @@ namespace Vesolovsky.Game.Views.Album
             _anchors.Clear();
 
             AlbumHandCard top = _fan != null ? _fan.TopCard : null;
+
             if (top != null)
+            {
                 _anchors.Add(top);
+            }
+            else if (_fan != null && _fan.isActiveAndEnabled && _fan.PileRect != null)
+            {
+                // An empty hand still needs somewhere for a card to be carried back to. A mouse
+                // has that already - the pile takes a drop anywhere on its rect, card or no card -
+                // and without the same anchor here the pad can lift a filed card out of a slot and
+                // then have nowhere to put it but another slot, which reads as the album refusing
+                // to give the card back at all.
+                //
+                // Only while the pile is really on screen. The menu's album takes it away outright
+                // and the closing spread hides the whole normal layout; an anchor on either would
+                // hold this cursor open over a screen it has no cards on, with the button-to-button
+                // navigator - the only thing that can reach a button there - still stood down.
+                _emptyPile.Follow(_fan.PileRect);
+                _anchors.Add(_emptyPile);
+            }
+
+            // Whatever the pile contributed, the spread starts after it.
+            _firstSlot = _anchors.Count;
 
             if (_pages != null)
             {
@@ -176,6 +234,23 @@ namespace Vesolovsky.Game.Views.Album
 
                 for (int i = 0; i < _slots.Count; i++)
                     _anchors.Add(_slots[i]);
+            }
+
+            // The closing spread keeps its single slot outside the page strip and hides the strip
+            // while it is up, so the loop above finds nothing there. Without this the final card
+            // could be picked up off the pile and have nowhere in the album to go.
+            AlbumCardSlot finalSlot = _finalLayout != null ? _finalLayout.AwaitingSlot : null;
+            if (finalSlot != null)
+                _anchors.Add(finalSlot);
+
+            // An empty pile with no spread behind it is not a screen this cursor has anything to do
+            // on - the closing spread, or an album still being built. Dropped, so the count falls to
+            // zero and Tick hands the pointer and the button navigator straight back, exactly as it
+            // did before the bare pile was an anchor at all.
+            if (_anchors.Count == 1 && _anchors[0] == _emptyPile)
+            {
+                _anchors.Clear();
+                _firstSlot = 0;
             }
 
             // Hold the focus on the same thing across the rebuild where it still exists, so a card
@@ -296,6 +371,7 @@ namespace Vesolovsky.Game.Views.Album
                     break;
 
                 case AlbumHandCard:
+                case EmptyPileAnchor:
                     _drag.TryDropOnPile();
                     break;
             }
@@ -325,13 +401,27 @@ namespace Vesolovsky.Game.Views.Album
         /// The pile is the first anchor whenever there is one - see <see cref="RebuildAnchors"/> -
         /// so this is index zero, and it stays index zero across the rebuild that follows: the next
         /// rebuild either finds the same card object still on top and holds the focus on it, or
-        /// finds it gone and clamps, which lands on zero from here either way. With an empty hand
-        /// there is no pile anchor and zero is the first slot, which is the right place for a
-        /// player who has just filed their last card.
+        /// finds it gone and clamps, which lands on zero from here either way.
+        ///
+        /// An empty pile is passed over for the first slot. There is nothing to pick up there, so
+        /// leaving the pointer on it would strand the player one push away from everything - which
+        /// is the wrong place for someone who has just filed their last card.
         /// </summary>
         private void FocusPile()
         {
-            _focus = _anchors.Count > 0 ? 0 : -1;
+            if (_anchors.Count == 0)
+            {
+                _focus = -1;
+                return;
+            }
+
+            // The hand is asked rather than the anchor list, which is a frame behind here: this
+            // is called the instant a card is filed, and the card it just left the hand from is
+            // still sitting at index 0 until the next rebuild. Asking the list would put the
+            // pointer on a pile that has already emptied.
+            bool pileHasCard = _fan != null && _fan.TopCard != null;
+
+            _focus = pileHasCard ? 0 : Mathf.Min(_firstSlot, _anchors.Count - 1);
         }
 
         private void DriveInspect()
@@ -370,7 +460,13 @@ namespace Vesolovsky.Game.Views.Album
                 ? _canvas.worldCamera
                 : null;
 
-            return RectTransformUtility.WorldToScreenPoint(camera, rect.position);
+            // The middle of the rect, not its transform position - which is the pivot, and only
+            // the same thing on a rect pivoted at its centre. Every card and slot is; the hand
+            // pile's panel is pivoted at its bottom-left corner, so aiming at its position sent a
+            // card carried there to the corner of the screen and half out of frame.
+            Vector3 centre = rect.TransformPoint(rect.rect.center);
+
+            return RectTransformUtility.WorldToScreenPoint(camera, centre);
         }
 
         /// <summary>
@@ -380,6 +476,40 @@ namespace Vesolovsky.Game.Views.Album
         private PointerEventData EventAt(Vector2 position)
         {
             return new PointerEventData(EventSystem.current) { position = position };
+        }
+
+        /// <summary>
+        /// Stands in for the pile while the hand is empty: a place the pointer can go and a card
+        /// can be dropped, but never one a card can be taken from.
+        ///
+        /// It says it holds nothing, which is all it takes for the grab and the close-up to pass
+        /// over it - both already refuse a source with no artwork - and it is never handed to the
+        /// drag controller as a source, so the three callbacks below have nothing to do.
+        /// </summary>
+        private class EmptyPileAnchor : IAlbumCardSource
+        {
+            private RectTransform _rect;
+
+            public CardRef Card => CardRef.None;
+
+            public Sprite Artwork => null;
+
+            public RectTransform Rect => _rect;
+
+            /// <summary>Points the anchor at the pile, which the album rebuilds underneath it.</summary>
+            public void Follow(RectTransform rect) => _rect = rect;
+
+            public void OnCardLifted()
+            {
+            }
+
+            public void OnCardReturned()
+            {
+            }
+
+            public void OnCardTaken()
+            {
+            }
         }
     }
 }

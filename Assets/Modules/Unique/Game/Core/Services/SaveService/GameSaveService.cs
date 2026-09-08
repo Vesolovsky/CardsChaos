@@ -41,6 +41,17 @@ namespace Vesolovsky.Game.Services.Save
         public List<string> CompletedPages { get; set; }
 
         /// <summary>
+        /// The ids of every set the player has ever had complete - every card of it in its own
+        /// slot at once. Kept beside the page tally rather than worked out from it: a page stays
+        /// on that tally once it has been correct, so a set read off the pages would count as
+        /// finished for a player who never had more than one page of it right at a time. Null on a
+        /// save written before sets were recorded, which
+        /// <see cref="Vesolovsky.Game.Services.Progress.CollectionProgress"/> fills in from the
+        /// page tally so nothing already earned is taken back.
+        /// </summary>
+        public List<string> CompletedSets { get; set; }
+
+        /// <summary>
         /// Seed for the album's default (unsorted) set order. Fixed once on first use and kept, so
         /// the shuffle looks random but does not reshuffle every time the album opens or the game
         /// is relaunched. Zero means "not chosen yet".
@@ -125,6 +136,7 @@ namespace Vesolovsky.Game.Services.Save
                     ? null
                     : new List<string>(UnlockedOneTimeUpgrades),
                 CompletedPages = CompletedPages == null ? null : new List<string>(CompletedPages),
+                CompletedSets = CompletedSets == null ? null : new List<string>(CompletedSets),
                 SetOrderSeed = SetOrderSeed,
                 World = CloneWorld(World),
                 SkillCooldowns = SkillCooldowns == null
@@ -178,6 +190,7 @@ namespace Vesolovsky.Game.Services.Save
                 UpgradeLevels = new Dictionary<string, int>(),
                 UnlockedOneTimeUpgrades = new List<string>(),
                 CompletedPages = new List<string>(),
+                CompletedSets = new List<string>(),
                 SetOrderSeed = 0,
 
                 // Left null on a fresh game so the world apply keeps the authored scene untouched;
@@ -242,6 +255,7 @@ namespace Vesolovsky.Game.Services.Save
             CurrentSave.UpgradeLevels?.Clear();
             CurrentSave.UnlockedOneTimeUpgrades?.Clear();
             CurrentSave.CompletedPages?.Clear();
+            CurrentSave.CompletedSets?.Clear();
 
             // Dropped so the next open picks a fresh shuffle rather than the order the wiped
             // collection was last seen in.

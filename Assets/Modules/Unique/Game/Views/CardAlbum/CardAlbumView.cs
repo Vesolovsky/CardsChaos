@@ -326,7 +326,8 @@ namespace Vesolovsky.Game.Views
             if (drag != null && pages != null)
             {
                 _gamepadCursor = new AlbumGamepadCursor(
-                    drag, pages, handPile, inspector, GetComponentInParent<Canvas>(), _input);
+                    drag, pages, handPile, finalLayout, inspector,
+                    GetComponentInParent<Canvas>(), _input);
             }
 
             ViewModel.IsOpen
@@ -400,6 +401,14 @@ namespace Vesolovsky.Game.Views
             // can never close the card and the album in one frame - only one place reads it.
             if (inspector != null && inspector.IsOpen)
             {
+                // The close-up owns the pad while it is up. This cursor is not ticked on these
+                // frames, so on a screen where the button navigator is running instead of it - the
+                // finished album's closing spread - nothing else would stop the navigator stepping
+                // the selection about behind the card, or submitting a button underneath it. Handed
+                // back by the cursor's own next tick, which either takes the screen over again or
+                // stands the navigator back up.
+                GamepadUiNavigator.Suspended = true;
+
                 DriveInspector();
                 return;
             }

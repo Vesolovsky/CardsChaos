@@ -31,6 +31,8 @@ namespace Vesolovsky.Core.Services
     {
         private readonly HashSet<Handle> _holders = new HashSet<Handle>();
 
+        private bool _disposed;
+
         /// <summary>
         /// Whether the player is out in the room with nothing on top of it, readable without a
         /// container. It exists for the crosshair, which is drawn by a component on the project
@@ -53,6 +55,7 @@ namespace Vesolovsky.Core.Services
         {
             // The scene holding the room is going away; the next one has no room until its own
             // lock says otherwise.
+            _disposed = true;
             RoomIsLive = false;
         }
 
@@ -65,7 +68,18 @@ namespace Vesolovsky.Core.Services
             return handle;
         }
 
-        private void RefreshRoomIsLive() => RoomIsLive = _holders.Count == 0;
+        /// <summary>
+        /// Says whether the room is live, and refuses to say so once this lock is gone.
+        ///
+        /// The guard is about teardown order. A scene can be unloaded with the room still held -
+        /// the endgame does exactly that, loading the credits from inside an album that never
+        /// closes - and the holder is a view in its own sub-container, torn down independently of
+        /// this. Let go of after <see cref="Dispose"/>, an unguarded refresh reads "no holders,
+        /// so the room is live" and leaves that on a static which outlives the scene: the next
+        /// screen is a menu with a crosshair over it and, since the pad's button navigator stands
+        /// down while the room is live, nothing on it can be selected.
+        /// </summary>
+        private void RefreshRoomIsLive() => RoomIsLive = !_disposed && _holders.Count == 0;
 
         private void Release(Handle handle)
         {

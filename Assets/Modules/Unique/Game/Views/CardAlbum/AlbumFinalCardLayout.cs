@@ -71,6 +71,12 @@ namespace Vesolovsky.Game.Views.Album
                  "happened yet.")]
         [SerializeField] private VButton seeCollectionButton;
 
+        [Tooltip("Optional, and only used on that same finished spread: a button over the final " +
+                 "card, so a pad can select the card and open its close-up. Put it on a " +
+                 "transparent child of the slot rather than on the slot itself, so a mouse click " +
+                 "reaches one handler rather than two. Left empty, the card is mouse-only.")]
+        [SerializeField] private VButton finalCardButton;
+
         private IPlayerStats _stats;
         private IEndgameRecord _endgameRecord;
         private AlbumDragController _drag;
@@ -87,6 +93,23 @@ namespace Vesolovsky.Game.Views.Album
 
         /// <summary>True from the moment the final card is filed - the album may no longer be closed.</summary>
         public bool IsSealed => _sealed;
+
+        /// <summary>
+        /// This spread's one slot, but only while it is actually waiting for the final card: the
+        /// spread is up, the card has not been filed yet, and this is the finale rather than the
+        /// menu's memento of it. Null otherwise.
+        ///
+        /// It exists for the pad, whose pointer moves between fixed places rather than freely (see
+        /// <see cref="AlbumGamepadCursor"/>). This slot sits outside the page strip and the strip
+        /// is hidden while this spread is up, so without somewhere to aim, the final card could be
+        /// picked up and never put down. The memento is deliberately left out: nothing can be filed
+        /// there, and anchoring the pointer on it would stand the button navigator down over the
+        /// one screen whose only control is a button.
+        /// </summary>
+        public AlbumCardSlot AwaitingSlot =>
+            slot != null && slot.IsEmpty && !_sealed && _drag != null && isActiveAndEnabled
+                ? slot
+                : null;
 
         /// <summary>
         /// Wires the fixed slot to the album's shared drag and inspector and clears the lines. Safe
@@ -115,6 +138,12 @@ namespace Vesolovsky.Game.Views.Album
             // The ending has not happened yet; there is nothing to look back on.
             if (seeCollectionButton != null)
                 seeCollectionButton.gameObject.SetActive(false);
+
+            // Nor anything to select. During the finale the card is in the player's hand and the
+            // pad drives this screen with the album's own pointer, which reaches the slot itself;
+            // a button over it would only take the drop away from the slot underneath.
+            if (finalCardButton != null)
+                finalCardButton.gameObject.SetActive(false);
 
             if (_drag != null)
                 _drag.CardFiledCorrectly += OnCardFiledCorrectly;
@@ -160,6 +189,17 @@ namespace Vesolovsky.Game.Views.Album
 
             if (sealBlocker != null)
                 sealBlocker.SetActive(false);
+
+            // The card is worth a closer look on the spread that keeps it, and this is the only
+            // screen in the album where a pad cannot simply point at it: there is nothing to file
+            // here, so the album's pointer stands down and the button navigator has the screen. A
+            // button over the card gives it a place in that navigation, opening the same close-up
+            // a click on the card does.
+            if (finalCardButton != null)
+            {
+                finalCardButton.gameObject.SetActive(true);
+                finalCardButton.Bind(() => inspector?.Inspect(slot));
+            }
 
             // The fader is the last step of the finale. Left on it would sit over the album as an
             // opaque sheet the moment this spread is closed.

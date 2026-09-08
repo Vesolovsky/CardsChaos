@@ -2187,11 +2187,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
+    m_SelectOnUp: {fileID: 2090056333762855737}
     m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnLeft: {fileID: 2090056333762855737}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
@@ -2866,6 +2866,7 @@ MonoBehaviour:
   keyFormat: ' {0}'
   keyLeadsTheLine: 0
   holdDuration: 2
+  keepKeyShown: 1
   line: 
 --- !u!1 &4802500451995661768
 GameObject:
@@ -4299,12 +4300,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnRight: {fileID: 6169714648609610676}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
@@ -5493,6 +5494,7 @@ MonoBehaviour:
   keyFormat: '{0} '
   keyLeadsTheLine: 1
   holdDuration: 2
+  keepKeyShown: 1
   line: 
 --- !u!1 &9036714637003979309
 GameObject:
