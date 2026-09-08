@@ -24,10 +24,11 @@ namespace Vesolovsky.Game.CommonUI
         [Tooltip("Click point in texture pixels, measured from the top-left. For an arrow this is the tip.")]
         [SerializeField] private Vector2 hotspot = new Vector2(4, 3);
 
-        [Header("Gamepad")]
-        [Tooltip("The dot drawn in the middle of the screen while the player is on a pad. There is " +
-                 "no cursor to move there, so the whole camera is the aim and this marks where it " +
-                 "points. Left empty, a pad simply gets no crosshair.")]
+        [Header("Crosshair")]
+        [Tooltip("The dot drawn in the middle of the screen while the player is on a pad, or on a " +
+                 "mouse with the \"Mouse look\" option on. There is no cursor to move in either " +
+                 "case, so the whole camera is the aim and this marks where it points. Left empty, " +
+                 "they simply get no crosshair.")]
         [SerializeField] private Texture2D crosshairTexture;
 
         [Tooltip("On-screen crosshair height in pixels; width scales to keep aspect ratio.")]
@@ -118,13 +119,7 @@ namespace Vesolovsky.Game.CommonUI
             if (_canvas == null)
                 return;
 
-            // While a camera-look drag locks the pointer (CameraLookController) there is no real
-            // pointer position to draw at - the OS has taken it away and the reading left behind
-            // means nothing. Hide our overlay for the duration rather than drawing it somewhere
-            // arbitrary; likewise hide it when the window isn't focused.
-            bool usable = Cursor.lockState == CursorLockMode.None && _hasFocus;
-
-            if (!usable)
+            if (!_hasFocus)
             {
                 if (_canvas.enabled)
                     _canvas.enabled = false;
@@ -139,15 +134,24 @@ namespace Vesolovsky.Game.CommonUI
             Mouse mouse = Mouse.current;
             bool onGamepad = ActiveInputScheme.IsGamepad;
 
+            // While a camera-look drag locks the pointer (CameraLookController) there is no real
+            // pointer position to draw at - the OS has taken it away and the reading left behind
+            // means nothing. The crosshair is a different matter: it is pinned to the middle of
+            // the screen and needs no pointer at all, which is the whole point of it under mouse
+            // look, where the lock is not a passing drag but how the game is being played.
+            bool pointerUsable = Cursor.lockState == CursorLockMode.None;
+
             // The pointer belongs to the mouse, except where a screen has asked for it anyway -
             // the album, where a pad still moves a cursor, it just jumps between slots.
-            bool showPointer = (mouse != null || PointerOverridePosition.HasValue)
+            bool showPointer = pointerUsable
+                               && (mouse != null || PointerOverridePosition.HasValue)
                                && (!onGamepad || ShowPointerOnGamepad);
 
-            // The crosshair is where a pad aims, so it is on screen exactly while the room is the
-            // thing being aimed at: not in the menu, which has no room, and not behind an open
-            // panel. It also stands down wherever the pointer is being drawn instead.
-            bool showCrosshair = onGamepad
+            // The crosshair is where a player with no cursor aims - a pad, or a mouse turning the
+            // camera by itself - so it is on screen exactly while the room is the thing being aimed
+            // at: not in the menu, which has no room, and not behind an open panel. It also stands
+            // down wherever the pointer is being drawn instead.
+            bool showCrosshair = (onGamepad || AimPoint.MouseLookActive)
                                  && !showPointer
                                  && _crosshairRect != null
                                  && WorldInteractionLock.RoomIsLive;

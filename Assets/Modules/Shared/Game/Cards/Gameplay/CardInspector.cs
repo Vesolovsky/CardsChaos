@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Vesolovsky.Core.Services;
 using Vesolovsky.Core.Services.Input;
+using Vesolovsky.Game.Utils;
 using Zenject;
 
 namespace CardsChaos.Cards
@@ -361,7 +362,7 @@ namespace CardsChaos.Cards
             Ray ray = _cameraService.SceenPointToRay(mouse.position.ReadValue());
 
             if (!Physics.Raycast(ray, out RaycastHit hit, MaxPickDistance,
-                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
+                    GameLayers.WorldPick, QueryTriggerInteraction.Collide))
             {
                 return false;
             }

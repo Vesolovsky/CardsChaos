@@ -60,6 +60,14 @@ namespace Vesolovsky.Game.Views
         [SerializeField] private Toggle invertMouseYToggle;
         [SerializeField] private VText invertMouseYValueText;
 
+        [Tooltip("Turn the camera with the bare mouse instead of holding the right button. Off - " +
+                 "the default - is the drag the game has always used; on, the pointer is taken " +
+                 "away and a crosshair in the middle of the screen becomes the aim, the way a pad " +
+                 "already plays. Sits with the mouse rows on the Input tab.")]
+        [SerializeField] private Toggle mouseLookToggle;
+
+        [SerializeField] private VText mouseLookValueText;
+
         [Tooltip("How many cards one notch of the wheel carries, on the pile and in the album. " +
                  "1 is a card per notch; below that a notch is only part of a card, which is what " +
                  "a free-spinning wheel or a trackpad needs.")]
@@ -393,6 +401,7 @@ namespace Vesolovsky.Game.Views
 
             invertMouseXToggle?.onValueChanged.AddListener(OnInvertMouseXChanged);
             invertMouseYToggle?.onValueChanged.AddListener(OnInvertMouseYChanged);
+            mouseLookToggle?.onValueChanged.AddListener(OnMouseLookChanged);
 
             if (wheelSensitivitySlider != null)
             {
@@ -821,6 +830,12 @@ namespace Vesolovsky.Game.Views
             SetToggleText(invertMouseYValueText, value);
         }
 
+        private void OnMouseLookChanged(bool value)
+        {
+            ViewModel.Draft.MouseLook = value;
+            SetToggleText(mouseLookValueText, value);
+        }
+
         private void OnWheelSensitivityChanged(float value)
         {
             ViewModel.Draft.WheelSensitivity = Mathf.Clamp(
@@ -855,6 +870,7 @@ namespace Vesolovsky.Game.Views
             mouseSensitivitySlider?.SetValueWithoutNotify(draft.MouseSensitivity);
             invertMouseXToggle?.SetIsOnWithoutNotify(draft.InvertMouseX);
             invertMouseYToggle?.SetIsOnWithoutNotify(draft.InvertMouseY);
+            mouseLookToggle?.SetIsOnWithoutNotify(draft.MouseLook);
             wheelSensitivitySlider?.SetValueWithoutNotify(draft.WheelSensitivity);
             autoSaveToggle?.SetIsOnWithoutNotify(draft.AutoSave);
             showHintsToggle?.SetIsOnWithoutNotify(draft.ShowHints);
@@ -863,6 +879,7 @@ namespace Vesolovsky.Game.Views
             RefreshWheelSensitivityText();
             SetToggleText(invertMouseXValueText, draft.InvertMouseX);
             SetToggleText(invertMouseYValueText, draft.InvertMouseY);
+            SetToggleText(mouseLookValueText, draft.MouseLook);
             SetToggleText(autoSaveValueText, draft.AutoSave);
             SetToggleText(showHintsValueText, draft.ShowHints);
         }
@@ -1807,6 +1824,7 @@ namespace Vesolovsky.Game.Views
                 mouseSensitivitySlider?.onValueChanged.RemoveListener(OnMouseSensitivityChanged);
                 invertMouseXToggle?.onValueChanged.RemoveListener(OnInvertMouseXChanged);
                 invertMouseYToggle?.onValueChanged.RemoveListener(OnInvertMouseYChanged);
+                mouseLookToggle?.onValueChanged.RemoveListener(OnMouseLookChanged);
                 wheelSensitivitySlider?.onValueChanged.RemoveListener(OnWheelSensitivityChanged);
                 fieldOfViewSlider?.onValueChanged.RemoveListener(OnFieldOfViewChanged);
                 autoSaveToggle?.onValueChanged.RemoveListener(OnAutoSaveChanged);

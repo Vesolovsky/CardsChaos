@@ -76,7 +76,14 @@ namespace Vesolovsky.Game.Views
 
                 // First nudge of the session: how to turn the camera. Its own start delay (authored
                 // on the hint) lets the scene settle before it drops in, so this only queues it.
-                hint.Show(HintId.RotateCamera);
+                //
+                // Skipped for a mouse player who has turned mouse look on: the hint teaches holding
+                // the right button, and under that option there is no button to hold - the camera
+                // follows the mouse, which teaches itself the first time they move it. A pad still
+                // gets it, because its line is about the right stick and mouse look says nothing
+                // about a pad.
+                if (ActiveInputScheme.IsGamepad || !ViewModel.MouseLook)
+                    hint.Show(HintId.RotateCamera);
             }
 
             if (skillButtons != null)

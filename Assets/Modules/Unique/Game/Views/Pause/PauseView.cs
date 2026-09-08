@@ -80,6 +80,9 @@ namespace Vesolovsky.Game.Views
         private bool _isOpeningSettings;
         private bool _isSaving;
 
+        // A leave question is being put up. Only guards the building of it - see ConfirmLeave.
+        private bool _isConfirmingLeave;
+
         // Set the moment the player commits to leaving for the menu, and only cleared if that
         // turns out to be impossible. Escape stands down while it is set: the room is on its way
         // out and there is nothing left here to pause.
@@ -125,8 +128,18 @@ namespace Vesolovsky.Game.Views
 
             settingsButton?.Bind(() => OpenSettings().Forget());
             saveButton?.Bind(() => SaveProgress().Forget());
-            mainMenuButton?.Bind(() => OpenMainMenu().Forget());
-            quitButton?.Bind(QuitGame);
+
+            // Both of these end the session, and both sit a few pixels from Resume. A slipped
+            // click should not be able to take the room away, so each asks first.
+            mainMenuButton?.Bind(() => ConfirmLeave(
+                "Return to main menu?",
+                "Your progress will be saved before you leave.",
+                () => OpenMainMenu().Forget()).Forget());
+
+            quitButton?.Bind(() => ConfirmLeave(
+                "Quit the game?",
+                "Your progress will be saved before the game closes.",
+                QuitGame).Forget());
 
             if (_gameSettings != null)
             {
@@ -353,6 +366,60 @@ namespace Vesolovsky.Game.Views
             finally
             {
                 _isSaving = false;
+            }
+        }
+
+        /// <summary>
+        /// Asks before doing something that ends the session. Nothing happens on decline; the popup
+        /// simply goes and the menu is still there.
+        ///
+        /// The popup lives on the same shared canvas as the saved-progress one, and
+        /// <see cref="HasSettingsOverlay"/> already counts it as owning Escape - so the key that
+        /// dismisses the question cannot also close the pause menu behind it.
+        /// </summary>
+        private async UniTask ConfirmLeave(string title, string description, Action onConfirm)
+        {
+            if (_isLeaving || _isConfirmingLeave || _dynamicViewsCanvas == null || this == null)
+                return;
+
+            // Settings, or a question already up. Either way it owns the screen.
+            if (HasSettingsOverlay())
+                return;
+
+            _isConfirmingLeave = true;
+
+            // Cleared by whichever button is pressed rather than once the popup is up: the menu
+            // behind stays clickable, and a second click on Quit must not stack a second question
+            // on top of the first.
+            var definition = new ConfirmationPopupViewDefinition
+            {
+                ViewModelInitData = new ConfirmationPopupViewModelInitData(
+                    title,
+                    description,
+                    ConfirmationPopupButtons.ConfirmAndDecline,
+                    confirmAction: () =>
+                    {
+                        _isConfirmingLeave = false;
+                        onConfirm?.Invoke();
+                    },
+                    declineAction: () => _isConfirmingLeave = false)
+            };
+
+            try
+            {
+                await SceneViewsService.AddView(
+                    definition,
+                    _dynamicViewsCanvas.transform,
+                    throughQueue: false);
+            }
+            catch (Exception exception)
+            {
+                // A question that never came up has no button to clear the flag, and leaving it set
+                // would make Quit and Main Menu dead for the rest of the session.
+                _isConfirmingLeave = false;
+
+                Debug.LogError($"[{nameof(PauseView)}] Could not open the leave confirmation.", this);
+                Debug.LogException(exception, this);
             }
         }
 

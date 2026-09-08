@@ -85,6 +85,7 @@ namespace Vesolovsky.Game.Views
             Draft.MouseSensitivity = defaults.MouseSensitivity;
             Draft.InvertMouseX = defaults.InvertMouseX;
             Draft.InvertMouseY = defaults.InvertMouseY;
+            Draft.MouseLook = defaults.MouseLook;
             Draft.WheelSensitivity = defaults.WheelSensitivity;
 
             InputDraft?.ResetAll();

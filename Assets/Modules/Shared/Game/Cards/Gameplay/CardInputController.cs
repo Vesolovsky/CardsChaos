@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using Vesolovsky.Core.Services;
 using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.Services.Settings;
+using Vesolovsky.Game.Utils;
 using Zenject;
 
 namespace CardsChaos.Cards
@@ -136,8 +137,9 @@ namespace CardsChaos.Cards
                 // The right button is the camera's. While it is down the pointer is parked in the
                 // middle of the screen, so anything it appears to be over is an accident. On a pad
                 // the camera needs no button and the aim is the middle of the screen by design, so
-                // there is nothing here to stand aside for.
-                if (mouse.rightButton.isPressed)
+                // there is nothing here to stand aside for - and the same is true under mouse look,
+                // where the button has been given back and the aim is the crosshair.
+                if (!AimPoint.MouseLookActive && mouse.rightButton.isPressed)
                 {
                     Aim(null);
                     return;
@@ -321,12 +323,14 @@ namespace CardsChaos.Cards
         private static bool TryFindWorldHit(Ray ray, out RaycastHit hit)
         {
             // Triggers count here: a card in hand is one, so that it can be pointed at without
-            // barging the floor around as it rides along with the camera.
+            // barging the floor around as it rides along with the camera. The player-only blockers
+            // are left out: they are invisible walls the player walks around, and a click aimed at
+            // the floor past one belongs to the floor. See GameLayers.
             return Physics.Raycast(
                 ray,
                 out hit,
                 MaxPickDistance,
-                Physics.DefaultRaycastLayers,
+                GameLayers.WorldPick,
                 QueryTriggerInteraction.Collide);
         }
 

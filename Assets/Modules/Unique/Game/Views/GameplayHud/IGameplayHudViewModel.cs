@@ -44,6 +44,13 @@ namespace Vesolovsky.Game.Views
         /// <summary>Raised after settings are applied, so the HUD can re-read <see cref="HintsEnabled"/>.</summary>
         event Action HintsEnabledChanged;
 
+        /// <summary>
+        /// Whether the mouse turns the camera on its own - the "Mouse look" setting. The HUD asks
+        /// because one of its hints teaches the right-button drag, and under this option there is
+        /// no drag to teach: turning the camera is moving the mouse, which nobody needs telling.
+        /// </summary>
+        bool MouseLook { get; }
+
         void ToggleAlbum();
 
         void ToggleUpgrades();

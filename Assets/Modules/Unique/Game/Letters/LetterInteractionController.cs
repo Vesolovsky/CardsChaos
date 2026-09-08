@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using Vesolovsky.Core.Services;
 using Vesolovsky.Core.Services.Input;
+using Vesolovsky.Game.Utils;
 using Zenject;
 
 namespace Vesolovsky.Game.Letters
@@ -84,8 +85,10 @@ namespace Vesolovsky.Game.Letters
 
             // Whoever holds the room owns the mouse - a letter already open, the album, the close-up.
             // The right button is the camera's, and while it is down the pointer is parked, so
-            // anything it appears to be over is an accident.
-            if (mouse == null || _worldLock.IsLocked || mouse.rightButton.isPressed)
+            // anything it appears to be over is an accident. Under mouse look the button is not the
+            // camera's at all and the aim is the crosshair, so there is nothing to stand aside for.
+            if (mouse == null || _worldLock.IsLocked
+                || (!AimPoint.MouseLookActive && mouse.rightButton.isPressed))
             {
                 _hovered = null;
                 return;
@@ -154,7 +157,7 @@ namespace Vesolovsky.Game.Letters
         {
             Ray ray = _cameraService.SceenPointToRay(AimPoint.Screen);
 
-            if (!Physics.Raycast(ray, out RaycastHit hit, MaxPickDistance, Physics.DefaultRaycastLayers,
+            if (!Physics.Raycast(ray, out RaycastHit hit, MaxPickDistance, GameLayers.WorldPick,
                     QueryTriggerInteraction.Collide))
                 return null;
 

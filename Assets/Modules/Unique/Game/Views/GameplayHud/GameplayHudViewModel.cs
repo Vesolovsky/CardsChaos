@@ -46,6 +46,10 @@ namespace Vesolovsky.Game.Views
         // settings themselves carry.
         public bool HintsEnabled => _settings == null || _settings.Current.ShowHints;
 
+        // Off without a settings service, matching the setting's own default - the right-button
+        // drag is what the game does until somebody asks for the other thing.
+        public bool MouseLook => _settings != null && _settings.Current.MouseLook;
+
         [Inject]
         public GameplayHudViewModel(
             CardHand hand,

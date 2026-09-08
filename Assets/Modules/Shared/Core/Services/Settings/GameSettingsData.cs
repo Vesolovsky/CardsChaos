@@ -47,6 +47,20 @@ namespace Vesolovsky.Core.Services.Settings
         public float MouseSensitivity;
         public bool InvertMouseX;
         public bool InvertMouseY;
+
+        /// <summary>
+        /// Turn the camera by moving the mouse, with no button held.
+        ///
+        /// Off - the default, and how the game has always played - the room is looked around by
+        /// dragging with the right button, and the cursor is the aim. On, the mouse is the camera
+        /// the whole time: the pointer is taken away, a crosshair sits in the middle of the screen
+        /// and whatever it covers is what a click picks up, which is exactly how a pad plays.
+        ///
+        /// Keyboard and mouse only. A pad has always worked the second way and has nothing to
+        /// switch.
+        /// </summary>
+        public bool MouseLook;
+
         public float GamepadSensitivity;
         public bool InvertGamepadX;
         public bool InvertGamepadY;
@@ -83,6 +97,10 @@ namespace Vesolovsky.Core.Services.Settings
                 MouseSensitivity = DEFAULT_MOUSE_SENSITIVITY,
                 InvertMouseX = false,
                 InvertMouseY = false,
+
+                // Off: holding the right button to look around is what the game has always done,
+                // and an option that changes how the camera works should be asked for.
+                MouseLook = false,
                 GamepadSensitivity = DEFAULT_GAMEPAD_SENSITIVITY,
                 InvertGamepadX = false,
                 InvertGamepadY = false,
@@ -121,6 +139,7 @@ namespace Vesolovsky.Core.Services.Settings
             return Mathf.Approximately(MouseSensitivity, other.MouseSensitivity)
                 && InvertMouseX == other.InvertMouseX
                 && InvertMouseY == other.InvertMouseY
+                && MouseLook == other.MouseLook
                 && Mathf.Approximately(GamepadSensitivity, other.GamepadSensitivity)
                 && InvertGamepadX == other.InvertGamepadX
                 && InvertGamepadY == other.InvertGamepadY
@@ -151,6 +170,7 @@ namespace Vesolovsky.Core.Services.Settings
                 MouseSensitivity = MouseSensitivity,
                 InvertMouseX = InvertMouseX,
                 InvertMouseY = InvertMouseY,
+                MouseLook = MouseLook,
                 GamepadSensitivity = GamepadSensitivity,
                 InvertGamepadX = InvertGamepadX,
                 InvertGamepadY = InvertGamepadY,

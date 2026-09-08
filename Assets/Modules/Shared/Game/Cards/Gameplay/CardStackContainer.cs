@@ -7,6 +7,7 @@ using RoboRyanTron.SearchableEnum;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Vesolovsky.Game.Services.Hud;
+using Vesolovsky.Game.Utils;
 using Vesolovsky.Game.Views.GameplayHud;
 using Zenject;
 
@@ -825,7 +826,11 @@ namespace CardsChaos.Cards
                 delta / distance,
                 ObstacleHits,
                 distance,
-                flourishObstacles,
+
+                // Never the player-only blockers, whatever the mask was authored with: they exist
+                // to stop the player walking somewhere and nothing else is meant to see them, so a
+                // card must not bend its flight around one.
+                GameLayers.ExceptPlayerColliders(flourishObstacles),
                 QueryTriggerInteraction.Ignore);
 
             for (int i = 0; i < count; i++)

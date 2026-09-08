@@ -15,6 +15,12 @@ namespace Vesolovsky.Core.Services
 
         public bool Invert = false;
 
+        [Tooltip("Turn the camera with the bare mouse, no button held - the player's \"Mouse " +
+                 "look\" option, mirrored here at runtime. Not to be confused with Free Look " +
+                 "below, which is about whether the view tilts at all rather than about what " +
+                 "turns it.")]
+        public bool MouseLook = false;
+
         [Header("Gamepad")]
         [Tooltip("Degrees per second the right stick turns the view at its fastest, before the " +
                  "player''s own sensitivity setting scales it down. A stick reports how hard it is " +
@@ -61,7 +67,10 @@ namespace Vesolovsky.Core.Services
     }
 
     /// <summary>
-    /// Aims the camera while the right mouse button is held.
+    /// Aims the camera while the right mouse button is held - or, with the player's "Mouse look"
+    /// option on, with the bare mouse the whole time, the way a pad already turns with its stick.
+    /// Both are the same drag underneath: one that begins on a button press, and one that begins
+    /// the moment the room is the player's and only ends when something takes it away.
     ///
     /// The heading is always the player's. The tilt is a lease rather than a gift: while
     /// <see cref="CameraLookSettings.FreeLook"/> is on the player may lift the view a set number of
@@ -75,7 +84,9 @@ namespace Vesolovsky.Core.Services
     /// cards, and a horizon that tips would not help with that.
     ///
     /// The pointer is needed for picking cards, so it is only taken for the length of the drag
-    /// and put back exactly where it was let go of.
+    /// and put back exactly where it was let go of. Under mouse look there is no cursor to put
+    /// back and the aim moves to the middle of the screen instead - see
+    /// <see cref="AimPoint.MouseLookActive"/>, which is how everything else finds that out.
     /// </summary>
     public class CameraLookController : IInitializable, ITickable, IDisposable, ICameraHeading,
         ICameraPoseOverride
@@ -141,6 +152,26 @@ namespace Vesolovsky.Core.Services
         {
             if (_gameSettings != null)
                 _gameSettings.Applied -= ApplySettings;
+
+            // The room can be left with the pointer still taken, and Cursor.lockState is an OS-level
+            // setting that outlives the scene that set it - so a controller that took the pointer
+            // has to give it back on the way out or the next scene has no cursor at all.
+            //
+            // Mouse look is what makes this reachable. It holds the pointer for as long as the room
+            // is the player's rather than for the length of a button press, and the way out through
+            // the pause menu hands the room back (PauseView.Close) before it loads the menu scene -
+            // so the hold is re-taken for the few frames the fade and the load last, and nothing
+            // afterwards was ever going to release it. An ordinary right-button drag cannot get
+            // here: it ends when the button comes up.
+            //
+            // A no-op when the pointer was not taken, which is every gamepad session and every
+            // drag that ended normally.
+            EndDrag(Mouse.current);
+
+            // Unconditional because this one is a static, and the cost of leaving it set is every
+            // later screen believing the player has no cursor. Same reasoning as
+            // WorldInteractionLock.Dispose.
+            AimPoint.MouseLookActive = false;
         }
 
         public void Initialize()
@@ -207,13 +238,26 @@ namespace Vesolovsky.Core.Services
             if (mouse == null)
                 return;
 
+            if (_settings.MouseLook)
+            {
+                // No button to wait for: the room is the player's, so the camera is too. The drag
+                // is simply opened and left open - the early return above closes it again the
+                // moment a panel takes the room, which is what hands the cursor back.
+                if (!_dragging)
+                    BeginDrag(mouse);
+            }
             // Only a fresh press starts a drag. Right button also leaves the close-up, and
             // without this the button still being down afterwards would swing the camera round
             // as a parting gift.
-            if (mouse.rightButton.wasPressedThisFrame)
+            else if (mouse.rightButton.wasPressedThisFrame)
+            {
                 BeginDrag(mouse);
+            }
             else if (_dragging && !mouse.rightButton.isPressed)
+            {
+                // Also how a drag left open by switching the option off mid-look is closed.
                 EndDrag(mouse);
+            }
 
             if (!_dragging)
                 return;
@@ -338,6 +382,7 @@ namespace Vesolovsky.Core.Services
             _settings.Sensitivity = settings.MouseSensitivity;
             _settings.Invert = settings.InvertMouseX;
             _settings.InvertVertical = settings.InvertMouseY;
+            _settings.MouseLook = settings.MouseLook;
             _settings.GamepadSensitivity = settings.GamepadSensitivity;
             _settings.GamepadInvert = settings.InvertGamepadX;
             _settings.GamepadInvertVertical = settings.InvertGamepadY;
@@ -379,9 +424,20 @@ namespace Vesolovsky.Core.Services
             if (_dragging)
                 return;
 
-            _restorePosition = mouse.position.ReadValue();
+            // Where the pointer goes back to. A drag borrows it from wherever the player was
+            // pointing; mouse look never had it pointing anywhere, so it comes back to the middle
+            // of the screen - under the crosshair the player has been aiming with.
+            _restorePosition = _settings.MouseLook
+                ? AimPoint.ScreenCentre
+                : mouse.position.ReadValue();
+
             _restoreCursorVisible = Cursor.visible;
             _dragging = true;
+
+            // Says the aim has moved to the middle of the screen, which is only true of the option -
+            // an ordinary right-button drag suspends the aim rather than moving it, and the cursor
+            // it was using is handed straight back when the button comes up.
+            AimPoint.MouseLookActive = _settings.MouseLook;
 
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -393,11 +449,17 @@ namespace Vesolovsky.Core.Services
                 return;
 
             _dragging = false;
+            AimPoint.MouseLookActive = false;
 
             Cursor.lockState = CursorLockMode.None;
 
             // Put back exactly what was there before, not an unconditional "on" - see the field.
             Cursor.visible = _restoreCursorVisible;
+
+            // No mouse to put back is only reachable from Dispose, where handing the pointer back
+            // to the OS is the part that matters and there is nothing left to warp.
+            if (mouse == null)
+                return;
 
             // Unlocking drops the pointer in the middle of the screen. Put it back on the card
             // the player was about to click before they decided to look around first.
