@@ -4338,7 +4338,7 @@ MonoBehaviour:
   icon: {fileID: 8503686424814186109}
   hints:
   - Id: 1
-    Text: Press <b>{0}</b> to throw a card
+    Text: Your hand is full. Press <b>{0}</b> to throw a card
     TextGamepad: 
     ActionName: Throw
     SecondActionName: 
@@ -4466,6 +4466,32 @@ MonoBehaviour:
     HoldDuration: 3
     OneTime: 0
     Disableable: 0
+    Important: 0
+  - Id: 15
+    Text: You just found a duplicate - put it in the box near the TV
+    TextGamepad: 
+    ActionName: 
+    SecondActionName: 
+    ThirdActionName: 
+    Icon: {fileID: 0}
+    IconGamepad: {fileID: 0}
+    StartDelay: 0
+    HoldDuration: 4
+    OneTime: 1
+    Disableable: 1
+    Important: 0
+  - Id: 16
+    Text: Press <b>{0}</b> to put the duplicate in the box
+    TextGamepad: 
+    ActionName: Throw
+    SecondActionName: 
+    ThirdActionName: 
+    Icon: {fileID: 0}
+    IconGamepad: {fileID: 0}
+    StartDelay: 0
+    HoldDuration: 3
+    OneTime: 1
+    Disableable: 1
     Important: 0
   fadeInDuration: 0.4
   fadeOutDuration: 0.5

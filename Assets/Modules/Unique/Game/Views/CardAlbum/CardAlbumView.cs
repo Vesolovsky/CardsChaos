@@ -36,8 +36,12 @@ namespace Vesolovsky.Game.Views
     /// room still while it is up. Opened from the main menu it is a display case instead: the hand
     /// is not drawn, nothing can be dragged, and closing it means the view is gone rather than
     /// hidden. Everything else - the sets, the pages, the close-up - is the one implementation.
+    ///
+    /// It is also the close-up's <see cref="IFlipHintState"/>: the close-up teaches how to turn a
+    /// card over, and whether that still needs teaching is a question about the save, which the
+    /// view already has a view model to ask.
     /// </summary>
-    public class CardAlbumView : View<ICardAlbumViewModel>
+    public class CardAlbumView : View<ICardAlbumViewModel>, IFlipHintState
     {
         [Header("Sets")]
         [Tooltip("The vertical layout the set buttons are spawned into.")]
@@ -213,6 +217,12 @@ namespace Vesolovsky.Game.Views
         // notices the keys or does not.
         private static int _keyHintOpensSpent;
 
+        // Whether this album has ever written the paging keys onto its labels. Once it has, the
+        // keys simply live there (see AlbumPageKeyHint's Keep Key Shown), which means they have to
+        // be rewritten whenever what they should read changes - a rebind, or the player putting the
+        // mouse down and picking a pad up. Per view rather than static: it is about these labels.
+        private bool _pagingKeysAnnounced;
+
         // The focus channel is optional so the album still builds while the upgrade system is
         // being wired up; Smart Album Open simply does nothing until its installer is present.
         [Inject]
@@ -252,7 +262,7 @@ namespace Vesolovsky.Game.Views
 
             drag.Initialize(ViewModel, ViewModel.Artwork);
             drag.SetInteractive(!_readOnly);
-            inspector.Initialize(ViewModel.Artwork);
+            inspector.Initialize(ViewModel.Artwork, this);
             pages.Initialize(drag, inspector, ViewModel.Album, ViewModel.Artwork);
 
             if (_readOnly)
@@ -321,6 +331,12 @@ namespace Vesolovsky.Game.Views
                 _categoryScrollAction = _input.Find(GameInputActions.UiScroll);
                 _categoryPreviousAction = _input.Find(GameInputActions.AlbumCategoryPrevious);
                 _categoryNextAction = _input.Find(GameInputActions.AlbumCategoryNext);
+
+                // A key written onto a label stays there, so it has to be redrawn when it stops
+                // being the right key. The service raises this for a rebind and for a change of
+                // hardware alike, which is the case that had the labels still offering Q and E to
+                // a player who had just picked up a pad.
+                _input.BindingsChanged += RefreshPagingKeys;
             }
 
             if (drag != null && pages != null)
@@ -368,6 +384,34 @@ namespace Vesolovsky.Game.Views
         }
 
         /// <summary>
+        /// What the close-up's flip nudge names, or nothing at all - which is how the close-up is
+        /// told not to nudge. Nothing once the player has turned a card over, which retires the
+        /// nudge for good and across sessions; nothing while hints are switched off, the same
+        /// setting that silences the room's HUD nudges; and nothing where there is no input
+        /// service to ask what the key even is.
+        ///
+        /// Asked for on every open rather than read once, so a rebind, a pad being picked up, the
+        /// setting being changed and the lesson being learned are all picked up with nothing to
+        /// refresh.
+        /// </summary>
+        public string FlipKeyDisplay()
+        {
+            if (_input == null || ViewModel == null || ViewModel.HasFlippedCard)
+                return null;
+
+            bool hintsEnabled = _gameSettings?.Current == null || _gameSettings.Current.ShowHints;
+
+            return hintsEnabled ? _input.Display(GameInputActions.FlipCard) : null;
+        }
+
+        /// <summary>
+        /// A card has just been turned over in the close-up. Written down through the view model,
+        /// which puts it in the save: the flip is simple enough that a player who has done it once
+        /// does not need telling again, in this session or any later one.
+        /// </summary>
+        public void OnCardFlipped() => ViewModel?.MarkCardFlipped();
+
+        /// <summary>
         /// Types the paging keys onto their labels for a moment, for the first few opens of the
         /// session. Skipped once the budget is spent, and skipped for an album that has opened onto
         /// the closing spread, where the paging labels are not even on screen - an announcement
@@ -385,6 +429,28 @@ namespace Vesolovsky.Game.Views
                 return;
 
             _keyHintOpensSpent++;
+
+            WritePagingKeys();
+        }
+
+        /// <summary>
+        /// Redraws the keys already on the paging labels, for a rebind or a change of hardware.
+        /// Not an announcement: it spends none of the budget and does nothing to labels that have
+        /// never carried a key, so a player who has used up their three nudges is not handed a
+        /// fourth by picking up a pad.
+        /// </summary>
+        private void RefreshPagingKeys()
+        {
+            if (_pagingKeysAnnounced)
+                WritePagingKeys();
+        }
+
+        private void WritePagingKeys()
+        {
+            if (_input == null)
+                return;
+
+            _pagingKeysAnnounced = true;
 
             previousPageKeyHint?.Announce(_input.Display(GameInputActions.AlbumPreviousPage));
             nextPageKeyHint?.Announce(_input.Display(GameInputActions.AlbumNextPage));
@@ -1223,6 +1289,9 @@ namespace Vesolovsky.Game.Views
 
             if (_panels != null)
                 _panels.AlbumToggleRequested -= Toggle;
+
+            if (_input != null)
+                _input.BindingsChanged -= RefreshPagingKeys;
 
             base.OnDestroy();
         }

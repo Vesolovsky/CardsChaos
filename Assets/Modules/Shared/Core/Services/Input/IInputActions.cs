@@ -23,6 +23,17 @@ namespace Vesolovsky.Core.Services.Input
         bool TryGetBindingInfo(string actionName, out GameInputBindingInfo bindingInfo);
         string Display(string actionName);
 
+        /// <summary>
+        /// What an action reads on one particular kind of hardware, whatever the player is holding
+        /// right now - which is what a settings screen showing both devices on their own tabs
+        /// needs, and what <see cref="Display"/> deliberately does not give.
+        ///
+        /// Works for every action, not only the re-bindable ones, so a screen can also report the
+        /// controls it does not let the player move. Empty when that action has no binding on that
+        /// device at all.
+        /// </summary>
+        string DisplayFor(string actionName, InputScheme scheme);
+
         InputRebindDraft CreateRebindDraft();
 
         /// <summary>
@@ -117,9 +128,13 @@ namespace Vesolovsky.Core.Services.Input
 
         /// <summary>
         /// Held to bring out every HUD button's label at once, the way hovering brings out one.
-        /// Shares its button with <see cref="ToggleHand"/>, which only answers a quick tap.
+        ///
+        /// On a pad it shares its button with <see cref="ToggleHand"/>, which only answers a quick
+        /// tap - which is why the pad's half of it is not re-bindable: the pair only works as a
+        /// pair, and letting one of them move would break the other. On the keyboard it is a key
+        /// of its own with nothing to share, and re-binds like anything else.
         /// </summary>
-        public const string RevealHudLabels = "RevealHudLabels";
+        public const string Info = "Info";
 
         /// <summary>Walking the room. Gamepad only - the keyboard keeps its own WASD reading.</summary>
         public const string Move = "Move";
@@ -147,6 +162,10 @@ namespace Vesolovsky.Core.Services.Input
             Zoom,
             AlbumPreviousPage,
             AlbumNextPage,
+
+            // Keyboard only. The pad's half of this shares a button with switching the hand and
+            // must stay where it is; see Info.
+            Info,
         };
 
         public static IReadOnlyList<string> RebindableActionNames { get; } =
@@ -421,14 +440,31 @@ namespace Vesolovsky.Core.Services.Input
             return GamepadGlyphs.Format(bindingInfo.EffectivePath);
         }
 
-        /// <summary>
-        /// The path of an action's gamepad binding, or empty when it has none. Read off the asset
-        /// rather than from the cached list, which only ever held the keyboard side - see
-        /// <see cref="RefreshBindingInfo"/>.
-        /// </summary>
-        private string FindGamepadPath(string actionName)
+        public string DisplayFor(string actionName, InputScheme scheme)
         {
-            if (_asset == null)
+            string path = FindPath(
+                actionName,
+                scheme == InputScheme.Gamepad ? GamepadBindingGroup : KeyboardMouseBindingGroup);
+
+            return string.IsNullOrEmpty(path) ? string.Empty : GamepadGlyphs.Format(path);
+        }
+
+        /// <summary>
+        /// The path of an action's gamepad binding, or empty when it has none. See
+        /// <see cref="FindPath"/>.
+        /// </summary>
+        private string FindGamepadPath(string actionName) =>
+            FindPath(actionName, GamepadBindingGroup);
+
+        /// <summary>
+        /// An action's binding on one kind of hardware, as its effective path so a re-bind is
+        /// included. Read off the asset rather than from the cached lists, which only ever held the
+        /// re-bindable actions - and half of what this is asked about is the actions that are not.
+        /// See <see cref="RefreshBindingInfo"/>.
+        /// </summary>
+        private string FindPath(string actionName, string group)
+        {
+            if (_asset == null || string.IsNullOrEmpty(actionName))
                 return string.Empty;
 
             InputAction action = _asset.FindAction(actionName);
@@ -441,7 +477,7 @@ namespace Vesolovsky.Core.Services.Input
                 if (binding.isComposite || binding.isPartOfComposite)
                     continue;
 
-                if (BindingBelongsToGroup(binding.groups, GamepadBindingGroup))
+                if (BindingBelongsToGroup(binding.groups, group))
                     return binding.effectivePath;
             }
 

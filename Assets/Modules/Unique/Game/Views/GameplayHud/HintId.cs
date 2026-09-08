@@ -1,4 +1,4 @@
-namespace Vesolovsky.Game.Views.GameplayHud
+﻿namespace Vesolovsky.Game.Views.GameplayHud
 {
     /// <summary>
     /// Names a hint the HUD can raise. Each id maps to one authored entry on the <see cref="HudHint"/>
@@ -68,5 +68,19 @@ namespace Vesolovsky.Game.Views.GameplayHud
         /// service, once per task.
         /// </summary>
         TaskFinished,
+
+        /// <summary>
+        /// Shown the first time a card the album does not need comes up off the floor: where a
+        /// spare copy is meant to go. Raised by the duplicate service, which is the one place that
+        /// knows a card in hand is a spare.
+        /// </summary>
+        StoreDuplicates,
+
+        /// <summary>
+        /// Shown the first time the cursor rests on a slot of the duplicate box while holding a
+        /// card the box would take: which key files it. Raised by the box itself, at the moment its
+        /// placement ghost appears.
+        /// </summary>
+        StoreDuplicateHere,
     }
 }

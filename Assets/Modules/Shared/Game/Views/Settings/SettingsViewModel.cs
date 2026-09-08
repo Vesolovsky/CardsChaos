@@ -9,6 +9,10 @@ namespace Vesolovsky.Game.Views
     {
         private readonly IGameSettingsService _settings;
 
+        // Kept, not just read once in the constructor: the read-only rows on the two input tabs
+        // ask it what a control the player cannot move currently reads.
+        private readonly IInputActions _inputActions;
+
         public GameSettingsData Draft { get; private set; }
         public InputRebindDraft InputDraft { get; }
         public InputRebindDraft GamepadDraft { get; }
@@ -26,10 +30,14 @@ namespace Vesolovsky.Game.Views
             [InjectOptional] IInputActions inputActions)
         {
             _settings = settings;
+            _inputActions = inputActions;
             Draft = settings.Current;
             InputDraft = inputActions?.CreateRebindDraft(InputScheme.KeyboardMouse);
             GamepadDraft = inputActions?.CreateRebindDraft(InputScheme.Gamepad);
         }
+
+        public string GetBindingDisplay(string actionName, InputScheme scheme) =>
+            _inputActions?.DisplayFor(actionName, scheme) ?? string.Empty;
 
         /// <summary>
         /// Everything the General tab still owns. The mouse settings moved off it onto the tab that

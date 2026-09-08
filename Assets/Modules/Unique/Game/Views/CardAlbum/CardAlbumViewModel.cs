@@ -6,7 +6,9 @@ using Cysharp.Threading.Tasks;
 using UniRx;
 using UnityEngine;
 using Vesolovsky.Core.Services;
+using Vesolovsky.Core.Services.Save;
 using Vesolovsky.Core.UISystem;
+using Vesolovsky.Game.Services.Save;
 using Vesolovsky.Game.Services.Stats;
 using Vesolovsky.Game.Services.Upgrades;
 using Vesolovsky.Game.Upgrades;
@@ -50,6 +52,12 @@ namespace Vesolovsky.Game.Views
         private readonly IPlayerStats _stats;
         private readonly IUpgradeService _upgrades;
         private readonly PermanentUpgradeDefinition _setSense;
+
+        // The save the flip nudge is remembered in, and the coordinator told when it changes.
+        // Optional the same way the room's half of the album is: a bare test scene has no save,
+        // and there the nudge simply keeps offering itself.
+        private readonly ISaveService<GameSave> _saveService;
+        private readonly ISaveCoordinator _saveCoordinator;
 
         private readonly ReactiveProperty<bool> _isOpen = new ReactiveProperty<bool>(false);
 
@@ -147,7 +155,9 @@ namespace Vesolovsky.Game.Views
             [InjectOptional] IAlbumSetOrder setOrder,
             [InjectOptional] IPlayerStats stats,
             [InjectOptional] IUpgradeService upgrades,
-            [InjectOptional] UpgradeCatalog upgradeCatalog)
+            [InjectOptional] UpgradeCatalog upgradeCatalog,
+            [InjectOptional] ISaveService<GameSave> saveService = null,
+            [InjectOptional] ISaveCoordinator saveCoordinator = null)
         {
             _catalog = catalog;
             _album = album;
@@ -157,6 +167,8 @@ namespace Vesolovsky.Game.Views
             _setOrder = setOrder;
             _stats = stats;
             _upgrades = upgrades;
+            _saveService = saveService;
+            _saveCoordinator = saveCoordinator;
 
             // Optional the same way the set order is: the menu's display-case album is built in a
             // context with no upgrade system, and there it simply never pulses.
@@ -204,6 +216,24 @@ namespace Vesolovsky.Game.Views
 
             _isOpen.Value = false;
             ReleaseWorld();
+        }
+
+        /// <summary>
+        /// Whether the flip has already been learned. Read straight off the live save rather than
+        /// cached, so the nudge goes away the moment the first flip records it - and stays away on
+        /// every later launch. Reads false while there is no save to ask, which errs towards
+        /// teaching rather than towards silence.
+        /// </summary>
+        public bool HasFlippedCard => _saveService?.CurrentSave?.HasFlippedCard ?? false;
+
+        public void MarkCardFlipped()
+        {
+            GameSave save = _saveService?.CurrentSave;
+            if (save == null || save.HasFlippedCard)
+                return;
+
+            save.HasFlippedCard = true;
+            _saveCoordinator?.MarkDirty();
         }
 
         public int CountFiled(string setId) => _album.CountCorrect(setId);

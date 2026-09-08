@@ -16,16 +16,17 @@ namespace Vesolovsky.Game.Views
     /// hand each one what it needs and to translate the hand's comings and goings into the counter's
     /// kick, its flinch, and the hints it raises on the shared <see cref="HudHint"/> queue - camera
     /// rotation at the start, the album on the first pickup, the wheel once the hand holds more
-    /// than one, and throwing once the hand is full.
+    /// than one, and throwing the first time a full hand refuses a card.
     ///
     /// A skill coming off cooldown is not among them: each skill says that on its own button, in
     /// the label that slides out from behind it. See <see cref="HudSkillButton"/>.
     /// </summary>
     public class GameplayHudView : View<IGameplayHudViewModel>
     {
-        // How long the reveal button has to be held before the labels come out. Long enough that a
-        // tap - which switches the hand between its pile and its fan - never flashes them, short
-        // enough that a deliberate hold still feels immediate.
+        // How long the pad's reveal button has to be held before the labels come out. Long enough
+        // that a tap - which switches the hand between its pile and its fan - never flashes them,
+        // short enough that a deliberate hold still feels immediate. The keyboard's Info key shares
+        // nothing and so waits for nothing.
         private const float LabelRevealDelay = 0.2f;
 
         [Header("Hand counter")]
@@ -116,7 +117,7 @@ namespace Vesolovsky.Game.Views
         [Zenject.Inject]
         private void InjectHudInput([Zenject.InjectOptional] IInputActions input)
         {
-            _revealAction = input?.Find(GameInputActions.RevealHudLabels);
+            _revealAction = input?.Find(GameInputActions.Info);
 
             // On a pad the HUD is read, not operated - every skill on it has its own button on the
             // controller. Its buttons are still ordinary interactable buttons though, so without
@@ -140,26 +141,28 @@ namespace Vesolovsky.Game.Views
         }
 
         /// <summary>
-        /// A pad has no cursor to rest on one button at a time, so instead it holds one button and
-        /// every label in the HUD comes out together.
+        /// Holding Info brings every label in the HUD out at once, the way resting the cursor on
+        /// one button brings out its own. It exists for the pad, which has no cursor to rest
+        /// anywhere, but a keyboard player asking what a button does is asking the same question -
+        /// so the key answers it too.
         ///
-        /// The hold has to outlast <see cref="LabelRevealDelay"/> before anything appears, because
-        /// the same physical button also switches the hand between its pile and its fan on a quick
-        /// tap - without the wait, every one of those taps would flash the whole HUD. The delay is
-        /// shorter than the labels' own slide, so a real hold still reads as instant.
+        /// On a pad the hold has to outlast <see cref="LabelRevealDelay"/> before anything appears,
+        /// because the same physical button also switches the hand between its pile and its fan on
+        /// a quick tap - without the wait, every one of those taps would flash the whole HUD. The
+        /// keyboard's key is its own, so there is nothing to wait for and the labels come straight
+        /// out.
         /// </summary>
         private void TickLabelReveal()
         {
-            bool held = ActiveInputScheme.IsGamepad
-                        && _revealAction != null
-                        && _revealAction.IsPressed();
+            bool held = _revealAction != null && _revealAction.IsPressed();
 
             if (held)
                 _revealHeldFor += Time.unscaledDeltaTime;
             else
                 _revealHeldFor = 0f;
 
-            bool revealed = held && _revealHeldFor >= LabelRevealDelay;
+            float delay = ActiveInputScheme.IsGamepad ? LabelRevealDelay : 0f;
+            bool revealed = held && _revealHeldFor >= delay;
             if (revealed == _labelsRevealed)
                 return;
 
@@ -197,21 +200,24 @@ namespace Vesolovsky.Game.Views
             if (gained)
                 hint?.Show(HintId.OpenAlbum);
 
-            // Throwing is taught when it first solves something - the hand filled to its last slot
-            // and no room for the next card - rather than on the first pickup, where it was an
-            // instruction with no problem behind it and crowded out the one lesson that mattered.
-            // Measured against the hand's own capacity rather than a fixed five, so a player who
-            // has bought a slot is taught when their hand is full rather than one card early.
-            if (gained && hand.SlotCount > 0 && count >= hand.SlotCount)
-                hint?.Show(HintId.ThrowCard);
-
             // The first time there is more than one card to choose between, teach the wheel. Same
             // deal - the presenter shows it once, so raising it whenever the hand is deep is fine.
             if (count > 1)
                 hint?.Show(HintId.CycleCards);
         }
 
-        private void OnPickUpRejected() => handCounter?.PlayShake();
+        /// <summary>
+        /// A card refused because the hand is already full. The counter flinches - and this is also
+        /// the moment throwing is taught: the player has just reached for a card and been told no,
+        /// which is the first time getting one back down is a problem worth solving. Taught at the
+        /// refusal rather than when the last slot filled, where it was an instruction with nothing
+        /// behind it yet.
+        /// </summary>
+        private void OnPickUpRejected()
+        {
+            handCounter?.PlayShake();
+            hint?.Show(HintId.ThrowCard);
+        }
 
         private void OnSkillsChanged()
         {

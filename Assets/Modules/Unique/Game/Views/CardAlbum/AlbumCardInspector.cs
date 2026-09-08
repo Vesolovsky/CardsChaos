@@ -2,8 +2,11 @@ using System;
 using CardsChaos.Cards;
 using CardsChaos.Cards.Album;
 using PrimeTween;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Vesolovsky.Core.Services.Input;
+using Vesolovsky.Core.UISystem.UIComponents;
 
 namespace Vesolovsky.Game.Views.Album
 {
@@ -24,8 +27,29 @@ namespace Vesolovsky.Game.Views.Album
     }
 
     /// <summary>
+    /// What the close-up needs to know about the one lesson it teaches, and where to report that
+    /// it has landed. Small enough to be a pair of calls rather than a service: the album owns the
+    /// answer - it lives in the save - and the close-up only asks.
+    /// </summary>
+    public interface IFlipHintState
+    {
+        /// <summary>
+        /// What the flip key currently reads, or null/empty for "do not nudge at all" - which is
+        /// how the album says the lesson is already learned, or that hints are switched off.
+        /// </summary>
+        string FlipKeyDisplay();
+
+        /// <summary>Called the first time a card is turned over, and on every turn after it.</summary>
+        void OnCardFlipped();
+    }
+
+    /// <summary>
     /// The close-up itself. It knows how to show one card and turn it over, and nothing about who
     /// asked or what happens next; the album drives it.
+    ///
+    /// Turning it over is the one thing about the close-up nobody would guess, so every card
+    /// opened carries a line naming the key until the player turns one over - and from that first
+    /// flip on, never again. See <see cref="IFlipHintState"/>.
     ///
     /// The card is flat, so it is turned over by squashing its width to nothing and back rather
     /// than by spinning it about its axis. A width-zero swap is what keeps the back the right way
@@ -57,9 +81,33 @@ namespace Vesolovsky.Game.Views.Album
         [Tooltip("How quickly the pop settles. Shares the flip's units.")]
         [SerializeField] private float openScaleSpeed = 16f;
 
+        [Header("Flip hint")]
+        [Tooltip("Optional. The line naming the flip key, shown on every card opened until the " +
+                 "player turns one over and never again after that. Left empty the close-up " +
+                 "simply never says which key turns a card over.")]
+        [SerializeField] private CanvasGroup flipHintGroup;
+
+        [Tooltip("The label inside the group above. What it reads is written here from the live " +
+                 "binding, so a rebind - or a pad being picked up - needs no authoring.")]
+        [SerializeField] private TMP_Text flipHintText;
+
+        [Tooltip("What the nudge reads, with {0} where the key goes. It names both ways of " +
+                 "turning a card over, because the card itself is clickable and the key works " +
+                 "wherever the cursor is.")]
+        [SerializeField, TextArea] private string flipHintFormat =
+            "Press on card or use <b>{0}</b> to flip";
+
+        [Tooltip("Optional. What the nudge reads on a gamepad, where there is no cursor to press " +
+                 "the card with and only the button is left. Left empty the line above is used " +
+                 "for both.")]
+        [SerializeField, TextArea] private string flipHintFormatGamepad = "Press <b>{0}</b> to flip";
+
+        [SerializeField, Min(0f)] private float flipHintFadeDuration = 0.25f;
+
         private Sprite _front;
         private Sprite _back;
         private CardArtworkResolver _artwork;
+        private IFlipHintState _flipHint;
         private Camera _uiCamera;
 
         // Facing runs 0 (front) to 1 (back); the card's width is the cosine of it, so it pinches
@@ -69,6 +117,11 @@ namespace Vesolovsky.Game.Views.Album
         private float _openScale;
         private int _openedFrame = -1;
         private Tween _fadeTween;
+
+        // NonSerialized because Unity keeps private fields across an edit-to-play domain reload,
+        // and a live tween handle from a previous play session has no business surviving into the
+        // next one. Same reasoning as the pulse handle on HudHint.
+        [NonSerialized] private Sequence _flipHintSequence;
         private IDisposable _frontMipRequest;
         private IDisposable _backMipRequest;
         private int _mipRequestVersion;
@@ -81,9 +134,18 @@ namespace Vesolovsky.Game.Views.Album
         /// </summary>
         public bool JustOpened => Time.frameCount == _openedFrame;
 
-        public void Initialize(CardArtworkResolver artwork)
+        /// <summary>
+        /// Wires the artwork lookup and, optionally, the album's side of the flip nudge - what the
+        /// key reads and where to report a flip. The key is asked for afresh on every open rather
+        /// than read once, so a rebind, a pad being picked up, the "Show hints" setting and the
+        /// lesson being learned all take effect with nothing to refresh.
+        /// </summary>
+        public void Initialize(CardArtworkResolver artwork, IFlipHintState flipHint = null)
         {
             _artwork = artwork;
+            _flipHint = flipHint;
+
+            SetFlipHintAlpha(0f);
 
             // The camera the card's screen rectangle is measured against - null under an overlay
             // canvas, which is what the containment test wants there.
@@ -139,6 +201,8 @@ namespace Vesolovsky.Game.Views.Album
             // already requested its front artwork; both close-up faces are additionally pinned
             // above and can sharpen asynchronously without holding the interaction hostage.
             Fade(1f);
+
+            ShowFlipHint();
         }
 
         /// <summary>Turns the card over. Ignored on the opening frame - see <see cref="JustOpened"/>.</summary>
@@ -148,6 +212,11 @@ namespace Vesolovsky.Game.Views.Album
                 return;
 
             _showingBack = !_showingBack;
+
+            // The lesson has landed. The nudge leaves this card at once, and the album writes the
+            // flip down so no card ever carries it again.
+            HideFlipHint();
+            _flipHint?.OnCardFlipped();
         }
 
         public void Close()
@@ -161,6 +230,11 @@ namespace Vesolovsky.Game.Views.Album
             // the card underneath the cursor can be picked up straight away.
             group.blocksRaycasts = false;
             group.interactable = false;
+
+            // The nudge rides the overlay's own fade out rather than being snapped away under it,
+            // so it only has to stop animating. The next card opens with it reset either way -
+            // ShowFlipHint clears the alpha before it decides whether to say anything.
+            StopFlipHint();
 
             int requestVersion = _mipRequestVersion;
             Fade(0f, () =>
@@ -197,6 +271,77 @@ namespace Vesolovsky.Game.Views.Album
             // negative, so the back is drawn the right way round rather than mirrored.
             float width = Mathf.Abs(Mathf.Cos(_facing * Mathf.PI));
             cardImage.rectTransform.localScale = new Vector3(_openScale * width, _openScale, 1f);
+        }
+
+        /// <summary>
+        /// Fades the flip nudge in with the card and leaves it up. It has no timer of its own: the
+        /// one thing that takes it down is the player turning a card over, which is the moment it
+        /// has taught what it is there to teach.
+        ///
+        /// Skipped for a card with no back to turn to, where the key would do nothing, and skipped
+        /// whenever the album hands back no key - the lesson already learned in a past session, the
+        /// player having hints switched off, or no input service to ask at all.
+        /// </summary>
+        private void ShowFlipHint()
+        {
+            StopFlipHint();
+            SetFlipHintAlpha(0f);
+
+            if (flipHintGroup == null || _back == null)
+                return;
+
+            string key = _flipHint?.FlipKeyDisplay();
+            if (string.IsNullOrEmpty(key))
+                return;
+
+            GlyphText.Write(flipHintText, string.Format(FlipHintFormat, key));
+
+            _flipHintSequence = Sequence.Create()
+                .Chain(Tween.Alpha(flipHintGroup, 1f, flipHintFadeDuration));
+        }
+
+        /// <summary>
+        /// The line the nudge reads. A pad has no cursor to press the card with, so it gets the
+        /// shorter one naming only its button - and falls back to the keyboard line where none
+        /// was authored.
+        /// </summary>
+        private string FlipHintFormat
+        {
+            get
+            {
+                if (ActiveInputScheme.IsGamepad && !string.IsNullOrWhiteSpace(flipHintFormatGamepad))
+                    return flipHintFormatGamepad;
+
+                return flipHintFormat ?? string.Empty;
+            }
+        }
+
+        /// <summary>Takes the nudge away, once the player has turned a card over themselves.</summary>
+        private void HideFlipHint()
+        {
+            if (flipHintGroup == null)
+                return;
+
+            // Nothing showing and nothing on its way in - a card turned over once the lesson is
+            // learned has no nudge to take away.
+            if (!_flipHintSequence.isAlive && flipHintGroup.alpha <= 0f)
+                return;
+
+            StopFlipHint();
+            _flipHintSequence = Sequence.Create()
+                .Chain(Tween.Alpha(flipHintGroup, 0f, flipHintFadeDuration));
+        }
+
+        private void StopFlipHint()
+        {
+            if (_flipHintSequence.isAlive)
+                _flipHintSequence.Stop();
+        }
+
+        private void SetFlipHintAlpha(float alpha)
+        {
+            if (flipHintGroup != null)
+                flipHintGroup.alpha = alpha;
         }
 
         private void Fade(float alpha, Action onComplete = null)
@@ -236,6 +381,7 @@ namespace Vesolovsky.Game.Views.Album
             if (_fadeTween.isAlive)
                 _fadeTween.Stop();
 
+            StopFlipHint();
             ReleaseMipRequests();
         }
     }

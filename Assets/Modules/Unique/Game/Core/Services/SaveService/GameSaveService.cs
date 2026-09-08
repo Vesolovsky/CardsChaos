@@ -98,6 +98,18 @@ namespace Vesolovsky.Game.Services.Save
         public bool EpilogueCardReleased { get; set; }
 
         /// <summary>
+        /// Whether the player has ever turned a card over in the album's close-up. It is the one
+        /// thing about that close-up nobody would guess, so until this is true every card opened
+        /// carries a line naming the key - and the first flip puts that line away for good.
+        ///
+        /// Saved rather than counted per session because turning a card over is simple enough that
+        /// nobody who has done it once needs telling again, and a nudge that came back every launch
+        /// would read as the game not noticing. False on a save written before it was tracked,
+        /// which costs such a player one more showing of a hint they can dismiss by flipping.
+        /// </summary>
+        public bool HasFlippedCard { get; set; }
+
+        /// <summary>
         /// The closing tally, frozen at the moment the final card was filed, plus the date it
         /// happened. Null until the game has been finished - and null again on a new game.
         /// See <see cref="EndgameSummary"/> for why it is a copy rather than a live read.
@@ -150,6 +162,7 @@ namespace Vesolovsky.Game.Services.Save
                     ? null
                     : new List<string>(PendingLetters),
                 EpilogueCardReleased = EpilogueCardReleased,
+                HasFlippedCard = HasFlippedCard,
                 Endgame = Endgame?.Clone(),
                 AlphabeticalRun = AlphabeticalRun,
             };
@@ -201,6 +214,9 @@ namespace Vesolovsky.Game.Services.Save
                 CollectedLetters = new List<string>(),
                 PendingLetters = new List<string>(),
                 EpilogueCardReleased = false,
+
+                // Nobody has turned a card over yet, so the close-up still says how.
+                HasFlippedCard = false,
 
                 // No ending behind a game that has not been played.
                 Endgame = null,
@@ -274,6 +290,10 @@ namespace Vesolovsky.Game.Services.Save
             // No letters waiting, and the endgame card is back behind its door.
             CurrentSave.PendingLetters?.Clear();
             CurrentSave.EpilogueCardReleased = false;
+
+            // A new game is a new player as far as the game knows, so the close-up teaches the
+            // flip once more.
+            CurrentSave.HasFlippedCard = false;
 
             // The ending belonged to the game that has just been thrown away. A new game has not
             // been finished, so it has no closing tally and no completion date - and when it is

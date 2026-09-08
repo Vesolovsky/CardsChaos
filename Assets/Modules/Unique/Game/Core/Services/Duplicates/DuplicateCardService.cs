@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using CardsChaos.Cards;
 using CardsChaos.Cards.Album;
+using Vesolovsky.Game.Services.Hud;
 using Vesolovsky.Game.Services.Skills;
 using Vesolovsky.Game.Services.Upgrades;
 using Vesolovsky.Game.Upgrades;
+using Vesolovsky.Game.Views.GameplayHud;
 using Zenject;
 
 namespace Vesolovsky.Game.Services.Duplicates
@@ -27,6 +29,10 @@ namespace Vesolovsky.Game.Services.Duplicates
     /// cards in hand can ever be spare, and the three things that change the answer - the album
     /// gaining or losing a card, the hand changing, an upgrade being claimed - each re-run the same
     /// short pass.
+    ///
+    /// Knowing which card is a spare also makes this the one place that can tell when the player
+    /// first picks one up, which is the moment the duplicate box is worth pointing at - so the
+    /// hint saying so is raised from here.
     /// </summary>
     public class DuplicateCardService : IDuplicateCards, IInitializable, IDisposable
     {
@@ -35,6 +41,10 @@ namespace Vesolovsky.Game.Services.Duplicates
         private readonly UpgradeCatalog _catalog;
         private readonly IUpgradeService _upgrades;
         private readonly ISkillService _skills;
+
+        // Optional: the hint is a nicety, and the service has to build in a scene whose HUD is not
+        // there to raise one on.
+        private readonly IHudHints _hints;
 
         // The spares in hand, newest pass first. Kept as state because the marking is sticky and
         // because a card that stops being spare has to be told to drop the grey.
@@ -51,13 +61,15 @@ namespace Vesolovsky.Game.Services.Duplicates
             CardHand hand,
             UpgradeCatalog catalog,
             IUpgradeService upgrades,
-            ISkillService skills)
+            ISkillService skills,
+            [InjectOptional] IHudHints hints = null)
         {
             _album = album;
             _hand = hand;
             _catalog = catalog;
             _upgrades = upgrades;
             _skills = skills;
+            _hints = hints;
         }
 
         // Asked at the moment of the throw rather than tracked, so the window closing mid-throw is
@@ -74,7 +86,14 @@ namespace Vesolovsky.Game.Services.Duplicates
                 _album.PageChanged += OnPageChanged;
 
             if (_hand != null)
+            {
                 _hand.Changed += Refresh;
+
+                // The hand announces a pickup after it announces the change, so the pass above has
+                // already decided whether the card just picked up is a spare by the time this
+                // hears about it.
+                _hand.PickedUp += OnCardPickedUp;
+            }
 
             if (_upgrades != null)
                 _upgrades.Changed += OnUpgradeChanged;
@@ -88,7 +107,10 @@ namespace Vesolovsky.Game.Services.Duplicates
                 _album.PageChanged -= OnPageChanged;
 
             if (_hand != null)
+            {
                 _hand.Changed -= Refresh;
+                _hand.PickedUp -= OnCardPickedUp;
+            }
 
             if (_upgrades != null)
                 _upgrades.Changed -= OnUpgradeChanged;
@@ -170,6 +192,18 @@ namespace Vesolovsky.Game.Services.Duplicates
         private int KeepCount(CardRef card)
         {
             return _album != null && _album.Contains(card) ? 0 : 1;
+        }
+
+        /// <summary>
+        /// A card the album has no room for has just come up off the floor - its twin is filed
+        /// already, or the player is now carrying both copies. That is the first moment the box by
+        /// the TV is worth knowing about, so the hint is raised on every such pickup and the
+        /// presenter, which shows a one-time hint once, decides when it has been said enough.
+        /// </summary>
+        private void OnCardPickedUp(Card card)
+        {
+            if (IsSpare(card))
+                _hints?.Raise(HintId.StoreDuplicates);
         }
 
         private void OnPageChanged(string setId) => Refresh();

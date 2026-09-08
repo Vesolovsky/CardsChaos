@@ -186,7 +186,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "RevealHudLabels",
+                    "name": "Info",
                     "type": "Button",
                     "id": "7c11d200-0001-4000-8000-000000000005",
                     "expectedControlType": "Button",
@@ -653,7 +653,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
-                    "action": "RevealHudLabels",
+                    "action": "Info",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "3f1ca489-dbab-4846-82fc-1ab9e4340a38",
+                    "path": "<Keyboard>/i",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Info",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

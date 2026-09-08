@@ -15,6 +15,14 @@ namespace Vesolovsky.Game.Views
         /// <summary>True when the draft (settings or bindings) differs from the applied state.</summary>
         bool HasUnsavedChanges { get; }
 
+        /// <summary>
+        /// What one action reads on one kind of hardware, for a row that only reports a control
+        /// rather than offering to change it. Answers for actions no draft covers - the ones the
+        /// player may not re-bind - which is exactly what those rows are for. Empty when the action
+        /// has no binding on that device.
+        /// </summary>
+        string GetBindingDisplay(string actionName, InputScheme scheme);
+
         void ResetGeneral();
         void ResetVideo();
         void ResetAudio();

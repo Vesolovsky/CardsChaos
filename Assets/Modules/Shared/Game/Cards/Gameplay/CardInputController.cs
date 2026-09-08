@@ -86,7 +86,7 @@ namespace CardsChaos.Cards
             _inspectCard = input.Find(GameInputActions.InspectCard);
             _handStepUp = input.Find(GameInputActions.HandStepUp);
             _handStepDown = input.Find(GameInputActions.HandStepDown);
-            _revealLabels = input.Find(GameInputActions.RevealHudLabels);
+            _revealLabels = input.Find(GameInputActions.Info);
         }
 
         public void Tick()
@@ -102,8 +102,12 @@ namespace CardsChaos.Cards
             // longer held on exactly the frame the tap performs, so re-arming on "not held" would
             // hand the tap back its permission in the very frame it was meant to be refused - which
             // is the whole thing this exists to prevent.
-            bool backHeld = _revealLabels != null && _revealLabels.IsPressed();
-            bool backReleased = _revealLabels != null && _revealLabels.WasReleasedThisFrame();
+            // Only on a pad, where this action and switching the hand are the same physical
+            // button. On the keyboard they are two separate keys with nothing to disentangle, and
+            // reading it there would have holding Info quietly refuse Tab.
+            bool onPad = ActiveInputScheme.IsGamepad;
+            bool backHeld = onPad && _revealLabels != null && _revealLabels.IsPressed();
+            bool backReleased = onPad && _revealLabels != null && _revealLabels.WasReleasedThisFrame();
 
             if (_worldLock.IsLocked)
                 _toggleHandArmed = false;

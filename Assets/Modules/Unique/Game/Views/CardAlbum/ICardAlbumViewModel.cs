@@ -61,6 +61,19 @@ namespace Vesolovsky.Game.Views
 
         void Close();
 
+        /// <summary>
+        /// Whether the player has ever turned a card over in the close-up. False means the close-up
+        /// still names the key on every card it opens; the first flip turns this true for good and
+        /// the nudge is never seen again. Persisted, so it survives the session.
+        /// </summary>
+        bool HasFlippedCard { get; }
+
+        /// <summary>
+        /// Records that a card has just been turned over. Idempotent, and it only touches the save
+        /// the first time - every flip after that finds the flag already set.
+        /// </summary>
+        void MarkCardFlipped();
+
         /// <summary>The X of a set button's "X / Y".</summary>
         int CountFiled(string setId);
 

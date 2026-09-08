@@ -1215,20 +1215,54 @@ namespace Vesolovsky.Game.Views
                 return;
 
             foreach (KeyBindEntry entry in gamepadKeyBindEntries)
-            {
-                if (entry == null || string.IsNullOrWhiteSpace(entry.ActionName))
-                    continue;
+                RefreshBindingRow(entry, ViewModel.GamepadDraft, InputScheme.Gamepad);
+        }
 
-                try
-                {
-                    entry.SetBindingText(ViewModel.GamepadDraft.GetDisplay(entry.ActionName));
-                }
-                catch (ArgumentException exception)
-                {
-                    Debug.LogError($"[{nameof(SettingsView)}] {exception.Message}", entry);
-                    entry.SetBindingText("-");
-                }
+        /// <summary>
+        /// Writes one row's control into it. An editable row reads the draft it is being edited
+        /// through, so it shows what the player has chosen but not yet applied; an info row reads
+        /// the live binding instead, because there is no draft for a control that cannot be
+        /// changed - and falls back to its authored words for a control that is not an action at
+        /// all, like walking or the mouse wheel.
+        /// </summary>
+        private void RefreshBindingRow(
+            KeyBindEntry entry, InputRebindDraft draft, InputScheme scheme)
+        {
+            if (entry == null)
+                return;
+
+            if (entry.IsInfoOnly)
+            {
+                entry.SetBindingText(InfoRowDisplay(entry, scheme));
+                return;
             }
+
+            if (draft == null || string.IsNullOrWhiteSpace(entry.ActionName))
+                return;
+
+            try
+            {
+                entry.SetBindingText(draft.GetDisplay(entry.ActionName));
+            }
+            catch (ArgumentException exception)
+            {
+                Debug.LogError($"[{nameof(SettingsView)}] {exception.Message}", entry);
+                entry.SetBindingText("-");
+            }
+        }
+
+        private string InfoRowDisplay(KeyBindEntry entry, InputScheme scheme)
+        {
+            if (!string.IsNullOrWhiteSpace(entry.ActionName))
+            {
+                string bound = ViewModel.GetBindingDisplay(entry.ActionName, scheme);
+                if (!string.IsNullOrEmpty(bound))
+                    return bound;
+            }
+
+            // Either the row names no action, or it names one this device does not bind - the pad
+            // has no Escape and the keyboard no Start. Its own words are the answer then.
+            return entry.InfoText;
         }
 
         private static void SetSliderWithoutNotify(Slider slider, float value)
@@ -1246,14 +1280,17 @@ namespace Vesolovsky.Game.Views
         private void OnDraftBindingChanged(string actionName)
         {
             KeyBindEntry entry = FindInputEntry(actionName);
-            if (entry != null)
+
+            // An info row can name the same action as an editable one somewhere else; a draft it
+            // is not part of has nothing to say about it.
+            if (entry != null && !entry.IsInfoOnly)
                 entry.SetBindingText(ViewModel.InputDraft.GetDisplay(actionName));
         }
 
         private void OnGamepadDraftBindingChanged(string actionName)
         {
             KeyBindEntry entry = FindGamepadEntry(actionName);
-            if (entry != null)
+            if (entry != null && !entry.IsInfoOnly)
                 entry.SetBindingText(ViewModel.GamepadDraft.GetDisplay(actionName));
         }
 
@@ -1273,24 +1310,11 @@ namespace Vesolovsky.Game.Views
 
         private void RefreshInputControls()
         {
-            if (keyBindEntries == null || ViewModel.InputDraft == null)
+            if (keyBindEntries == null)
                 return;
 
             foreach (KeyBindEntry entry in keyBindEntries)
-            {
-                if (entry == null || string.IsNullOrWhiteSpace(entry.ActionName))
-                    continue;
-
-                try
-                {
-                    entry.SetBindingText(ViewModel.InputDraft.GetDisplay(entry.ActionName));
-                }
-                catch (ArgumentException exception)
-                {
-                    Debug.LogError($"[{nameof(SettingsView)}] {exception.Message}", entry);
-                    entry.SetBindingText("-");
-                }
-            }
+                RefreshBindingRow(entry, ViewModel.InputDraft, InputScheme.KeyboardMouse);
         }
 
         private KeyBindEntry FindInputEntry(string actionName)

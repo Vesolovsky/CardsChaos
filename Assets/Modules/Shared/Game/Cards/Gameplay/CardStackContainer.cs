@@ -910,13 +910,24 @@ namespace CardsChaos.Cards
         /// Queues one translucent, collider-free preview draw for the current frame. The preview
         /// shows where the card would land, not whether it may: a card the box refuses is turned
         /// away on the key press, with a hint saying why.
+        ///
+        /// A hover that has just begun over a card the box would take also teaches the key that
+        /// files it - the ghost is on screen saying where, and this says how. Only at the start of
+        /// a hover, so a cursor left resting on the box does not re-run the store test every frame.
         /// </summary>
         public void ShowGhost(Card card, SlotTarget target, Camera camera)
         {
+            // A fresh hover: either nothing was previewed on the previous frame, or the card being
+            // carried has changed since it was.
+            bool startedHovering = _ghostFrame != Time.frameCount - 1 || _ghostCard != card;
+
             _ghostCard = card;
             _ghostTarget = target;
             _ghostCamera = camera;
             _ghostFrame = Time.frameCount;
+
+            if (startedHovering && CanStore(card, out StoreRejection _))
+                _hudHints?.Raise(HintId.StoreDuplicateHere);
         }
 
         private void LateUpdate()
