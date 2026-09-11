@@ -50,6 +50,7 @@ namespace Vesolovsky.Game.Views
             Draft.AutoSave = defaults.AutoSave;
             Draft.AutoSaveIntervalSeconds = defaults.AutoSaveIntervalSeconds;
             Draft.ShowHints = defaults.ShowHints;
+            Draft.TranslateCardSetNames = defaults.TranslateCardSetNames;
         }
 
         public void ResetVideo()

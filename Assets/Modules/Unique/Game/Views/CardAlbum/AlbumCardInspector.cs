@@ -1,3 +1,5 @@
+using Vesolovsky.Core.Localization;
+using Vesolovsky.Game.Localization;
 using System;
 using CardsChaos.Cards;
 using CardsChaos.Cards.Album;
@@ -294,7 +296,7 @@ namespace Vesolovsky.Game.Views.Album
             if (string.IsNullOrEmpty(key))
                 return;
 
-            GlyphText.Write(flipHintText, string.Format(FlipHintFormat, key));
+            GlyphText.Write(flipHintText, LocalizedText.Format(FlipHintFormat, key));
 
             _flipHintSequence = Sequence.Create()
                 .Chain(Tween.Alpha(flipHintGroup, 1f, flipHintFadeDuration));

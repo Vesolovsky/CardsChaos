@@ -1,3 +1,5 @@
+using Vesolovsky.Core.Localization;
+using Vesolovsky.Game.Localization;
 using PrimeTween;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -366,7 +368,7 @@ namespace Vesolovsky.Game.Views.GameplayHud
                 ? labelFormat
                 : readyAnnouncementFormat;
 
-            label.SetText(string.Format(format, _viewModel.GetSkillKeyDisplay(skillId)));
+            label.SetText(LocalizedText.Format(format, _viewModel.GetSkillKeyDisplay(skillId)));
 
             // The countdown must not believe it has already drawn whatever number comes next.
             _shownSeconds = -1;
@@ -423,7 +425,7 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
             if (_viewModel.IsSkillReady(skillId))
             {
-                label.SetText(string.Format(labelFormat, _viewModel.GetSkillKeyDisplay(skillId)));
+                label.SetText(LocalizedText.Format(labelFormat, _viewModel.GetSkillKeyDisplay(skillId)));
                 _shownSeconds = -1;
             }
             else
@@ -454,7 +456,7 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
             _shownSeconds = seconds;
             string time = FormatCooldown(seconds);
-            label.SetText(active ? string.Format(activeLabelFormat, time) : time);
+            label.SetText(active ? LocalizedText.Format(activeLabelFormat, time) : time);
         }
 
         // 1:30 over a minute, just the seconds under it.

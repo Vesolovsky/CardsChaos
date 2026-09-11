@@ -1,3 +1,5 @@
+using Vesolovsky.Core.Localization;
+using Vesolovsky.Game.Localization;
 using System;
 using CardsChaos.Cards;
 using PrimeTween;
@@ -137,7 +139,7 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
             // Piled now, so the offer is the hand; fanned now, so the offer is the pile.
             string format = _shownLayout == CardHandLayout.Pile ? toHandFormat : toPileFormat;
-            label.SetText(string.Format(format, _keyDisplay));
+            label.SetText(LocalizedText.Format(format, _keyDisplay));
         }
 
         private void ApplyIconImmediate(CardHandLayout layout)

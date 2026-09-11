@@ -1,3 +1,4 @@
+using Vesolovsky.Core.Localization;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -85,11 +86,18 @@ namespace Vesolovsky.Game.Views
 
             // Nothing to make legible on the certificate - it carries its own fixed message in a
             // font of its own, and there is no author's hand to swap out of.
+            // Hidden outside English as well. The button's whole offer is "swap this handwriting
+            // for something plainer", and the plain reading font is a Latin face with no kana and
+            // no hanzi - taking it would turn a readable note into a page of boxes. In those
+            // languages the letter is already shown in a legible localized hand, so there is
+            // nothing the button could usefully do.
+            bool canSwapFont = !certificate && !LocalizedFonts.NeedsLocalizedFont;
+
             if (plainFontButton != null)
             {
-                plainFontButton.gameObject.SetActive(!certificate);
+                plainFontButton.gameObject.SetActive(canSwapFont);
 
-                if (!certificate)
+                if (canSwapFont)
                 {
                     plainFontButton.onClick.AddListener(TogglePlainFont);
                     RefreshPlainFontLabel();
@@ -149,6 +157,11 @@ namespace Vesolovsky.Game.Views
         /// </summary>
         public void TogglePlainFont()
         {
+            // Guarded here rather than only where the button is built, because the pad reaches this
+            // through LetterInspector's flip button instead of through the button at all.
+            if (LocalizedFonts.NeedsLocalizedFont)
+                return;
+
             _showingPlainFont = !_showingPlainFont;
 
             ApplyFont(bodyText, _authoredBodyFont);
@@ -172,7 +185,8 @@ namespace Vesolovsky.Game.Views
 
         private void RefreshPlainFontLabel()
         {
-            plainFontButtonLabel?.SetText(_showingPlainFont ? handwritingLabel : plainFontLabel);
+            plainFontButtonLabel?.SetText(
+                LocalizedText.Get(_showingPlainFont ? handwritingLabel : plainFontLabel));
         }
 
         protected override void OnDestroy()

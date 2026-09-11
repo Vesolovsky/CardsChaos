@@ -1,3 +1,4 @@
+using Vesolovsky.Core.Localization;
 using PrimeTween;
 using UnityEngine;
 using UnityEngine.UI;
@@ -75,17 +76,6 @@ namespace Vesolovsky.Game.Views.Upgrades
             if (fill != null)
                 _fullFillWidth = fill.sizeDelta.x;
 
-            // Both faces name the ability: the task heading tells the player what finishing the
-            // task earns, and the skill face names it again once claimed.
-            if (unlockTitle != null)
-                unlockTitle.SetText(definition.DisplayName);
-
-            if (abilityName != null)
-                abilityName.SetText(definition.DisplayName);
-
-            if (abilityDescription != null)
-                abilityDescription.SetText(definition.Description);
-
             if (unlockButton != null)
                 unlockButton.Bind(OnUnlockClicked);
 
@@ -99,6 +89,18 @@ namespace Vesolovsky.Game.Views.Upgrades
                 return;
 
             StopClaimTween();
+
+            // Both faces name the ability: the task heading tells the player what finishing the
+            // task earns, and the skill face names it again once claimed. Written on every refresh
+            // rather than once on bind, so a language changed between two opens reaches them.
+            if (unlockTitle != null)
+                unlockTitle.SetText(LocalizedText.Get(_definition.DisplayName));
+
+            if (abilityName != null)
+                abilityName.SetText(LocalizedText.Get(_definition.DisplayName));
+
+            if (abilityDescription != null)
+                abilityDescription.SetText(LocalizedText.Get(_definition.Description));
 
             UpgradeTaskProgress progress = _viewModel.GetTaskProgress(_definition);
 
@@ -124,7 +126,8 @@ namespace Vesolovsky.Game.Views.Upgrades
             SetFill(progress.FillRatio);
 
             if (progressText != null)
-                progressText.SetText(progress.IsComplete ? CompletedLabel : ProgressLabel);
+                progressText.SetText(LocalizedText.Get(
+                    progress.IsComplete ? CompletedLabel : ProgressLabel));
 
             // The Unlock button only exists once the task is done; before that its object is off.
             if (unlockButton != null)

@@ -3,8 +3,12 @@ using CardsChaos.Cards;
 using PrimeTween;
 using RoboRyanTron.SearchableEnum;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 using Vesolovsky.Core.UISystem.UIComponents;
+using Vesolovsky.Core.Localization;
+using Vesolovsky.Game.Localization;
 
 namespace Vesolovsky.Game.Views.Album
 {
@@ -61,6 +65,9 @@ namespace Vesolovsky.Game.Views.Album
         [SerializeField] private Color pulseIconColor = new Color(0.765f, 0.573f, 0.345f, 1f);
 
         private Action<AlbumSetButton> _clicked;
+
+        // The player's "translate set names" setting, as it stood when this button was bound.
+        private bool _translateName;
         private Tween _glowTween;
 
         private bool _pulsing;
@@ -77,18 +84,37 @@ namespace Vesolovsky.Game.Views.Album
         /// <summary>The set this button opens. Null until <see cref="Bind"/> has run.</summary>
         public CardSetDefinition Set { get; private set; }
 
-        public void Bind(CardSetDefinition set, Action<AlbumSetButton> clicked)
+        /// <summary>
+        /// Points the button at a set. <paramref name="translateName"/> carries the player's
+        /// "translate set names" setting down from the album, which owns the settings service -
+        /// a button on a prefab has no business asking for one of its own.
+        /// </summary>
+        public void Bind(CardSetDefinition set, Action<AlbumSetButton> clicked, bool translateName)
         {
             Set = set;
             _clicked = clicked;
+            _translateName = translateName;
 
-            setName.SetText(set.SetName);
+            ApplySetName();
 
             ApplyIcon(icon, set.Icon);
             ApplyIcon(iconInnerShadow, set.IconInnerShadow);
 
             button.Bind(OnClicked);
             SetSelected(false, immediately: true);
+        }
+
+        /// <summary>
+        /// Re-states the "translate set names" setting and rewrites the name if it moved. The album
+        /// calls this when the player changes the setting, so the list answers at once rather than
+        /// on the next time it is opened.
+        /// </summary>
+        public void SetTranslateName(bool translateName)
+        {
+            if (_translateName == translateName) return;
+
+            _translateName = translateName;
+            ApplySetName();
         }
 
         /// <summary>
@@ -204,10 +230,36 @@ namespace Vesolovsky.Game.Views.Album
                 _iconRestColor = icon.color;
         }
 
+        private void OnEnable()
+        {
+            LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+        }
+
+        private void OnDisable()
+        {
+            LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+        }
+
         private void OnDestroy()
         {
             if (_glowTween.isAlive)
                 _glowTween.Stop();
+        }
+
+        // The set list is built once when the album opens, so a language changed while it is on
+        // screen would otherwise leave every button reading the old one until the album is reopened.
+        private void OnLocaleChanged(Locale locale) => ApplySetName();
+
+        /// <summary>
+        /// Writes the set's name, English plus its translation where there is one - see
+        /// <see cref="CardSetDisplayName"/>. Safe before <see cref="Bind"/>, so the locale callback
+        /// does not have to care whether this button has been bound yet.
+        /// </summary>
+        private void ApplySetName()
+        {
+            if (Set == null || setName == null) return;
+
+            setName.SetText(CardSetDisplayName.For(Set, _translateName));
         }
     }
 }

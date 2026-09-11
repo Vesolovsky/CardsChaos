@@ -15,11 +15,17 @@ MonoBehaviour:
   m_GroupName: Localization-Asset-Tables-Polish (pl)
   m_Data:
     m_SerializedData: []
-  m_GUID: ac5b630fd4d97a542bc1173c18cb2c0b
-  m_SerializeEntries: []
+  m_GUID: 11a24084a14f40b46897e1419ddd94d9
+  m_SerializeEntries:
+  - m_GUID: bb7f60c52c52f4a4fb4d234d21ee4bd7
+    m_Address: FontsTable_pl
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pl
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 2d61bd0d62eb649488d0c9a1e4721ae2, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: 39a5b7a877941e343a7f0eb0f3a9c9ee, type: 2}
-    - {fileID: 11400000, guid: 585770e7e6c167a4f9535bcdf86c0003, type: 2}
+    - {fileID: 11400000, guid: 77a18211a0ff1704fac384a40e373ed4, type: 2}
+    - {fileID: 11400000, guid: aff7a2e465b74eb4180feb0501021b92, type: 2}

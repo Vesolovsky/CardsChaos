@@ -4,6 +4,8 @@ using System.Globalization;
 using CardsChaos.Cards;
 using UniRx;
 using UnityEngine;
+using Vesolovsky.Core.Localization;
+using Vesolovsky.Game.Localization;
 using Vesolovsky.Core.Services;
 using Vesolovsky.Core.Services.Wallet;
 using Vesolovsky.Core.UISystem;
@@ -12,6 +14,7 @@ using Vesolovsky.Game.Services.Skills;
 using Vesolovsky.Game.Services.Upgrades;
 using Vesolovsky.Game.Upgrades;
 using Zenject;
+using Vesolovsky.Core.Services.Settings;
 
 namespace Vesolovsky.Game.Views
 {
@@ -40,6 +43,7 @@ namespace Vesolovsky.Game.Views
         private readonly IWorldInteractionLock _worldLock;
         private readonly ISkillGate _skillGate;
         private readonly UpgradeCatalog _catalog;
+        private readonly IGameSettingsService _gameSettings;
 
         private readonly ReactiveProperty<bool> _isOpen = new ReactiveProperty<bool>(false);
         private readonly ReactiveProperty<long> _skillPoints = new ReactiveProperty<long>(0);
@@ -71,7 +75,8 @@ namespace Vesolovsky.Game.Views
             IWalletService wallet,
             IWorldInteractionLock worldLock,
             ISkillGate skillGate,
-            UpgradeCatalog catalog)
+            UpgradeCatalog catalog,
+            [InjectOptional] IGameSettingsService gameSettings)
         {
             _upgrades = upgrades;
             _progress = progress;
@@ -79,6 +84,7 @@ namespace Vesolovsky.Game.Views
             _worldLock = worldLock;
             _skillGate = skillGate;
             _catalog = catalog;
+            _gameSettings = gameSettings;
 
             foreach (PermanentUpgradeDefinition permanent in _catalog.Permanents)
             {
@@ -150,7 +156,9 @@ namespace Vesolovsky.Game.Views
             if (definition == null)
                 return string.Empty;
 
-            string description = definition.Description ?? string.Empty;
+            // Translated before the numbers go in, never after: the table holds the blurb with its
+            // braces still in it, and a line with "3→5" already substituted is in no table.
+            string description = LocalizedText.Get(definition.Description ?? string.Empty);
 
             // No levels authored - there is no number to speak of, so the text stands as written.
             if (definition.MaxLevel <= 0)
@@ -178,7 +186,8 @@ namespace Vesolovsky.Game.Views
 
             // One line, not two: some of these rows are narrow enough that a second line would be
             // clipped, so the cooldown joins the sentence instead of sitting under it.
-            return $"{description}{Separator(description)}Cooldown: {cooldown}s";
+            return description + Separator(description)
+                   + LocalizedText.Format("Cooldown: {0}s", cooldown);
         }
 
         public int GetMaxLevel(LeveledUpgradeDefinition definition) =>
@@ -329,17 +338,24 @@ namespace Vesolovsky.Game.Views
                         named = CollectSets(objective.Sets, onlyUnfinished: false);
 
                     string names = JoinSetNames(named);
-                    string unit = named.Count == 1 ? "set" : "sets";
-                    return $"Fully complete {names} {unit} to unlock this ability";
+
+                    // Same two-forms-as-whole-words rule as Remaining: English pluralises with an
+                    // s, other languages supply both forms themselves.
+                    string unit = LocalizedText.Get(named.Count == 1 ? "set" : "sets");
+                    return LocalizedText.Format(
+                        "Fully complete {0} {1} to unlock this ability", names, unit);
 
                 case CollectionObjective.ObjectiveKind.CompletePages:
-                    return $"Fully complete {objective.Count} pages to unlock this ability";
+                    return LocalizedText.Format(
+                        "Fully complete {0} pages to unlock this ability", objective.Count);
 
                 case CollectionObjective.ObjectiveKind.CompleteAnySets:
-                    return $"Fully complete {objective.Count} sets to unlock this ability";
+                    return LocalizedText.Format(
+                        "Fully complete {0} sets to unlock this ability", objective.Count);
 
                 case CollectionObjective.ObjectiveKind.StoreDuplicates:
-                    return $"Put {objective.Count} duplicates away in the box to unlock this ability";
+                    return LocalizedText.Format(
+                        "Put {0} duplicates away in the box to unlock this ability", objective.Count);
 
                 default:
                     return string.Empty;
@@ -349,12 +365,14 @@ namespace Vesolovsky.Game.Views
         private static string Remaining(CollectionObjective objective, int required, int completed)
         {
             int remaining = Mathf.Max(0, required - completed);
-            string unit = objective.UnitName;
+            // The unit word is authored in English and pluralised by adding an s, which only works
+            // in English. Translated through the table so another language can supply both forms as
+            // whole words; languages with richer plural rules than two forms need Smart Strings.
+            string unit = LocalizedText.Get(remaining == 1
+                ? objective.UnitName
+                : objective.UnitName + "s");
 
-            if (remaining != 1)
-                unit += "s";
-
-            return $"{remaining} {unit} remaining";
+            return LocalizedText.Format("{0} {1} remaining", remaining, unit);
         }
 
         /// <summary>
@@ -386,7 +404,14 @@ namespace Vesolovsky.Game.Views
         /// The set names run together, each picked out in the album's warm gold and bolded so the
         /// names stand off the rest of the sentence rather than dissolving into it.
         /// </summary>
-        private static string JoinSetNames(IReadOnlyList<CardSetDefinition> sets)
+        /// <summary>
+        /// Whether set names are shown translated. The player's setting, read fresh each time so a
+        /// task line rebuilt after the setting changes agrees with the album beside it.
+        /// </summary>
+        private bool TranslateSetNames =>
+            _gameSettings?.Current != null && _gameSettings.Current.TranslateCardSetNames;
+
+        private string JoinSetNames(IReadOnlyList<CardSetDefinition> sets)
         {
             if (sets == null)
                 return string.Empty;
@@ -394,8 +419,13 @@ namespace Vesolovsky.Game.Views
             var names = new List<string>();
             foreach (CardSetDefinition set in sets)
             {
+                // Through the same display-name rule the album uses, so a task naming a set and the
+                // button for that set never disagree about what it is called.
                 if (set != null)
-                    names.Add($"<b><color={SetNameColor}>{set.SetName}</color></b>");
+                {
+                    names.Add($"<b><color={SetNameColor}>" +
+                              $"{CardSetDisplayName.For(set, TranslateSetNames)}</color></b>");
+                }
             }
 
             return string.Join(", ", names);

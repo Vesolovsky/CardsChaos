@@ -7,6 +7,8 @@ using UniRx;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 using Vesolovsky.Core.Audio;
 using Vesolovsky.Core.Services;
@@ -18,6 +20,7 @@ using Vesolovsky.Game.Services.Hud;
 using Vesolovsky.Game.Services.Skills;
 using Vesolovsky.Game.Services.Stats;
 using Vesolovsky.Game.Services.Upgrades;
+using Vesolovsky.Game.Localization;
 using Vesolovsky.Game.Views.Album;
 using VInspector;
 using Zenject;
@@ -244,7 +247,17 @@ namespace Vesolovsky.Game.Views
             _input = input;
             _skillGate = skillGate;
             _gameSettings = gameSettings;
+
+            if (_gameSettings != null)
+                _gameSettings.Applied += OnSettingsApplied;
+
+            // The set buttons look after themselves, but the header beside them is written here -
+            // so with set names being translated, a language changed with the album open would
+            // leave the header naming the set in the language before last.
+            LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
         }
+
+        private void OnSelectedLocaleChanged(Locale locale) => RefreshSetNameHeader(TranslateSetNames);
 
         /// <summary>
         /// Starts the key-hint budget over with each run of the game. Statics outlive a play
@@ -402,6 +415,41 @@ namespace Vesolovsky.Game.Views
             bool hintsEnabled = _gameSettings?.Current == null || _gameSettings.Current.ShowHints;
 
             return hintsEnabled ? _input.Display(GameInputActions.FlipCard) : null;
+        }
+
+        /// <summary>
+        /// Whether set buttons show the translated name rather than the English one printed on the
+        /// cards. Off unless the player has asked for it, and off when there are no settings at all
+        /// - a bare test scene should show the names the artwork uses.
+        /// </summary>
+        private bool TranslateSetNames =>
+            _gameSettings?.Current != null && _gameSettings.Current.TranslateCardSetNames;
+
+        /// <summary>
+        /// Re-states the setting on every set button. Subscribed to the settings service rather than
+        /// read once at build time, so toggling it with the album open changes the list under the
+        /// player instead of waiting for the album to be reopened.
+        /// </summary>
+        private void OnSettingsApplied(GameSettingsData settings)
+        {
+            bool translate = settings != null && settings.TranslateCardSetNames;
+
+            foreach (AlbumSetButton button in _setButtons)
+                button?.SetTranslateName(translate);
+
+            RefreshSetNameHeader(translate);
+        }
+
+        /// <summary>
+        /// Re-states the header over the spread. It names the same set as the highlighted button,
+        /// so it has to move with them or the two disagree while the album is open. SetImmediate
+        /// rather than Play: the set did not change, only how its name is written, and typing it
+        /// out again would read as the album having switched sets.
+        /// </summary>
+        private void RefreshSetNameHeader(bool translate)
+        {
+            if (setName != null && _openSet != null && _openSet.Set != null)
+                setName.SetImmediate(CardSetDisplayName.For(_openSet.Set, translate));
         }
 
         /// <summary>
@@ -953,7 +1001,7 @@ namespace Vesolovsky.Game.Views
                 AlbumSetButton button = _container.InstantiatePrefabForComponent<AlbumSetButton>(
                     setButtonPrefab, setButtonsContainer);
 
-                button.Bind(set, OpenSet);
+                button.Bind(set, OpenSet, TranslateSetNames);
                 button.SetProgress(ViewModel.CountFiled(set.SetId));
 
                 _setButtons.Add(button);
@@ -999,8 +1047,11 @@ namespace Vesolovsky.Game.Views
             pages.Show(button.Set);
             RefreshPaging();
 
+            // Through the display-name rule rather than straight off the set, so the header obeys
+            // the same "translate set names" setting the list down the side does. Reading SetName
+            // here was why the header stayed English while the buttons beside it translated.
             if (setName != null)
-                setName.Play(button.Set.SetName);
+                setName.Play(CardSetDisplayName.For(button.Set, TranslateSetNames));
 
             // No punch on a set switch - the number is jumping to a different set's total, not
             // being earned.
@@ -1267,6 +1318,11 @@ namespace Vesolovsky.Game.Views
 
         protected override void OnDestroy()
         {
+            if (_gameSettings != null)
+                _gameSettings.Applied -= OnSettingsApplied;
+
+            LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
+
             if (pages != null)
                 pages.PageChanged -= RefreshPaging;
 

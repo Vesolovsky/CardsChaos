@@ -1,3 +1,6 @@
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using Vesolovsky.Core.Localization;
 using System;
 using Cysharp.Threading.Tasks;
 using RoboRyanTron.SceneReference;
@@ -241,6 +244,11 @@ namespace Vesolovsky.Game.Views
             RefreshCollectionProgress();
             RefreshPlaytime();
 
+            // Both lines are formatted in code, so nothing refreshes them when the language
+            // changes. The autosave line beside them already answered at once because the settings
+            // service raises its own event; these two had no such prompt.
+            LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
+
             AudioService.Play(AudioSFXKey.PauseOpen);
 
             // Music and the environmental ambient keep playing behind the menu, only muffled - a
@@ -270,8 +278,10 @@ namespace Vesolovsky.Game.Views
             if (collectionProgressText == null || _playerStats == null)
                 return;
 
-            collectionProgressText.SetText(
-                $"Collection progress: {_playerStats.CorrectlyPlacedCards}/{_playerStats.TotalCards}");
+            collectionProgressText.SetText(LocalizedText.Format(
+                "Collection progress: {0}/{1}",
+                _playerStats.CorrectlyPlacedCards,
+                _playerStats.TotalCards));
         }
 
         /// <summary>
@@ -284,7 +294,8 @@ namespace Vesolovsky.Game.Views
             if (playtimeText == null || _playerStats == null)
                 return;
 
-            playtimeText.SetText($"Time played: {StatsFormat.Playtime(_playerStats.PlaytimeSeconds)}");
+            playtimeText.SetText(LocalizedText.Format(
+                "Time played: {0}", StatsFormat.Playtime(_playerStats.PlaytimeSeconds)));
         }
 
         private void QuitGame()
@@ -394,8 +405,8 @@ namespace Vesolovsky.Game.Views
             var definition = new ConfirmationPopupViewDefinition
             {
                 ViewModelInitData = new ConfirmationPopupViewModelInitData(
-                    title,
-                    description,
+                    LocalizedText.Get(title),
+                    LocalizedText.Get(description),
                     ConfirmationPopupButtons.ConfirmAndDecline,
                     confirmAction: () =>
                     {
@@ -431,8 +442,8 @@ namespace Vesolovsky.Game.Views
             var definition = new ConfirmationPopupViewDefinition
             {
                 ViewModelInitData = new ConfirmationPopupViewModelInitData(
-                    "Progress saved",
-                    "Your progress has been saved.",
+                    LocalizedText.Get("Progress saved"),
+                    LocalizedText.Get("Your progress has been saved."),
                     ConfirmationPopupButtons.Confirm)
             };
 
@@ -486,9 +497,9 @@ namespace Vesolovsky.Game.Views
 
         private void RefreshSaveUi(bool autoSaveEnabled)
         {
-            autoSaveStatusText?.SetText(autoSaveEnabled
+            autoSaveStatusText?.SetText(LocalizedText.Get(autoSaveEnabled
                 ? "Your progress is saved automatically."
-                : "Your progress is NOT saved automatically!");
+                : "Your progress is NOT saved automatically!"));
 
             if (saveButton != null)
                 saveButton.gameObject.SetActive(!autoSaveEnabled);
@@ -506,10 +517,18 @@ namespace Vesolovsky.Game.Views
                 _pauseState.IsPaused = false;
         }
 
+        private void OnSelectedLocaleChanged(Locale locale)
+        {
+            RefreshCollectionProgress();
+            RefreshPlaytime();
+        }
+
         protected override void OnDestroy()
         {
             if (_gameSettings != null)
                 _gameSettings.Applied -= OnSettingsApplied;
+
+            LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
 
             // A menu torn down while it is up must not leave the room locked, the skills gated, the
             // clock stopped or the music stuck behind its muffle filter.

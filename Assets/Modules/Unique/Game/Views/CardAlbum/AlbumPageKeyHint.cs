@@ -1,7 +1,11 @@
+using Vesolovsky.Core.Localization;
+using Vesolovsky.Game.Localization;
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using Vesolovsky.Core.UISystem.UIComponents;
 
 namespace Vesolovsky.Game.Views.Album
@@ -45,9 +49,16 @@ namespace Vesolovsky.Game.Views.Album
                  "the label was authored with, which is what it should normally do.")]
         [SerializeField] private string line;
 
-        // What the label reads with nothing typed onto it. Captured before anything is typed, so
-        // the label always has its own words to go back to.
+        // What the label reads with nothing typed onto it, in English. Captured before anything is
+        // typed, so the label always has its own words to go back to - and kept in English on
+        // purpose: it is the key the string table is looked up by, so it must not drift with the
+        // interface language. Translation happens where it is used, not here.
         private string _line;
+
+        // The key currently sitting on the label, already wrapped in keyFormat, or empty while the
+        // label carries only its own words. Kept so the line can be rebuilt in another language
+        // without the key having to be announced again.
+        private string _affix = string.Empty;
 
         // Which run is the current one. A run cancelled to make way for another only finds out on
         // the next frame, by which time the new one is already typing - so it checks whether it is
@@ -56,11 +67,59 @@ namespace Vesolovsky.Game.Views.Album
 
         private CancellationTokenSource _cts;
 
+        /// <summary>
+        /// The label's own words in the current language. Resolved on every use rather than cached,
+        /// so switching language while the album is open changes what the label goes back to.
+        /// </summary>
+        private string Line => LocalizedText.Get(_line);
+
         private void Awake()
         {
             _line = !string.IsNullOrEmpty(line) ? line
                 : typewriter != null ? typewriter.CurrentText
                 : string.Empty;
+        }
+
+        /// <summary>
+        /// Writes the label's own words in the current language, every time the spread comes up and
+        /// again whenever the language changes.
+        ///
+        /// Without this the label is only ever written as a side effect of announcing the key, and
+        /// that announcement is budgeted to the first few opens and skipped outright on a spread
+        /// where these labels are not on screen. A player past their nudges - or one who opened the
+        /// album onto the closing spread and paged back - would be left looking at the English the
+        /// prefab was authored with, in every language, for the rest of the run.
+        /// </summary>
+        private void OnEnable()
+        {
+            LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
+            WriteLine();
+        }
+
+        private void OnDisable()
+        {
+            LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
+        }
+
+        // Skipped mid-announcement: that run is typing the key on or off character by character and
+        // ends by writing the line itself, resolved fresh, so it already lands in the new language.
+        private void OnSelectedLocaleChanged(Locale locale)
+        {
+            if (_cts == null)
+                WriteLine();
+        }
+
+        /// <summary>Puts the line up with whatever key is currently on it kept where it was.</summary>
+        private void WriteLine()
+        {
+            if (typewriter == null || string.IsNullOrEmpty(_line))
+                return;
+
+            string current = Line;
+
+            typewriter.SetImmediate(string.IsNullOrEmpty(_affix)
+                ? current
+                : keyLeadsTheLine ? _affix + current : current + _affix);
         }
 
         /// <summary>
@@ -75,7 +134,8 @@ namespace Vesolovsky.Game.Views.Album
 
             Cancel();
 
-            string affix = string.Format(keyFormat, keyDisplay);
+            // Held so a later language change can rebuild the line around the same key.
+            _affix = LocalizedText.Format(keyFormat, keyDisplay);
 
             // The key is part of what the label says rather than something it announces, so it is
             // simply written on and left there. Still routed through here rather than authored into
@@ -84,24 +144,24 @@ namespace Vesolovsky.Game.Views.Album
             if (keepKeyShown)
             {
                 _runId++;
-                typewriter.SetImmediate(keyLeadsTheLine ? affix + _line : _line + affix);
+                WriteLine();
                 return;
             }
 
             _cts = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
-            RunAsync(affix, ++_runId, _cts.Token).Forget();
+            RunAsync(_affix, ++_runId, _cts.Token).Forget();
         }
 
         private async UniTaskVoid RunAsync(string affix, int runId, CancellationToken token)
         {
             try
             {
-                float typed = typewriter.ShowAffix(_line, affix, keyLeadsTheLine);
+                float typed = typewriter.ShowAffix(Line, affix, keyLeadsTheLine);
 
                 await UniTask.Delay(
                     TimeSpan.FromSeconds(typed + holdDuration), cancellationToken: token);
 
-                float untyped = typewriter.HideAffix(_line, affix, keyLeadsTheLine);
+                float untyped = typewriter.HideAffix(Line, affix, keyLeadsTheLine);
 
                 await UniTask.Delay(TimeSpan.FromSeconds(untyped), cancellationToken: token);
             }
@@ -116,7 +176,12 @@ namespace Vesolovsky.Game.Views.Album
                 // its own words with every character of them drawn. Not when another run has since
                 // taken over: that one owns the label now.
                 if (runId == _runId && typewriter != null)
-                    typewriter.SetImmediate(_line);
+                {
+                    // The key has been typed back off, so nothing should put it back on: this is
+                    // the transient mode, where the label ends up with its own words and no affix.
+                    _affix = string.Empty;
+                    typewriter.SetImmediate(Line);
+                }
             }
         }
 

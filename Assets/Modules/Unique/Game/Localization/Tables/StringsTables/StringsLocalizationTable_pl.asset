@@ -18,84 +18,1350 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
-  - m_Id: 355724703518720
-    m_Localized: Graj
+  - m_Id: 77965841657188352
+    m_Localized: "Ci\u0119\u017Car\xF3wki przysz\u0142o\u015Bci"
     m_Metadata:
       m_Items: []
-  - m_Id: 355803820675072
-    m_Localized: Opcje
+  - m_Id: 77965841715908608
+    m_Localized: Bestie 2077
     m_Metadata:
       m_Items: []
-  - m_Id: 355907369652224
-    m_Localized: "Dodaj do listy \u017Cycze\u0144!"
+  - m_Id: 77965841715908609
+    m_Localized: Widma 2077
     m_Metadata:
       m_Items: []
-  - m_Id: 5438005906460672
-    m_Localized: "Polityka prywatno\u015Bci"
+  - m_Id: 77965841715908610
+    m_Localized: "Zwierz\u0119ta w kuchni"
     m_Metadata:
       m_Items: []
-  - m_Id: 5438365886795776
-    m_Localized: "Cze\u015B\u0107!\n<b>Dzi\u0119kujemy, \u017Ce wypr\xF3bowa\u0142e\u015B/a\u015B
-      Game Title!</b>\n\nAby pom\xF3c nam ulepsza\u0107 gr\u0119, zbieramy <b>anonimowe</b>
-      dane z rozgrywki \u2014 np. post\u0119p w poziomach, wyniki oraz to, z jakich
-      mechanik korzystasz.\n\nU\u017Cywamy tych danych wy\u0142\u0105cznie do poprawy
-      balansu, stabilno\u015Bci i og\xF3lnej jako\u015Bci gry. <b>Nie zbieramy danych
-      osobowych, takich jak imi\u0119 czy adres e-mail.</b>\n\nMo\u017Cesz w ka\u017Cdej
-      chwili wy\u0142\u0105czy\u0107 analityk\u0119 w Ustawieniach i w dowolnym momencie
-      poprosi\u0107 o usuni\u0119cie swoich danych analitycznych.\nSzczeg\xF3\u0142y
-      znajdziesz w naszej Polityce prywatno\u015Bci."
+  - m_Id: 77965841715908611
+    m_Localized: "Zwierz\u0119ta w deszczu"
     m_Metadata:
       m_Items: []
-  - m_Id: 5438677955596288
-    m_Localized: "Nie, dzi\u0119kuj\u0119"
+  - m_Id: 77965841715908612
+    m_Localized: "Z\u0142ote pi\u0142ki"
     m_Metadata:
       m_Items: []
-  - m_Id: 5437282128973824
-    m_Localized: "Do\u0142\u0105cz do Game Title!"
+  - m_Id: 77965841715908613
+    m_Localized: "Ptaki s\u0142o\u0144ca"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908614
+    m_Localized: Ceramika
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908615
+    m_Localized: Urocze domki
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908616
+    m_Localized: "Kuchnia chi\u0144ska"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908617
+    m_Localized: Cyrk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908618
+    m_Localized: "Ubranka dla ch\u0142opca"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908619
+    m_Localized: Ubranka dla dziewczynki
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908620
+    m_Localized: "Stworzenia z g\u0142\u0119bin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908621
+    m_Localized: "S\u0142odkie paj\u0105ki"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908622
+    m_Localized: Sukienki
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908623
+    m_Localized: "Kr\xF3lowie wsad\xF3w"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908624
+    m_Localized: "Klasyczne sprz\u0119ty elektroniczne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908625
+    m_Localized: Elfy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908626
+    m_Localized: "S\u0142ynne wr\xF3\u017Cki"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908627
+    m_Localized: Fantastyczne bestie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908628
+    m_Localized: Kwiaty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908629
+    m_Localized: Kuchnia francuska
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908630
+    m_Localized: Futrzani na zawsze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908631
+    m_Localized: Grecja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908632
+    m_Localized: Halloween
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908633
+    m_Localized: Torebki
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908634
+    m_Localized: Islandia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908636
+    m_Localized: "Kuchnia w\u0142oska"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908637
+    m_Localized: "W\u0142ochy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908635
+    m_Localized: "To tylko \u0142awka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908638
+    m_Localized: Laponia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908639
+    m_Localized: "Ptaki ksi\u0119\u017Cyca"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908640
+    m_Localized: Instrumenty muzyczne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908641
+    m_Localized: "M\xF3j pierwszy obrazek!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908642
+    m_Localized: Origami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908643
+    m_Localized: Apteka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908644
+    m_Localized: "Ro\u015Bliny Afryki"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908645
+    m_Localized: Kieszonkowi bohaterowie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908646
+    m_Localized: Polska
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908647
+    m_Localized: Kuchnia polska
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908648
+    m_Localized: "Legendy dr\xF3g"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908649
+    m_Localized: "\u015Api\u0105ce zwierz\u0119ta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908650
+    m_Localized: Hiszpania
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908651
+    m_Localized: Kolekcjoner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908652
+    m_Localized: Tokio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908653
+    m_Localized: "Podwodny \u015Bwiat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908654
+    m_Localized: "Unikatowe r\xF3\u017Cd\u017Cki"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908655
+    m_Localized: "Wszech\u015Bwiat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908656
+    m_Localized: Warzywa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908657
+    m_Localized: Kraina zimy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807489
+    m_Localized: "Odrzu\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807491
+    m_Localized: OK
     m_Metadata:
       m_Items: []
   - m_Id: 5437776046018560
     m_Localized: OK
     m_Metadata:
       m_Items: []
-  - m_Id: 19099382151860224
-    m_Localized: "Dzi\u0119kujemy za zagranie we wczesn\u0105 wersj\u0119\u2026"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 19099473642213376
-    m_Localized: "W pe\u0142nej wersji pojawi si\u0119 wi\u0119cej zawarto\u015Bci."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 19108764277231616
-    m_Localized: "Zg\u0142o\u015B b\u0142\u0105d"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 19108828471054336
-    m_Localized: "Wy\u015Blij opini\u0119"
-    m_Metadata:
-      m_Items: []
   - m_Id: 19114354789535744
     m_Localized: "Odrzu\u0107"
     m_Metadata:
       m_Items: []
-  - m_Id: 19115665924771840
-    m_Localized: Czy na pewno?
+  - m_Id: 19139831847669760
+    m_Localized: Gotowe
     m_Metadata:
       m_Items: []
-  - m_Id: 19139831847669760
-    m_Localized: Sukces!
+  - m_Id: 19115665924771840
+    m_Localized: "Jeste\u015B pewien?"
     m_Metadata:
       m_Items: []
   - m_Id: 23814866608803840
-    m_Localized: "Do\u0142\u0105cz do naszego Discorda!"
+    m_Localized: "Do\u0142\u0105cz do serwera Discord"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468416
+    m_Localized: Graj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468417
+    m_Localized: Opcje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468418
+    m_Localized: "Dodaj do listy \u017Cycze\u0144!"
     m_Metadata:
       m_Items: []
   - m_Id: 24173682420568064
-    m_Localized: "Wzn\xF3w"
+    m_Localized: "Wr\xF3\u0107 do gry"
     m_Metadata:
       m_Items: []
   - m_Id: 24173859776712704
     m_Localized: Pauza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807494
+    m_Localized: "+1 punkt umiej\u0119tno\u015Bci!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807495
+    m_Localized: "WR\xD3\u0106"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807498
+    m_Localized: KATEGORIE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807500
+    m_Localized: "post\u0119p kolekcji"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807504
+    m_Localized: "nast\u0119pna strona"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807505
+    m_Localized: "Otw\xF3rz kolekcj\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807507
+    m_Localized: "Kliknij kart\u0119 lub u\u017Cyj <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807508
+    m_Localized: "Naci\u015Bnij <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807509
+    m_Localized: Poprzednia strona
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807511
+    m_Localized: ZESTAW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807512
+    m_Localized: "+{0} punkt umiej\u0119tno\u015Bci!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807513
+    m_Localized: "+{0} punkt(y) umiej\u0119tno\u015Bci!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468419
+    m_Localized: Ustawienia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807516
+    m_Localized: "Przyci\u0105ga do siebie {0} kart z tego samego zestawu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807517
+    m_Localized: Paczka wsparcia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807518
+    m_Localized: "Daje 5 punkt\xF3w umiej\u0119tno\u015Bci"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807519
+    m_Localized: Anuluj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807520
+    m_Localized: "Potwierd\u017A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807522
+    m_Localized: "Wykorzystane materia\u0142y:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807523
+    m_Localized: "Wszystko pozosta\u0142e: Piotr Wesolowski"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807524
+    m_Localized: "Gr\u0119 stworzy\u0142"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807525
+    m_Localized: 'Muzyka: Donat Baracsi'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807526
+    m_Localized: "Ikony przycisk\xF3w: Kenney"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807527
+    m_Localized: "Naci\u015Bnij dowolny przycisk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807528
+    m_Localized: 'Model zwoju: FlukierJupiter https://skfb.ly/6pIAU'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807529
+    m_Localized: "Szczeg\xF3lne podzi\u0119kowania:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807530
+    m_Localized: 'Grafiki Steam: Zofia Ulman'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807531
+    m_Localized: "Efekty d\u017Awi\u0119kowe i Steam Audio: Wladyslaw Myslinski"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807532
+    m_Localized: Testerzy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807533
+    m_Localized: "Duplikaty w twojej r\u0119ce staj\u0105 si\u0119 szare"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807534
+    m_Localized: Deja vu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807535
+    m_Localized: "Pozwala trzyma\u0107 jednocze\u015Bnie do {0} kart"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807536
+    m_Localized: Aktywne - {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807537
+    m_Localized: Album {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807538
+    m_Localized: Album [B]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807539
+    m_Localized: Magnes na karty {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807540
+    m_Localized: Magnes na karty [1]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807541
+    m_Localized: Magnes na karty gotowy <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807542
+    m_Localized: "Ostatnia karta pojawi\u0142a si\u0119 przy drzwiach"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807543
+    m_Localized: "Sortowanie r\u0119ki {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807544
+    m_Localized: "Sortowanie r\u0119ki [2]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807545
+    m_Localized: "Sortowanie r\u0119ki gotowe <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807546
+    m_Localized: Lewitacja {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807547
+    m_Localized: Lewitacja gotowa <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807548
+    m_Localized: "Pami\u0119\u0107 mi\u0119\u015Bniowa {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807549
+    m_Localized: "Pami\u0119\u0107 mi\u0119\u015Bniowa gotowa <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807550
+    m_Localized: "Nowy list pojawi\u0142 si\u0119 przy drzwiach"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807551
+    m_Localized: "W pobli\u017Cu nie ma kart z tego zestawu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807552
+    m_Localized: "Naci\u015Bnij <b>{0}</b> lub <b>{1}</b>, aby przewija\u0107 karty
+      w r\u0119ce"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807553
+    m_Localized: "Naci\u015Bnij <b>{0}</b>, aby otworzy\u0107 album"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807554
+    m_Localized: "Naci\u015Bnij <b>{0}</b>, aby wrzuci\u0107 duplikat do pude\u0142ka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807555
+    m_Localized: "<b>[RMB]</b> + przeci\u0105gnij"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807556
+    m_Localized: "Kr\u0119\u0107 <b>k\xF3\u0142kiem myszy</b>, aby przewija\u0107
+      karty w r\u0119ce"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807557
+    m_Localized: Sprytne otwieranie albumu {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807558
+    m_Localized: Sprytne otwieranie albumu [3]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807559
+    m_Localized: Sprytne otwieranie albumu gotowe <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807560
+    m_Localized: "Prze\u0142\u0105cz na r\u0119k\u0119 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807561
+    m_Localized: "Prze\u0142\u0105cz na r\u0119k\u0119 [TAB]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807562
+    m_Localized: "Prze\u0142\u0105cz na stos {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807563
+    m_Localized: "Zadanie uko\u0144czone! Odbierz nagrod\u0119 w panelu ulepsze\u0144."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807564
+    m_Localized: "Ta karta ju\u017C jest w pude\u0142ku na duplikaty"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807565
+    m_Localized: Ta karta nie jest duplikatem!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807566
+    m_Localized: "{0}, aby si\u0119 rozejrze\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807567
+    m_Localized: "{2}, aby obr\xF3ci\u0107 kamer\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807568
+    m_Localized: Ulepszenia {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807569
+    m_Localized: Ulepszenia [U]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807570
+    m_Localized: "Znalaz\u0142e\u015B duplikat - wrzu\u0107 go do pude\u0142ka przy
+      telewizorze"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807571
+    m_Localized: "R\u0119ka jest pe\u0142na. Naci\u015Bnij <b>{0}</b>, aby odrzuci\u0107
+      kart\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807589
+    m_Localized: "Sortuje karty trzymane w r\u0119ce"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807590
+    m_Localized: "Magnes na karty przyci\u0105ga jedn\u0105 kart\u0119 wi\u0119cej"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807591
+    m_Localized: "Pomocne d\u0142onie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807592
+    m_Localized: Czy to magia?...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807593
+    m_Localized: "Odblokowuje Lewitacj\u0119 - podnosi z pod\u0142ogi karty z zestawu
+      wybranej karty"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807594
+    m_Localized: "Przywr\xF3\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807595
+    m_Localized: "Odrzu\u0107 kart\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807601
+    m_Localized: "Unosi karty z zestawu wybranej karty do g\xF3ry"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807603
+    m_Localized: Album
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807604
+    m_Localized: Zebrane karty {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807606
+    m_Localized: Kontynuuj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807607
+    m_Localized: "Tw\xF3rcy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807608
+    m_Localized: Discord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807609
+    m_Localized: "Wyjd\u017A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807613
+    m_Localized: Nowa gra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807614
+    m_Localized: "Rozpocz\u0105\u0107 now\u0105 gr\u0119?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807615
+    m_Localized: "Usunie to tw\xF3j obecny post\u0119p i utworzy nowy zapis. Tej
+      operacji nie mo\u017Cna cofn\u0105\u0107."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807616
+    m_Localized: "Szybko\u015B\u0107 ruchu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807617
+    m_Localized: "Pozwala szybciej chodzi\u0107 po pokoju"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807618
+    m_Localized: "Pami\u0119\u0107 mi\u0119\u015Bniowa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807619
+    m_Localized: "U\u017Cyj, a duplikaty odrzucone w ci\u0105gu {0} s same polec\u0105
+      do pude\u0142ka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807621
+    m_Localized: Gra wstrzymana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807622
+    m_Localized: "Menu g\u0142\xF3wne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807624
+    m_Localized: "Wyjd\u017A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807625
+    m_Localized: Zapisz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807626
+    m_Localized: "Tw\xF3j post\u0119p zapisuje si\u0119 automatycznie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807627
+    m_Localized: "Czas odnowienia Sortowania r\u0119ki kr\xF3tszy o 20%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807628
+    m_Localized: "Rozgrywaj\u0105cy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807629
+    m_Localized: "W albumie delikatnie pulsuje ikona ka\u017Cdego zestawu, z kt\xF3rego
+      trzymasz now\u0105 kart\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807630
+    m_Localized: Czutka zestawu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807631
+    m_Localized: "Otw\xF3rz/zamknij album"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807632
+    m_Localized: Zastosuj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807633
+    m_Localized: "D\u017Awi\u0119k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807634
+    m_Localized: Autozapis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807635
+    m_Localized: Pole widzenia kamery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807636
+    m_Localized: "Karta w d\xF3\u0142"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807637
+    m_Localized: Magnes na karty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807638
+    m_Localized: "Prze\u0142\u0105cz stos/r\u0119k\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807639
+    m_Localized: "Karta w g\xF3r\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807640
+    m_Localized: Zamknij
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807641
+    m_Localized: Martwa strefa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807642
+    m_Localized: "Tryb wy\u015Bwietlania"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807643
+    m_Localized: "G\u0142o\u015Bno\u015B\u0107 otoczenia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807644
+    m_Localized: "Odwr\xF3\u0107 ogl\u0105dan\u0105 kart\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807645
+    m_Localized: Limit FPS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807646
+    m_Localized: Kontroler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807647
+    m_Localized: "Og\xF3lne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807648
+    m_Localized: "Sortowanie r\u0119ki"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807649
+    m_Localized: Info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807650
+    m_Localized: "Obejrzyj kart\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807651
+    m_Localized: Interakcja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807652
+    m_Localized: "Odwr\xF3\u0107 o\u015B X myszy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807653
+    m_Localized: "Odwr\xF3\u0107 o\u015B Y myszy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807654
+    m_Localized: "Odwr\xF3\u0107 o\u015B X"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807655
+    m_Localized: "Odwr\xF3\u0107 o\u015B Y"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807656
+    m_Localized: Klawiatura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807657
+    m_Localized: Lewitacja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807659
+    m_Localized: "G\u0142o\u015Bno\u015B\u0107 g\u0142\xF3wna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807660
+    m_Localized: "Czu\u0142o\u015B\u0107 myszy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807661
+    m_Localized: "Czu\u0142o\u015B\u0107 k\xF3\u0142ka myszy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807662
+    m_Localized: "Pami\u0119\u0107 mi\u0119\u015Bniowa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807663
+    m_Localized: "G\u0142o\u015Bno\u015B\u0107 muzyki"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807664
+    m_Localized: "Nast\u0119pna strona (album)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807665
+    m_Localized: "Wy\u0142."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807666
+    m_Localized: "W\u0142."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807667
+    m_Localized: Poprzednia strona (album)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807668
+    m_Localized: "Jako\u015B\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807669
+    m_Localized: "Przywr\xF3\u0107 wszystkie domy\u015Blne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807670
+    m_Localized: "Rozdzielczo\u015B\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807671
+    m_Localized: "Czu\u0142o\u015B\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807673
+    m_Localized: Pokazuj podpowiedzi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807674
+    m_Localized: Sprytne otwieranie albumu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807675
+    m_Localized: "G\u0142o\u015Bno\u015B\u0107 efekt\xF3w"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807677
+    m_Localized: Sprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807679
+    m_Localized: "Obracaj kamer\u0105 bez trzymania PPM"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807680
+    m_Localized: "Otw\xF3rz/zamknij ulepszenia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807681
+    m_Localized: Wibracje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807682
+    m_Localized: Obraz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807683
+    m_Localized: Synchronizacja pionowa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807684
+    m_Localized: "Przybli\u017Cenie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807686
+    m_Localized: "Dodatkowe miejsce na kart\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807687
+    m_Localized: "Zwi\u0119ksza liczb\u0119 kart, kt\xF3re mo\u017Cesz trzyma\u0107
+      naraz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807689
+    m_Localized: "STA\u0141E"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807690
+    m_Localized: ULEPSZ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807691
+    m_Localized: Otwiera album na zestawie i stronie trzymanej karty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807692
+    m_Localized: "Urodzony by biega\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807693
+    m_Localized: "Pozwala sprintowa\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807695
+    m_Localized: "uko\u0144czone"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807697
+    m_Localized: "Jak odblokowa\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807698
+    m_Localized: "Post\u0119p"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807699
+    m_Localized: ODBLOKUJ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807700
+    m_Localized: "Ulepszenie ju\u017C aktywne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807701
+    m_Localized: "Duplikaty na pod\u0142odze staj\u0105 si\u0119 szare"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807702
+    m_Localized: "One to czuj\u0105..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807704
+    m_Localized: "Czas odnowienia ka\u017Cdej umiej\u0119tno\u015Bci kr\xF3tszy o
+      20%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807705
+    m_Localized: "Podr\xF3\u017Cnik"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807706
+    m_Localized: "dost\u0119pne punkty umiej\u0119tno\u015Bci"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807707
+    m_Localized: "Uko\u0144cz ca\u0142y zestaw by zdoby\u0107 2 pkt umiej\u0119tno\u015Bci"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807708
+    m_Localized: "Uko\u0144cz ca\u0142\u0105 stron\u0119 by zdoby\u0107 1 pkt umiej\u0119tno\u015Bci"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807709
+    m_Localized: "ULEPSZENIA UMIEJ\u0118TNO\u015ACI"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807710
+    m_Localized: ULEPSZENIA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807711
+    m_Localized: "Zmniejsza szar\u0105 mg\u0142\u0119 i ods\u0142ania wi\u0119cej
+      otoczenia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807712
+    m_Localized: Szersze spojrzenie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807602
+    m_Localized: 'Formularz
+
+      opinii'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807596
+    m_Localized: "Kliknij tutaj, aby zobaczy\u0107\r\npismo odr\u0119czne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807597
+    m_Localized: "Kliknij tutaj, aby zobaczy\u0107\r\nzwyk\u0142y tekst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807599
+    m_Localized: "Mira Finch\r\n<i><size=20>~W\u0119druj\u0105ca Kolekcjonerka</size></i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807585
+    m_Localized: Wielki Kolekcjoner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807612
+    m_Localized: 'Ostatnia gra: {0:dd.MM.yyyy. HH:mm}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807572
+    m_Localized: "Dobrze.\r\nPrzyznam jedn\u0105 rzecz.\r\nWi\u0119kszo\u015B\u0107
+      ludzi ju\u017C by si\u0119 podda\u0142a.\r\nTy nie.\r\nNie bierz tego za pochwa\u0142\u0119.\r\nTytu\u0142
+      Wielkiego Kolekcjonera jest wci\u0105\u017C zaj\u0119ty."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807573
+    m_Localized: "Prawdziwy Kolekcjoner nigdy nie szuka w\u0142a\u015Bciwej strony.\r\nW\u0142a\u015Bciwa
+      strona sama si\u0119\u2026 pojawia.\r\nAle prosz\u0119.\r\nPrzewracaj je dalej
+      r\u0119cznie.\r\nTo urocze."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807574
+    m_Localized: "Ma\u0142e wyznanie:\r\nchyba troch\u0119 si\u0119 tu ponios\u0142em.\r\nNawet
+      ja nie wiedzia\u0142em, \u017Ce masz tyle kart.\r\nMasz problem.\r\nSzanuj\u0119
+      to."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807577
+    m_Localized: "Wyra\u017Anie pami\u0119tam, \u017Ce zostawi\u0142em tu kilkaset
+      kart.\r\n\r\nBy\u0142y tu karty.\r\n\r\nDu\u017Co kart.\r\n\r\nGdzie s\u0105
+      te karty?!...\r\n\r\nPS Przesta\u0144 to robi\u0107."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807579
+    m_Localized: "Sprawdza\u0142em twoje post\u0119py.\r\nWy\u0142\u0105cznie dla
+      rozrywki, oczywi\u015Bcie.\r\nA jednak\u2026\r\nNa pod\u0142odze zosta\u0142o
+      znacznie mniej kart.\r\nJakie to irytuj\u0105ce."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807583
+    m_Localized: "Jeszcze dzia\u0142asz?\r\nTo dobrze.\r\nMa\u0142a tajemnica o naszym
+      drogim Wielkim Kolekcjonerze:\r\nnie znosi, gdy si\u0119 go ignoruje.\r\nWi\u0119c
+      cokolwiek robisz\u2026\r\nnie wyobra\u017Caj sobie jego miny za ka\u017Cdym
+      razem, gdy odk\u0142adasz kolejn\u0105 kart\u0119 na miejsce.\r\nTo by\u0142oby
+      strasznie niedojrza\u0142e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807587
+    m_Localized: "Chwila.\r\nTo by\u0142a magia?\r\nNie.\r\nZ pewno\u015Bci\u0105
+      nie.\r\nZwyczajnie ci si\u0119 poszcz\u0119\u015Bci\u0142o.\r\nZr\xF3b to jeszcze
+      raz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807588
+    m_Localized: "Znalaz\u0142e\u015B wszystkie Unikatowe r\xF3\u017Cd\u017Cki!\r\nDobra
+      robota.\r\n\r\nMa\u0142a tajemnica: kilka z nich nale\u017Ca\u0142o kiedy\u015B
+      do mojej w\u0142asnej kolekcji.\r\nR\xF3\u017Cd\u017Cka Pi\xF3rowa zawsze by\u0142a
+      moj\u0105 ulubion\u0105.\r\n\r\nW\u0142a\u015Bciwie\u2026 nadal jest.\r\n\r\nU\u017Cywam
+      jej do dzi\u015B."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807576
+    m_Localized: "Hej.\r\nS\u0142ysza\u0142am, co si\u0119 sta\u0142o.\r\n\r\nNiech
+      zgadn\u0119.\r\nDramatyczne wej\u015Bcie?\r\nMagia wsz\u0119dzie?\r\nAbsurdalne
+      odr\u0119czne li\u015Bciki?\r\n\r\nNo tak. To brzmi jak on.\r\nNie daj si\u0119
+      zdo\u0142owa\u0107 \u201EWielkiemu\u201D Kolekcjonerowi.\r\n\r\nUwa\u017Ca,
+      \u017Ce magia czyni kogo\u015B wielkim Kolekcjonerem.\r\nNie czyni. Cierpliwo\u015B\u0107
+      czyni.\r\n\r\nNo\u2026 cierpliwo\u015B\u0107 i naprawd\u0119 dobry album.\r\nDasz
+      rad\u0119."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807578
+    m_Localized: "Wpad\u0142am na chwil\u0119.\r\nPok\xF3j wygl\u0105da inaczej.\r\nWiesz,
+      co jest zabawne?\r\nRozsypa\u0142 te karty, bo chcia\u0142 dowie\u015B\u0107,
+      \u017Ce nie jeste\u015B prawdziwym Kolekcjonerem.\r\nAle prawdziwy Kolekcjoner
+      to nie kto\u015B, kto potrafi magi\u0105 rozsypa\u0107 tysi\u0105c kart.\r\nTo
+      kto\u015B, kto zechce podnie\u015B\u0107 t\u0119 tysi\u0105czn\u0105.\r\nUko\u0144cz
+      kolekcj\u0119.\r\nA potem dopilnuj, \u017Ceby j\u0105 zobaczy\u0142."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807580
+    m_Localized: "Miro,\r\nchcia\u0142em zapyta\u0107, czy rozwa\u017Cy\u0142aby\u015B
+      towarzyszenie mi w nast\u0119pnej wyprawie.\r\nNie dlatego, \u017Ce potrzebuj\u0119
+      pomocy.\r\nNaturalnie.\r\nPo prostu uwa\u017Cam, \u017Ce te podr\xF3\u017Ce
+      s\u0105\u2026 lepsze, kiedy jeste\u015B obok.\r\nSprawiasz, \u017Ce ciche chwile
+      s\u0105 mniej ciche.\r\n\r\nI przypuszczam, \u017Ce ja\u2026\r\nNie. To nie
+      ma \u017Cadnego sensu.\r\nZapomnij o tym."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807581
+    m_Localized: "Miro,\r\njest co\u015B, co od dawna chcia\u0142em ci powiedzie\u0107.\r\nTwoje
+      towarzystwo jest\u2026 przyjemne.\r\nPrzyjemniejsze ni\u017C wi\u0119kszo\u015B\u0107.\r\nW\u0142a\u015Bciwie
+      znacznie przyjemniejsze.\r\n\r\nCzasem zauwa\u017Cam, kiedy ci\u0119 nie ma.\r\nCo
+      jest niewygodne.\r\nWi\u0119c gdyby\u015B kiedy\u015B chcia\u0142a wyruszy\u0107
+      ze mn\u0105 na kolejn\u0105 wypraw\u0119\u2026\r\nprzypuszczam, \u017Ce m\xF3g\u0142bym
+      znale\u017A\u0107 dla ciebie miejsce.\r\n\r\nNie doszukuj si\u0119 w tym zbyt
+      wiele.\r\nPS Prosz\u0119, nie wspominaj o tym li\u015Bcie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807582
+    m_Localized: "Wi\u0119c\u2026 naprawd\u0119 s\u0105dzi\u0142e\u015B, \u017Ce
+      mo\u017Cesz rzuci\u0107 wyzwanie Wielkiemu Kolekcjonerowi?\r\n\r\nZdaje si\u0119,
+      \u017Ce zostawi\u0142em twoj\u0105 ma\u0142\u0105 kolekcj\u0119 w lekkim nie\u0142adzie.\r\nPosk\u0142adanie
+      tego wszystkiego powinno zaj\u0105\u0107 ci chwil\u0119.\r\nBardzo, bardzo
+      d\u0142ug\u0105 chwil\u0119.\r\n\r\nOczywi\u015Bcie by\u0142oby znacznie \u0142atwiej,
+      gdyby\u015B mia\u0142 moje talenty.\r\nNie masz \u017Cadnych magicznych zdolno\u015Bci
+      kolekcjonerskich, prawda?\r\n\u2026Prawda?\r\n\r\nPowodzenia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807600
+    m_Localized: "Wi\u0119c\u2026 naprawd\u0119 s\u0105dzi\u0142e\u015B, \u017Ce
+      mo\u017Cesz rzuci\u0107 wyzwanie jedynemu prawdziwemu Kolekcjonerowi?\r\n\r\nZdaje
+      si\u0119, \u017Ce zostawi\u0142em twoj\u0105 ma\u0142\u0105 kolekcj\u0119 w
+      lekkim nie\u0142adzie.\r\nPosk\u0142adanie tego wszystkiego powinno zaj\u0105\u0107
+      ci chwil\u0119.\r\nBardzo, bardzo d\u0142ug\u0105 chwil\u0119.\r\n\r\nOczywi\u015Bcie
+      by\u0142oby znacznie \u0142atwiej, gdyby\u015B mia\u0142 moje talenty.\r\nNie
+      masz \u017Cadnych magicznych zdolno\u015Bci kolekcjonerskich, prawda?\r\n\u2026Prawda?\r\n\r\nPowodzenia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807598
+    m_Localized: "Niniejszym za\u015Bwiadcza si\u0119, \u017Ce okaziciel tego certyfikatu
+      wykaza\u0142 cierpliwo\u015B\u0107, po\u015Bwi\u0119cenie i ciekawo\u015B\u0107
+      godne prawdziwego Kolekcjonera.\r\n\r\nPrzywr\xF3ciwszy kolekcj\u0119 uznan\u0105
+      kiedy\u015B za niemo\u017Cliw\u0105 do uko\u0144czenia,\r\nzostaje oficjalnie
+      uznany za\r\n<b>Kolekcjonera</b>\r\n\r\nZ rekomendacji\r\n<b>Miry Finch</b>,
+      W\u0119druj\u0105cej Kolekcjonerki\r\noraz\r\n<b>Luciena Vale</b>, Wielkiego
+      Kolekcjonera\r\n\r\nNiech \u017Cadna karta nie pozostanie zagubiona,\r\na \u017Cadna
+      kolekcja nieuko\u0144czona."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77990463874224128
+    m_Localized: 'Zmiana przypisania: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77990463874224129
+    m_Localized: "Naci\u015Bnij dowolny przycisk, aby przypisa\u0107 {0}. Naci\u015Bnij
+      {1}, aby anulowa\u0107."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77990463874224130
+    m_Localized: "Naci\u015Bnij dowolny klawisz, aby przypisa\u0107 {0}. Naci\u015Bnij
+      Escape, aby anulowa\u0107."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045163118592
+    m_Localized: Konflikt przypisania
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045184090112
+    m_Localized: "{0} jest ju\u017C przypisane do \u201E{1}\u201D. Czy na pewno chcesz
+      to nadpisa\u0107?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045184090113
+    m_Localized: Ustawienia zapisane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867328
+    m_Localized: "Zmiany zosta\u0142y zastosowane i zapisane."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867329
+    m_Localized: Niezapisane zmiany
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867330
+    m_Localized: "Masz niezapisane zmiany. Czy na pewno chcesz wyj\u015B\u0107 bez
+      ich zapisania?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867331
+    m_Localized: "Post\u0119p zapisany"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867332
+    m_Localized: "Tw\xF3j post\u0119p zosta\u0142 zapisany."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867333
+    m_Localized: "Wr\xF3ci\u0107 do menu g\u0142\xF3wnego?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867334
+    m_Localized: "Tw\xF3j post\u0119p zostanie zapisany przed wyj\u015Bciem."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867335
+    m_Localized: "Wyj\u015B\u0107 z gry?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867336
+    m_Localized: "Tw\xF3j post\u0119p zostanie zapisany przed zamkni\u0119ciem gry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867337
+    m_Localized: Bez limitu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867338
+    m_Localized: "Pe\u0142ny ekran (bez ramki)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867339
+    m_Localized: "Pe\u0142ny ekran (wy\u0142\u0105czny)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867340
+    m_Localized: Okno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867341
+    m_Localized: "Wydajno\u015B\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867342
+    m_Localized: "Zr\xF3wnowa\u017Cona"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867343
+    m_Localized: "Wysoka jako\u015B\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867344
+    m_Localized: "Zwyk\u0142y tekst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867345
+    m_Localized: "Pismo odr\u0119czne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78220507938770944
+    m_Localized: "J\u0119zyk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807515
+    m_Localized: Ustawienia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807676
+    m_Localized: Space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807678
+    m_Localized: Tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807672
+    m_Localized: Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807658
+    m_Localized: LMB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78234208267882496
+    m_Localized: "T\u0142umaczy\u0107 nazwy zestaw\xF3w kart?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78246479958331392
+    m_Localized: "Post\u0119p kolekcji: {0}/{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78246479970914304
+    m_Localized: 'Czas gry: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78246479970914305
+    m_Localized: "Tw\xF3j post\u0119p NIE jest zapisywany automatycznie!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632056590336
+    m_Localized: "Uko\u0144czone"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339072
+    m_Localized: Maksimum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339073
+    m_Localized: Poziom {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339074
+    m_Localized: "Koszt: {0} pkt umiej\u0119tno\u015Bci"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339075
+    m_Localized: 'Odnowienie: {0} s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339076
+    m_Localized: "Uko\u0144cz w ca\u0142o\u015Bci {0} {1}, aby odblokowa\u0107 t\u0119
+      zdolno\u015B\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339077
+    m_Localized: "Uko\u0144cz w ca\u0142o\u015Bci {0} stron, aby odblokowa\u0107
+      t\u0119 zdolno\u015B\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339078
+    m_Localized: "Uko\u0144cz w ca\u0142o\u015Bci {0} zestaw\xF3w, aby odblokowa\u0107
+      t\u0119 zdolno\u015B\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339079
+    m_Localized: "W\u0142\xF3\u017C {0} duplikat\xF3w do pude\u0142ka, aby odblokowa\u0107
+      t\u0119 zdolno\u015B\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339080
+    m_Localized: "pozosta\u0142o: {0} {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339081
+    m_Localized: zestaw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339082
+    m_Localized: "zestaw\xF3w"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339083
+    m_Localized: strona
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339084
+    m_Localized: stron
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339085
+    m_Localized: duplikat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339086
+    m_Localized: "duplikat\xF3w"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339087
+    m_Localized: "Sta\u0142e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339088
+    m_Localized: "Umiej\u0119tno\u015B\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339089
+    m_Localized: 'Zebrane karty: {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339090
+    m_Localized: 'Podniesione karty: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339091
+    m_Localized: 'Rzucone karty: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339092
+    m_Localized: "U\u017Cyte umiej\u0119tno\u015Bci: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339093
+    m_Localized: 'Czas gry: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339094
+    m_Localized: 'Liczba sesji: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339095
+    m_Localized: 'Przebyty dystans: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339096
+    m_Localized: "Seria trafnych u\u0142o\u017Ce\u0144: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339097
+    m_Localized: "Data uko\u0144czenia: {0}"
     m_Metadata:
       m_Items: []
   references:

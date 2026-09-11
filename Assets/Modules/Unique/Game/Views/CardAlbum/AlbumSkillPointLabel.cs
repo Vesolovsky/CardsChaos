@@ -1,3 +1,5 @@
+using Vesolovsky.Core.Localization;
+using Vesolovsky.Game.Localization;
 using System;
 using PrimeTween;
 using RoboRyanTron.SearchableEnum;
@@ -93,7 +95,7 @@ namespace Vesolovsky.Game.Views.Album
 
             Stop();
 
-            label.SetText(string.Format(points == 1 ? singularFormat : pluralFormat, points));
+            label.SetText(LocalizedText.Format(points == 1 ? singularFormat : pluralFormat, points));
 
             RectTransform rect = Rect;
             Vector2 startPosition = _restPosition + new Vector2(0f, travelDistance);

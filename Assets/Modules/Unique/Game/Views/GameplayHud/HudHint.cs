@@ -6,6 +6,8 @@ using PrimeTween;
 using RoboRyanTron.SearchableEnum;
 using TMPro;
 using UnityEngine;
+using Vesolovsky.Core.Localization;
+using Vesolovsky.Game.Localization;
 using Vesolovsky.Core.UISystem.UIComponents;
 using Vesolovsky.Core.Services.Input;
 using UnityEngine.UI;
@@ -369,6 +371,10 @@ namespace Vesolovsky.Game.Views.GameplayHud
                           && !string.IsNullOrWhiteSpace(definition.TextGamepad)
                 ? definition.TextGamepad
                 : definition.Text ?? string.Empty;
+
+            // Translated before the key is written in, never after: the table holds the sentence
+            // with its {0} still in it, and a line with a key already substituted matches nothing.
+            body = LocalizedText.Get(body);
 
             if (_keyDisplayResolver == null)
                 return body;

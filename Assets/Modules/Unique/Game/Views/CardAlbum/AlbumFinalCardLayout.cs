@@ -8,6 +8,7 @@ using PrimeTween;
 using RoboRyanTron.SceneReference;
 using UnityEngine;
 using UnityEngine.UI;
+using Vesolovsky.Core.Localization;
 using Vesolovsky.Core.UISystem.UIComponents;
 using Vesolovsky.Game.Services.Save;
 using Vesolovsky.Game.Services.Stats;
@@ -300,19 +301,29 @@ namespace Vesolovsky.Game.Views.Album
 
             return new (TypewriterText Text, string Value)[]
             {
-                (collectedCardsText, $"Collected cards: {s?.CorrectlyPlacedCards ?? 0}/{s?.TotalCards ?? 0}"),
-                (cardsPickedUpText, $"Cards picked up: {s?.CardsPickedUp ?? 0L}"),
-                (thrownCardsText, $"Cards thrown: {s?.CardsThrown ?? 0L}"),
-                (skillsUsedText, $"Skills used: {s?.SkillsUsed ?? 0L}"),
-                (timePlayedText, $"Playtime: {StatsFormat.Playtime(s?.PlaytimeSeconds ?? 0d)}"),
-                (sessionsPlayedText, $"Sessions played: {s?.SessionsPlayed ?? 0L}"),
-                (distanceTraveledText, $"Distance traveled: {FormatDistance(s?.DistanceTraveled ?? 0d)}"),
-                (peakCorrectlyPlacedText, $"Correctly placed streak: {s?.PeakCorrectPlacementStreak ?? 0}"),
+                // Each line is looked up whole and then filled in, so a language can put the number
+                // wherever its own grammar wants it rather than always after a colon. The units
+                // themselves - km, m, h, min - are left as symbols in every language.
+                (collectedCardsText, LocalizedText.Format(
+                    "Collected cards: {0}/{1}", s?.CorrectlyPlacedCards ?? 0, s?.TotalCards ?? 0)),
+                (cardsPickedUpText, LocalizedText.Format(
+                    "Cards picked up: {0}", s?.CardsPickedUp ?? 0L)),
+                (thrownCardsText, LocalizedText.Format("Cards thrown: {0}", s?.CardsThrown ?? 0L)),
+                (skillsUsedText, LocalizedText.Format("Skills used: {0}", s?.SkillsUsed ?? 0L)),
+                (timePlayedText, LocalizedText.Format(
+                    "Playtime: {0}", StatsFormat.Playtime(s?.PlaytimeSeconds ?? 0d))),
+                (sessionsPlayedText, LocalizedText.Format(
+                    "Sessions played: {0}", s?.SessionsPlayed ?? 0L)),
+                (distanceTraveledText, LocalizedText.Format(
+                    "Distance traveled: {0}", FormatDistance(s?.DistanceTraveled ?? 0d))),
+                (peakCorrectlyPlacedText, LocalizedText.Format(
+                    "Correctly placed streak: {0}", s?.PeakCorrectPlacementStreak ?? 0)),
                 // Invariant, so the colons stay colons: ':' in a date format is the culture's time
                 // separator, and on a machine whose locale uses '.' the line would come out in a
                 // shape nobody authored.
-                (completionDateText,
-                    $"Completion date: {completedAt.ToString("dd:MM:yyyy", CultureInfo.InvariantCulture)}"),
+                (completionDateText, LocalizedText.Format(
+                    "Completion date: {0}",
+                    completedAt.ToString("dd:MM:yyyy", CultureInfo.InvariantCulture))),
             };
         }
 

@@ -33,7 +33,6 @@ RectTransform:
   m_Children:
   - {fileID: 2368121383485610109}
   m_Father: {fileID: 0}
-  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -248,7 +247,11 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7879531003064583401, guid: 369e13869b8d13a4e932bd5747ada062,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 404651016525402385}
   m_SourcePrefab: {fileID: 100100000, guid: 369e13869b8d13a4e932bd5747ada062, type: 3}
 --- !u!224 &2368121383485610109 stripped
 RectTransform:
@@ -262,9 +265,51 @@ MonoBehaviour:
     type: 3}
   m_PrefabInstance: {fileID: 690344464787487934}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 7263513524985870423}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4b38c6bb89bc8074ba0bf746a7f38b4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &7263513524985870423 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7879531003064583401, guid: 369e13869b8d13a4e932bd5747ada062,
+    type: 3}
+  m_PrefabInstance: {fileID: 690344464787487934}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &404651016525402385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7263513524985870423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3956796f4a53fc469f77644b6ada5af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_LocalizedAssetReference:
+    m_TableReference:
+      m_TableCollectionName: FontsTable
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ID_Font_Body
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+  m_UpdateAsset:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 404651016525402385}
+        m_TargetAssemblyTypeName: Vesolovsky.Core.Localization.LocalizeTMPFontStyleEvent,
+          Assembly-CSharp
+        m_MethodName: Apply
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2

@@ -15,52 +15,8 @@ MonoBehaviour:
   m_TableCollectionName: StringsLocalizationTable
   m_TableCollectionNameGuidString: cfeab4266c93b254aa9d5b90f0abec77
   m_Entries:
-  - m_Id: 355724703518720
-    m_Key: ID_MainMenu_Play
-    m_Metadata:
-      m_Items: []
-  - m_Id: 355803820675072
-    m_Key: ID_MainMenu_Options
-    m_Metadata:
-      m_Items: []
-  - m_Id: 355907369652224
-    m_Key: ID_MainMenu_WishlistNow
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5437282128973824
-    m_Key: ID_AnalyticsConsent_Header
-    m_Metadata:
-      m_Items: []
   - m_Id: 5437776046018560
     m_Key: ID_OK
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5438005906460672
-    m_Key: ID_PrivacyPolicy
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5438365886795776
-    m_Key: ID_AnalyticsConsent_Info
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5438677955596288
-    m_Key: ID_AnalyticsConsent_NoThanks
-    m_Metadata:
-      m_Items: []
-  - m_Id: 19099382151860224
-    m_Key: ID_EndOfContentView_ThankYou
-    m_Metadata:
-      m_Items: []
-  - m_Id: 19099473642213376
-    m_Key: ID_EndOfContentView_MoreContent
-    m_Metadata:
-      m_Items: []
-  - m_Id: 19108764277231616
-    m_Key: ID_Button_ReportBug
-    m_Metadata:
-      m_Items: []
-  - m_Id: 19108828471054336
-    m_Key: ID_Button_SendFeedback
     m_Metadata:
       m_Items: []
   - m_Id: 19114354789535744
@@ -85,6 +41,1294 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 24173859776712704
     m_Key: ID_PauseView_Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841657188352
+    m_Key: ID_Set_18WheelsOfFutureSteel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908608
+    m_Key: ID_Set_2077Beasts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908609
+    m_Key: ID_Set_2077Phantoms
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908610
+    m_Key: ID_Set_AnimalsInTheKitchen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908611
+    m_Key: ID_Set_AnimalsInTheRain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908612
+    m_Key: ID_Set_Ballon'dOrs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908613
+    m_Key: ID_Set_BirdsOfTheSun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908614
+    m_Key: ID_Set_Ceramics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908615
+    m_Key: ID_Set_CharmingCottages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908616
+    m_Key: ID_Set_ChineseCuisine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908617
+    m_Key: ID_Set_Circus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908618
+    m_Key: ID_Set_ClothesForBabyBoy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908619
+    m_Key: ID_Set_ClothesForBabyGirl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908620
+    m_Key: ID_Set_CreaturesOfTheDepth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908621
+    m_Key: ID_Set_CuteSpiders
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908622
+    m_Key: ID_Set_Dresses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908623
+    m_Key: ID_Set_DunkKings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908624
+    m_Key: ID_Set_ElectricalVintageItems
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908625
+    m_Key: ID_Set_Elves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908626
+    m_Key: ID_Set_FamousFairies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908627
+    m_Key: ID_Set_FantasticBeasts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908628
+    m_Key: ID_Set_Flowers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908629
+    m_Key: ID_Set_FrenchCuisine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908630
+    m_Key: ID_Set_Fur-Ever&Always
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908631
+    m_Key: ID_Set_Greece
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908632
+    m_Key: ID_Set_Halloween
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908633
+    m_Key: ID_Set_Handbags
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908634
+    m_Key: ID_Set_Iceland
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908635
+    m_Key: ID_Set_It'sJustABench
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908636
+    m_Key: ID_Set_ItalianCuisine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908637
+    m_Key: ID_Set_Italy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908638
+    m_Key: ID_Set_Lapland
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908639
+    m_Key: ID_Set_MoonBirds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908640
+    m_Key: ID_Set_MusicalInstruments
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908641
+    m_Key: ID_Set_MyFirstPainting!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908642
+    m_Key: ID_Set_Origami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908643
+    m_Key: ID_Set_Pharmacy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908644
+    m_Key: ID_Set_PlantsOfAfrica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908645
+    m_Key: ID_Set_PocketHeroes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908646
+    m_Key: ID_Set_Poland
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908647
+    m_Key: ID_Set_PolishCuisine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908648
+    m_Key: ID_Set_RoadLegends
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908649
+    m_Key: ID_Set_SleepingAnimals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908650
+    m_Key: ID_Set_Spain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908651
+    m_Key: ID_Set_TheCollector
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908652
+    m_Key: ID_Set_Tokyo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908653
+    m_Key: ID_Set_UnderwaterWorld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908654
+    m_Key: ID_Set_UniqueWands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908655
+    m_Key: ID_Set_Universe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908656
+    m_Key: ID_Set_Vegetables
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908657
+    m_Key: ID_Set_Winterland
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807489
+    m_Key: ID_AnalyticsConsentView_Decline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807491
+    m_Key: ID_AnalyticsConsentView_OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807493
+    m_Key: ID_CardAlbumView_18WheelsOfFutureSteel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807494
+    m_Key: ID_CardAlbumView_1SkillPoint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807495
+    m_Key: ID_CardAlbumView_BACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807496
+    m_Key: ID_CardAlbumView_CardsPickedUp9999
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807497
+    m_Key: ID_CardAlbumView_CardsThrown9999
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807498
+    m_Key: ID_CardAlbumView_CATEGORIES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807499
+    m_Key: ID_CardAlbumView_CollectedCards99999999
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807500
+    m_Key: ID_CardAlbumView_CollectionProgress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807501
+    m_Key: ID_CardAlbumView_CompletionDate31319999
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807502
+    m_Key: ID_CardAlbumView_CorrectlyPlacedStreak9999
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807503
+    m_Key: ID_CardAlbumView_DistanceTraveled9999m
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807504
+    m_Key: ID_CardAlbumView_NextPage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807505
+    m_Key: ID_CardAlbumView_OpenCollection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807506
+    m_Key: ID_CardAlbumView_Playtime999999
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807507
+    m_Key: ID_CardAlbumView_PressOnCardOrUseTo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807508
+    m_Key: ID_CardAlbumView_PressToFlip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807509
+    m_Key: ID_CardAlbumView_PreviousPage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807511
+    m_Key: ID_CardAlbumView_SET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807512
+    m_Key: ID_CardAlbumView_SkillPoint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807513
+    m_Key: ID_CardAlbumView_SkillPoints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807515
+    m_Key: ID_MainMenuView_Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807516
+    m_Key: ID_CardMagnet_PullUpToMatchingCardsToward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807517
+    m_Key: ID_CarePackage_CarePackage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807518
+    m_Key: ID_CarePackage_Grants5SkillPoints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807519
+    m_Key: ID_ConfirmationPopupView_Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807520
+    m_Key: ID_ConfirmationPopupView_Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807522
+    m_Key: ID_Credits_Attributions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807523
+    m_Key: ID_Credits_EverythingElsePiotrWesolowski
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807524
+    m_Key: ID_Credits_GameCreatedBy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807525
+    m_Key: ID_Credits_GameMusicDonatBaracsi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807526
+    m_Key: ID_Credits_InputIconsKenney
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807527
+    m_Key: ID_Credits_PressAnyButtonToSkip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807528
+    m_Key: ID_Credits_ScrollModelFlukierJupiterHttpsSkfbLy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807529
+    m_Key: ID_Credits_SpecialThanksTo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807530
+    m_Key: ID_Credits_SteamArtZofiaUlman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807531
+    m_Key: ID_Credits_SteamAudioSFXsWladyslawMyslinski
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807532
+    m_Key: ID_Credits_Testers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807533
+    m_Key: ID_DejaVu_CardsInYourHandThatAre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807534
+    m_Key: ID_DejaVu_DejaVu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807535
+    m_Key: ID_ExtraCardSlot_HoldUpToCardsAtOnce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807536
+    m_Key: ID_GameplayHudView_Active
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807537
+    m_Key: ID_GameplayHudView_Album
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807538
+    m_Key: ID_GameplayHudView_AlbumB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807539
+    m_Key: ID_GameplayHudView_CardMagnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807540
+    m_Key: ID_GameplayHudView_CardMagnet1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807541
+    m_Key: ID_GameplayHudView_CardMagnetIsReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807542
+    m_Key: ID_GameplayHudView_FinalCardArrivedNearOneOf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807543
+    m_Key: ID_GameplayHudView_HandSort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807544
+    m_Key: ID_GameplayHudView_HandSort2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807545
+    m_Key: ID_GameplayHudView_HandSortIsReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807546
+    m_Key: ID_GameplayHudView_Levitate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807547
+    m_Key: ID_GameplayHudView_LevitateIsReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807548
+    m_Key: ID_GameplayHudView_MuscleMemory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807549
+    m_Key: ID_GameplayHudView_MuscleMemoryIsReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807550
+    m_Key: ID_GameplayHudView_NewLetterArrivedNearOneOf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807551
+    m_Key: ID_GameplayHudView_NoCardsFromThisSetWere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807552
+    m_Key: ID_GameplayHudView_PressOrToCycleThroughYour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807553
+    m_Key: ID_GameplayHudView_PressToOpenTheAlbum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807554
+    m_Key: ID_GameplayHudView_PressToPutTheDuplicateIn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807555
+    m_Key: ID_GameplayHudView_RMBDragToRotateCamera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807556
+    m_Key: ID_GameplayHudView_ScrollTheMouseWheelToCycle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807557
+    m_Key: ID_GameplayHudView_SmartAlbumOpen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807558
+    m_Key: ID_GameplayHudView_SmartAlbumOpen3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807559
+    m_Key: ID_GameplayHudView_SmartAlbumOpenIsReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807560
+    m_Key: ID_GameplayHudView_SwitchToHand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807561
+    m_Key: ID_GameplayHudView_SwitchToHandTAB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807562
+    m_Key: ID_GameplayHudView_SwitchToPile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807563
+    m_Key: ID_GameplayHudView_TaskFinishedGetYourRewardIn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807564
+    m_Key: ID_GameplayHudView_ThisCardIsAlreadyInThe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807565
+    m_Key: ID_GameplayHudView_ThisCardIsNotADuplicate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807566
+    m_Key: ID_GameplayHudView_ToLookAround
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807567
+    m_Key: ID_GameplayHudView_ToRotateCamera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807568
+    m_Key: ID_GameplayHudView_Upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807569
+    m_Key: ID_GameplayHudView_UpgradesU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807570
+    m_Key: ID_GameplayHudView_YouJustFoundADuplicatePut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807571
+    m_Key: ID_GameplayHudView_YourHandIsFullPressTo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807572
+    m_Key: ID_GameplayScene_AllRightIWillAdmitOne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807573
+    m_Key: ID_GameplayScene_AProperCollectorNeverSearchesFor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807574
+    m_Key: ID_GameplayScene_ASmallConfessionIMayHave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807575
+    m_Key: ID_GameplayScene_DuplicateContainer01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807576
+    m_Key: ID_GameplayScene_HeyIHeardWhatHappenedLet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807577
+    m_Key: ID_GameplayScene_IDistinctlyRememberLeavingSeveralHundred
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807578
+    m_Key: ID_GameplayScene_IStoppedByTheRoomLooks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807579
+    m_Key: ID_GameplayScene_IVeBeenCheckingOnYour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807580
+    m_Key: ID_GameplayScene_MiraIWantedToAskWhether
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807581
+    m_Key: ID_GameplayScene_MiraThereIsSomethingIVe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807582
+    m_Key: ID_GameplayScene_SoYouReallyThoughtYouCould
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807583
+    m_Key: ID_GameplayScene_StillGoingGoodALittleSecret
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807584
+    m_Key: ID_GameplayScene_TheCollector
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807585
+    m_Key: ID_GameplayScene_TheGrandCollector
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807586
+    m_Key: ID_GameplayScene_UniqueWands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807587
+    m_Key: ID_GameplayScene_WaitWasThatMagicNoSurely
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807588
+    m_Key: ID_GameplayScene_YouFoundAllUniqueWandsNicely
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807589
+    m_Key: ID_HandSort_SortTheCardsCurrentlyHeldIn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807590
+    m_Key: ID_HelpingHands_CardMagnetAttractsOneAdditionalCard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807591
+    m_Key: ID_HelpingHands_HelpingHands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807592
+    m_Key: ID_IsThisMagic_IsThisMagic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807593
+    m_Key: ID_IsThisMagic_UnlocksLevitateRaiseTheSelectedCard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807594
+    m_Key: ID_KeyBind_Reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807595
+    m_Key: ID_KeyBind_ThrowCard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807596
+    m_Key: ID_LetterView_ClickHereToSeeHandwrittenText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807597
+    m_Key: ID_LetterView_ClickHereToSeePlainText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807598
+    m_Key: ID_LetterView_LetItBeKnownThatThe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807599
+    m_Key: ID_LetterView_MiraFinchTheWanderingCollector
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807600
+    m_Key: ID_LetterView_SoYouReallyThoughtYouCould
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807601
+    m_Key: ID_Levitate_RaiseTheSelectedCardSSet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807602
+    m_Key: ID_MainMenu_FeedbackForm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807603
+    m_Key: ID_MainMenuView_Album
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807604
+    m_Key: ID_MainMenuView_CardsCollected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807606
+    m_Key: ID_MainMenuView_Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807607
+    m_Key: ID_MainMenuView_Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807608
+    m_Key: ID_MainMenuView_Discord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807609
+    m_Key: ID_MainMenuView_Exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807612
+    m_Key: ID_MainMenuView_LastPlayed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807613
+    m_Key: ID_MainMenuView_NewGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807614
+    m_Key: ID_MainMenuView_StartANewGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807615
+    m_Key: ID_MainMenuView_ThisWillEraseYourCurrentProgress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807616
+    m_Key: ID_MoveSpeed_MoveSpeed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807617
+    m_Key: ID_MoveSpeed_WalkAroundTheRoomFaster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807618
+    m_Key: ID_MuscleMemory_MuscleMemory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807619
+    m_Key: ID_MuscleMemory_UseItThenThrowDuplicatesWithin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807620
+    m_Key: ID_PauseView_CollectionProgress20002000
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807621
+    m_Key: ID_PauseView_GamePaused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807622
+    m_Key: ID_PauseView_MainMenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807624
+    m_Key: ID_PauseView_Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807625
+    m_Key: ID_PauseView_Save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807626
+    m_Key: ID_PauseView_YourProgressIsSavedAutomatically
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807627
+    m_Key: ID_Playmaker_HandSortSCooldownIs20
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807628
+    m_Key: ID_Playmaker_Playmaker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807629
+    m_Key: ID_SetSense_InTheAlbumTheIconOf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807630
+    m_Key: ID_SetSense_SetSense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807631
+    m_Key: ID_SettingsView_AlbumOpenClose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807632
+    m_Key: ID_SettingsView_Apply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807633
+    m_Key: ID_SettingsView_Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807634
+    m_Key: ID_SettingsView_Autosave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807635
+    m_Key: ID_SettingsView_CameraFieldOfView
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807636
+    m_Key: ID_SettingsView_CardDown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807637
+    m_Key: ID_SettingsView_CardMagnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807638
+    m_Key: ID_SettingsView_CardsStackHandSwap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807639
+    m_Key: ID_SettingsView_CardUp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807640
+    m_Key: ID_SettingsView_Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807641
+    m_Key: ID_SettingsView_Deadzone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807642
+    m_Key: ID_SettingsView_DisplayMode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807643
+    m_Key: ID_SettingsView_EnvironmentVolume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807644
+    m_Key: ID_SettingsView_FlipInspectedCard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807645
+    m_Key: ID_SettingsView_FPSLimit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807646
+    m_Key: ID_SettingsView_Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807647
+    m_Key: ID_SettingsView_General
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807648
+    m_Key: ID_SettingsView_HandSort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807649
+    m_Key: ID_SettingsView_Info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807650
+    m_Key: ID_SettingsView_InspectCard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807651
+    m_Key: ID_SettingsView_Interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807652
+    m_Key: ID_SettingsView_InvertMouseXAxis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807653
+    m_Key: ID_SettingsView_InvertMouseYAxis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807654
+    m_Key: ID_SettingsView_InvertXAxis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807655
+    m_Key: ID_SettingsView_InvertYAxis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807656
+    m_Key: ID_SettingsView_Keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807657
+    m_Key: ID_SettingsView_Levitate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807658
+    m_Key: ID_SettingsView_LMB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807659
+    m_Key: ID_SettingsView_MasterVolume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807660
+    m_Key: ID_SettingsView_MouseSensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807661
+    m_Key: ID_SettingsView_MouseWheelSensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807662
+    m_Key: ID_SettingsView_MuscleMemory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807663
+    m_Key: ID_SettingsView_MusicVolume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807664
+    m_Key: ID_SettingsView_NextPageAlbum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807665
+    m_Key: ID_SettingsView_Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807666
+    m_Key: ID_SettingsView_On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807667
+    m_Key: ID_SettingsView_PreviousPageAlbum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807668
+    m_Key: ID_SettingsView_Quality
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807669
+    m_Key: ID_SettingsView_ResetAllToDefaults
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807670
+    m_Key: ID_SettingsView_Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807671
+    m_Key: ID_SettingsView_Sensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807672
+    m_Key: ID_SettingsView_Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807673
+    m_Key: ID_SettingsView_ShowHints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807674
+    m_Key: ID_SettingsView_SmartAlbumOpen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807675
+    m_Key: ID_SettingsView_SoundEffectsVolume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807676
+    m_Key: ID_SettingsView_Space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807677
+    m_Key: ID_SettingsView_Sprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807678
+    m_Key: ID_SettingsView_Tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807679
+    m_Key: ID_SettingsView_TurnCameraWithoutHoldingRMB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807680
+    m_Key: ID_SettingsView_UpgradesOpenClose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807681
+    m_Key: ID_SettingsView_Vibrations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807682
+    m_Key: ID_SettingsView_Video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807683
+    m_Key: ID_SettingsView_VSync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807684
+    m_Key: ID_SettingsView_Zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807686
+    m_Key: ID_SkillItem_ExtraCardSlot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807687
+    m_Key: ID_SkillItem_IncreaseHowManyCardsYouCan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807689
+    m_Key: ID_SkillItem_PERMAMENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807690
+    m_Key: ID_SkillItem_UPGRADE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807691
+    m_Key: ID_SmartAlbumOpen_OpensAlbumOnCorrectSetAnd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807692
+    m_Key: ID_Sprint_BornToRun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807693
+    m_Key: ID_Sprint_GrantsYouSprintAbility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807695
+    m_Key: ID_TaskItem_Completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807697
+    m_Key: ID_TaskItem_HowToUnlock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807698
+    m_Key: ID_TaskItem_Progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807699
+    m_Key: ID_TaskItem_UNLOCK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807700
+    m_Key: ID_TaskItem_UpgradeAlreadyInUse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807701
+    m_Key: ID_TheySenseMore_DuplicatesOnTheFloorTurnGray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807702
+    m_Key: ID_TheySenseMore_TheySenseMore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807703
+    m_Key: ID_TrailerShotBook_Shot1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807704
+    m_Key: ID_Traveler_EverySkillSCooldownIs20
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807705
+    m_Key: ID_Traveler_Traveler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807706
+    m_Key: ID_UpgradesView_AvailableSkillPoints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807707
+    m_Key: ID_UpgradesView_CompleteAWholeSetToGet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807708
+    m_Key: ID_UpgradesView_Earn1SkillPointForEach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807709
+    m_Key: ID_UpgradesView_SKILLUPGRADES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807710
+    m_Key: ID_UpgradesView_UPGRADES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807711
+    m_Key: ID_WiderVision_ReduceTheGrayFogAndReveal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807712
+    m_Key: ID_WiderVision_WiderVision
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77990463874224128
+    m_Key: ID_Rebind_Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77990463874224129
+    m_Key: ID_Rebind_PromptGamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77990463874224130
+    m_Key: ID_Rebind_PromptKeyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045163118592
+    m_Key: ID_Settings_BindingConflict
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045184090112
+    m_Key: ID_Settings_BindingConflictBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045184090113
+    m_Key: ID_Settings_Saved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867328
+    m_Key: ID_Settings_SavedBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867329
+    m_Key: ID_Settings_Unsaved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867330
+    m_Key: ID_Settings_UnsavedBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867331
+    m_Key: ID_Pause_ProgressSaved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867332
+    m_Key: ID_Pause_ProgressSavedBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867333
+    m_Key: ID_Pause_ReturnToMainMenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867334
+    m_Key: ID_Pause_ReturnBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867335
+    m_Key: ID_Pause_QuitGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867336
+    m_Key: ID_Pause_QuitBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867337
+    m_Key: ID_Settings_Unlimited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867338
+    m_Key: ID_Settings_FullscreenBorderless
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867339
+    m_Key: ID_Settings_FullscreenExclusive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867340
+    m_Key: ID_Settings_Windowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867341
+    m_Key: ID_Quality_Performant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867342
+    m_Key: ID_Quality_Balanced
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867343
+    m_Key: ID_Quality_HighFidelity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867344
+    m_Key: ID_LetterView_PlainText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867345
+    m_Key: ID_LetterView_Handwriting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468416
+    m_Key: ID_MainMenu_Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468417
+    m_Key: ID_MainMenu_Options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468418
+    m_Key: ID_MainMenu_WishlistNow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468419
+    m_Key: ID_CardButton_Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78220507938770944
+    m_Key: ID_SettingsView_Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78234208267882496
+    m_Key: ID_SettingsView_TranslateSetNames
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78246479958331392
+    m_Key: ID_Pause_CollectionProgress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78246479970914304
+    m_Key: ID_Pause_TimePlayed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78246479970914305
+    m_Key: ID_Pause_AutoSaveOff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632056590336
+    m_Key: ID_Upgrades_Completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339072
+    m_Key: ID_Upgrades_MaxedOut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339073
+    m_Key: ID_Upgrades_Level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339074
+    m_Key: ID_Upgrades_Cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339075
+    m_Key: ID_Upgrades_Cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339076
+    m_Key: ID_Upgrades_TaskSets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339077
+    m_Key: ID_Upgrades_TaskPages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339078
+    m_Key: ID_Upgrades_TaskAnySets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339079
+    m_Key: ID_Upgrades_TaskDuplicates
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339080
+    m_Key: ID_Upgrades_Remaining
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339081
+    m_Key: ID_Upgrades_UnitSet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339082
+    m_Key: ID_Upgrades_UnitSets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339083
+    m_Key: ID_Upgrades_UnitPage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339084
+    m_Key: ID_Upgrades_UnitPages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339085
+    m_Key: ID_Upgrades_UnitDuplicate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339086
+    m_Key: ID_Upgrades_UnitDuplicates
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339087
+    m_Key: ID_Upgrades_Permanent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339088
+    m_Key: ID_Upgrades_Skill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339089
+    m_Key: ID_Finale_CollectedCards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339090
+    m_Key: ID_Finale_CardsPickedUp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339091
+    m_Key: ID_Finale_CardsThrown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339092
+    m_Key: ID_Finale_SkillsUsed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339093
+    m_Key: ID_Finale_Playtime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339094
+    m_Key: ID_Finale_SessionsPlayed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339095
+    m_Key: ID_Finale_DistanceTraveled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339096
+    m_Key: ID_Finale_CorrectStreak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339097
+    m_Key: ID_Finale_CompletionDate
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -72,6 +72,18 @@ namespace Vesolovsky.Core.Services.Settings
         public float AutoSaveIntervalSeconds;
         public bool ShowHints;
 
+        /// <summary>
+        /// Whether card set names are shown in the interface language instead of the English name
+        /// printed on the cards themselves.
+        ///
+        /// Off by default, and deliberately so: the words on the card in the player's hand and the
+        /// words on the album's set button are then the same words, which is how a collection is
+        /// meant to be read. Turned on, the set button shows only the translation - a player who
+        /// does not read English gains a list they can use, and gives up the direct match with the
+        /// card. Neither is right for everyone, which is why it is a setting.
+        /// </summary>
+        public bool TranslateCardSetNames;
+
         public int QualityLevel;
         public FullScreenMode FullScreenMode;
         public int ResolutionWidth;
@@ -111,6 +123,7 @@ namespace Vesolovsky.Core.Services.Settings
                 AutoSave = true,
                 AutoSaveIntervalSeconds = DEFAULT_AUTO_SAVE_INTERVAL_SECONDS,
                 ShowHints = true,
+                TranslateCardSetNames = false,
 
                 QualityLevel = Mathf.Max(0, QualitySettings.names.Length - 1),
                 FullScreenMode = UnityEngine.FullScreenMode.FullScreenWindow,
@@ -150,6 +163,7 @@ namespace Vesolovsky.Core.Services.Settings
                 && AutoSave == other.AutoSave
                 && Mathf.Approximately(AutoSaveIntervalSeconds, other.AutoSaveIntervalSeconds)
                 && ShowHints == other.ShowHints
+                && TranslateCardSetNames == other.TranslateCardSetNames
                 && QualityLevel == other.QualityLevel
                 && FullScreenMode == other.FullScreenMode
                 && ResolutionWidth == other.ResolutionWidth
@@ -181,6 +195,7 @@ namespace Vesolovsky.Core.Services.Settings
                 AutoSave = AutoSave,
                 AutoSaveIntervalSeconds = AutoSaveIntervalSeconds,
                 ShowHints = ShowHints,
+                TranslateCardSetNames = TranslateCardSetNames,
 
                 QualityLevel = QualityLevel,
                 FullScreenMode = FullScreenMode,

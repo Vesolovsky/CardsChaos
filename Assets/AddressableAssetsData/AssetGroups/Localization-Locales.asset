@@ -17,38 +17,8 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: dc59e8a03586c6b4e97cd540905a59e9
   m_SerializeEntries:
-  - m_GUID: 19b22e74e7994134bafcb51f305e6295
-    m_Address: German
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 23f13b83ddfd5234dabfcd1a4b209bac
-    m_Address: Italian
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 412b694a5b0fa574eaab7daa2a09084f
-    m_Address: Thai
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6b9c3c0eee2267b4d879db62ca502f37
-    m_Address: Portuguese (Portugal)
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6d56b5d7c684a4a44ae7aed70d31bc4e
-    m_Address: French
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6e5849acece5a9e47aebe1101083909f
-    m_Address: Polish
+  - m_GUID: 7e49b4109f726794ba4f40ccc4b26b6f
+    m_Address: Polish (pl)
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale
@@ -65,32 +35,8 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c36fdcbdade611643a52283b69ea3693
-    m_Address: Turkish
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ca6e6552cfbbb4242a88af01d788626c
     m_Address: Japanese
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: dff49d2f7c6bff14d8b759016b9af4f8
-    m_Address: Ukrainian
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e4bbeeaba152bb143812b7e2df004fe6
-    m_Address: Russian
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f84a0865699937f4db7101a6dc809d94
-    m_Address: Spanish
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale

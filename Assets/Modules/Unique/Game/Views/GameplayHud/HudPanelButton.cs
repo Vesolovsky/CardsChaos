@@ -1,3 +1,5 @@
+using Vesolovsky.Core.Localization;
+using Vesolovsky.Game.Localization;
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -44,7 +46,7 @@ namespace Vesolovsky.Game.Views.GameplayHud
             _keyDisplay = keyDisplay;
 
             if (label != null)
-                label.SetText(string.Format(labelFormat, _keyDisplay));
+                label.SetText(LocalizedText.Format(labelFormat, _keyDisplay));
         }
 
         public void OnPointerEnter(PointerEventData eventData)

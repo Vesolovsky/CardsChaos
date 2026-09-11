@@ -4,6 +4,8 @@ using PrimeTween;
 using UniRx;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using Vesolovsky.Core.Audio;
 using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.UISystem;
@@ -98,10 +100,19 @@ namespace Vesolovsky.Game.Views
             ViewModel.IsOpen
                 .Subscribe(OnIsOpenChanged)
                 .AddTo(this);
+
+            // Every word on this screen is written by code - the rows format their own lines out of
+            // the upgrade assets - so nothing here refreshes itself when the language changes.
+            // Reopening would redraw them anyway; this covers a language changed while it is up.
+            LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
         }
+
+        private void OnSelectedLocaleChanged(Locale locale) => RefreshItems();
 
         protected override void OnDestroy()
         {
+            LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
+
             if (_panels != null)
                 _panels.UpgradesToggleRequested -= Toggle;
 

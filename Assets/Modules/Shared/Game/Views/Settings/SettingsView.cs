@@ -6,8 +6,11 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 using Vesolovsky.Core.Audio;
+using Vesolovsky.Core.Localization;
 using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.Services.Settings;
 using Vesolovsky.Core.UISystem;
@@ -77,6 +80,17 @@ namespace Vesolovsky.Game.Views
         [SerializeField] private VText autoSaveValueText;
         [SerializeField] private Toggle showHintsToggle;
         [SerializeField] private VText showHintsValueText;
+
+        [SerializeField] private Toggle translateSetNamesToggle;
+
+        [SerializeField] private VText translateSetNamesValueText;
+
+        [Tooltip("The interface language. Unlike every other control on this screen it takes " +
+                 "effect the moment it is changed rather than waiting for Apply - see " +
+                 "OnLanguageChanged for why. Its options are filled in at runtime from the " +
+                 "languages the project ships, so leave the list empty in the inspector.")]
+        [SerializeField] private TMP_Dropdown languageDropdown;
+
         [SerializeField] private VButton generalResetButton;
 
         [Header("Input")]
@@ -162,6 +176,10 @@ namespace Vesolovsky.Game.Views
         private readonly List<int> _tabOrder = new List<int>();
         private readonly List<Selectable> _tabSelectables = new List<Selectable>();
         private readonly List<TMP_Dropdown> _dropdowns = new List<TMP_Dropdown>();
+
+        // The languages behind the language dropdown, in the order its options are listed, so a
+        // chosen index maps back to a locale without matching on the displayed name.
+        private readonly List<Locale> _locales = new List<Locale>();
 
         [Inject]
         private void InjectSettingsInput([InjectOptional] IInputActions input)
@@ -420,6 +438,7 @@ namespace Vesolovsky.Game.Views
 
             autoSaveToggle?.onValueChanged.AddListener(OnAutoSaveChanged);
             showHintsToggle?.onValueChanged.AddListener(OnShowHintsChanged);
+            translateSetNamesToggle?.onValueChanged.AddListener(OnTranslateSetNamesChanged);
 
             generalResetButton?.Bind(OnResetGeneral);
 
@@ -467,6 +486,14 @@ namespace Vesolovsky.Game.Views
             resolutionDropdown?.onValueChanged.AddListener(OnResolutionChanged);
             vSyncToggle?.onValueChanged.AddListener(OnVSyncChanged);
             fpsLimitDropdown?.onValueChanged.AddListener(OnFpsLimitChanged);
+            languageDropdown?.onValueChanged.AddListener(OnLanguageChanged);
+
+            // Everything a LocalizeStringEvent drives refreshes itself when the language changes.
+            // Everything this view writes by hand does not: the On/Off beside a toggle, and the
+            // option lists of the quality, display-mode and FPS dropdowns, are all built in code
+            // and would sit in the old language until the screen was closed and reopened. Which is
+            // exactly what was happening.
+            LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
             videoResetButton?.Bind(OnResetVideo);
 
             PrepareVolumeSlider(masterVolumeSlider, OnMasterVolumeChanged);
@@ -493,11 +520,13 @@ namespace Vesolovsky.Game.Views
             AddControlAudio(displayModeDropdown);
             AddControlAudio(resolutionDropdown);
             AddControlAudio(fpsLimitDropdown);
+            AddControlAudio(languageDropdown);
 
             AddGamepadNavigation(qualityDropdown);
             AddGamepadNavigation(displayModeDropdown);
             AddGamepadNavigation(resolutionDropdown);
             AddGamepadNavigation(fpsLimitDropdown);
+            AddGamepadNavigation(languageDropdown);
 
             if (ViewModel.InputDraft != null)
                 ViewModel.InputDraft.BindingChanged += OnDraftBindingChanged;
@@ -857,6 +886,12 @@ namespace Vesolovsky.Game.Views
             SetToggleText(showHintsValueText, value);
         }
 
+        private void OnTranslateSetNamesChanged(bool value)
+        {
+            ViewModel.Draft.TranslateCardSetNames = value;
+            SetToggleText(translateSetNamesValueText, value);
+        }
+
         private void OnResetGeneral()
         {
             ViewModel.ResetGeneral();
@@ -874,6 +909,7 @@ namespace Vesolovsky.Game.Views
             wheelSensitivitySlider?.SetValueWithoutNotify(draft.WheelSensitivity);
             autoSaveToggle?.SetIsOnWithoutNotify(draft.AutoSave);
             showHintsToggle?.SetIsOnWithoutNotify(draft.ShowHints);
+            translateSetNamesToggle?.SetIsOnWithoutNotify(draft.TranslateCardSetNames);
 
             RefreshSensitivityText();
             RefreshWheelSensitivityText();
@@ -882,7 +918,103 @@ namespace Vesolovsky.Game.Views
             SetToggleText(mouseLookValueText, draft.MouseLook);
             SetToggleText(autoSaveValueText, draft.AutoSave);
             SetToggleText(showHintsValueText, draft.ShowHints);
+            SetToggleText(translateSetNamesValueText, draft.TranslateCardSetNames);
+            RefreshLanguageDropdown();
         }
+
+        #region Language
+
+        /// <summary>
+        /// Fills the language list from the locales the project ships and selects the one in use.
+        ///
+        /// The options are built here rather than authored in the prefab so that adding a language
+        /// is adding a locale asset and nothing else - an authored list would have to be kept in
+        /// step by hand, and the failure when it drifts is a dropdown that offers a language the
+        /// game cannot load.
+        ///
+        /// Each language is named in its own words - 日本語, not "Japanese" - because the player
+        /// most in need of this control is the one who cannot read the current language.
+        /// </summary>
+        private void RefreshLanguageDropdown()
+        {
+            if (languageDropdown == null) return;
+
+            _locales.Clear();
+            _locales.AddRange(LocalizationSettings.AvailableLocales.Locales);
+
+            var names = new List<string>(_locales.Count);
+            int selected = 0;
+
+            for (int i = 0; i < _locales.Count; i++)
+            {
+                Locale locale = _locales[i];
+                names.Add(NativeName(locale));
+
+                if (locale == LocalizationSettings.SelectedLocale)
+                    selected = i;
+            }
+
+            languageDropdown.ClearOptions();
+            languageDropdown.AddOptions(names);
+            languageDropdown.SetValueWithoutNotify(selected);
+            languageDropdown.RefreshShownValue();
+        }
+
+        /// <summary>
+        /// The language's name in its own script, falling back to the locale's own name.
+        ///
+        /// Capitalised for the list even where the language would not capitalise it in running
+        /// text - Polish writes "polski" in a sentence, but a picker sitting next to "English"
+        /// reading "polski" looks like an oversight rather than orthography. Scripts without case,
+        /// which is both of the CJK ones, are unaffected.
+        /// </summary>
+        private static string NativeName(Locale locale)
+        {
+            string native = locale.Identifier.CultureInfo?.NativeName;
+            string name = string.IsNullOrWhiteSpace(native) ? locale.LocaleName : native;
+
+            if (string.IsNullOrEmpty(name)) return name;
+
+            return char.ToUpper(name[0], CultureInfo.InvariantCulture) + name[1..];
+        }
+
+        /// <summary>
+        /// Switches language immediately, rather than putting it in the draft the Apply button
+        /// commits.
+        ///
+        /// Everything else on this screen is drafted because it lives in <c>GameSettingsData</c>,
+        /// which the view model owns. The locale does not: it belongs to Unity's localization
+        /// settings, and it is saved by the PlayerPrefLocaleSelector in the startup chain, which
+        /// writes the choice the moment the locale changes. Drafting it would mean holding the same
+        /// value in two places and deciding which of them is true - so it is not drafted, and
+        /// assigning the locale is the whole of the work, persistence included.
+        ///
+        /// The visible consequence is that language does not wait for Apply and is not undone by
+        /// leaving the screen. For a control whose whole point is that the player can read the
+        /// screen again, seeing it change at once is the better behaviour anyway.
+        /// </summary>
+        private void OnLanguageChanged(int index)
+        {
+            if (index < 0 || index >= _locales.Count) return;
+
+            LocalizationSettings.SelectedLocale = _locales[index];
+        }
+
+        /// <summary>
+        /// Rebuilds everything this screen writes in code, in the new language.
+        ///
+        /// The option lists have to be rebuilt, not just re-read: their text is baked into the
+        /// dropdown when the options are added, so translating them means adding them again.
+        /// Rebuilding clears the selection, which is why the refresh that restores it follows -
+        /// the same order the screen is built in.
+        /// </summary>
+        private void OnSelectedLocaleChanged(Locale locale)
+        {
+            BuildVideoOptions();
+            RefreshAllControls();
+        }
+
+        #endregion
 
         private void RefreshSensitivityText()
         {
@@ -949,11 +1081,15 @@ namespace Vesolovsky.Game.Views
                 bool gamepadRow = IsGamepadRow(entry);
 
                 IView popup = await ShowPopup(
-                    $"Rebind {entry.DisplayName}",
+                    LocalizedText.Format("Rebind {0}", entry.DisplayName),
                     gamepadRow
-                        ? $"Press any button to rebind {entry.DisplayName}. " +
-                          $"Press {GamepadGlyphs.Format(InputRebindDraft.GamepadCancelPath)} to cancel."
-                        : $"Press any key to rebind {entry.DisplayName}. Press Escape to cancel.",
+                        ? LocalizedText.Format(
+                            "Press any button to rebind {0}. Press {1} to cancel.",
+                            entry.DisplayName,
+                            GamepadGlyphs.Format(InputRebindDraft.GamepadCancelPath))
+                        : LocalizedText.Format(
+                            "Press any key to rebind {0}. Press Escape to cancel.",
+                            entry.DisplayName),
                     ConfirmationPopupButtons.None);
 
                 if (popup == null)
@@ -1110,9 +1246,11 @@ namespace Vesolovsky.Game.Views
             string conflictingName = conflicting?.DisplayName ?? conflict.ConflictingActionName;
 
             await ShowPopup(
-                "Binding conflict",
-                $"{conflict.CandidateDisplay} is already assigned to {conflictingName}. " +
-                "Are you sure you want to override it?",
+                LocalizedText.Get("Binding conflict"),
+                LocalizedText.Format(
+                    "{0} is already assigned to {1}. Are you sure you want to override it?",
+                    conflict.CandidateDisplay,
+                    conflictingName),
                 ConfirmationPopupButtons.ConfirmAndDecline,
                 confirmAction: () =>
                 {
@@ -1360,13 +1498,13 @@ namespace Vesolovsky.Game.Views
             if (qualityDropdown != null)
             {
                 qualityDropdown.ClearOptions();
-                qualityDropdown.AddOptions(new List<string>(QualitySettings.names));
+                qualityDropdown.AddOptions(Localized(QualitySettings.names));
             }
 
             if (displayModeDropdown != null)
             {
                 displayModeDropdown.ClearOptions();
-                displayModeDropdown.AddOptions(new List<string>(DisplayModeLabels));
+                displayModeDropdown.AddOptions(Localized(DisplayModeLabels));
             }
 
             BuildResolutionOptions();
@@ -1375,7 +1513,7 @@ namespace Vesolovsky.Game.Views
             {
                 var labels = new List<string>(FpsLimits.Length);
                 foreach (int limit in FpsLimits)
-                    labels.Add(limit < 0 ? "Unlimited" : limit.ToString());
+                    labels.Add(limit < 0 ? LocalizedText.Get("Unlimited") : limit.ToString());
 
                 fpsLimitDropdown.ClearOptions();
                 fpsLimitDropdown.AddOptions(labels);
@@ -1655,8 +1793,8 @@ namespace Vesolovsky.Game.Views
         private async UniTask ShowAppliedConfirmation()
         {
             await ShowPopup(
-                "Settings saved",
-                "Your changes have been applied and saved.",
+                LocalizedText.Get("Settings saved"),
+                LocalizedText.Get("Your changes have been applied and saved."),
                 ConfirmationPopupButtons.Confirm,
                 confirmAction: () => _activePopup = null); // The popup unloads itself after this.
         }
@@ -1679,8 +1817,8 @@ namespace Vesolovsky.Game.Views
         private async UniTask ConfirmDiscardAndClose()
         {
             await ShowPopup(
-                "Unsaved changes",
-                "You have unsaved changes. Are you sure you want to leave without saving them?",
+                LocalizedText.Get("Unsaved changes"),
+                LocalizedText.Get("You have unsaved changes. Are you sure you want to leave without saving them?"),
                 ConfirmationPopupButtons.ConfirmAndDecline,
                 confirmAction: () =>
                 {
@@ -1719,7 +1857,25 @@ namespace Vesolovsky.Game.Views
 
         private static void SetToggleText(VText text, bool enabled)
         {
-            text?.SetText(enabled ? "On" : "Off");
+            text?.SetText(LocalizedText.Get(enabled ? "On" : "Off"));
+        }
+
+        /// <summary>
+        /// A dropdown's options, translated.
+        ///
+        /// These lists are built in code rather than authored on a label, so no localize component
+        /// can reach them - the quality names come from the project's quality settings and the rest
+        /// are string arrays up at the top of this file. Each one goes through the table by its
+        /// English text like every other authored string, and any without an entry stay as they are.
+        /// </summary>
+        private static List<string> Localized(IReadOnlyList<string> options)
+        {
+            var localized = new List<string>(options.Count);
+
+            foreach (string option in options)
+                localized.Add(LocalizedText.Get(option));
+
+            return localized;
         }
 
         private async UniTask<IView> ShowPopup(
@@ -1829,11 +1985,14 @@ namespace Vesolovsky.Game.Views
                 fieldOfViewSlider?.onValueChanged.RemoveListener(OnFieldOfViewChanged);
                 autoSaveToggle?.onValueChanged.RemoveListener(OnAutoSaveChanged);
                 showHintsToggle?.onValueChanged.RemoveListener(OnShowHintsChanged);
+                translateSetNamesToggle?.onValueChanged.RemoveListener(OnTranslateSetNamesChanged);
                 qualityDropdown?.onValueChanged.RemoveListener(OnQualityChanged);
                 displayModeDropdown?.onValueChanged.RemoveListener(OnDisplayModeChanged);
                 resolutionDropdown?.onValueChanged.RemoveListener(OnResolutionChanged);
                 vSyncToggle?.onValueChanged.RemoveListener(OnVSyncChanged);
                 fpsLimitDropdown?.onValueChanged.RemoveListener(OnFpsLimitChanged);
+                languageDropdown?.onValueChanged.RemoveListener(OnLanguageChanged);
+                LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
                 masterVolumeSlider?.onValueChanged.RemoveListener(OnMasterVolumeChanged);
                 musicVolumeSlider?.onValueChanged.RemoveListener(OnMusicVolumeChanged);
                 sfxVolumeSlider?.onValueChanged.RemoveListener(OnSfxVolumeChanged);

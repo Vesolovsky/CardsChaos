@@ -15,24 +15,28 @@ MonoBehaviour:
   m_TableCollectionName: FontsTable
   m_TableCollectionNameGuidString: fdb33a8b99fe6a740b7b3fa888bb324c
   m_Entries:
-  - m_Id: 21063590694912
-    m_Key: ID_Regular
+  - m_Id: 74415783582060544
+    m_Key: ID_Font_Body
     m_Metadata:
       m_Items: []
-  - m_Id: 33731206664192
-    m_Key: ID_Outlined
+  - m_Id: 74415796815089664
+    m_Key: ID_Font_Display
     m_Metadata:
       m_Items: []
-  - m_Id: 49076948652032
-    m_Key: ID_BlueOutline
+  - m_Id: 74415798320844800
+    m_Key: ID_Font_Handwriting
     m_Metadata:
       m_Items: []
-  - m_Id: 49968041119744
-    m_Key: ID_YellowOutline
+  - m_Id: 74415800019537920
+    m_Key: ID_Font_BodySemiBold
     m_Metadata:
       m_Items: []
-  - m_Id: 50657349816320
-    m_Key: ID_RuleOutline
+  - m_Id: 74415801382686720
+    m_Key: ID_Font_BodyBold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74415802758418432
+    m_Key: ID_Font_BodyItalic
     m_Metadata:
       m_Items: []
   m_Metadata:
@@ -55,77 +59,63 @@ MonoBehaviour:
         - m_KeyId: 21063590694912
           m_TableCodes:
           - en
-          - pl
           - zh
-          - fr
-          - de
-          - it
           - ja
-          - pt-PT
-          - ru
-          - es
-          - tr
-          - uk
-          - th
         - m_KeyId: 33731206664192
           m_TableCodes:
           - en
-          - pl
-          - fr
-          - de
-          - it
-          - pt-PT
-          - es
-          - tr
-          - uk
-          - ru
           - zh
           - ja
-          - th
         - m_KeyId: 49076948652032
           m_TableCodes:
           - en
-          - pl
           - zh
-          - fr
-          - de
-          - it
           - ja
-          - pt-PT
-          - ru
-          - es
-          - tr
-          - uk
-          - th
         - m_KeyId: 49968041119744
           m_TableCodes:
           - en
-          - pl
           - zh
-          - fr
-          - de
-          - it
           - ja
-          - pt-PT
-          - ru
-          - uk
-          - es
-          - tr
-          - th
         - m_KeyId: 50657349816320
           m_TableCodes:
           - en
-          - pl
-          - fr
           - zh
           - ja
-          - de
-          - it
-          - pt-PT
-          - ru
-          - es
-          - tr
-          - uk
-          - th
+        - m_KeyId: 74415783582060544
+          m_TableCodes:
+          - en
+          - ja
+          - zh
+          - pl
+        - m_KeyId: 74415796815089664
+          m_TableCodes:
+          - en
+          - ja
+          - zh
+          - pl
+        - m_KeyId: 74415798320844800
+          m_TableCodes:
+          - en
+          - ja
+          - zh
+          - pl
+        - m_KeyId: 74415800019537920
+          m_TableCodes:
+          - en
+          - ja
+          - zh
+          - pl
+        - m_KeyId: 74415801382686720
+          m_TableCodes:
+          - en
+          - ja
+          - zh
+          - pl
+        - m_KeyId: 74415802758418432
+          m_TableCodes:
+          - en
+          - ja
+          - zh
+          - pl
         m_TypeString: Vesolovsky.Core.Localization.TMPFontStyle, Assembly-CSharp,
           Version=0.0.0.0, Culture=neutral, PublicKeyToken=null

@@ -1,3 +1,5 @@
+using Vesolovsky.Core.Localization;
+using Vesolovsky.Game.Localization;
 using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
@@ -105,8 +107,18 @@ namespace Vesolovsky.Game.Letters
                 string signature = authorInfo != null ? authorInfo.DisplayName : string.Empty;
                 TMP_FontAsset font = authorInfo != null ? authorInfo.Font : null;
 
+                // The author's hand is the letter's character, so English keeps it. Another script
+                // cannot: AlexBrush has no kana and no hanzi, and the translated note would come out
+                // as a page of boxes. In those languages the handwriting comes from the fonts table
+                // instead - one face for everyone rather than one per author, which is the price of
+                // being readable at all.
+                TMP_FontAsset localizedHand = LocalizedFonts.Handwriting();
+
+                if (localizedHand != null)
+                    font = localizedHand;
+
                 initData = new LetterViewModelInitData(
-                    letter.Body, signature, font, isCertificate: false, RequestClose);
+                    LocalizedText.Get(letter.Body), signature, font, isCertificate: false, RequestClose);
             }
 
             OpenViewAsync(++_generation, initData).Forget();

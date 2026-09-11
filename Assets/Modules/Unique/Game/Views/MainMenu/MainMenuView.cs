@@ -3,10 +3,14 @@ using System.Globalization;
 using Cysharp.Threading.Tasks;
 using RoboRyanTron.SceneReference;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using Vesolovsky.Core;
 using Vesolovsky.Core.Audio;
+using Vesolovsky.Core.Localization;
 using Vesolovsky.Core.UISystem;
 using Vesolovsky.Core.UISystem.UIComponents;
+using Vesolovsky.Game.Localization;
 using Vesolovsky.Game.Views.MainMenu;
 using Zenject;
 
@@ -104,6 +108,11 @@ namespace Vesolovsky.Game.Views
 
             ApplyCardLines();
 
+            // Both card lines are built in code - a formatted date and a formatted count - so no
+            // localize component refreshes them. Without this they keep the wording of whatever
+            // language the menu was opened in, which is what sent the player back here to check.
+            LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
+
             fan.CardClicked += OnCardClicked;
 
             // Settled before the deal so the arc is struck around the cards that are actually
@@ -129,12 +138,13 @@ namespace Vesolovsky.Game.Views
                 DateTime? lastPlayed = ViewModel.LastPlayedAt;
 
                 SetCardLine(MainMenuAction.Continue, lastPlayed.HasValue
-                    ? string.Format(CultureInfo.InvariantCulture, lastPlayedFormat, lastPlayed.Value)
+                    ? string.Format(CultureInfo.InvariantCulture, LocalizedText.Get(lastPlayedFormat), lastPlayed.Value)
                     : string.Empty);
             }
 
             SetCardLine(MainMenuAction.Album, ViewModel.HasCollectionProgress
-                ? string.Format(CultureInfo.InvariantCulture, albumProgressFormat,
+                ? string.Format(CultureInfo.InvariantCulture,
+                    LocalizedText.Get(albumProgressFormat),
                     ViewModel.CardsCollected, ViewModel.TotalCards)
                 : string.Empty);
         }
@@ -222,8 +232,8 @@ namespace Vesolovsky.Game.Views
             var definition = new ConfirmationPopupViewDefinition
             {
                 ViewModelInitData = new ConfirmationPopupViewModelInitData(
-                    newGameTitle,
-                    newGameDescription,
+                    LocalizedText.Get(newGameTitle),
+                    LocalizedText.Get(newGameDescription),
                     ConfirmationPopupButtons.ConfirmAndDecline,
                     confirmAction: () => StartNewGame().Forget())
             };
@@ -370,10 +380,14 @@ namespace Vesolovsky.Game.Views
             WebLink.Open(url);
         }
 
+        private void OnSelectedLocaleChanged(Locale locale) => ApplyCardLines();
+
         protected override void OnDestroy()
         {
             if (fan != null)
                 fan.CardClicked -= OnCardClicked;
+
+            LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
 
             base.OnDestroy();
         }

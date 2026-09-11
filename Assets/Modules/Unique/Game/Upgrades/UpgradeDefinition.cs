@@ -1,4 +1,6 @@
 using UnityEngine;
+using Vesolovsky.Core.Localization;
+using Vesolovsky.Game.Localization;
 
 namespace Vesolovsky.Game.Upgrades
 {
@@ -35,9 +37,23 @@ namespace Vesolovsky.Game.Upgrades
 
         public string Id => string.IsNullOrEmpty(id) ? name : id;
 
-        public string DisplayName => string.IsNullOrEmpty(displayName) ? Id : displayName;
+        /// <summary>
+        /// The name on the upgrades screen, translated.
+        ///
+        /// Translated here rather than at each of the five places that show it, so that a new screen
+        /// showing an upgrade cannot forget to. <see cref="Id"/> deliberately stays untranslated -
+        /// it is what the save writes.
+        /// </summary>
+        public string DisplayName => string.IsNullOrEmpty(displayName)
+            ? Id
+            : LocalizedText.Get(displayName);
 
-        public string Description => description;
+        /// <summary>
+        /// The blurb, translated. Any "{0}" it carries survives the lookup and is filled in by the
+        /// upgrades view model afterwards, which is the order that works - the table holds the
+        /// sentence with its placeholder still in it.
+        /// </summary>
+        public string Description => LocalizedText.Get(description);
 
         public Sprite Icon => icon;
     }
