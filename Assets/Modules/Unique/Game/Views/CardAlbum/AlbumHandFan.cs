@@ -101,6 +101,13 @@ namespace Vesolovsky.Game.Views.Album
         /// The card the player would pick up off the pile - the one the hand has selected, or the
         /// front of the fan if the hand has no opinion. What the pad grabs, since it cannot point
         /// at a particular card the way a cursor can.
+        ///
+        /// <b>Not the card on top.</b> Whenever the hand is fanned out, pointing at any spread card
+        /// claims the selection and moving the cursor away does not give it back, so the selected
+        /// card can be anywhere in the spread while index 0 is still the one drawn over the rest.
+        /// Anything describing what the player can *see* on top wants the front of the hand -
+        /// <c>CardHand.Cards[0]</c> - not this. A label here once read this and spent its life
+        /// naming a card nothing on screen pointed at.
         /// </summary>
         public AlbumHandCard TopCard
         {

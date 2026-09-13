@@ -5587,7 +5587,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Steam Audio & SFXs: Wladyslaw Myslinski'
+  m_text: 'Steam Audio & SFX: Wladyslaw Myslinski'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1ad357919b4169644847efda15d73880, type: 2}
   m_sharedMaterial: {fileID: -5141006123490122210, guid: 1ad357919b4169644847efda15d73880,

@@ -323,8 +323,11 @@ namespace Vesolovsky.Game.Views
 
             // The room's save contributors are torn down with the gameplay scene, so the world has
             // to be captured while they are still alive - before the load below.
-            if (_saveCoordinator != null)
-                await _saveCoordinator.SaveNow(force: true);
+            if (_saveCoordinator != null && !await _saveCoordinator.SaveNow(force: true))
+            {
+                _isLeaving = false;
+                return;
+            }
 
             // Hand the room back before leaving it, rather than trusting teardown order to do it.
             // The muffle in particular is not the room's - the audio service lives on the project
@@ -371,8 +374,8 @@ namespace Vesolovsky.Game.Views
             _isSaving = true;
             try
             {
-                await _saveCoordinator.SaveNow();
-                await ShowSavedConfirmation();
+                if (await _saveCoordinator.SaveNow())
+                    await ShowSavedConfirmation();
             }
             finally
             {

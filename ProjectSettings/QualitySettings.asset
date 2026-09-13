@@ -7,7 +7,7 @@ QualitySettings:
   m_CurrentQuality: 2
   m_QualitySettings:
   - serializedVersion: 3
-    name: Performant
+    name: Performance
     pixelLightCount: 0
     shadows: 0
     shadowResolution: 0

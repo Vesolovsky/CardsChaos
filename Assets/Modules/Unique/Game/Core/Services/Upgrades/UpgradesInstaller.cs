@@ -1,4 +1,5 @@
 using UnityEngine;
+using Vesolovsky.Core.Services.Settings;
 using Vesolovsky.Game.Services.Achievements;
 using Vesolovsky.Game.Services.Duplicates;
 using Vesolovsky.Game.Services.Hud;
@@ -49,7 +50,9 @@ namespace Vesolovsky.Game.Services.Upgrades
             // Pays out skill points for finished pages; NonLazy so it subscribes without prompting.
             Container.BindInterfacesAndSelfTo<SkillPointRewarder>().AsSingle().NonLazy();
 
-            Container.Bind<IAlbumSetOrder>().To<AlbumSetOrder>().AsSingle();
+            // Interfaces rather than the one: the order now follows the interface language and the
+            // translate-set-names setting, so it has subscriptions to take out and put back.
+            Container.BindInterfacesTo<AlbumSetOrder>().AsSingle().NonLazy();
             Container.Bind<IAlbumFocusRequest>().To<AlbumFocusRequest>().AsSingle();
 
             // The HUD's channel to open the album and upgrades screens. Bound here beside the
@@ -126,6 +129,12 @@ namespace Vesolovsky.Game.Services.Upgrades
             // was filled A to Z - so it latches every card as it is filed. NonLazy: it has to be
             // watching from the first frame, before the first card can be filed.
             Container.BindInterfacesTo<AlphabeticalRunWatch>().AsSingle().NonLazy();
+
+            // What the settings screen asks before it changes the language or the translate-set-
+            // names setting, both of which reorder the album. Bound here rather than in the shared
+            // settings installer because the run and the album's order are the game's, not the
+            // screen's; the screen only sees the interface.
+            Container.Bind<IAlphabeticalRunGuard>().To<AlphabeticalRunGuard>().AsSingle();
 
             // Announces a finished task on the HUD, so a player who is not in the upgrades screen
             // still hears that there is a reward waiting. NonLazy for the same reason.

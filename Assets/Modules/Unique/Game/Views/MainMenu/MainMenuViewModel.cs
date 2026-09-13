@@ -50,9 +50,14 @@ namespace Vesolovsky.Game.Views
             }
         }
 
-        public int CardsCollected => Save?.PlayerStats?.CorrectlyPlacedCards ?? 0;
+        // A legacy/corrupt snapshot must never render an impossible fraction before gameplay has
+        // had a chance to reconcile its physical cards and rewrite the stats block.
+        public int CardsCollected => Math.Clamp(
+            Save?.PlayerStats?.CorrectlyPlacedCards ?? 0,
+            0,
+            TotalCards);
 
-        public int TotalCards => Save?.PlayerStats?.TotalCards ?? 0;
+        public int TotalCards => Math.Max(0, Save?.PlayerStats?.TotalCards ?? 0);
 
         public bool HasCollectionProgress => TotalCards > 0;
 

@@ -9,6 +9,7 @@ using RoboRyanTron.SceneReference;
 using UnityEngine;
 using UnityEngine.UI;
 using Vesolovsky.Core.Localization;
+using Vesolovsky.Core.Services.Save;
 using Vesolovsky.Core.UISystem.UIComponents;
 using Vesolovsky.Game.Services.Save;
 using Vesolovsky.Game.Services.Stats;
@@ -80,6 +81,7 @@ namespace Vesolovsky.Game.Views.Album
 
         private IPlayerStats _stats;
         private IEndgameRecord _endgameRecord;
+        private ISaveCoordinator _saveCoordinator;
         private AlbumDragController _drag;
         private bool _initialized;
         private bool _sealed;
@@ -87,9 +89,12 @@ namespace Vesolovsky.Game.Views.Album
         // Optional so the album still builds in an isolated UI test scene with no save behind it;
         // the lines then simply come from the live stats, as they used to.
         [Inject]
-        private void Inject([InjectOptional] IEndgameRecord endgameRecord)
+        private void Inject(
+            [InjectOptional] IEndgameRecord endgameRecord,
+            [InjectOptional] ISaveCoordinator saveCoordinator)
         {
             _endgameRecord = endgameRecord;
+            _saveCoordinator = saveCoordinator;
         }
 
         /// <summary>True from the moment the final card is filed - the album may no longer be closed.</summary>
@@ -258,6 +263,23 @@ namespace Vesolovsky.Game.Views.Album
                     return;
             }
 
+            // The gameplay-scene contributors disappear as soon as Credits replaces the room.
+            // Await one final, forced capture while they are still alive. The earlier write made by
+            // LocalEndgameRecord protects a quit during the reveal; this one closes the hand-off.
+            if (_saveCoordinator != null && !await _saveCoordinator.SaveNow(force: true))
+            {
+                Debug.LogError(
+                    $"[{nameof(AlbumFinalCardLayout)}] Could not save the completed room; " +
+                    "Credits will not load because doing so could persist a newer album with an " +
+                    "older world.",
+                    this);
+
+                return;
+            }
+
+            if (token.IsCancellationRequested)
+                return;
+
             OnSequenceComplete();
         }
 
@@ -317,13 +339,12 @@ namespace Vesolovsky.Game.Views.Album
                 (distanceTraveledText, LocalizedText.Format(
                     "Distance traveled: {0}", FormatDistance(s?.DistanceTraveled ?? 0d))),
                 (peakCorrectlyPlacedText, LocalizedText.Format(
-                    "Correctly placed streak: {0}", s?.PeakCorrectPlacementStreak ?? 0)),
-                // Invariant, so the colons stay colons: ':' in a date format is the culture's time
-                // separator, and on a machine whose locale uses '.' the line would come out in a
-                // shape nobody authored.
+                    "Longest correctly placed streak: {0}", s?.PeakCorrectPlacementStreak ?? 0)),
+                // Keep the stored completion date culture-independent. Each localized label can
+                // still place and punctuate this already-formatted value naturally.
                 (completionDateText, LocalizedText.Format(
                     "Completion date: {0}",
-                    completedAt.ToString("dd:MM:yyyy", CultureInfo.InvariantCulture))),
+                    completedAt.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture))),
             };
         }
 

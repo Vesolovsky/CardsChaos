@@ -47,7 +47,7 @@ namespace Vesolovsky.Game.Views
         [Tooltip("The second line on the Continue card. {0} is when the save was last played. " +
                  "Formatted invariantly, so the separators come out exactly as written here " +
                  "whatever the player's regional settings are.")]
-        [SerializeField] private string lastPlayedFormat = "Last played: {0:dd:MM:yyyy:HH:mm}";
+        [SerializeField] private string lastPlayedFormat = "Last played: {0:yyyy-MM-dd HH:mm}";
 
         [Tooltip("The second line on the Album card. {0} is the cards placed correctly, {1} " +
                  "every card there is to place.")]

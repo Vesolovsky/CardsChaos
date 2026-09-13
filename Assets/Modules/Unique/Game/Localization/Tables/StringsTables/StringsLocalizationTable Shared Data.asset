@@ -1331,6 +1331,22 @@ MonoBehaviour:
     m_Key: ID_Finale_CompletionDate
     m_Metadata:
       m_Items: []
+  - m_Id: 78601976485990400
+    m_Key: ID_Settings_AlphabeticalAtRisk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976532127744
+    m_Key: ID_Settings_AlphabeticalAtRiskBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976532127745
+    m_Key: ID_Settings_AlphabeticalIntact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976532127746
+    m_Key: ID_Settings_AlphabeticalBroken
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

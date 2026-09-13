@@ -49,7 +49,11 @@ namespace Vesolovsky.Core.Services.Save
         /// Pass true to write unconditionally - needed after <see cref="ISaveService{T}.ClearSave"/>,
         /// which mutates the save without going through <see cref="MarkDirty"/>.
         /// </param>
-        UniTask SaveNow(bool force = false);
+        /// <returns>
+        /// True when the save was written (or a clean non-forced request needed no write); false
+        /// when capture or persistence failed and the in-memory save remains dirty for a retry.
+        /// </returns>
+        UniTask<bool> SaveNow(bool force = false);
 
         /// <summary>
         /// Captures contributors and writes synchronously. For the application-quit path, where an

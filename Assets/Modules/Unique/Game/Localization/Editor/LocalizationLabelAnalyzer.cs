@@ -105,6 +105,20 @@ namespace Vesolovsky.Game.Localization.Editor
         {
             "LetterView.bodyText",
             "LetterView.signatureText",
+
+            // The binding column of a settings row: it shows a key or button as an inline sprite,
+            // and in Japanese and Chinese that sprite vanished. Not a font problem as such - it
+            // needs two things at once. The settings list scrolls inside a stencil Mask, and this
+            // label's font was swapped to Noto, a dynamic multi-atlas face; together they left the
+            // sprite's sub-mesh drawing nothing. Either one alone is fine, which is why every
+            // Latin language was unaffected (their Body role is the very Montserrat asset the
+            // label is authored with, so the swap is a no-op) and why the same glyphs render in
+            // Chinese in the album and the HUD (those clip with RectMask2D, not a stencil).
+            //
+            // So the label stays on Montserrat in every language. Nothing is lost: Montserrat's
+            // fallback table holds both Noto faces, so a key with no picture - one that falls back
+            // to its name, like 空格键 for Space - still draws in CJK through the fallback.
+            "KeyBindEntry.currentBindingText",
         };
 
         /// <summary>Whether this label's font is code's business rather than the table's.</summary>

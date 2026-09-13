@@ -30,6 +30,11 @@ namespace Vesolovsky.Game.Services.Save
         private const float MoveEpsilonSqr = 0.0001f;
         private const float TurnEpsilonDegrees = 0.5f;
 
+        // Revision zero is the shipped legacy layout. It is deliberately accepted below so saves
+        // from 0.2/0.3 can be repaired. If authored duplicate identities ever move, bump this and
+        // add an explicit reconciliation path instead of applying the old multiplicities blindly.
+        private const int CurrentCardInventoryRevision = 1;
+
         private readonly ISaveService<GameSave> _saveService;
         private readonly ISaveCoordinator _saveCoordinator;
         private readonly ICameraService _cameraService;
@@ -80,7 +85,7 @@ namespace Vesolovsky.Game.Services.Save
             // in yet at Zenject init time - CurrentSave is still null. Reading it here would apply
             // nothing and leave the authored scene, so defer the apply until the save has landed,
             // the same lazy-read-after-load rule CollectionProgress and LocalCardAlbum follow.
-            ApplyWhenLoaded(_applyCts.Token).Forget();
+            ApplyWhenLoaded(_applyCts.Token).Forget(OnApplyFailed);
         }
 
         public void Dispose()
@@ -104,12 +109,17 @@ namespace Vesolovsky.Game.Services.Save
                 return;
 
             GameSave save = _saveService.CurrentSave;
+            WorldApplyResult worldResult = default;
 
             // Runs after the camera controllers' own Initialize (execution order -20), so the saved
             // pose is the final word over the authored one. By now the authored cards have started
             // and frozen themselves; apply repositions and repurposes them from there.
             if (save.World != null)
-                ApplyWorld(save.World, save.Album);
+            {
+                worldResult = ApplyWorld(save.World, save.Album);
+                SettleHouses();
+                TryApplyPlayerPose(worldResult.World);
+            }
 
             RestoreCooldowns(save.SkillCooldowns);
 
@@ -123,6 +133,27 @@ namespace Vesolovsky.Game.Services.Save
 
             // Only now is the live room the saved room, so capture and movement-dirty may run.
             _worldReady = true;
+
+            // Commit a repaired candidate only after every part of restore completed. If the core
+            // card apply throws, the exception handler leaves capture closed and the original DTO
+            // untouched, so a partial room can never replace the last good file.
+            if (worldResult.ShouldCommit)
+            {
+                save.World = worldResult.World;
+                _saveCoordinator.MarkDirty();
+                LogReconciliation(worldResult);
+            }
+        }
+
+        private void OnApplyFailed(Exception exception)
+        {
+            if (exception is OperationCanceledException)
+                return;
+
+            Debug.LogError(
+                $"[{nameof(WorldSaveService)}] The saved room could not be restored. World capture " +
+                "will stay disabled so a partial room cannot overwrite the last good snapshot.");
+            Debug.LogException(exception);
         }
 
         // Walking the room does not otherwise touch the save, so nudge it dirty when the camera has
@@ -150,14 +181,18 @@ namespace Vesolovsky.Game.Services.Save
         public void CaptureForSave()
         {
             // Before the loaded room is applied, the live scene is still the authored starting
-            // state; capturing it would overwrite the good save. The correct World and cooldowns
-            // are already sitting in CurrentSave from the load, so leaving them be is right here.
+            // state; capturing it would overwrite the good save. Failing the whole write is vital:
+            // a silent return would still persist the album, producing a newer Album with an older
+            // World and turning filed cards into physical clones on the next load.
             if (!_worldReady)
-                return;
+            {
+                throw new InvalidOperationException(
+                    $"{nameof(WorldSaveService)} cannot capture before the saved room is ready.");
+            }
 
             GameSave save = _saveService?.CurrentSave;
             if (save == null)
-                return;
+                throw new InvalidOperationException("There is no loaded game save to capture.");
 
             save.World = CaptureWorld();
             save.SkillCooldowns = CaptureCooldowns();
@@ -167,6 +202,11 @@ namespace Vesolovsky.Game.Services.Save
         {
             var world = new WorldState
             {
+                // Preserve an unsupported future/alternate revision rather than silently blessing
+                // it as this layout. A fresh or successfully reconciled world uses the current one.
+                CardInventoryRevision =
+                    _saveService?.CurrentSave?.World?.CardInventoryRevision
+                    ?? CurrentCardInventoryRevision,
                 HandLayout = (_hand != null ? _hand.Layout : CardHandLayout.Pile).ToString(),
                 HeldCards = new List<SavedCard>(),
                 GroundCards = new List<SavedGroundCard>(),
@@ -243,11 +283,39 @@ namespace Vesolovsky.Game.Services.Save
             return cooldowns;
         }
 
-        private void ApplyWorld(WorldState world, List<AlbumPlacement> album)
+        private WorldApplyResult ApplyWorld(WorldState source, List<AlbumPlacement> album)
         {
             Dictionary<CardRef, List<Card>> byRef = MapSceneCards();
+            Dictionary<CardRef, int> authoredCounts = CountAuthoredCards(byRef);
+            List<AlbumPlacement> effectiveAlbum = EffectiveAlbumPlacements(album);
+            WorldState world = CopyWorld(source);
 
-            RemoveFiledCards(byRef, album);
+            bool revisionSupported = source.CardInventoryRevision == CurrentCardInventoryRevision
+                                     || (CurrentCardInventoryRevision == 1 &&
+                                         source.CardInventoryRevision == 0);
+            bool inventoryComplete = HasCompleteAuthoredInventory(authoredCounts);
+            bool canReconcile = revisionSupported && inventoryComplete;
+            int dropped = 0;
+            Dictionary<CardRef, int> droppedByRef = null;
+
+            if (canReconcile)
+            {
+                dropped = ReconcileWorldCards(
+                    world, effectiveAlbum, authoredCounts, out droppedByRef);
+                world.CardInventoryRevision = CurrentCardInventoryRevision;
+            }
+            else if (!revisionSupported)
+            {
+                Debug.LogWarning(
+                    $"[{nameof(WorldSaveService)}] World card inventory revision " +
+                    $"{source.CardInventoryRevision} is not supported by revision " +
+                    $"{CurrentCardInventoryRevision}; preserving every saved card.");
+            }
+
+            // Use exactly the rows LocalCardAlbum accepts. A corrupt file can contain two rows for
+            // one slot; consuming both here while the album keeps only the first would delete a
+            // legitimate physical card.
+            RemoveFiledCards(byRef, effectiveAlbum);
 
             var held = new List<Card>();
             if (world.HeldCards != null)
@@ -257,10 +325,14 @@ namespace Vesolovsky.Game.Services.Save
 
                 foreach (SavedCard saved in world.HeldCards)
                 {
+                    if (saved == null)
+                        continue;
+
                     Card card = TakeOrCreate(
                         byRef, saved.SetId, saved.Number, handPosition, handRotation,
                         preferredContainerId: null,
-                        preferOutsideContainers: true);
+                        preferOutsideContainers: true,
+                        canReconcile ? authoredCounts : null);
                     if (card != null)
                         held.Add(card);
                 }
@@ -272,12 +344,16 @@ namespace Vesolovsky.Game.Services.Save
             {
                 foreach (SavedGroundCard saved in world.GroundCards)
                 {
+                    if (saved == null)
+                        continue;
+
                     Vector3 position = saved.Position.ToVector3();
                     Quaternion rotation = saved.Rotation.ToQuaternion();
 
                     Card card = TakeOrCreate(
                         byRef, saved.SetId, saved.Number, position, rotation, saved.ContainerId,
-                        preferOutsideContainers: false);
+                        preferOutsideContainers: false,
+                        canReconcile ? authoredCounts : null);
                     if (card == null)
                         continue;
 
@@ -325,16 +401,22 @@ namespace Vesolovsky.Game.Services.Save
             // Whatever is left in byRef is a card the save never mentioned - new content added since
             // the save was written. Left where the scene authored it.
 
-            SettleHouses();
-
-            ApplyPlayerPose(world);
+            bool revisionChanged = canReconcile
+                                   && source.CardInventoryRevision != CurrentCardInventoryRevision;
+            return new WorldApplyResult(
+                world,
+                dropped,
+                droppedByRef,
+                dropped > 0 || revisionChanged);
         }
 
         private Dictionary<CardRef, List<Card>> MapSceneCards()
         {
             var byRef = new Dictionary<CardRef, List<Card>>();
 
-            foreach (Card card in UnityEngine.Object.FindObjectsByType<Card>(FindObjectsSortMode.None))
+            foreach (Card card in UnityEngine.Object.FindObjectsByType<Card>(
+                         FindObjectsInactive.Include,
+                         FindObjectsSortMode.None))
             {
                 if (card == null || !TryReadIdentity(card, out string setId, out int number))
                     continue;
@@ -347,6 +429,224 @@ namespace Vesolovsky.Game.Services.Save
             }
 
             return byRef;
+        }
+
+        private static Dictionary<CardRef, int> CountAuthoredCards(
+            Dictionary<CardRef, List<Card>> byRef)
+        {
+            var counts = new Dictionary<CardRef, int>();
+            foreach (KeyValuePair<CardRef, List<Card>> entry in byRef)
+                counts[entry.Key] = entry.Value?.Count ?? 0;
+
+            return counts;
+        }
+
+        private bool HasCompleteAuthoredInventory(Dictionary<CardRef, int> authoredCounts)
+        {
+            if (_catalog?.Sets == null)
+            {
+                Debug.LogError(
+                    $"[{nameof(WorldSaveService)}] Cannot verify the authored card inventory " +
+                    "without a catalog; saved cards will be preserved without reconciliation.");
+                return false;
+            }
+
+            var actualBySet = new Dictionary<string, int>();
+            foreach (KeyValuePair<CardRef, int> entry in authoredCounts)
+            {
+                if (!entry.Key.IsValid || entry.Value <= 0)
+                    continue;
+
+                actualBySet.TryGetValue(entry.Key.SetId, out int count);
+                actualBySet[entry.Key.SetId] = count + entry.Value;
+            }
+
+            bool complete = true;
+            foreach (CardSetDefinition set in _catalog.Sets)
+            {
+                if (set == null || string.IsNullOrEmpty(set.SetId))
+                {
+                    complete = false;
+                    continue;
+                }
+
+                actualBySet.TryGetValue(set.SetId, out int actual);
+                int expected = set.CardCount + set.DuplicateCount;
+                if (actual != expected)
+                {
+                    complete = false;
+                    Debug.LogError(
+                        $"[{nameof(WorldSaveService)}] Authored inventory for '{set.SetId}' is " +
+                        $"{actual}, expected {expected}; saved cards will not be removed.");
+                }
+
+                int missing = 0;
+                for (int number = 1; number <= set.CardCount; number++)
+                {
+                    if (authoredCounts.TryGetValue(
+                            new CardRef(set.SetId, number), out int copies) && copies > 0)
+                    {
+                        continue;
+                    }
+
+                    complete = false;
+                    missing++;
+                }
+
+                if (missing > 0)
+                {
+                    Debug.LogError(
+                        $"[{nameof(WorldSaveService)}] Authored inventory for '{set.SetId}' is " +
+                        $"missing {missing} catalog card identities; saved cards will not be removed.");
+                }
+            }
+
+            return complete;
+        }
+
+        private static List<AlbumPlacement> EffectiveAlbumPlacements(List<AlbumPlacement> album)
+        {
+            var result = new List<AlbumPlacement>();
+            if (album == null)
+                return result;
+
+            var occupied = new HashSet<(string PageSetId, int Slot)>();
+            foreach (AlbumPlacement placement in album)
+            {
+                if (placement == null || string.IsNullOrEmpty(placement.PageSetId))
+                    continue;
+
+                var card = new CardRef(placement.CardSetId, placement.CardNumber);
+                if (!card.IsValid || !occupied.Add((placement.PageSetId, placement.Slot)))
+                    continue;
+
+                result.Add(placement);
+            }
+
+            return result;
+        }
+
+        private static WorldState CopyWorld(WorldState source)
+        {
+            return new WorldState
+            {
+                CardInventoryRevision = source.CardInventoryRevision,
+                PlayerPosition = source.PlayerPosition,
+                PlayerRotation = source.PlayerRotation,
+                HandLayout = source.HandLayout,
+                HeldCards = source.HeldCards == null
+                    ? null
+                    : new List<SavedCard>(source.HeldCards),
+                GroundCards = source.GroundCards == null
+                    ? null
+                    : new List<SavedGroundCard>(source.GroundCards),
+            };
+        }
+
+        private static int ReconcileWorldCards(
+            WorldState world,
+            List<AlbumPlacement> album,
+            Dictionary<CardRef, int> authoredCounts,
+            out Dictionary<CardRef, int> droppedByRef)
+        {
+            var remaining = new Dictionary<CardRef, int>(authoredCounts);
+            foreach (AlbumPlacement placement in album)
+            {
+                var key = new CardRef(placement.CardSetId, placement.CardNumber);
+                if (remaining.TryGetValue(key, out int copies) && copies > 0)
+                    remaining[key] = copies - 1;
+            }
+
+            List<SavedCard> held = world.HeldCards;
+            List<SavedGroundCard> ground = world.GroundCards;
+            var keepHeld = held == null ? null : new bool[held.Count];
+            var keepGround = ground == null ? null : new bool[ground.Count];
+            droppedByRef = new Dictionary<CardRef, int>();
+
+            // A recognised container placement is the strongest evidence of an intentional,
+            // correctly stored duplicate. Preserve those before deciding between a held card and
+            // an ordinary ground row left behind by a stale snapshot.
+            if (ground != null)
+            {
+                for (int i = 0; i < ground.Count; i++)
+                {
+                    SavedGroundCard saved = ground[i];
+                    if (saved != null && !string.IsNullOrEmpty(saved.ContainerId))
+                    {
+                        keepGround[i] = ClaimSavedCard(
+                            saved, remaining, droppedByRef);
+                    }
+                }
+            }
+
+            if (held != null)
+            {
+                for (int i = 0; i < held.Count; i++)
+                    keepHeld[i] = ClaimSavedCard(held[i], remaining, droppedByRef);
+            }
+
+            if (ground != null)
+            {
+                for (int i = 0; i < ground.Count; i++)
+                {
+                    SavedGroundCard saved = ground[i];
+                    if (saved == null || string.IsNullOrEmpty(saved.ContainerId))
+                    {
+                        keepGround[i] = ClaimSavedCard(
+                            saved, remaining, droppedByRef);
+                    }
+                }
+            }
+
+            int dropped = 0;
+            foreach (int count in droppedByRef.Values)
+                dropped += count;
+
+            if (held != null && dropped > 0)
+                world.HeldCards = CopyKept(held, keepHeld);
+
+            if (ground != null && dropped > 0)
+                world.GroundCards = CopyKept(ground, keepGround);
+
+            return dropped;
+        }
+
+        private static bool ClaimSavedCard(
+            SavedCard saved,
+            Dictionary<CardRef, int> remaining,
+            Dictionary<CardRef, int> droppedByRef)
+        {
+            if (saved == null)
+                return true;
+
+            var key = new CardRef(saved.SetId, saved.Number);
+
+            // A row absent from the current scene is not proof that it is corrupt. It may belong to
+            // content removed from this layout; keep the existing prefab fallback for that case.
+            if (!remaining.TryGetValue(key, out int copies))
+                return true;
+
+            if (copies > 0)
+            {
+                remaining[key] = copies - 1;
+                return true;
+            }
+
+            droppedByRef.TryGetValue(key, out int dropped);
+            droppedByRef[key] = dropped + 1;
+            return false;
+        }
+
+        private static List<T> CopyKept<T>(List<T> source, bool[] keep)
+        {
+            var result = new List<T>(source.Count);
+            for (int i = 0; i < source.Count; i++)
+            {
+                if (keep[i])
+                    result.Add(source[i]);
+            }
+
+            return result;
         }
 
         private static void RemoveFiledCards(
@@ -378,7 +678,8 @@ namespace Vesolovsky.Game.Services.Save
             Vector3 position,
             Quaternion rotation,
             string preferredContainerId,
-            bool preferOutsideContainers)
+            bool preferOutsideContainers,
+            Dictionary<CardRef, int> authoritativeAuthoredCounts)
         {
             var key = new CardRef(setId, number);
             Card existing = TakeCandidate(
@@ -389,6 +690,18 @@ namespace Vesolovsky.Game.Services.Save
                 preferOutsideContainers);
             if (existing != null)
                 return existing;
+
+            // Reconciliation reserved no more saved rows than this verified scene authors. If the
+            // pool is nevertheless exhausted, cloning a known identity would violate that invariant
+            // and recreate the exact corruption this loader is repairing.
+            if (authoritativeAuthoredCounts != null &&
+                authoritativeAuthoredCounts.ContainsKey(key))
+            {
+                Debug.LogError(
+                    $"[{nameof(WorldSaveService)}] Authored pool for {key} was exhausted while " +
+                    "restoring a reconciled save; the surplus row was ignored.");
+                return null;
+            }
 
             // Not authored in this scene (e.g. content added after the save, or a trimmed scene) -
             // build it from the catalog prefab so the save is still honoured.
@@ -477,8 +790,37 @@ namespace Vesolovsky.Game.Services.Save
             foreach (CardHouse house in
                      UnityEngine.Object.FindObjectsByType<CardHouse>(FindObjectsSortMode.None))
             {
-                if (house != null)
+                if (house == null)
+                    continue;
+
+                try
+                {
                     house.SettleAfterRestore();
+                }
+                catch (Exception exception)
+                {
+                    // House visuals are ancillary to the card inventory. A broken house must not
+                    // leave world capture disabled after every card was restored successfully.
+                    Debug.LogError(
+                        $"[{nameof(WorldSaveService)}] A card house could not settle after load.",
+                        house);
+                    Debug.LogException(exception, house);
+                }
+            }
+        }
+
+        private void TryApplyPlayerPose(WorldState world)
+        {
+            try
+            {
+                ApplyPlayerPose(world);
+            }
+            catch (Exception exception)
+            {
+                // Keep the current authored pose. Card state is already complete and safe to save.
+                Debug.LogError(
+                    $"[{nameof(WorldSaveService)}] The saved player pose could not be restored.");
+                Debug.LogException(exception);
             }
         }
 
@@ -513,11 +855,65 @@ namespace Vesolovsky.Game.Services.Save
                 if (cd == null || string.IsNullOrEmpty(cd.SkillId))
                     continue;
 
-                if (Enum.TryParse(cd.SkillId, out SkillId id))
-                    _skills.RestoreCooldown(
-                        id, cd.Remaining, cd.Total, cd.ActiveRemaining, cd.ActiveTotal);
-                else
-                    Debug.LogWarning($"[{nameof(WorldSaveService)}] Save has an unknown skill '{cd.SkillId}'.");
+                try
+                {
+                    if (Enum.TryParse(cd.SkillId, out SkillId id))
+                    {
+                        _skills.RestoreCooldown(
+                            id, cd.Remaining, cd.Total, cd.ActiveRemaining, cd.ActiveTotal);
+                    }
+                    else
+                    {
+                        Debug.LogWarning(
+                            $"[{nameof(WorldSaveService)}] Save has an unknown skill '{cd.SkillId}'.");
+                    }
+                }
+                catch (Exception exception)
+                {
+                    // One optional cooldown cannot be allowed to suppress all future world saves.
+                    Debug.LogError(
+                        $"[{nameof(WorldSaveService)}] Could not restore cooldown '{cd.SkillId}'.");
+                    Debug.LogException(exception);
+                }
+            }
+        }
+
+        private static void LogReconciliation(WorldApplyResult result)
+        {
+            if (result.Dropped <= 0)
+                return;
+
+            var details = new List<string>();
+            if (result.DroppedByRef != null)
+            {
+                foreach (KeyValuePair<CardRef, int> entry in result.DroppedByRef)
+                    details.Add($"{entry.Key} x{entry.Value}");
+            }
+
+            details.Sort(StringComparer.Ordinal);
+            Debug.LogWarning(
+                $"[{nameof(WorldSaveService)}] Repaired the save by dropping " +
+                $"{result.Dropped} surplus world card record(s): {string.Join(", ", details)}. " +
+                "Album placements were preserved.");
+        }
+
+        private readonly struct WorldApplyResult
+        {
+            public readonly WorldState World;
+            public readonly int Dropped;
+            public readonly Dictionary<CardRef, int> DroppedByRef;
+            public readonly bool ShouldCommit;
+
+            public WorldApplyResult(
+                WorldState world,
+                int dropped,
+                Dictionary<CardRef, int> droppedByRef,
+                bool shouldCommit)
+            {
+                World = world;
+                Dropped = dropped;
+                DroppedByRef = droppedByRef;
+                ShouldCommit = shouldCommit;
             }
         }
 

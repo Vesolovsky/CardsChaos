@@ -2,7 +2,9 @@ using CardsChaos.Cards;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Vesolovsky.Core.Services.Input;
+using Vesolovsky.Game.Services.Achievements;
 using Vesolovsky.Game.Services.Stats;
+using Vesolovsky.Game.Services.Upgrades;
 using Zenject;
 
 namespace Vesolovsky.Game.MainMenu
@@ -42,6 +44,19 @@ namespace Vesolovsky.Game.MainMenu
             if (catalog != null)
             {
                 Container.Bind<ICardCatalog>().FromInstance(catalog).AsSingle();
+
+                // The album's set order, so the menu's album lists its sets in the same order the
+                // game's does. Without it the view model falls back to catalog order, and the one
+                // collection reads one way from the menu and another from the room. Inside this
+                // guard because the order is over the catalog - there is nothing to order without.
+                Container.BindInterfacesTo<AlbumSetOrder>().AsSingle().NonLazy();
+
+                // And the A-to-Z run, read off the save. There is one save in this game, so the
+                // language dropdown on the menu's own settings screen can cost the player a run
+                // just as surely as the one in the pause menu: it has to warn first, and give the
+                // run up if they go ahead. NonLazy because the giving-up half listens for the
+                // order changing rather than waiting to be asked.
+                Container.BindInterfacesTo<SavedAlphabeticalRunGuard>().AsSingle().NonLazy();
             }
             else
             {

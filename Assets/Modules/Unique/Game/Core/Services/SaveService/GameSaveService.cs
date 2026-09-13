@@ -175,6 +175,7 @@ namespace Vesolovsky.Game.Services.Save
 
             return new WorldState
             {
+                CardInventoryRevision = world.CardInventoryRevision,
                 PlayerPosition = world.PlayerPosition,
                 PlayerRotation = world.PlayerRotation,
                 HandLayout = world.HandLayout,

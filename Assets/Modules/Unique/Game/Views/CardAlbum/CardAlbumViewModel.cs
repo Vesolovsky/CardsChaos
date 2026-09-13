@@ -333,16 +333,28 @@ namespace Vesolovsky.Game.Views
             if (spawned == null)
                 return false;
 
+            // The album gives the card up before the hand takes it, and that order matters to
+            // anything watching. The other way round there was a moment where the same card was
+            // both filed and in hand, and the duplicate service - which recomputes on the hand's
+            // Changed event - read it: a card is a spare when the hand holds more copies than the
+            // album still needs, and the album appeared to need none because it still had this
+            // one. So lifting any card back out of the album announced it as a freshly found
+            // duplicate and fired the "put spares in the box" hint, on a card that was not a
+            // spare at all.
+            _album.Take(slot.PageSetId, slot.SlotIndex);
+
             if (!_hand.PickUp(spawned))
             {
-                // Only reachable if the hand filled up between the check above and here. Cleaned
-                // up rather than left on the floor: the player asked for it in their hand, and a
-                // card quietly appearing at their feet is not that.
+                // Unreachable: HasRoom was checked above, and spawning a card cannot fill the
+                // hand. Guarded all the same, and by putting the card back rather than only
+                // destroying the spawn - with the take already done, dropping it here would lose
+                // the card from the collection outright, which is far worse than the refusal this
+                // branch is reporting.
+                _album.Place(slot.PageSetId, slot.SlotIndex, card);
                 UnityEngine.Object.Destroy(spawned.gameObject);
                 return false;
             }
 
-            _album.Take(slot.PageSetId, slot.SlotIndex);
             return true;
         }
 

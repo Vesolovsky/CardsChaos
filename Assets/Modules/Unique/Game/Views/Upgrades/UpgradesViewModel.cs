@@ -339,11 +339,9 @@ namespace Vesolovsky.Game.Views
 
                     string names = JoinSetNames(named);
 
-                    // Same two-forms-as-whole-words rule as Remaining: English pluralises with an
-                    // s, other languages supply both forms themselves.
-                    string unit = LocalizedText.Get(named.Count == 1 ? "set" : "sets");
-                    return LocalizedText.Format(
-                        "Fully complete {0} {1} to unlock this ability", names, unit);
+                    // The set names already form the complete object of the sentence; appending a
+                    // translated singular/plural unit here makes several languages ungrammatical.
+                    return LocalizedText.Format("Complete {0} to unlock this ability", names);
 
                 case CollectionObjective.ObjectiveKind.CompletePages:
                     return LocalizedText.Format(
@@ -372,7 +370,7 @@ namespace Vesolovsky.Game.Views
                 ? objective.UnitName
                 : objective.UnitName + "s");
 
-            return LocalizedText.Format("{0} {1} remaining", remaining, unit);
+            return LocalizedText.Format("Remaining — {1}: {0}", remaining, unit);
         }
 
         /// <summary>

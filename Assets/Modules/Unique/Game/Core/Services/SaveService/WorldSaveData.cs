@@ -11,6 +11,14 @@ namespace Vesolovsky.Game.Services.Save
     /// </summary>
     public sealed class WorldState
     {
+        /// <summary>
+        /// Version of the authored per-card multiplicities this snapshot was reconciled against.
+        /// Zero is the legacy layout used by the first world saves. A future layout that moves a
+        /// duplicate from one CardRef to another must bump this before enabling destructive repair
+        /// for the new revision.
+        /// </summary>
+        public int CardInventoryRevision { get; set; }
+
         public SaveVector3 PlayerPosition { get; set; }
         public SaveQuaternion PlayerRotation { get; set; }
 

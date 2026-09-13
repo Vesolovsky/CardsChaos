@@ -87,35 +87,53 @@ MonoBehaviour:
           - ja
           - zh
           - pl
+          - de
+          - fr
+          - es
         - m_KeyId: 74415796815089664
           m_TableCodes:
           - en
           - ja
           - zh
           - pl
+          - de
+          - fr
+          - es
         - m_KeyId: 74415798320844800
           m_TableCodes:
           - en
           - ja
           - zh
           - pl
+          - de
+          - fr
+          - es
         - m_KeyId: 74415800019537920
           m_TableCodes:
           - en
           - ja
           - zh
           - pl
+          - de
+          - fr
+          - es
         - m_KeyId: 74415801382686720
           m_TableCodes:
           - en
           - ja
           - zh
           - pl
+          - de
+          - fr
+          - es
         - m_KeyId: 74415802758418432
           m_TableCodes:
           - en
           - ja
           - zh
           - pl
+          - de
+          - fr
+          - es
         m_TypeString: Vesolovsky.Core.Localization.TMPFontStyle, Assembly-CSharp,
           Version=0.0.0.0, Culture=neutral, PublicKeyToken=null

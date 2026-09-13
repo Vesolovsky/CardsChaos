@@ -965,7 +965,7 @@ PrefabInstance:
     - target: {fileID: 830094803451168469, guid: d25243391961e3c44afdcc396ab2a001,
         type: 3}
       propertyPath: m_text
-      value: 'Last played: {0:dd.MM.yyyy. HH:mm}'
+      value: 'Last played: {0:yyyy-MM-dd HH:mm}'
       objectReference: {fileID: 0}
     - target: {fileID: 830094803451168469, guid: d25243391961e3c44afdcc396ab2a001,
         type: 3}

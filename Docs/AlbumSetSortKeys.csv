@@ -1,0 +1,68 @@
+SetId,ja
+# Sort keys for the album's set list, for languages where the displayed name is not a usable
+# sort key.
+#
+# Only Japanese needs this. A Japanese name that begins with a kanji sorts by the kanji's code
+# point, not by how it is read, so the album came out as 宇宙, 雨, 黄金, 花, 海, 楽器, 月 - readings
+# u, a, o, ha, u, ga, tsu - which to a Japanese reader is no order at all. Worse, every name in
+# kana landed before every name in kanji, splitting the list in two. Gojuon order is an order of
+# readings, and a reading cannot be derived from the characters: 東京 is "toukyou" only because
+# that is its name.
+#
+# So the reading is authored here, in hiragana, and the bake sorts on it instead. Hiragana
+# throughout rather than a mix, so no kana-type distinction can creep into the comparison.
+# Numerals keep their digits and sort ahead of the kana, which is where a Japanese list puts them.
+#
+# Chinese needs nothing: pinyin collation orders the Han characters correctly on its own, and the
+# bake captures that result once. Neither does any Latin language.
+18WheelsOfFutureSteel,みらいのこうてつじゅうはちりん
+2077Beasts,2077 びーすと
+2077Phantoms,2077 ふぁんとむ
+AnimalsInTheKitchen,きっちんのどうぶつたち
+AnimalsInTheRain,あめのなかのどうぶつたち
+Ballon'dOrs,おうごんのぼーる
+BirdsOfTheSun,たいようのとり
+Ceramics,とうげい
+CharmingCottages,すてきなこてーじ
+ChineseCuisine,ちゅうかりょうり
+Circus,さーかす
+ClothesForBabyBoy,おとこのこのべびーふく
+ClothesForBabyGirl,おんなのこのべびーふく
+CreaturesOfTheDepth,しんかいのいきもの
+CuteSpiders,かわいいくも
+Dresses,どれす
+DunkKings,だんくきんぐ
+ElectricalVintageItems,れとろなでんききき
+Elves,えるふ
+FamousFairies,ゆうめいなようせい
+FantasticBeasts,まぼろしのけものたち
+Flowers,はな
+FrenchCuisine,ふらんすりょうり
+Fur-Ever&Always,もふもふふぉーえばー
+Greece,ぎりしゃ
+Halloween,はろうぃん
+Handbags,はんどばっぐ
+Iceland,あいすらんど
+ItalianCuisine,いたりありょうり
+Italy,いたりあ
+It'sJustABench,ただのべんち
+Lapland,らっぷらんど
+MoonBirds,つきのとり
+MusicalInstruments,がっき
+MyFirstPainting!,はじめてのえ
+Origami,おりがみ
+Pharmacy,やっきょく
+PlantsOfAfrica,あふりかのしょくぶつ
+PocketHeroes,ぽけっとひーろー
+Poland,ぽーらんど
+PolishCuisine,ぽーらんどりょうり
+RoadLegends,ろーどれじぇんど
+SleepingAnimals,ねむるどうぶつたち
+Spain,すぺいん
+TheCollector,これくたー
+Tokyo,とうきょう
+UnderwaterWorld,うみのなかのせかい
+UniqueWands,とくべつなつえ
+Universe,うちゅう
+Vegetables,やさい
+Winterland,うぃんたーらんど

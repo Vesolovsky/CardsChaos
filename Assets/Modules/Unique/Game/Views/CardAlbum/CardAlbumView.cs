@@ -82,6 +82,12 @@ namespace Vesolovsky.Game.Views
         [Header("Hand")]
         [SerializeField] private AlbumHandFan handPile;
 
+        [Tooltip("Names the set of the card on top of the hand pile, sitting under the pile. Blank " +
+                 "while the hand is empty. Follows the \"Translate card set names\" setting, so it " +
+                 "says the same thing as the category list beside it and as the header above the " +
+                 "spread - a player filing a card should never be reading two names for one set.")]
+        [SerializeField] private VText handSetNameText;
+
         [Header("Dragging")]
         [SerializeField] private AlbumDragController drag;
 
@@ -139,6 +145,10 @@ namespace Vesolovsky.Game.Views
         private ISkillPointAwards _skillPointAwards;
         private IInputActions _input;
         private IGameSettingsService _gameSettings;
+
+        // The album lists its sets alphabetically in the language they are shown in, so this is
+        // what says the list has to be built again in a different order.
+        private IAlbumSetOrder _setOrder;
         private InputAction _toggleAction;
         private InputAction _flipCardAction;
         private InputAction _previousPageAction;
@@ -237,8 +247,11 @@ namespace Vesolovsky.Game.Views
             [InjectOptional] ISkillPointAwards skillPointAwards,
             [InjectOptional] IInputActions input,
             [InjectOptional] ISkillGate skillGate,
-            [InjectOptional] IGameSettingsService gameSettings)
+            [InjectOptional] IGameSettingsService gameSettings,
+            [InjectOptional] IAlbumSetOrder setOrder)
         {
+            _setOrder = setOrder;
+
             _container = container;
             _albumFocus = albumFocus;
             _panels = panels;
@@ -255,9 +268,19 @@ namespace Vesolovsky.Game.Views
             // so with set names being translated, a language changed with the album open would
             // leave the header naming the set in the language before last.
             LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
+
+            // The list's order, not just its words. Separate from the locale hook above because
+            // the setting moves it too, and because the order service is the one thing that knows
+            // whether the order actually changed.
+            if (_setOrder != null)
+                _setOrder.Changed += RebuildSetButtons;
         }
 
-        private void OnSelectedLocaleChanged(Locale locale) => RefreshSetNameHeader(TranslateSetNames);
+        private void OnSelectedLocaleChanged(Locale locale)
+        {
+            RefreshSetNameHeader(TranslateSetNames);
+            RefreshHandSetName();
+        }
 
         /// <summary>
         /// Starts the key-hint budget over with each run of the game. Statics outlive a play
@@ -300,8 +323,12 @@ namespace Vesolovsky.Game.Views
 
             // "Set sense" marks the sets the player is carrying a card from, so the marking moves
             // exactly when the hand does - filing a card, taking one back out, cycling the pile.
+            // The name under the pile rides the same event, for the same reason.
             if (ViewModel.Hand != null)
+            {
                 ViewModel.Hand.Changed += RefreshSetPulses;
+                ViewModel.Hand.Changed += RefreshHandSetName;
+            }
 
             // Announced by whoever pays the points rather than worked out here from a finished
             // page: what a page or a set is worth is the rewarder's business, and this only reads
@@ -438,6 +465,7 @@ namespace Vesolovsky.Game.Views
                 button?.SetTranslateName(translate);
 
             RefreshSetNameHeader(translate);
+            RefreshHandSetName();
         }
 
         /// <summary>
@@ -983,6 +1011,54 @@ namespace Vesolovsky.Game.Views
         [Button]
         private void TestPageCompletion() => pages.PlayCompletionEffect();
 
+        /// <summary>
+        /// Builds the category list again, in the order it is now in.
+        ///
+        /// Needed because the list is built once, when the view is set up, and in the room this
+        /// view is not reloaded - it is a panel that gets shown and hidden. So a language changed
+        /// from the pause menu left the buttons standing in the order they were built in, with
+        /// their names translated but their places not: the album said "Apteka" at the top while
+        /// the run was being measured against a Chinese order. Nothing on screen disagreed with
+        /// itself, which is exactly what made it hard to see.
+        ///
+        /// The open set is kept by id rather than by button, because every button here is about to
+        /// be destroyed. A set that somehow is not in the new order falls back to the first, so the
+        /// spread is never left pointing at nothing.
+        /// </summary>
+        private void RebuildSetButtons()
+        {
+            if (setButtonsContainer == null || setButtonPrefab == null || ViewModel == null)
+                return;
+
+            string openSetId = _openSet != null && _openSet.Set != null ? _openSet.Set.SetId : null;
+
+            // Dropped before the buttons are, so nothing can be asked of a destroyed one - and so
+            // OpenSet below does not early-return on a button that no longer exists.
+            _openSet = null;
+
+            foreach (AlbumSetButton button in _setButtons)
+            {
+                if (button != null)
+                    Destroy(button.gameObject);
+            }
+
+            _setButtons.Clear();
+
+            BuildSetButtons();
+
+            if (_setButtons.Count == 0)
+                return;
+
+            AlbumSetButton reopen = openSetId == null
+                ? _setButtons[0]
+                : _setButtons.Find(b => b != null && b.Set != null && b.Set.SetId == openSetId)
+                  ?? _setButtons[0];
+
+            OpenSet(reopen);
+            ScrollToOpenSet();
+            RefreshSetPulses();
+        }
+
         private void BuildSetButtons()
         {
             foreach (CardSetDefinition set in ViewModel.Sets)
@@ -1189,6 +1265,7 @@ namespace Vesolovsky.Game.Views
             }
 
             RefreshSetPulses();
+            RefreshHandSetName();
         }
 
         /// <summary>
@@ -1204,6 +1281,67 @@ namespace Vesolovsky.Game.Views
                 if (button != null && button.Set != null)
                     button.SetPulsing(ViewModel.ShouldPulseSet(button.Set.SetId));
             }
+        }
+
+        /// <summary>
+        /// Names the set of the card sitting on top of the hand pile.
+        ///
+        /// The pile shows a card's face but not what it belongs to, and the whole job in the album
+        /// is matching a card to a set - so the one piece of information the player is looking for
+        /// while holding it is the one the pile was not saying. Blank on an empty hand rather than
+        /// left on the last name, which would point at a set the player is no longer carrying.
+        ///
+        /// Driven from the hand's own Changed event, so it moves with cycling, filing and taking a
+        /// card back out; and re-stated on a language change and on the setting, like every other
+        /// place a set is named. Every path that reorders the hand raises Changed, which is what
+        /// makes that enough - moving the *selection* does not, and used to leave this stale.
+        /// </summary>
+        private void RefreshHandSetName()
+        {
+            if (handSetNameText == null)
+                return;
+
+            CardSetDefinition set = FrontHandSet();
+
+            handSetNameText.SetText(set != null
+                ? CardSetDisplayName.For(set, TranslateSetNames)
+                : string.Empty);
+        }
+
+        /// <summary>
+        /// The set the front card of the hand belongs to, or null on an empty hand.
+        ///
+        /// The front card, specifically - index 0, the one the fan draws over all the others. Not
+        /// <see cref="AlbumHandFan.TopCard"/>, which was what this used to ask and was wrong: that
+        /// returns the hand's *selected* card, which is a different card whenever the hand is in
+        /// its fanned-out layout, because pointing at any spread card out in the room claims the
+        /// selection and moving the cursor away deliberately does not give it back. So the label
+        /// named a card that nothing on screen pointed at - the album fan gives the selection no
+        /// lift, no outline, nothing - while a different card sat on top. In the pile layout the
+        /// two always agree, which is why this only showed up for a player using the fan.
+        ///
+        /// Read off the hand rather than off the fan's own list as well. They hold the same order,
+        /// but the hand is the model: it cannot be mid-reconcile, and it does not depend on this
+        /// view happening to be subscribed to Changed after the fan is.
+        /// </summary>
+        private CardSetDefinition FrontHandSet()
+        {
+            if (ViewModel?.Hand == null || ViewModel.Hand.Cards.Count == 0)
+                return null;
+
+            // Index 0 is the top of the pile, the same order the fan is drawn in.
+            string setId = ViewModel.Hand.Cards[0]?.Identity?.SetId;
+
+            if (string.IsNullOrEmpty(setId))
+                return null;
+
+            foreach (CardSetDefinition set in ViewModel.Sets)
+            {
+                if (set != null && set.SetId == setId)
+                    return set;
+            }
+
+            return null;
         }
 
         private void StopSetPulses()
@@ -1323,6 +1461,9 @@ namespace Vesolovsky.Game.Views
 
             LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
 
+            if (_setOrder != null)
+                _setOrder.Changed -= RebuildSetButtons;
+
             if (pages != null)
                 pages.PageChanged -= RefreshPaging;
 
@@ -1334,7 +1475,10 @@ namespace Vesolovsky.Game.Views
                 ViewModel.AlbumChanged -= OnAlbumChanged;
 
                 if (ViewModel.Hand != null)
+                {
                     ViewModel.Hand.Changed -= RefreshSetPulses;
+                    ViewModel.Hand.Changed -= RefreshHandSetName;
+                }
             }
 
             if (_skillPointAwards != null)

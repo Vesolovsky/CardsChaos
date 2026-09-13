@@ -123,7 +123,12 @@ namespace Vesolovsky.Core.Services.Settings
                 AutoSave = true,
                 AutoSaveIntervalSeconds = DEFAULT_AUTO_SAVE_INTERVAL_SECONDS,
                 ShowHints = true,
-                TranslateCardSetNames = false,
+                // On by default now that the album sorts by the translated name: a player who
+                // cannot read English gets a list in their own language, in their own alphabet,
+                // and the A-to-Z achievement means the same thing to them as to anyone else. Only
+                // a fresh install takes this - an existing player's stored value stands, so
+                // nobody's album is reordered by an update.
+                TranslateCardSetNames = true,
 
                 QualityLevel = Mathf.Max(0, QualitySettings.names.Length - 1),
                 FullScreenMode = UnityEngine.FullScreenMode.FullScreenWindow,

@@ -113,7 +113,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807507
-    m_Localized: Press on card or use <b>{0}</b> to flip
+    m_Localized: Click the card or press <b>{0}</b> to flip it.
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807508
@@ -197,7 +197,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807531
-    m_Localized: 'Steam Audio & SFXs: Wladyslaw Myslinski'
+    m_Localized: 'Steam Audio & SFX: Wladyslaw Myslinski'
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807532
@@ -426,7 +426,7 @@ MonoBehaviour:
     m_Localized: "Mira,\nI wanted to ask whether you might consider joining me on
       my next expedition.\nNot because I require assistance.\nNaturally.\nI simply
       find that these journeys are\u2026 better when you are there.\nYou make the
-      quiet parts less quiet.\n\nAnd I suppose I..\nNo. It doesn't make any sense.\nForget
+      quiet parts less quiet.\n\nAnd I suppose I\u2026\nNo. It doesn't make any sense.\nForget
       this."
     m_Metadata:
       m_Items: []
@@ -607,7 +607,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807612
-    m_Localized: 'Last played: {0:dd.MM.yyyy. HH:mm}'
+    m_Localized: 'Last played: {0:yyyy-MM-dd HH:mm}'
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807613
@@ -906,7 +906,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807689
-    m_Localized: PERMAMENT
+    m_Localized: PERMANENT
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807690
@@ -1072,7 +1072,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 78205045200867341
-    m_Localized: Performant
+    m_Localized: Performance
     m_Metadata:
       m_Items: []
   - m_Id: 78205045200867342
@@ -1148,7 +1148,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 78258632094339076
-    m_Localized: Fully complete {0} {1} to unlock this ability
+    m_Localized: Complete {0} to unlock this ability
     m_Metadata:
       m_Items: []
   - m_Id: 78258632094339077
@@ -1164,7 +1164,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 78258632094339080
-    m_Localized: '{0} {1} remaining'
+    m_Localized: "Remaining \u2014 {1}: {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 78258632094339081
@@ -1228,11 +1228,32 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 78258632094339096
-    m_Localized: 'Correctly placed streak: {0}'
+    m_Localized: 'Longest correctly placed streak: {0}'
     m_Metadata:
       m_Items: []
   - m_Id: 78258632094339097
     m_Localized: 'Completion date: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976485990400
+    m_Localized: Alphabetical run at risk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976532127744
+    m_Localized: The album lists its sets alphabetically in the language you are
+      reading. Changing this reorders them, and the cards you have already filed
+      would no longer be in order - so this save could no longer earn the A-to-Z
+      achievement. Change it anyway?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976532127745
+    m_Localized: 'A to Z: still possible in this save - every card so far went in
+      alphabetical order.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976532127746
+    m_Localized: 'A to Z: no longer possible in this save - a card went in out of
+      alphabetical order.'
     m_Metadata:
       m_Items: []
   references:

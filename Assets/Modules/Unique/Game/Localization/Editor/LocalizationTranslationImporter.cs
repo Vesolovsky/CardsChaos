@@ -205,6 +205,13 @@ namespace Vesolovsky.Game.Localization.Editor
         /// exactly the kind that breaks that: a letter's body runs to several lines and half the
         /// sentences in the game contain a comma.
         /// </summary>
+        /// <summary>
+        /// The same parser, for the sibling step that syncs the English column. Shared rather than
+        /// re-implemented so the two steps cannot disagree about what a quoted field or an embedded
+        /// newline means.
+        /// </summary>
+        public static List<string[]> ReadTranslationCsv(string content) => ReadCsv(content);
+
         private static List<string[]> ReadCsv(string content)
         {
             var rows = new List<string[]>();

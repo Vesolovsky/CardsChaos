@@ -97,7 +97,7 @@ namespace Vesolovsky.Game.Views.Album
                  "turning a card over, because the card itself is clickable and the key works " +
                  "wherever the cursor is.")]
         [SerializeField, TextArea] private string flipHintFormat =
-            "Press on card or use <b>{0}</b> to flip";
+            "Click the card or press <b>{0}</b> to flip it.";
 
         [Tooltip("Optional. What the nudge reads on a gamepad, where there is no cursor to press " +
                  "the card with and only the button is left. Left empty the line above is used " +

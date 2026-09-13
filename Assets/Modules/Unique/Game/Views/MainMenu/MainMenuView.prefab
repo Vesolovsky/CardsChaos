@@ -736,7 +736,7 @@ MonoBehaviour:
     SceneName: Credits
     sceneIndex: 3
     sceneEnabled: 1
-  lastPlayedFormat: 'Last played: {0:dd.MM.yyyy. HH:mm}'
+  lastPlayedFormat: 'Last played: {0:yyyy-MM-dd HH:mm}'
   albumProgressFormat: Cards collected {0}/{1}
   newGameTitle: Start a new game?
   newGameDescription: This will erase your current progress and start a new save.

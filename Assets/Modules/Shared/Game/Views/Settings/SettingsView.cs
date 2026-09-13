@@ -85,6 +85,18 @@ namespace Vesolovsky.Game.Views
 
         [SerializeField] private VText translateSetNamesValueText;
 
+        [Tooltip("Optional. Says whether this save can still earn the A-to-Z achievement. Shown " +
+                 "wherever this screen is opened from, the menu included - there is one save, so " +
+                 "the answer is the same either way. Needs room for two lines of small text: it " +
+                 "has to explain what it is telling the player, not just label it.")]
+        [SerializeField] private VText alphabeticalRunText;
+
+        [Tooltip("The row the line above sits in - its own label, spacing and background. Taken " +
+                 "away whole when no game has been started yet, because there is no run to report " +
+                 "on and an empty row with a heading over it reads as something failing to load. " +
+                 "Leave empty to hide only the text.")]
+        [SerializeField] private GameObject alphabeticalRunSection;
+
         [Tooltip("The interface language. Unlike every other control on this screen it takes " +
                  "effect the moment it is changed rather than waiting for Apply - see " +
                  "OnLanguageChanged for why. Its options are filled in at runtime from the " +
@@ -154,6 +166,9 @@ namespace Vesolovsky.Game.Views
         private readonly List<ResolutionOption> _resolutions = new List<ResolutionOption>();
 
         private DynamicViewsCanvas _dynamicViewsCanvas;
+
+        // Absent outside a game: the main menu has no album and no run to protect.
+        private IAlphabeticalRunGuard _alphabeticalRun;
         private IView _activePopup;
         private KeyBindEntry _pendingRebindEntry;
 
@@ -382,9 +397,12 @@ namespace Vesolovsky.Game.Views
         }
 
         [Inject]
-        private void InjectSettings(DynamicViewsCanvas dynamicViewsCanvas)
+        private void InjectSettings(
+            DynamicViewsCanvas dynamicViewsCanvas,
+            [InjectOptional] IAlphabeticalRunGuard alphabeticalRun)
         {
             _dynamicViewsCanvas = dynamicViewsCanvas;
+            _alphabeticalRun = alphabeticalRun;
         }
 
         protected override void InitialViewSetup(IViewInitData viewInitData)
@@ -438,7 +456,7 @@ namespace Vesolovsky.Game.Views
 
             autoSaveToggle?.onValueChanged.AddListener(OnAutoSaveChanged);
             showHintsToggle?.onValueChanged.AddListener(OnShowHintsChanged);
-            translateSetNamesToggle?.onValueChanged.AddListener(OnTranslateSetNamesChanged);
+            translateSetNamesToggle?.onValueChanged.AddListener(OnTranslateSetNamesChangedChecked);
 
             generalResetButton?.Bind(OnResetGeneral);
 
@@ -919,6 +937,7 @@ namespace Vesolovsky.Game.Views
             SetToggleText(autoSaveValueText, draft.AutoSave);
             SetToggleText(showHintsValueText, draft.ShowHints);
             SetToggleText(translateSetNamesValueText, draft.TranslateCardSetNames);
+            RefreshAlphabeticalRunLine();
             RefreshLanguageDropdown();
         }
 
@@ -997,7 +1016,107 @@ namespace Vesolovsky.Game.Views
         {
             if (index < 0 || index >= _locales.Count) return;
 
-            LocalizationSettings.SelectedLocale = _locales[index];
+            Locale target = _locales[index];
+            if (target == null || target == LocalizationSettings.SelectedLocale) return;
+
+            // While set names are translated the album is listed alphabetically in the player's
+            // language, so changing language reorders it - and a run that has already filed sets
+            // in one order may not be a legal beginning of another. Asked before the switch, not
+            // after, because afterwards there is nothing left to ask about.
+            if (WouldCostTheRun(_alphabeticalRun?.SurvivesLanguage(target.Identifier.Code)))
+            {
+                ConfirmReorder(
+                    () => LocalizationSettings.SelectedLocale = target,
+                    RefreshLanguageDropdown).Forget();
+
+                return;
+            }
+
+            LocalizationSettings.SelectedLocale = target;
+        }
+
+        private void OnTranslateSetNamesChangedChecked(bool value)
+        {
+            if (WouldCostTheRun(_alphabeticalRun?.SurvivesTranslateNames(value)))
+            {
+                ConfirmReorder(
+                    () => OnTranslateSetNamesChanged(value),
+                    () => translateSetNamesToggle?.SetIsOnWithoutNotify(!value)).Forget();
+
+                return;
+            }
+
+            OnTranslateSetNamesChanged(value);
+        }
+
+        /// <summary>
+        /// Whether a reorder is about to cost the player something worth stopping for: there is a
+        /// run still going with cards already in it, and the new order would not accept them.
+        /// A null answer means nobody is tracking a run - no game behind this screen - which is
+        /// never a reason to interrupt.
+        /// </summary>
+        private bool WouldCostTheRun(bool? survives) =>
+            _alphabeticalRun != null && _alphabeticalRun.IsWorthProtecting && survives == false;
+
+        /// <summary>
+        /// Asks before reordering the album under a run in progress. Confirming makes the change
+        /// and gives up the achievement for this save - the run is broken by whoever notices the
+        /// order moved, not here, so this only has to make the change. Declining puts the control
+        /// back where it was, since neither the dropdown nor the toggle has been told to wait.
+        /// </summary>
+        private async UniTask ConfirmReorder(Action proceed, Action revert)
+        {
+            await ShowPopup(
+                LocalizedText.Get("Alphabetical run at risk"),
+                LocalizedText.Get(
+                    "The album lists its sets alphabetically in the language you are reading. " +
+                    "Changing this reorders them, and the cards you have already filed would no " +
+                    "longer be in order - so this save could no longer earn the A-to-Z " +
+                    "achievement. Change it anyway?"),
+                ConfirmationPopupButtons.ConfirmAndDecline,
+                confirmAction: () =>
+                {
+                    _activePopup = null; // The popup unloads itself after this callback.
+                    proceed?.Invoke();
+
+                    // The run has just been given up - by whoever noticed the order move, inside
+                    // proceed. Re-read the line now rather than leaving it saying "still possible"
+                    // until the screen is closed and opened again.
+                    RefreshAlphabeticalRunLine();
+                },
+                declineAction: () =>
+                {
+                    _activePopup = null;
+                    revert?.Invoke();
+                });
+        }
+
+        /// <summary>
+        /// Tells the player where this save stands on the A-to-Z achievement, because nothing else
+        /// does and the answer is a latch they cannot see: one card filed out of turn, at any point
+        /// in the run, and it is gone for that save. Worth saying plainly on the screen that can
+        /// cost it.
+        ///
+        /// Hidden outside a game, where there is no run to report on.
+        /// </summary>
+        private void RefreshAlphabeticalRunLine()
+        {
+            // There is one save in this game, so the answer is the same whether this screen was
+            // opened from the room or from the menu. Only a save nobody has played yet has nothing
+            // to say - and then the whole row goes, heading and all.
+            bool hasRun = _alphabeticalRun != null && _alphabeticalRun.IsGameStarted;
+
+            if (alphabeticalRunSection != null)
+                alphabeticalRunSection.SetActive(hasRun);
+            else
+                alphabeticalRunText?.gameObject.SetActive(hasRun);
+
+            if (!hasRun || alphabeticalRunText == null)
+                return;
+
+            alphabeticalRunText.SetText(LocalizedText.Get(_alphabeticalRun.IsIntact
+                ? "A to Z: still possible in this save - every card so far went in alphabetical order."
+                : "A to Z: no longer possible in this save - a card went in out of alphabetical order."));
         }
 
         /// <summary>
@@ -1849,6 +1968,7 @@ namespace Vesolovsky.Game.Views
         private void RefreshAllControls()
         {
             RefreshGeneralControls();
+            RefreshAlphabeticalRunLine();
             RefreshInputControls();
             RefreshVideoControls();
             RefreshAudioControls();
@@ -1985,7 +2105,7 @@ namespace Vesolovsky.Game.Views
                 fieldOfViewSlider?.onValueChanged.RemoveListener(OnFieldOfViewChanged);
                 autoSaveToggle?.onValueChanged.RemoveListener(OnAutoSaveChanged);
                 showHintsToggle?.onValueChanged.RemoveListener(OnShowHintsChanged);
-                translateSetNamesToggle?.onValueChanged.RemoveListener(OnTranslateSetNamesChanged);
+                translateSetNamesToggle?.onValueChanged.RemoveListener(OnTranslateSetNamesChangedChecked);
                 qualityDropdown?.onValueChanged.RemoveListener(OnQualityChanged);
                 displayModeDropdown?.onValueChanged.RemoveListener(OnDisplayModeChanged);
                 resolutionDropdown?.onValueChanged.RemoveListener(OnResolutionChanged);

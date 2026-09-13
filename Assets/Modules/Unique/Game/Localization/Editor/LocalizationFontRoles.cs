@@ -64,8 +64,12 @@ namespace Vesolovsky.Game.Localization.Editor
         /// Polish is a shipping language as well as the one the author can proof-read, so its fonts
         /// are chosen with the same care as the CJK ones. It is the language that needed a font
         /// discovery - see the Display and Handwriting rows, and the note on Static atlases above.
+        ///
+        /// German, French and Spanish were added last and cost no new fonts at all: every face the
+        /// game already ships was checked against their alphabets, and Montserrat, Patrick Hand and
+        /// Alex Brush each cover all three completely. Only the Display row moves - see below.
         /// </summary>
-        public static readonly string[] LocaleCodes = { "en", "ja", "zh", "pl" };
+        public static readonly string[] LocaleCodes = { "en", "ja", "zh", "pl", "de", "fr", "es" };
 
         /// <summary>
         /// Source font files that need a TMP font asset generated for them. The English faces
@@ -165,6 +169,14 @@ namespace Vesolovsky.Game.Localization.Editor
                 ["ja"] = $"{FontsRoot}/NotoSansJP/NotoSansJP-Regular SDF.asset",
                 ["zh"] = $"{FontsRoot}/NotoSansSC/NotoSansSC-Regular SDF.asset",
                 ["pl"] = $"{FontsRoot}/Montserrat/Montserrat-Regular SDF.asset",
+
+                // Montserrat carries all three: checked against each font's own character map,
+                // it has every German, French and Spanish letter in every weight, guillemets and
+                // the oe ligature included. So these columns are the English asset itself, which
+                // makes the body of the interface render identically in five languages.
+                ["de"] = $"{FontsRoot}/Montserrat/Montserrat-Regular SDF.asset",
+                ["fr"] = $"{FontsRoot}/Montserrat/Montserrat-Regular SDF.asset",
+                ["es"] = $"{FontsRoot}/Montserrat/Montserrat-Regular SDF.asset",
             },
             // English keeps its heavy display face. Japanese and Chinese deliberately do not get a
             // heavy one: a CJK glyph packs a dozen strokes into the same square a Latin letter has
@@ -178,6 +190,17 @@ namespace Vesolovsky.Game.Localization.Editor
                 ["ja"] = $"{FontsRoot}/NotoSansJP/NotoSansJP-Regular SDF.asset",
                 ["zh"] = $"{FontsRoot}/NotoSansSC/NotoSansSC-Regular SDF.asset",
                 ["pl"] = $"{FontsRoot}/PatrickHand/PatrickHand-Regular SDF.asset",
+
+                // The one row where German, French and Spanish cannot keep the English face.
+                // Embolism Spark is a 103-glyph hand-lettering and its character map is missing
+                // exactly what these three need: no eszett for German, no oe ligature or
+                // guillemets for French, and - worst of all - neither inverted question mark nor
+                // inverted exclamation mark for Spanish, where they open every question and
+                // exclamation there is. Falling back per-character would swap face mid-word, so
+                // all three join Polish on Patrick Hand, which covers them completely.
+                ["de"] = $"{FontsRoot}/PatrickHand/PatrickHand-Regular SDF.asset",
+                ["fr"] = $"{FontsRoot}/PatrickHand/PatrickHand-Regular SDF.asset",
+                ["es"] = $"{FontsRoot}/PatrickHand/PatrickHand-Regular SDF.asset",
             },
             [FontRole.Handwriting] = new()
             {
@@ -185,6 +208,13 @@ namespace Vesolovsky.Game.Localization.Editor
                 ["ja"] = $"{FontsRoot}/KleeOne/KleeOne-Regular SDF.asset",
                 ["zh"] = $"{FontsRoot}/MaShanZheng/MaShanZheng-Regular SDF.asset",
                 ["pl"] = $"{FontsRoot}/AlexBrushRegular/AlexBrush-Regular SDF.asset",
+
+                // The v1.111 Alex Brush that went in for Polish carries 617 glyphs, which turned
+                // out to cover these three as well - so the letters are written in the same hand
+                // in five languages, which is the point of a letter having a hand at all.
+                ["de"] = $"{FontsRoot}/AlexBrushRegular/AlexBrush-Regular SDF.asset",
+                ["fr"] = $"{FontsRoot}/AlexBrushRegular/AlexBrush-Regular SDF.asset",
+                ["es"] = $"{FontsRoot}/AlexBrushRegular/AlexBrush-Regular SDF.asset",
             },
             // Both weighted body roles fall back to Regular in Japanese and Chinese, for the reason
             // given on Display. English still gets its SemiBold and Bold, because Latin letters
@@ -195,6 +225,9 @@ namespace Vesolovsky.Game.Localization.Editor
                 ["ja"] = $"{FontsRoot}/NotoSansJP/NotoSansJP-Regular SDF.asset",
                 ["zh"] = $"{FontsRoot}/NotoSansSC/NotoSansSC-Regular SDF.asset",
                 ["pl"] = $"{FontsRoot}/Montserrat/Montserrat-SemiBold SDF.asset",
+                ["de"] = $"{FontsRoot}/Montserrat/Montserrat-SemiBold SDF.asset",
+                ["fr"] = $"{FontsRoot}/Montserrat/Montserrat-SemiBold SDF.asset",
+                ["es"] = $"{FontsRoot}/Montserrat/Montserrat-SemiBold SDF.asset",
             },
             [FontRole.BodyBold] = new()
             {
@@ -202,6 +235,9 @@ namespace Vesolovsky.Game.Localization.Editor
                 ["ja"] = $"{FontsRoot}/NotoSansJP/NotoSansJP-Regular SDF.asset",
                 ["zh"] = $"{FontsRoot}/NotoSansSC/NotoSansSC-Regular SDF.asset",
                 ["pl"] = $"{FontsRoot}/Montserrat/Montserrat-Bold SDF.asset",
+                ["de"] = $"{FontsRoot}/Montserrat/Montserrat-Bold SDF.asset",
+                ["fr"] = $"{FontsRoot}/Montserrat/Montserrat-Bold SDF.asset",
+                ["es"] = $"{FontsRoot}/Montserrat/Montserrat-Bold SDF.asset",
             },
             [FontRole.BodyItalic] = new()
             {
@@ -209,6 +245,9 @@ namespace Vesolovsky.Game.Localization.Editor
                 ["ja"] = $"{FontsRoot}/NotoSansJP/NotoSansJP-Regular SDF.asset",
                 ["zh"] = $"{FontsRoot}/NotoSansSC/NotoSansSC-Regular SDF.asset",
                 ["pl"] = $"{FontsRoot}/Montserrat/Montserrat-Italic SDF.asset",
+                ["de"] = $"{FontsRoot}/Montserrat/Montserrat-Italic SDF.asset",
+                ["fr"] = $"{FontsRoot}/Montserrat/Montserrat-Italic SDF.asset",
+                ["es"] = $"{FontsRoot}/Montserrat/Montserrat-Italic SDF.asset",
             },
         };
     }

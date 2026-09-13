@@ -40,6 +40,25 @@ namespace Vesolovsky.Game.Services.Achievements
         /// a run that has not been read yet.
         /// </summary>
         bool IsIntact { get; }
+
+        /// <summary>
+        /// Whether anything has been filed into the album at all. An untouched album has a run
+        /// that is intact and worth nothing, so there is nothing to warn anybody about.
+        /// </summary>
+        bool HasFiledAnything { get; }
+
+        /// <summary>
+        /// Whether the album as it stands could still be a run in progress under
+        /// <paramref name="order"/> - that is, whether the sets already finished are still the
+        /// first ones, and nothing past the set being worked on has been touched.
+        ///
+        /// This is what makes changing language cheap. The order moving does not have to cost the
+        /// player the achievement: it only does when the cards already filed stop being a legal
+        /// beginning. A player two sets in will usually find those two sets are still near the
+        /// front and carry on none the wiser.
+        /// </summary>
+        bool SurvivesOrder(IReadOnlyList<CardSetDefinition> order);
+
     }
 
     /// <summary>
@@ -70,8 +89,10 @@ namespace Vesolovsky.Game.Services.Achievements
 
         private readonly CancellationTokenSource _loadCts = new CancellationTokenSource();
 
-        // The collection's sets in the album's order, ids only. Built once: the catalog is authored
-        // content and cannot change while the game is running.
+        // The collection's sets in the album's order, ids only. Rebuilt whenever the album's order
+        // changes - which it now does, because the order follows the interface language and the
+        // translate-set-names setting. It used to be built once, on the reasoning that the catalog
+        // is authored content; the catalog still is, but the order over it is no longer fixed.
         private List<string> _orderedSetIds;
 
         [Inject]
@@ -95,6 +116,10 @@ namespace Vesolovsky.Game.Services.Achievements
         {
             _album.CardPlaced += OnCardPlaced;
 
+            // The order is not a constant any more - it follows the interface language and the
+            // translate-set-names setting, so the run has to be re-read whenever it moves.
+            _setOrder.Changed += OnOrderChanged;
+
             // Nothing can be filed before the save is in, so subscribing above is enough for the
             // watching itself. This is only to settle an old save's run as soon as the file lands,
             // rather than leaving it to whoever asks first.
@@ -107,7 +132,62 @@ namespace Vesolovsky.Game.Services.Achievements
             _loadCts.Dispose();
 
             _album.CardPlaced -= OnCardPlaced;
+            _setOrder.Changed -= OnOrderChanged;
         }
+
+        /// <summary>
+        /// The album has been reordered - the language moved, or the translate-set-names setting
+        /// did - so the cached order is stale and the run has to be re-examined against the new
+        /// one.
+        ///
+        /// Breaking here rather than at the call site is deliberate. The settings screen warns the
+        /// player beforehand as a courtesy, but the run must not depend on that warning having
+        /// been shown: any path that reorders the album - a startup locale from the system's
+        /// language, a future in-game control, a mod - lands here, and a run that no longer fits
+        /// its order has to be given up wherever the change came from. The screen asks; this
+        /// decides.
+        /// </summary>
+        private void OnOrderChanged()
+        {
+            _orderedSetIds = null;
+
+            if (State != AlphabeticalRunState.Intact)
+                return;
+
+            if (!SurvivesOrder(_setOrder.GetOrderedSets()))
+                BreakRun();
+        }
+
+        public bool HasFiledAnything
+        {
+            get
+            {
+                foreach (string setId in OrderedSetIds)
+                {
+                    if (_album.CountCorrect(setId) > 0)
+                        return true;
+                }
+
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// The same rule <see cref="OnCardPlaced"/> enforces one card at a time, asked of the
+        /// whole album at once: the finished sets have to be the first ones, and nothing past the
+        /// set currently being worked on may have been started.
+        ///
+        /// It cannot tell an in-order album from one built at random and then completed - which is
+        /// exactly why the run is a latch in the save rather than a state read back off the album.
+        /// That is fine here, because this is only ever asked of a run the latch still calls
+        /// intact. The question is not "was this built in order?" but "could what is here still be
+        /// the beginning of this order?".
+        /// </summary>
+        public bool SurvivesOrder(IReadOnlyList<CardSetDefinition> order) =>
+            AlphabeticalRunRule.SurvivesOrder(
+                order,
+                setId => _progress.IsSetCompleted(setId),
+                setId => _album.CountCorrect(setId) > 0);
 
         private async UniTaskVoid ResolveWhenLoaded(CancellationToken token)
         {
@@ -170,12 +250,12 @@ namespace Vesolovsky.Game.Services.Achievements
                 if (_progress.IsSetCompleted(OrderedSetIds[i]))
                     continue;
 
-                Break();
+                BreakRun();
                 return;
             }
         }
 
-        private void Break()
+        private void BreakRun()
         {
             GameSave save = _saveService.CurrentSave;
             if (save == null)

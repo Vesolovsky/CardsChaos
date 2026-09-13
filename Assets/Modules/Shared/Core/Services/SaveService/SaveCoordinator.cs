@@ -116,19 +116,20 @@ namespace Vesolovsky.Core.Services.Save
                 _contributors[i]?.CaptureForSave();
         }
 
-        public async UniTask SaveNow(bool force = false)
+        public async UniTask<bool> SaveNow(bool force = false)
         {
-            if (!force && !HasUnsavedChanges) return;
-
             // A write is already running (auto-save, or a double-clicked save button).
-            // Wait it out rather than interleaving two writes to the same file.
-            if (_isSaving)
-            {
+            // Wait it out rather than interleaving two writes to the same file. Several callers can
+            // be queued behind the same write, so every caller re-checks the lock before claiming
+            // the writer. The clean check belongs after this wait: otherwise a caller can report
+            // success while the active write is still in flight and may yet fail.
+            while (_isSaving)
                 await UniTask.WaitUntil(() => !_isSaving);
 
-                // That write may have already flushed what we came here for.
-                if (!force && !HasUnsavedChanges) return;
-            }
+            // The write we waited for may already have flushed everything. If it failed it marked
+            // the state dirty again, so this caller will make the retry rather than report success.
+            if (!force && !HasUnsavedChanges)
+                return true;
 
             _isSaving = true;
 
@@ -142,11 +143,13 @@ namespace Vesolovsky.Core.Services.Save
                 CaptureContributors();
                 await _saveService.Save();
                 Saved?.Invoke();
+                return true;
             }
             catch (Exception e)
             {
                 HasUnsavedChanges = true;
                 Debug.LogError($"Failed to write the save file. Changes are kept in memory and will be retried on the next save. Exception: {e}");
+                return false;
             }
             finally
             {

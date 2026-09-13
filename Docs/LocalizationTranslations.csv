@@ -1,277 +1,283 @@
-Key,English,zh,ja,pl
-ID_Set_18WheelsOfFutureSteel,18 Wheels of future steel,未来钢铁十八轮,未来の鋼鉄18輪,Osiemnaście kół przyszłej stali
-ID_Set_2077Beasts,2077 Beasts,2077 异兽,2077 ビースト,Bestie 2077
-ID_Set_2077Phantoms,2077 Phantoms,2077 幻影,2077 ファントム,Widma 2077
-ID_Set_AnimalsInTheKitchen,Animals in the kitchen,厨房里的动物,キッチンの動物たち,Zwierzęta w kuchni
-ID_Set_AnimalsInTheRain,Animals in the rain,雨中的动物,雨の中の動物たち,Zwierzęta w deszczu
-ID_Set_Ballon'dOrs,Ballon'd ors,金球奖,バロンドール,Złote piłki
-ID_Set_BirdsOfTheSun,Birds of the sun,太阳之鸟,太陽の鳥,Ptaki słońca
-ID_Set_Ceramics,Ceramics,陶瓷,陶芸,Ceramika
-ID_Set_CharmingCottages,Charming cottages,迷人小屋,素敵なコテージ,Urocze domki
-ID_Set_ChineseCuisine,Chinese cuisine,中华料理,中華料理,Kuchnia chińska
-ID_Set_Circus,Circus,马戏团,サーカス,Cyrk
-ID_Set_ClothesForBabyBoy,Clothes for baby boy,男婴服饰,男の子のベビー服,Ubranka dla chłopca
-ID_Set_ClothesForBabyGirl,Clothes for baby girl,女婴服饰,女の子のベビー服,Ubranka dla dziewczynki
-ID_Set_CreaturesOfTheDepth,Creatures of the depth,深海生物,深海の生き物,Stworzenia głębin
-ID_Set_CuteSpiders,Cute spiders,可爱的蜘蛛,かわいいクモ,Słodkie pająki
-ID_Set_Dresses,Dresses,连衣裙,ドレス,Sukienki
-ID_Set_DunkKings,Dunk kings,灌篮之王,ダンクキング,Królowie wsadu
-ID_Set_ElectricalVintageItems,Electrical vintage items,复古电器,ヴィンテージ家電,Zabytkowe sprzęty elektryczne
-ID_Set_Elves,Elves,精灵,エルフ,Elfy
-ID_Set_FamousFairies,Famous fairies,著名仙子,有名な妖精,Słynne wróżki
-ID_Set_FantasticBeasts,Fantastic beasts,奇幻异兽,幻の獣たち,Fantastyczne bestie
-ID_Set_Flowers,Flowers,花朵,花,Kwiaty
-ID_Set_FrenchCuisine,French cuisine,法国料理,フランス料理,Kuchnia francuska
-ID_Set_Fur-Ever&Always,Fur-Ever&Always,永远的毛孩子,もふもふフォーエバー,Futrzaki na zawsze
-ID_Set_Greece,Greece,希腊,ギリシャ,Grecja
-ID_Set_Halloween,Halloween,万圣节,ハロウィン,Halloween
-ID_Set_Handbags,Handbags,手提包,ハンドバッグ,Torebki
-ID_Set_Iceland,Iceland,冰岛,アイスランド,Islandia
-ID_Set_ItalianCuisine,Italian cuisine,意大利料理,イタリア料理,Kuchnia włoska
-ID_Set_Italy,Italy,意大利,イタリア,Włochy
-ID_Set_It'sJustABench,It's just a bench,只是一张长椅,ただのベンチ,To tylko ławka
-ID_Set_Lapland,Lapland,拉普兰,ラップランド,Laponia
-ID_Set_MoonBirds,Moon birds,月之鸟,月の鳥,Ptaki księżyca
-ID_Set_MusicalInstruments,Musical instruments,乐器,楽器,Instrumenty muzyczne
-ID_Set_MyFirstPainting!,My first painting!,我的第一幅画！,はじめての絵！,Mój pierwszy obraz!
-ID_Set_Origami,Origami,折纸,折り紙,Origami
-ID_Set_Pharmacy,Pharmacy,药房,薬局,Apteka
-ID_Set_PlantsOfAfrica,Plants of Africa,非洲植物,アフリカの植物,Rośliny Afryki
-ID_Set_PocketHeroes,Pocket heroes,口袋英雄,ポケットヒーロー,Kieszonkowi bohaterowie
-ID_Set_Poland,Poland,波兰,ポーランド,Polska
-ID_Set_PolishCuisine,Polish cuisine,波兰料理,ポーランド料理,Kuchnia polska
-ID_Set_RoadLegends,Road legends,公路传奇,ロードレジェンド,Legendy dróg
-ID_Set_SleepingAnimals,Sleeping animals,睡着的动物,眠る動物たち,Śpiące zwierzęta
-ID_Set_Spain,Spain,西班牙,スペイン,Hiszpania
-ID_Set_TheCollector,The collector,收藏家,コレクター,Kolekcjoner
-ID_Set_Tokyo,Tokyo,东京,東京,Tokio
-ID_Set_UnderwaterWorld,Underwater world,水下世界,海の中の世界,Podwodny świat
-ID_Set_UniqueWands,Unique wands,独特魔杖,特別な杖,Wyjątkowe różdżki
-ID_Set_Universe,Universe,宇宙,宇宙,Wszechświat
-ID_Set_Vegetables,Vegetables,蔬菜,野菜,Warzywa
-ID_Set_Winterland,Winterland,冬日之境,ウィンターランド,Kraina zimy
-ID_AnalyticsConsentView_Decline,Decline,拒绝,拒否する,Odrzuć
-ID_AnalyticsConsentView_OK,OK,确定,OK,OK
-ID_AnalyticsConsentView_PrivacyPolicy,Privacy Policy,隐私政策,プライバシーポリシー,Polityka prywatności
-ID_OK,OK,确定,OK,OK
-ID_PrivacyPolicy,Privacy Policy,隐私政策,プライバシーポリシー,Polityka prywatności
-ID_Popup_Decline,Decline,拒绝,拒否する,Odrzuć
-ID_Success,Success,成功,成功,Gotowe
-ID_Popup_AreYouSureTitle,Are you sure?,确定吗？,よろしいですか？,Jesteś pewien?
-ID_JoinDiscordServer,Join Discord server,加入 Discord 服务器,Discord サーバーに参加,Dołącz do serwera Discord
-ID_Button_ReportBug,Report a bug,报告问题,バグを報告,Zgłoś błąd
-ID_Button_SendFeedback,Send feedback,发送反馈,フィードバックを送る,Wyślij opinię
-ID_MainMenu_Play,Play,开始游戏,プレイ,Graj
-ID_MainMenu_Options,Options,设置,設定,Opcje
-ID_MainMenu_WishlistNow,Wishlist Now!,加入愿望单！,ウィッシュリストに追加！,Dodaj do listy życzeń!
-ID_PauseView_Resume,Resume,继续,再開,Wróć do gry
-ID_PauseView_Paused,Paused,已暂停,一時停止中,Wstrzymano
-ID_EndOfContentView_ThankYou,Thank you!,谢谢！,ありがとう！,Dziękujemy!
-ID_EndOfContentView_MoreContent,More content coming soon,更多内容即将推出,新しいコンテンツを準備中,Więcej treści już wkrótce
-ID_CardAlbumView_1SkillPoint,+1 skill point!,+1 技能点！,+1 スキルポイント！,+1 punkt umiejętności!
-ID_CardAlbumView_BACK,BACK,返回,もどる,WRÓĆ
-ID_CardAlbumView_CATEGORIES,CATEGORIES,分类,カテゴリー,KATEGORIE
-ID_CardAlbumView_CollectionProgress,collection progress,收集进度,コレクション進捗,postęp kolekcji
-ID_CardAlbumView_NextPage,next page,下一页,次のページ,następna strona
-ID_CardAlbumView_OpenCollection,Open collection,打开收藏,コレクションを開く,Otwórz kolekcję
-ID_CardAlbumView_PressOnCardOrUseTo,Press on card or use <b>{0}</b> to flip,点击卡牌或按 <b>{0}</b> 翻面,カードをクリックするか <b>{0}</b> で裏返す,Kliknij kartę lub użyj <b>{0}</b>
-ID_CardAlbumView_PressToFlip,Press <b>{0}</b> to flip,按 <b>{0}</b> 翻面,<b>{0}</b> で裏返す,Naciśnij <b>{0}</b>
-ID_CardAlbumView_PreviousPage,Previous page,上一页,前のページ,Poprzednia strona
-ID_CardAlbumView_SET,SET,套组,セット,ZESTAW
-ID_CardAlbumView_SkillPoint,+{0} Skill point!,+{0} 技能点！,+{0} スキルポイント！,+{0} punkt umiejętności!
-ID_CardAlbumView_SkillPoints,+{0} Skill points!,+{0} 技能点！,+{0} スキルポイント！,+{0} punktów umiejętności!
-ID_CardButton_Settings,Settings,设置,設定,Ustawienia
-ID_CardMagnet_PullUpToMatchingCardsToward,Pull up to {0} matching cards toward you,最多吸引 {0} 张同套组卡牌到手边,同じセットのカードを最大 {0} 枚引き寄せる,Przyciąga do siebie nawet {0} kart z tego samego zestawu
-ID_CarePackage_CarePackage,Care Package,补给包,ケアパッケージ,Paczka wsparcia
-ID_CarePackage_Grants5SkillPoints,Grants 5 skill points,获得 5 点技能点,スキルポイントを5獲得,Daje 5 punktów umiejętności
-ID_ConfirmationPopupView_Cancel,Cancel,取消,キャンセル,Anuluj
-ID_ConfirmationPopupView_Confirm,Confirm,确认,決定,Potwierdź
-ID_Credits_Attributions,Attributions:,素材来源：,クレジット表記：,Wykorzystane materiały:
-ID_Credits_EverythingElsePiotrWesolowski,Everything else: Piotr Wesolowski,其他全部：Piotr Wesolowski,その他すべて：Piotr Wesolowski,Wszystko pozostałe: Piotr Wesolowski
-ID_Credits_GameCreatedBy,Game created by,游戏制作,ゲーム制作,Grę stworzył
-ID_Credits_GameMusicDonatBaracsi,Game Music: Donat Baracsi,游戏音乐：Donat Baracsi,音楽：Donat Baracsi,Muzyka: Donat Baracsi
-ID_Credits_InputIconsKenney,Input icons: Kenney,按键图标：Kenney,入力アイコン：Kenney,Ikony przycisków: Kenney
-ID_Credits_PressAnyButtonToSkip,Press any button to skip,按任意键跳过,いずれかのボタンでスキップ,Naciśnij dowolny przycisk
-ID_Credits_ScrollModelFlukierJupiterHttpsSkfbLy,Scroll model: FlukierJupiter https://skfb.ly/6pIAU,卷轴模型：FlukierJupiter https://skfb.ly/6pIAU,巻物モデル：FlukierJupiter https://skfb.ly/6pIAU,Model zwoju: FlukierJupiter https://skfb.ly/6pIAU
-ID_Credits_SpecialThanksTo,Special thanks to:,特别鸣谢：,スペシャルサンクス：,Szczególne podziękowania:
-ID_Credits_SteamArtZofiaUlman,Steam art: Zofia Ulman,Steam 美术：Zofia Ulman,Steam アート：Zofia Ulman,Grafiki Steam: Zofia Ulman
-ID_Credits_SteamAudioSFXsWladyslawMyslinski,Steam Audio & SFXs: Wladyslaw Myslinski,音效与 Steam Audio：Wladyslaw Myslinski,効果音・Steam Audio：Wladyslaw Myslinski,Efekty dźwiękowe i Steam Audio: Wladyslaw Myslinski
-ID_Credits_Testers,Testers,测试人员,テスター,Testerzy
-ID_DejaVu_CardsInYourHandThatAre,Cards in your hand that are duplicates become gray,手中的重复卡牌会变成灰色,手札の重複カードがグレーになる,Duplikaty w twojej ręce stają się szare
-ID_DejaVu_DejaVu,Deja vu,似曾相识,デジャヴ,Deja vu
-ID_ExtraCardSlot_HoldUpToCardsAtOnce,Hold up to {0} cards at once,一次最多可持有 {0} 张卡牌,一度に最大 {0} 枚のカードを持てる,Pozwala trzymać jednocześnie do {0} kart
-ID_GameplayHudView_Active,Active - {0},生效中 - {0},発動中 - {0},Aktywne - {0}
-ID_GameplayHudView_Album,Album {0},相册 {0},アルバム {0},Album {0}
-ID_GameplayHudView_AlbumB,Album [B],相册 [B],アルバム [B],Album [B]
-ID_GameplayHudView_CardMagnet,Card magnet {0},卡牌磁石 {0},カードマグネット {0},Magnes na karty {0}
-ID_GameplayHudView_CardMagnet1,Card magnet [1],卡牌磁石 [1],カードマグネット [1],Magnes na karty [1]
-ID_GameplayHudView_CardMagnetIsReady,Card Magnet is ready <b>{0}</b>,卡牌磁石已就绪 <b>{0}</b>,カードマグネット準備完了 <b>{0}</b>,Magnes na karty gotowy <b>{0}</b>
-ID_GameplayHudView_FinalCardArrivedNearOneOf,Final card arrived near one of the doors,最后一张卡牌出现在某扇门附近,最後のカードがドアのそばに届いた,Ostatnia karta pojawiła się przy jednych z drzwi
-ID_GameplayHudView_HandSort,Hand sort {0},整理手牌 {0},手札整理 {0},Sortowanie ręki {0}
-ID_GameplayHudView_HandSort2,Hand sort [2],整理手牌 [2],手札整理 [2],Sortowanie ręki [2]
-ID_GameplayHudView_HandSortIsReady,Hand Sort is ready <b>{0}</b>,整理手牌已就绪 <b>{0}</b>,手札整理 準備完了 <b>{0}</b>,Sortowanie ręki gotowe <b>{0}</b>
-ID_GameplayHudView_Levitate,Levitate {0},悬浮术 {0},レビテート {0},Lewitacja {0}
-ID_GameplayHudView_LevitateIsReady,Levitate is ready <b>{0}</b>,悬浮术已就绪 <b>{0}</b>,レビテート準備完了 <b>{0}</b>,Lewitacja gotowa <b>{0}</b>
-ID_GameplayHudView_MuscleMemory,Muscle memory {0},肌肉记忆 {0},マッスルメモリー {0},Pamięć mięśniowa {0}
-ID_GameplayHudView_MuscleMemoryIsReady,Muscle Memory is ready <b>{0}</b>,肌肉记忆已就绪 <b>{0}</b>,マッスルメモリー準備完了 <b>{0}</b>,Pamięć mięśniowa gotowa <b>{0}</b>
-ID_GameplayHudView_NewLetterArrivedNearOneOf,New letter arrived near one of the doors,有新的信件出现在某扇门附近,新しい手紙がドアのそばに届いた,Nowy list pojawił się przy jednych z drzwi
-ID_GameplayHudView_NoCardsFromThisSetWere,No cards from this set were nearby,附近没有该套组的卡牌,このセットのカードは近くにない,W pobliżu nie ma kart z tego zestawu
-ID_GameplayHudView_PressOrToCycleThroughYour,Press <b>{0}</b> or <b>{1}</b> to cycle through your cards,按 <b>{0}</b> 或 <b>{1}</b> 切换手中的卡牌,<b>{0}</b> か <b>{1}</b> で手札を切り替える,"Naciśnij <b>{0}</b> lub <b>{1}</b>, aby przewijać karty w ręce"
-ID_GameplayHudView_PressToOpenTheAlbum,Press <b>{0}</b> to open the album,按 <b>{0}</b> 打开相册,<b>{0}</b> でアルバムを開く,"Naciśnij <b>{0}</b>, aby otworzyć album"
-ID_GameplayHudView_PressToPutTheDuplicateIn,Press <b>{0}</b> to put the duplicate in the box,按 <b>{0}</b> 把重复卡牌放进盒子,<b>{0}</b> で重複カードを箱に入れる,"Naciśnij <b>{0}</b>, aby wrzucić duplikat do pudełka"
-ID_GameplayHudView_RMBDragToRotateCamera,<b>[RMB]</b> + Drag to rotate camera,<b>[RMB]</b> + 拖动可旋转视角,<b>[RMB]</b> + ドラッグで視点を回す,<b>[RMB]</b> + przeciągnij
-ID_GameplayHudView_ScrollTheMouseWheelToCycle,Scroll the <b>mouse wheel</b> to cycle through your cards,滚动鼠标滚轮切换手中的卡牌,マウスホイールで手札を切り替える,"Kręć <b>kółkiem myszy</b>, aby przewijać karty w ręce"
-ID_GameplayHudView_SmartAlbumOpen,Smart album open {0},智能翻页 {0},スマートアルバム {0},Sprytne otwieranie albumu {0}
-ID_GameplayHudView_SmartAlbumOpen3,Smart album open [3],智能翻页 [3],スマートアルバム [3],Sprytne otwieranie albumu [3]
-ID_GameplayHudView_SmartAlbumOpenIsReady,Smart Album Open is ready <b>{0}</b>,智能翻页已就绪 <b>{0}</b>,スマートアルバム準備完了 <b>{0}</b>,Sprytne otwieranie albumu gotowe <b>{0}</b>
-ID_GameplayHudView_SwitchToHand,Switch to hand {0},切换到手牌 {0},手札に切り替え {0},Przełącz na rękę {0}
-ID_GameplayHudView_SwitchToHandTAB,Switch to hand [TAB],切换到手牌 [TAB],手札に切り替え [TAB],Przełącz na rękę [TAB]
-ID_GameplayHudView_SwitchToPile,Switch to pile {0},切换到牌堆 {0},山札に切り替え {0},Przełącz na stos {0}
-ID_GameplayHudView_TaskFinishedGetYourRewardIn,Task finished! Get your reward in upgrades panel.,任务完成！到升级面板领取奖励。,タスク達成！アップグレード画面で報酬を受け取ろう。,Zadanie ukończone! Odbierz nagrodę w panelu ulepszeń.
-ID_GameplayHudView_ThisCardIsAlreadyInThe,This card is already in the duplicates box,这张卡牌已经在重复收纳盒里了,このカードはすでに重複ボックスにある,Ta karta już jest w pudełku na duplikaty
-ID_GameplayHudView_ThisCardIsNotADuplicate,This card is not a duplicate!,这张卡牌不是重复的！,このカードは重複ではない！,Ta karta nie jest duplikatem!
-ID_GameplayHudView_ToLookAround,{0} to look around,{0} 环顾四周,{0} で見回す,"{0}, aby się rozejrzeć"
-ID_GameplayHudView_ToRotateCamera,{2} to rotate camera,{2} 旋转视角,{2} で視点を回す,"{2}, aby obrócić kamerę"
-ID_GameplayHudView_Upgrades,Upgrades {0},升级 {0},アップグレード {0},Ulepszenia {0}
-ID_GameplayHudView_UpgradesU,Upgrades [U],升级 [U],アップグレード [U],Ulepszenia [U]
-ID_GameplayHudView_YouJustFoundADuplicatePut,You just found a duplicate - put it in the box near the TV,你找到了一张重复卡牌——把它放进电视旁的盒子里,重複カードを見つけた——テレビのそばの箱に入れよう,Znalazłeś duplikat - wrzuć go do pudełka przy telewizorze
-ID_GameplayHudView_YourHandIsFullPressTo,Your hand is full. Press <b>{0}</b> to throw a card,手牌已满。按 <b>{0}</b> 扔掉一张卡牌,手札がいっぱい。<b>{0}</b> でカードを投げる,"Ręka jest pełna. Naciśnij <b>{0}</b>, aby odrzucić kartę"
-ID_HandSort_SortTheCardsCurrentlyHeldIn,Sort the cards currently held in your hand,整理当前手中的卡牌,今持っている手札を整理する,Sortuje karty trzymane w ręce
-ID_HelpingHands_CardMagnetAttractsOneAdditionalCard,Card Magnet attracts one additional card,卡牌磁石多吸引一张卡牌,カードマグネットの対象が1枚増える,Magnes na karty przyciąga jedną kartę więcej
-ID_HelpingHands_HelpingHands,Helping Hands,得力助手,ヘルピングハンド,Pomocne dłonie
-ID_IsThisMagic_IsThisMagic,Is this magic?...,这是魔法吗？……,これって魔法？…,Czy to magia?...
-ID_IsThisMagic_UnlocksLevitateRaiseTheSelectedCard,Unlocks Levitate - raise the selected card's set-mates off the ground,解锁悬浮术——让所选卡牌同套组的卡牌浮起来,レビテートを解放——選んだカードと同じセットのカードを浮かせる,Odblokowuje Lewitację - podnosi z podłogi karty z zestawu wybranej karty
-ID_KeyBind_Reset,Reset,重置,リセット,Przywróć
-ID_KeyBind_ThrowCard,Throw card,扔出卡牌,カードを投げる,Odrzuć kartę
-ID_Levitate_RaiseTheSelectedCardSSet,Raise the selected card's set-mates off the ground,让所选卡牌同套组的卡牌浮起来,選んだカードと同じセットのカードを浮かせる,Podnosi z podłogi karty z zestawu wybranej karty
-ID_MainMenuView_Album,Album,相册,アルバム,Album
-ID_MainMenuView_CardsCollected,Cards collected {0}/{1},已收集卡牌 {0}/{1},収集済みカード {0}/{1},Zebrane karty {0}/{1}
-ID_MainMenuView_Continue,Continue,继续游戏,つづきから,Kontynuuj
-ID_MainMenuView_Credits,Credits,制作人员,クレジット,Twórcy
-ID_MainMenuView_Discord,Discord,Discord,Discord,Discord
-ID_MainMenuView_Exit,Exit,退出,終了,Wyjdź
-ID_MainMenuView_NewGame,New Game,新游戏,はじめから,Nowa gra
-ID_MainMenuView_StartANewGame,Start a new game?,要开始新游戏吗？,新しいゲームを始めますか？,Rozpocząć nową grę?
-ID_MainMenuView_ThisWillEraseYourCurrentProgress,This will erase your current progress and start a new save. This cannot be undone.,这将清除当前进度并创建新存档。此操作无法撤销。,現在の進行状況を消去して新しいセーブデータを作成します。元に戻せません。,Usunie to twój obecny postęp i utworzy nowy zapis. Tej operacji nie można cofnąć.
-ID_MoveSpeed_MoveSpeed,Move speed,移动速度,移動速度,Szybkość ruchu
-ID_MoveSpeed_WalkAroundTheRoomFaster,Walk around the room faster,在房间里走得更快,部屋の中をより速く歩ける,Pozwala szybciej chodzić po pokoju
-ID_MuscleMemory_MuscleMemory,Muscle memory,肌肉记忆,マッスルメモリー,Pamięć mięśniowa
-ID_MuscleMemory_UseItThenThrowDuplicatesWithin,"Use it, then throw duplicates within {0}s - they fly to the box automatically",使用后 {0} 秒内扔出的重复卡牌会自动飞进盒子,発動後 {0} 秒以内に投げた重複カードは自動で箱に飛ぶ,"Użyj, a duplikaty odrzucone w ciągu {0} s same polecą do pudełka"
-ID_PauseView_GamePaused,Game paused,游戏已暂停,ゲーム一時停止中,Gra wstrzymana
-ID_PauseView_MainMenu,Main Menu,主菜单,メインメニュー,Menu główne
-ID_PauseView_Quit,Quit,退出,終了,Wyjdź
-ID_PauseView_Save,Save,保存,セーブ,Zapisz
-ID_PauseView_YourProgressIsSavedAutomatically,Your progress is saved automatically.,你的进度会自动保存。,進行状況は自動的に保存されます。,Twój postęp zapisuje się automatycznie.
-ID_Playmaker_HandSortSCooldownIs20,Hand Sort's cooldown is 20% shorter,整理手牌的冷却时间缩短 20%,手札整理のクールタイムが20%短縮,Czas odnowienia Sortowania ręki krótszy o 20%
-ID_Playmaker_Playmaker,Playmaker,组织者,プレイメーカー,Rozgrywający
-ID_SetSense_InTheAlbumTheIconOf,"In the album, the icon of every set you are holding a new card from gently pulses",在相册中，你手中持有新卡的套组图标会轻轻闪动,アルバムで、新しいカードを持っているセットのアイコンがやさしく脈打つ,"W albumie delikatnie pulsuje ikona każdego zestawu, z którego trzymasz nową kartę"
-ID_SetSense_SetSense,Set sense,套组直觉,セットセンス,Wyczucie zestawu
-ID_SettingsView_AlbumOpenClose,Album open/close,打开/关闭相册,アルバムの開閉,Otwórz/zamknij album
-ID_SettingsView_Apply,Apply,应用,適用,Zastosuj
-ID_SettingsView_Audio,Audio,音频,サウンド,Dźwięk
-ID_SettingsView_Autosave,Autosave,自动保存,オートセーブ,Autozapis
-ID_SettingsView_CameraFieldOfView,Camera Field of View,视野范围,視野角,Pole widzenia kamery
-ID_SettingsView_CardDown,Card down,下一张卡牌,カードを下へ,Karta w dół
-ID_SettingsView_CardMagnet,Card magnet,卡牌磁石,カードマグネット,Magnes na karty
-ID_SettingsView_CardsStackHandSwap,Cards stack/hand swap,牌堆/手牌切换,山札・手札の切り替え,Przełącz stos/rękę
-ID_SettingsView_CardUp,Card up,上一张卡牌,カードを上へ,Karta w górę
-ID_SettingsView_Close,Close,关闭,閉じる,Zamknij
-ID_SettingsView_Deadzone,Deadzone,死区,デッドゾーン,Martwa strefa
-ID_SettingsView_DisplayMode,Display mode,显示模式,表示モード,Tryb wyświetlania
-ID_SettingsView_EnvironmentVolume,Environment volume,环境音量,環境音の音量,Głośność otoczenia
-ID_SettingsView_FlipInspectedCard,Flip inspected card,翻转查看中的卡牌,見ているカードを裏返す,Odwróć oglądaną kartę
-ID_SettingsView_FPSLimit,FPS limit,帧率上限,FPS上限,Limit FPS
-ID_SettingsView_Gamepad,Gamepad,手柄,コントローラー,Kontroler
-ID_SettingsView_General,General,通用,一般,Ogólne
-ID_SettingsView_HandSort,Hand sort,整理手牌,手札整理,Sortowanie ręki
-ID_SettingsView_Info,Info,说明,情報,Info
-ID_SettingsView_InspectCard,Inspect card,查看卡牌,カードを見る,Obejrzyj kartę
-ID_SettingsView_Interact,Interact,互动,インタラクト,Interakcja
-ID_SettingsView_InvertMouseXAxis,Invert mouse X axis,反转鼠标 X 轴,マウスX軸を反転,Odwróć oś X myszy
-ID_SettingsView_InvertMouseYAxis,Invert mouse Y axis,反转鼠标 Y 轴,マウスY軸を反転,Odwróć oś Y myszy
-ID_SettingsView_InvertXAxis,Invert X axis,反转 X 轴,X軸を反転,Odwróć oś X
-ID_SettingsView_InvertYAxis,Invert Y axis,反转 Y 轴,Y軸を反転,Odwróć oś Y
-ID_SettingsView_Keyboard,Keyboard,键盘,キーボード,Klawiatura
-ID_SettingsView_Levitate,Levitate,悬浮术,レビテート,Lewitacja
-ID_SettingsView_MasterVolume,Master volume,主音量,全体音量,Głośność główna
-ID_SettingsView_MouseSensitivity,Mouse sensitivity,鼠标灵敏度,マウス感度,Czułość myszy
-ID_SettingsView_MouseWheelSensitivity,Mouse wheel sensitivity,滚轮灵敏度,ホイール感度,Czułość kółka myszy
-ID_SettingsView_MuscleMemory,Muscle Memory,肌肉记忆,マッスルメモリー,Pamięć mięśniowa
-ID_SettingsView_MusicVolume,Music volume,音乐音量,音楽の音量,Głośność muzyki
-ID_SettingsView_NextPageAlbum,Next page (Album),下一页（相册）,次のページ（アルバム）,Następna strona (album)
-ID_SettingsView_Off,Off,关,オフ,Wył.
-ID_SettingsView_On,On,开,オン,Wł.
-ID_SettingsView_PreviousPageAlbum,Previous page (Album),上一页（相册）,前のページ（アルバム）,Poprzednia strona (album)
-ID_SettingsView_Quality,Quality,画质,画質,Jakość
-ID_SettingsView_ResetAllToDefaults,Reset all to defaults,全部恢复默认,すべて初期設定に戻す,Przywróć wszystkie domyślne
-ID_SettingsView_Resolution,Resolution,分辨率,解像度,Rozdzielczość
-ID_SettingsView_Sensitivity,Sensitivity,灵敏度,感度,Czułość
-ID_SettingsView_ShowHints,Show hints,显示提示,ヒントを表示,Pokazuj podpowiedzi
-ID_SettingsView_SmartAlbumOpen,Smart album open,智能翻页,スマートアルバム,Sprytne otwieranie albumu
-ID_SettingsView_SoundEffectsVolume,Sound effects volume,音效音量,効果音の音量,Głośność efektów
-ID_SettingsView_Sprint,Sprint,冲刺,ダッシュ,Sprint
-ID_SettingsView_TurnCameraWithoutHoldingRMB,Turn camera without holding RMB,无需按住右键即可转动视角,右クリックを押さずに視点を回す,Obracaj kamerą bez trzymania PPM
-ID_SettingsView_UpgradesOpenClose,Upgrades open/close,打开/关闭升级,アップグレードの開閉,Otwórz/zamknij ulepszenia
-ID_SettingsView_Vibrations,Vibrations,震动,振動,Wibracje
-ID_SettingsView_Video,Video,画面,映像,Obraz
-ID_SettingsView_VSync,VSync,垂直同步,垂直同期,Synchronizacja pionowa
-ID_SettingsView_Zoom,Zoom,缩放,ズーム,Przybliżenie
-ID_SkillItem_ExtraCardSlot,Extra card slot,额外卡槽,カードスロット追加,Dodatkowe miejsce na kartę
-ID_SkillItem_IncreaseHowManyCardsYouCan,Increase how many cards you can hold at once,增加一次可持有的卡牌数量,一度に持てるカードの枚数を増やす,"Zwiększa liczbę kart, które możesz trzymać naraz"
-ID_SkillItem_PERMAMENT,PERMAMENT,永久,永続,STAŁE
-ID_SkillItem_UPGRADE,UPGRADE,升级,アップグレード,ULEPSZ
-ID_SmartAlbumOpen_OpensAlbumOnCorrectSetAnd,Opens album on correct set and page for current card,打开相册时直接跳到当前卡牌所属的套组和页面,今持っているカードのセットとページでアルバムを開く,Otwiera album na zestawie i stronie trzymanej karty
-ID_Sprint_BornToRun,Born to run,天生会跑,走るために生まれた,Urodzony do biegu
-ID_Sprint_GrantsYouSprintAbility,Grants you sprint ability,获得冲刺能力,ダッシュができるようになる,Pozwala sprintować
-ID_TaskItem_Completed,completed,已完成,達成済み,ukończone
-ID_TaskItem_HowToUnlock,How to unlock,解锁条件,解放条件,Jak odblokować
-ID_TaskItem_Progress,Progress,进度,進捗,Postęp
-ID_TaskItem_UNLOCK,UNLOCK,解锁,解放,ODBLOKUJ
-ID_TaskItem_UpgradeAlreadyInUse,Upgrade already in use,该升级已在使用中,このアップグレードは使用中,Ulepszenie już aktywne
-ID_TheySenseMore_DuplicatesOnTheFloorTurnGray,Duplicates on the floor turn gray,地上的重复卡牌会变成灰色,床の重複カードがグレーになる,Duplikaty na podłodze stają się szare
-ID_TheySenseMore_TheySenseMore,They sense more...,它们察觉到了更多……,彼らはもっと感じ取っている…,Wyczuwają więcej...
-ID_Traveler_EverySkillSCooldownIs20,Every skill's cooldown is 20% shorter,所有技能的冷却时间缩短 20%,すべてのスキルのクールタイムが20%短縮,Czas odnowienia każdej umiejętności krótszy o 20%
-ID_Traveler_Traveler,Traveler,旅行者,トラベラー,Podróżnik
-ID_UpgradesView_AvailableSkillPoints,available skill points,可用技能点,使用可能なスキルポイント,dostępne punkty umiejętności
-ID_UpgradesView_CompleteAWholeSetToGet,Complete a whole set to get 2 skill points,集齐一整套可获得 2 点技能点,セットを1つ完成させるとスキルポイントを2獲得,Ukończ cały zestaw i zdobądź 2 pkt umiejętności
-ID_UpgradesView_Earn1SkillPointForEach,Earn 1 skill point for each completed page,每完成一页可获得 1 点技能点,ページを1つ埋めるごとにスキルポイントを1獲得,Zdobądź 1 punkt umiejętności za każdą ukończoną stronę
-ID_UpgradesView_SKILLUPGRADES,SKILL UPGRADES,技能升级,スキルアップグレード,ULEPSZENIA UMIEJĘTNOŚCI
-ID_UpgradesView_UPGRADES,UPGRADES,升级,アップグレード,ULEPSZENIA
-ID_WiderVision_ReduceTheGrayFogAndReveal,Reduce the gray fog and reveal more of the area,减少灰雾，看清更大的范围,灰色の霧が薄くなり、より広く見渡せる,Zmniejsza szarą mgłę i odsłania więcej otoczenia
-ID_WiderVision_WiderVision,Wider vision,视野开阔,広い視界,Szersze spojrzenie
-ID_MainMenu_FeedbackForm,"Feedback
-Form","反馈
+Key,English,zh,ja,pl,de,fr,es
+ID_Set_18WheelsOfFutureSteel,18 Wheels of future steel,未来重卡：钢铁18轮,未来の鋼鉄18輪,Ciężarówki przyszłości,Lastwagen der Zukunft,Camions du futur,Camiones del futuro
+ID_Set_2077Beasts,2077 Beasts,2077 野兽,2077 ビースト,Bestie 2077,2077 Bestien,Bêtes 2077,Bestias 2077
+ID_Set_2077Phantoms,2077 Phantoms,2077 幻影,2077 ファントム,Widma 2077,2077 Phantome,Fantômes 2077,Fantasmas 2077
+ID_Set_AnimalsInTheKitchen,Animals in the kitchen,动物厨房,キッチンの動物たち,Zwierzęta w kuchni,Tiere in der Küche,Animaux dans la cuisine,Animales en la cocina
+ID_Set_AnimalsInTheRain,Animals in the rain,踩水小分队,雨の中の動物たち,Zwierzęta w deszczu,Tiere im Regen,Animaux sous la pluie,Animales bajo la lluvia
+ID_Set_Ballon'dOrs,Ballon'd ors,金球典藏,黄金のボール,Złote piłki,Goldene Bälle,Ballons dorés,Balones dorados
+ID_Set_BirdsOfTheSun,Birds of the sun,日之羽,太陽の鳥,Ptaki słońca,Vögel der Sonne,Oiseaux du soleil,Aves del sol
+ID_Set_Ceramics,Ceramics,瓷艺,陶芸,Ceramika,Keramik,Céramiques,Cerámica
+ID_Set_CharmingCottages,Charming cottages,童话小屋,素敵なコテージ,Urocze domki,Bezaubernde Häuschen,Charmantes chaumières,Casitas con encanto
+ID_Set_ChineseCuisine,Chinese cuisine,寻味中华,中華料理,Kuchnia chińska,Chinesische Küche,Cuisine chinoise,Cocina china
+ID_Set_Circus,Circus,马戏团,サーカス,Cyrk,Zirkus,Cirque,Circo
+ID_Set_ClothesForBabyBoy,Clothes for baby boy,男宝衣橱,男の子のベビー服,Ubranka dla chłopca,Babykleidung für Jungen,Vêtements pour bébé garçon,Ropa de bebé para niño
+ID_Set_ClothesForBabyGirl,Clothes for baby girl,女宝衣橱,女の子のベビー服,Ubranka dla dziewczynki,Babykleidung für Mädchen,Vêtements pour bébé fille,Ropa de bebé para niña
+ID_Set_CreaturesOfTheDepth,Creatures of the depth,深海生物,深海の生き物,Stworzenia z głębin,Kreaturen der Tiefe,Créatures des profondeurs,Criaturas de las profundidades
+ID_Set_CuteSpiders,Cute spiders,萌趣蜘蛛,かわいいクモ,Słodkie pająki,Süße Spinnen,Araignées mignonnes,Arañas adorables
+ID_Set_Dresses,Dresses,流光裙影,ドレス,Sukienki,Kleider,Robes,Vestidos
+ID_Set_DunkKings,Dunk kings,灌篮之王,ダンクキング,Królowie wsadów,Dunk-Könige,Rois du dunk,Reyes del mate
+ID_Set_ElectricalVintageItems,Electrical vintage items,复古电器,レトロな電気機器,Urządzenia elektryczne retro,Elektrische Geräte im Retro-Stil,Appareils électriques vintage,Aparatos eléctricos vintage
+ID_Set_Elves,Elves,精灵,エルフ,Elfy,Elfen,Elfes,Elfos
+ID_Set_FamousFairies,Famous fairies,仙子集,有名な妖精,Słynne wróżki,Berühmte Feen,Fées célèbres,Hadas famosas
+ID_Set_FantasticBeasts,Fantastic beasts,异兽录,幻の獣たち,Fantastyczne bestie,Fantastische Tierwesen,Bêtes fantastiques,Bestias fantásticas
+ID_Set_Flowers,Flowers,繁花,花,Kwiaty,Blumen,Fleurs,Flores
+ID_Set_FrenchCuisine,French cuisine,法式料理,フランス料理,Kuchnia francuska,Französische Küche,Cuisine française,Cocina francesa
+ID_Set_Fur-Ever&Always,Fur-Ever&Always,茸情永恒,もふもふフォーエバー,Futrzani na zawsze,Fellfreunde für immer,Amis à poils pour toujours,Peludos para siempre
+ID_Set_Greece,Greece,希腊,ギリシャ,Grecja,Griechenland,Grèce,Grecia
+ID_Set_Halloween,Halloween,万圣奇妙夜,ハロウィン,Halloween,Halloween,Halloween,Halloween
+ID_Set_Handbags,Handbags,手提包,ハンドバッグ,Torebki,Handtaschen,Sacs à main,Bolsos
+ID_Set_Iceland,Iceland,冰岛,アイスランド,Islandia,Island,Islande,Islandia
+ID_Set_ItalianCuisine,Italian cuisine,意式风味,イタリア料理,Kuchnia włoska,Italienische Küche,Cuisine italienne,Cocina italiana
+ID_Set_Italy,Italy,意大利,イタリア,Włochy,Italien,Italie,Italia
+ID_Set_It'sJustABench,It's just a bench,不过一张长椅,ただのベンチ,To tylko ławka,Nur eine Sitzbank,Ce n'est qu'un banc,Solo es un banco
+ID_Set_Lapland,Lapland,拉普兰,ラップランド,Laponia,Lappland,Laponie,Laponia
+ID_Set_MoonBirds,Moon birds,月之羽,月の鳥,Ptaki księżyca,Mondvögel,Oiseaux de la lune,Aves de la luna
+ID_Set_MusicalInstruments,Musical instruments,乐器,楽器,Instrumenty muzyczne,Musikinstrumente,Instruments de musique,Instrumentos musicales
+ID_Set_MyFirstPainting!,My first painting!,我的第一幅画！,はじめての絵！,Mój pierwszy obrazek!,Mein erstes Bild!,Mon premier tableau !,¡Mi primer cuadro!
+ID_Set_Origami,Origami,折纸,折り紙,Origami,Origami,Origami,Origami
+ID_Set_Pharmacy,Pharmacy,老药房,薬局,Apteka,Apotheke,Pharmacie,Farmacia
+ID_Set_PlantsOfAfrica,Plants of Africa,非洲植物志,アフリカの植物,Rośliny Afryki,Pflanzen Afrikas,Plantes d'Afrique,Plantas de África
+ID_Set_PocketHeroes,Pocket heroes,口袋英雄,ポケットヒーロー,Kieszonkowi bohaterowie,Taschenhelden,Héros de poche,Héroes de bolsillo
+ID_Set_Poland,Poland,波兰,ポーランド,Polska,Polen,Pologne,Polonia
+ID_Set_PolishCuisine,Polish cuisine,波兰美食,ポーランド料理,Kuchnia polska,Polnische Küche,Cuisine polonaise,Cocina polaca
+ID_Set_RoadLegends,Road legends,公路传奇,ロードレジェンド,Legendy dróg,Legenden der Straße,Légendes de la route,Leyendas de la carretera
+ID_Set_SleepingAnimals,Sleeping animals,晚安，小动物,眠る動物たち,Śpiące zwierzęta,Schlafende Tiere,Animaux endormis,Animales dormidos
+ID_Set_Spain,Spain,西班牙,スペイン,Hiszpania,Spanien,Espagne,España
+ID_Set_TheCollector,The collector,收藏家,コレクター,Kolekcjoner,Der Sammler,Le Collectionneur,El Coleccionista
+ID_Set_Tokyo,Tokyo,东京,東京,Tokio,Tokio,Tokyo,Tokio
+ID_Set_UnderwaterWorld,Underwater world,水下世界,海の中の世界,Podwodny świat,Unterwasserwelt,Monde sous-marin,Mundo submarino
+ID_Set_UniqueWands,Unique wands,珍奇魔杖,特別な杖,Unikatowe różdżki,Einzigartige Zauberstäbe,Baguettes uniques,Varitas únicas
+ID_Set_Universe,Universe,宇宙,宇宙,Wszechświat,Universum,Univers,Universo
+ID_Set_Vegetables,Vegetables,蔬菜,野菜,Warzywa,Gemüse,Légumes,Verduras
+ID_Set_Winterland,Winterland,冬日之境,ウィンターランド,Kraina zimy,Winterland,Pays d'hiver,Tierra de invierno
+ID_AnalyticsConsentView_Decline,Decline,拒绝,拒否する,Odrzuć,Ablehnen,Refuser,Rechazar
+ID_AnalyticsConsentView_OK,OK,确定,OK,OK,OK,OK,Aceptar
+ID_OK,OK,确定,OK,OK,OK,OK,Aceptar
+ID_Popup_Decline,Decline,拒绝,拒否する,Odrzuć,Ablehnen,Refuser,Rechazar
+ID_Success,Success!,成功！,成功,Gotowe,Geschafft!,C'est fait !,¡Listo!
+ID_Popup_AreYouSureTitle,Are you sure?,确定吗？,よろしいですか？,Na pewno?,Bist du sicher?,Tu confirmes ?,¿Confirmas?
+ID_JoinDiscordServer,Join our Discord server!,加入我们的 Discord 服务器！,Discord サーバーに参加,Dołącz do serwera Discord,Tritt unserem Discord-Server bei!,Rejoins notre serveur Discord !,¡Únete a nuestro servidor de Discord!
+ID_MainMenu_Play,Play,开始游戏,プレイ,Graj,Spielen,Jouer,Jugar
+ID_MainMenu_Options,Options,设置,設定,Opcje,Optionen,Options,Opciones
+ID_MainMenu_WishlistNow,Wishlist Now!,加入愿望单！,ウィッシュリストに追加！,Dodaj do listy życzeń!,Auf die Wunschliste!,Ajouter à la liste de souhaits !,¡Añadir a deseados!
+ID_PauseView_Resume,Resume,继续,再開,Wróć do gry,Weiter,Reprendre,Continuar
+ID_PauseView_Paused,Paused,已暂停,一時停止中,Pauza,Pausiert,En pause,En pausa
+ID_CardAlbumView_1SkillPoint,+1 skill point!,技能点 +1！,+1 スキルポイント！,+1 punkt umiejętności!,+1 Fähigkeitspunkt!,+1 point de compétence !,¡+1 punto de habilidad!
+ID_CardAlbumView_BACK,BACK,返回,もどる,WRÓĆ,ZURÜCK,RETOUR,VOLVER
+ID_CardAlbumView_CATEGORIES,CATEGORIES,类目,カテゴリー,KATEGORIE,KATEGORIEN,CATÉGORIES,CATEGORÍAS
+ID_CardAlbumView_CollectionProgress,collection progress,收集进度,コレクション進捗,postęp kolekcji,Sammlungsfortschritt,progression de la collection,progreso de la colección
+ID_CardAlbumView_NextPage,next page,下一页,次のページ,następna strona,nächste Seite,page suivante,página siguiente
+ID_CardAlbumView_OpenCollection,Open collection,打开收藏,コレクションを開く,Otwórz kolekcję,Sammlung öffnen,Ouvrir la collection,Abrir la colección
+ID_CardAlbumView_PressOnCardOrUseTo,Click the card or press <b>{0}</b> to flip it.,点击卡牌或按 {0} 翻面,カードをクリックするか {0} で裏返す,"Kliknij kartę lub naciśnij <b>{0}</b>, aby ją odwrócić.","Klick auf die Karte oder drücke <b>{0}</b>, um sie umzudrehen.",Clique sur la carte ou appuie sur <b>{0}</b> pour la retourner.,Pulsa la carta o <b>{0}</b> para darle la vuelta.
+ID_CardAlbumView_PressToFlip,Press <b>{0}</b> to flip,按 {0} 翻面,{0} で裏返す,"Naciśnij <b>{0}</b>, aby odwrócić kartę.","Drücke <b>{0}</b>, um die Karte umzudrehen.",Appuie sur <b>{0}</b> pour retourner la carte.,Pulsa <b>{0}</b> para darle la vuelta.
+ID_CardAlbumView_PreviousPage,Previous page,上一页,前のページ,Poprzednia strona,Vorherige Seite,Page précédente,Página anterior
+ID_CardAlbumView_SET,SET,卡组,セット,ZESTAW,SERIE,SÉRIE,SERIE
+ID_CardAlbumView_SkillPoint,+{0} Skill point!,技能点 +{0}！,+{0} スキルポイント！,+{0} punkt umiejętności!,+{0} Fähigkeitspunkt!,+{0} point de compétence !,¡+{0} punto de habilidad!
+ID_CardAlbumView_SkillPoints,+{0} Skill points!,技能点 +{0}！,+{0} スキルポイント！,+{0} punkt(y) umiejętności!,+{0} Fähigkeitspunkte!,+{0} points de compétence !,¡+{0} puntos de habilidad!
+ID_CardButton_Settings,Settings,设置,設定,Ustawienia,Einstellungen,Paramètres,Ajustes
+ID_CardMagnet_PullUpToMatchingCardsToward,Pull up to {0} matching cards toward you,最多吸引 {0} 张同卡组卡牌到手中,同じセットのカードを最大 {0} 枚引き寄せる,Przyciąga do siebie {0} kart z tego samego zestawu,Zieht bis zu {0} passende Karten zu dir,Attire jusqu'à {0} cartes de la même série,Atrae hasta {0} cartas de la misma serie
+ID_CarePackage_CarePackage,Care Package,补给包,ケアパッケージ,Paczka wsparcia,Hilfspaket,Colis de soutien,Paquete de ayuda
+ID_CarePackage_Grants5SkillPoints,Grants 5 skill points,获得 5 点技能点,スキルポイントを5獲得,Daje 5 punktów umiejętności,Gibt 5 Fähigkeitspunkte,Donne 5 points de compétence,Otorga 5 puntos de habilidad
+ID_ConfirmationPopupView_Cancel,Cancel,取消,キャンセル,Anuluj,Abbrechen,Annuler,Cancelar
+ID_ConfirmationPopupView_Confirm,Confirm,确认,決定,Potwierdź,Bestätigen,Confirmer,Confirmar
+ID_Credits_Attributions,Attributions:,素材来源：,クレジット表記：,Wykorzystane materiały:,Verwendete Materialien:,Crédits :,Atribuciones:
+ID_Credits_EverythingElsePiotrWesolowski,Everything else: Piotr Wesolowski,其他全部：Piotr Wesolowski,その他すべて：Piotr Wesolowski,Wszystko pozostałe: Piotr Wesolowski,Alles Übrige: Piotr Wesolowski,Tout le reste : Piotr Wesolowski,Todo lo demás: Piotr Wesolowski
+ID_Credits_GameCreatedBy,Game created by,游戏制作,ゲーム制作,Grę stworzył,Spiel von,Jeu créé par,Juego creado por
+ID_Credits_GameMusicDonatBaracsi,Game Music: Donat Baracsi,游戏音乐：Donat Baracsi,音楽：Donat Baracsi,Muzyka: Donat Baracsi,Musik: Donat Baracsi,Musique : Donat Baracsi,Música: Donat Baracsi
+ID_Credits_InputIconsKenney,Input icons: Kenney,按键图标：Kenney,入力アイコン：Kenney,Ikony przycisków: Kenney,Tastensymbole: Kenney,Icônes de touches : Kenney,Iconos de botones: Kenney
+ID_Credits_PressAnyButtonToSkip,Press any button to skip,按任意键跳过,いずれかのボタンでスキップ,"Naciśnij dowolny przycisk, aby pominąć",Beliebige Taste zum Überspringen,Appuie sur une touche pour passer,Pulsa cualquier botón para saltar
+ID_Credits_ScrollModelFlukierJupiterHttpsSkfbLy,Scroll model: FlukierJupiter https://skfb.ly/6pIAU,卷轴模型：FlukierJupiter https://skfb.ly/6pIAU,巻物モデル：FlukierJupiter https://skfb.ly/6pIAU,Model zwoju: FlukierJupiter https://skfb.ly/6pIAU,Schriftrollen-Modell: FlukierJupiter https://skfb.ly/6pIAU,Modèle de parchemin : FlukierJupiter https://skfb.ly/6pIAU,Modelo de pergamino: FlukierJupiter https://skfb.ly/6pIAU
+ID_Credits_SpecialThanksTo,Special thanks to:,特别鸣谢：,スペシャルサンクス：,Szczególne podziękowania:,Besonderen Dank an:,Remerciements spéciaux :,Agradecimientos especiales:
+ID_Credits_SteamArtZofiaUlman,Steam art: Zofia Ulman,Steam 美术：Zofia Ulman,Steam アート：Zofia Ulman,Grafiki Steam: Zofia Ulman,Steam-Grafiken: Zofia Ulman,Illustrations Steam : Zofia Ulman,Arte de Steam: Zofia Ulman
+ID_Credits_SteamAudioSFXsWladyslawMyslinski,Steam Audio & SFX: Wladyslaw Myslinski,音效与 Steam Audio：Wladyslaw Myslinski,効果音・Steam Audio：Wladyslaw Myslinski,Efekty dźwiękowe i Steam Audio: Wladyslaw Myslinski,Steam Audio & Soundeffekte: Wladyslaw Myslinski,Steam Audio et effets sonores : Wladyslaw Myslinski,Steam Audio y efectos de sonido: Wladyslaw Myslinski
+ID_Credits_Testers,Testers,测试人员,テスター,Testerzy,Tester,Testeurs,Probadores
+ID_DejaVu_CardsInYourHandThatAre,Cards in your hand that are duplicates become gray,手牌中的重复卡牌会变成灰色,手札の重複カードがグレーになる,Duplikaty w twojej ręce stają się szare,Doppelte Karten in deiner Hand werden grau,Les doublons dans ta main deviennent gris,Los duplicados de tu mano se vuelven grises
+ID_DejaVu_DejaVu,Deja vu,似曾相识,デジャヴ,Deja vu,Déjà-vu,Déjà-vu,Déjà vu
+ID_ExtraCardSlot_HoldUpToCardsAtOnce,Hold up to {0} cards at once,最多同时持有 {0} 张卡牌,一度に最大 {0} 枚のカードを持てる,Pozwala trzymać jednocześnie do {0} kart,Halte bis zu {0} Karten gleichzeitig,Porte jusqu'à {0} cartes à la fois,Lleva hasta {0} cartas a la vez
+ID_GameplayHudView_Active,Active - {0},生效中 - {0},発動中 - {0},Aktywne - {0},Aktiv - {0},Actif - {0},Activo - {0}
+ID_GameplayHudView_Album,Album {0},卡册 {0},アルバム {0},Album {0},Album {0},Album {0},Álbum {0}
+ID_GameplayHudView_AlbumB,Album [B],卡册 [B],アルバム [B],Album [B],Album [B],Album [B],Álbum [B]
+ID_GameplayHudView_CardMagnet,Card magnet {0},卡牌磁铁 {0},カードマグネット {0},Magnes na karty {0},Kartenmagnet {0},Aimant à cartes {0},Imán de cartas {0}
+ID_GameplayHudView_CardMagnet1,Card magnet [1],卡牌磁铁 [1],カードマグネット [1],Magnes na karty [1],Kartenmagnet [1],Aimant à cartes [1],Imán de cartas [1]
+ID_GameplayHudView_CardMagnetIsReady,Card Magnet is ready <b>{0}</b>,卡牌磁铁已就绪 {0},カードマグネット準備完了 {0},Magnes na karty gotowy <b>{0}</b>,Kartenmagnet ist bereit <b>{0}</b>,L'aimant à cartes est prêt <b>{0}</b>,El imán de cartas está listo <b>{0}</b>
+ID_GameplayHudView_FinalCardArrivedNearOneOf,Final card arrived near one of the doors,最后一张卡牌出现在某扇门附近,最後のカードがドアのそばに届いた,Ostatnia karta pojawiła się przy drzwiach,Die letzte Karte ist an einer der Türen angekommen,La dernière carte est arrivée près d'une des portes,La última carta ha llegado junto a una de las puertas
+ID_GameplayHudView_HandSort,Hand sort {0},整理手牌 {0},手札整理 {0},Sortowanie ręki {0},Handsortierung {0},Trier la main {0},Ordenar la mano {0}
+ID_GameplayHudView_HandSort2,Hand sort [2],整理手牌 [2],手札整理 [2],Sortowanie ręki [2],Handsortierung [2],Trier la main [2],Ordenar la mano [2]
+ID_GameplayHudView_HandSortIsReady,Hand Sort is ready <b>{0}</b>,整理手牌已就绪 {0},手札整理の準備完了 {0},Sortowanie ręki gotowe <b>{0}</b>,Handsortierung ist bereit <b>{0}</b>,Le tri de la main est prêt <b>{0}</b>,Ordenar la mano está listo <b>{0}</b>
+ID_GameplayHudView_Levitate,Levitate {0},悬浮术 {0},レビテート {0},Lewitacja {0},Schweben {0},Lévitation {0},Levitar {0}
+ID_GameplayHudView_LevitateIsReady,Levitate is ready <b>{0}</b>,悬浮术已就绪 {0},レビテート準備完了 {0},Lewitacja gotowa <b>{0}</b>,Schweben ist bereit <b>{0}</b>,La lévitation est prête <b>{0}</b>,Levitar está listo <b>{0}</b>
+ID_GameplayHudView_MuscleMemory,Muscle memory {0},肌肉记忆 {0},マッスルメモリー {0},Pamięć mięśniowa {0},Muskelgedächtnis {0},Mémoire musculaire {0},Memoria muscular {0}
+ID_GameplayHudView_MuscleMemoryIsReady,Muscle Memory is ready <b>{0}</b>,肌肉记忆已就绪 {0},マッスルメモリー準備完了 {0},Pamięć mięśniowa gotowa <b>{0}</b>,Muskelgedächtnis ist bereit <b>{0}</b>,La mémoire musculaire est prête <b>{0}</b>,La memoria muscular está lista <b>{0}</b>
+ID_GameplayHudView_NewLetterArrivedNearOneOf,New letter arrived near one of the doors,有新的信件出现在某扇门附近,新しい手紙がドアのそばに届いた,Nowy list pojawił się przy drzwiach,Ein neuer Brief liegt an einer der Türen,Une nouvelle lettre est arrivée près d'une des portes,Ha llegado una nueva carta junto a una de las puertas
+ID_GameplayHudView_NoCardsFromThisSetWere,No cards from this set were nearby,附近没有同一卡组的卡牌,このセットのカードは近くにない,W pobliżu nie ma kart z tego zestawu,Keine Karten aus dieser Serie in der Nähe,Aucune carte de cette série à proximité,No había cartas de esta serie cerca
+ID_GameplayHudView_PressOrToCycleThroughYour,Press <b>{0}</b> or <b>{1}</b> to cycle through your cards,按 {0} 或 {1} 切换手中的卡牌,{0} か {1} で手札を切り替える,"Naciśnij <b>{0}</b> lub <b>{1}</b>, aby przewijać karty w ręce","<b>{0}</b> oder <b>{1}</b>, um durch deine Karten zu blättern",<b>{0}</b> ou <b>{1}</b> pour parcourir tes cartes,Pulsa <b>{0}</b> o <b>{1}</b> para pasar tus cartas
+ID_GameplayHudView_PressToOpenTheAlbum,Press <b>{0}</b> to open the album,按 {0} 打开卡册,{0} でアルバムを開く,"Naciśnij <b>{0}</b>, aby otworzyć album",Mit <b>{0}</b> öffnest du das Album,<b>{0}</b> pour ouvrir l'album,Pulsa <b>{0}</b> para abrir el álbum
+ID_GameplayHudView_PressToPutTheDuplicateIn,Press <b>{0}</b> to put the duplicate in the box,按 {0} 把重复卡牌放进盒子,{0} で重複カードを箱に入れる,"Naciśnij <b>{0}</b>, aby wrzucić duplikat do pudełka",Mit <b>{0}</b> legst du das Duplikat in die Kiste,<b>{0}</b> pour ranger le doublon dans la boîte,Pulsa <b>{0}</b> para guardar el duplicado en la caja
+ID_GameplayHudView_RMBDragToRotateCamera,<b>[RMB]</b> + Drag to rotate camera,鼠标右键 + 拖动以旋转视角,マウスの右ボタン + ドラッグで視点を回す,"<b>[PPM]</b> + przeciągnij, aby obrócić kamerę.",<b>[Rechte Maustaste]</b> + Ziehen dreht die Kamera,<b>[Clic droit]</b> + glisser pour tourner la caméra,<b>[Clic der.]</b> + arrastrar para girar la cámara
+ID_GameplayHudView_ScrollTheMouseWheelToCycle,Scroll the <b>mouse wheel</b> to cycle through your cards,滚动鼠标滚轮切换手中的卡牌,マウスホイールで手札を切り替える,"Kręć <b>kółkiem myszy</b>, aby przewijać karty w ręce",Mit dem <b>Mausrad</b> durch deine Karten blättern,Utilise la <b>molette</b> pour parcourir tes cartes,Usa la <b>rueda del ratón</b> para pasar tus cartas
+ID_GameplayHudView_SmartAlbumOpen,Smart album open {0},智能翻页 {0},スマートアルバム {0},Sprytne otwieranie albumu {0},Direktes Öffnen {0},Ouverture ciblée {0},Apertura inteligente {0}
+ID_GameplayHudView_SmartAlbumOpen3,Smart album open [3],智能翻页 [3],スマートアルバム [3],Sprytne otwieranie albumu [3],Direktes Öffnen [3],Ouverture ciblée [3],Apertura inteligente [3]
+ID_GameplayHudView_SmartAlbumOpenIsReady,Smart Album Open is ready <b>{0}</b>,智能翻页已就绪 {0},スマートアルバム準備完了 {0},Sprytne otwieranie albumu gotowe <b>{0}</b>,Direktes Öffnen ist bereit <b>{0}</b>,L'ouverture ciblée est prête <b>{0}</b>,La apertura inteligente está lista <b>{0}</b>
+ID_GameplayHudView_SwitchToHand,Switch to hand {0},展开手牌 {0},手札に切り替え {0},Przełącz na rękę {0},Zur Hand wechseln {0},Passer à la main {0},Cambiar a la mano {0}
+ID_GameplayHudView_SwitchToHandTAB,Switch to hand [TAB],展开手牌 [TAB],手札に切り替え [TAB],Przełącz na rękę [TAB],Zur Hand wechseln [TAB],Passer à la main [TAB],Cambiar a la mano [TAB]
+ID_GameplayHudView_SwitchToPile,Switch to pile {0},收拢手牌 {0},山札に切り替え {0},Przełącz na stos {0},Zum Stapel wechseln {0},Passer à la pile {0},Cambiar al montón {0}
+ID_GameplayHudView_TaskFinishedGetYourRewardIn,Task finished! Get your reward in upgrades panel.,任务完成！到升级面板领取奖励。,タスク達成！アップグレード画面で報酬を受け取ろう。,Zadanie ukończone! Odbierz nagrodę w panelu ulepszeń.,Aufgabe erledigt! Hol dir die Belohnung im Verbesserungsmenü.,Objectif accompli ! Récupère ta récompense dans les améliorations.,¡Tarea completada! Recoge tu recompensa en el panel de mejoras.
+ID_GameplayHudView_ThisCardIsAlreadyInThe,This card is already in the duplicates box,这张卡牌已经在重复收纳盒里了,このカードはすでに重複ボックスにある,Ta karta już jest w pudełku na duplikaty,Diese Karte liegt schon in der Duplikate-Kiste,Cette carte est déjà dans la boîte à doublons,Esta carta ya está en la caja de duplicados
+ID_GameplayHudView_ThisCardIsNotADuplicate,This card is not a duplicate!,这张卡牌不是重复的！,このカードは重複ではない！,Ta karta nie jest duplikatem!,Diese Karte ist kein Duplikat!,Cette carte n'est pas un doublon !,¡Esta carta no es un duplicado!
+ID_GameplayHudView_ToLookAround,{0} to look around,{0} 环顾四周,{0} で見回す,"{0}, aby się rozejrzeć",{0} zum Umsehen,{0} pour regarder autour de toi,{0} para mirar alrededor
+ID_GameplayHudView_ToRotateCamera,{2} to rotate camera,{2} 旋转视角,{2} で視点を回す,"{2}, aby obrócić kamerę",{2} dreht die Kamera,{2} pour tourner la caméra,{2} para girar la cámara
+ID_GameplayHudView_Upgrades,Upgrades {0},升级 {0},アップグレード {0},Ulepszenia {0},Verbesserungen {0},Améliorations {0},Mejoras {0}
+ID_GameplayHudView_UpgradesU,Upgrades [U],升级 [U],アップグレード [U],Ulepszenia [U],Verbesserungen [U],Améliorations [U],Mejoras [U]
+ID_GameplayHudView_YouJustFoundADuplicatePut,You just found a duplicate - put it in the box near the TV,你找到了一张重复卡牌——把它放进电视旁的盒子里,重複カードを見つけた——テレビのそばの箱に入れよう,To duplikat — wrzuć go do pudełka przy telewizorze.,Du hast ein Duplikat gefunden - leg es in die Kiste beim Fernseher,Tu viens de trouver un doublon : mets-le dans la boîte près de la télé,Has encontrado un duplicado: mételo en la caja junto a la tele
+ID_GameplayHudView_YourHandIsFullPressTo,Your hand is full. Press <b>{0}</b> to throw a card,手牌已满。按 {0} 扔掉一张卡牌,手札がいっぱい。{0} でカードを投げる,"Ręka jest pełna. Naciśnij <b>{0}</b>, aby odrzucić kartę",Deine Hand ist voll. Mit <b>{0}</b> wirfst du eine Karte weg,Ta main est pleine. <b>{0}</b> pour lancer une carte,Tienes la mano llena. Pulsa <b>{0}</b> para lanzar una carta
+ID_HandSort_SortTheCardsCurrentlyHeldIn,Sort the cards currently held in your hand,对当前手牌进行排序,今持っている手札を整理する,Sortuje karty trzymane w ręce,Sortiert die Karten in deiner Hand,Trie les cartes que tu as en main,Ordena las cartas que llevas en la mano
+ID_HelpingHands_CardMagnetAttractsOneAdditionalCard,Card Magnet attracts one additional card,卡牌磁铁多吸引一张卡牌,カードマグネットの対象が1枚増える,Magnes na karty przyciąga jedną kartę więcej,Kartenmagnet zieht eine Karte mehr an,L'aimant à cartes attire une carte de plus,El imán de cartas atrae una carta más
+ID_HelpingHands_HelpingHands,Helping Hands,得力助手,ヘルピングハンド,Pomocne dłonie,Helfende Hände,Coup de main,Manos amigas
+ID_IsThisMagic_IsThisMagic,Is this magic?...,这是魔法吗？……,これって魔法？…,Czy to magia?...,Ist das Magie?...,C'est de la magie ?...,¿Esto es magia?...
+ID_IsThisMagic_UnlocksLevitateRaiseTheSelectedCard,Unlocks Levitate - raise the selected card's set-mates off the ground,解锁悬浮术——让指定卡牌同卡组的卡牌悬浮起来,レビテートを解放——選んだカードと同じセットのカードを浮かせる,Odblokowuje Lewitację - podnosi z podłogi karty z zestawu wybranej karty,Schaltet Schweben frei - hebt die Karten aus der Serie der gewählten Karte vom Boden,Débloque la lévitation : soulève les cartes de la même série que celle choisie,Desbloquea Levitar: eleva del suelo las cartas de la misma serie que la carta seleccionada.
+ID_KeyBind_Reset,Reset,重置,リセット,Przywróć,Zurücksetzen,Réinitialiser,Restablecer
+ID_KeyBind_ThrowCard,Throw card,扔出卡牌,カードを投げる,Odrzuć kartę,Karte werfen,Lancer une carte,Lanzar carta
+ID_Levitate_RaiseTheSelectedCardSSet,Raise the selected card's set-mates off the ground,让指定卡牌同卡组的卡牌浮起来,選んだカードと同じセットのカードを浮かせる,Unosi karty z zestawu wybranej karty do góry,Hebt die Karten aus der Serie der gewählten Karte vom Boden,Soulève les cartes de la même série que celle choisie,Eleva del suelo las cartas de la misma serie que la carta seleccionada.
+ID_MainMenuView_Album,<b>Album</b>,卡册,アルバム,Album,Album,Album,Álbum
+ID_MainMenuView_CardsCollected,Cards collected {0}/{1},已收集卡牌 {0}/{1},収集済みカード {0}/{1},Zebrane karty {0}/{1},Karten gesammelt {0}/{1},Cartes collectées {0}/{1},Cartas conseguidas {0}/{1}
+ID_MainMenuView_Continue,<b>Continue</b>,继续游戏,つづきから,Kontynuuj,Fortsetzen,Continuer,Continuar
+ID_MainMenuView_Credits,<b>Credits</b>,制作人员,クレジット,Twórcy,Mitwirkende,Crédits,Créditos
+ID_MainMenuView_Discord,<b>Discord</b>,Discord,Discord,Discord,Discord,Discord,Discord
+ID_MainMenuView_Exit,<b>Exit</b>,退出,終了,Wyjdź,Beenden,Quitter,Salir
+ID_MainMenuView_NewGame,<b>New Game</b>,新游戏,はじめから,Nowa gra,Neues Spiel,Nouvelle partie,Partida nueva
+ID_MainMenuView_StartANewGame,Start a new game?,要开始新游戏吗？,新しいゲームを始めますか？,Rozpocząć nową grę?,Neues Spiel starten?,Commencer une nouvelle partie ?,¿Empezar una partida nueva?
+ID_MainMenuView_ThisWillEraseYourCurrentProgress,This will erase your current progress and start a new save. This cannot be undone.,这将清除当前进度并创建新存档。此操作无法撤销。,現在の進行状況を消去して新しいセーブデータを作成します。元に戻せません。,Usunie to twój obecny postęp i utworzy nowy zapis. Tej operacji nie można cofnąć.,Damit wird dein aktueller Fortschritt gelöscht und ein neuer Spielstand begonnen. Das lässt sich nicht rückgängig machen.,Cela effacera ta progression actuelle et créera une nouvelle sauvegarde. C'est irréversible.,Esto borrará tu progreso actual y empezará una partida nueva. No se puede deshacer.
+ID_MoveSpeed_MoveSpeed,Move speed,移动速度,移動速度,Szybkość ruchu,Lauftempo,Vitesse de déplacement,Velocidad de movimiento
+ID_MoveSpeed_WalkAroundTheRoomFaster,Walk around the room faster,在房间里走得更快,部屋の中をより速く歩ける,Pozwala szybciej chodzić po pokoju,Du bewegst dich schneller durch den Raum,Déplace-toi plus vite dans la pièce,Te mueves más rápido por la habitación
+ID_MuscleMemory_MuscleMemory,Muscle memory,肌肉记忆,マッスルメモリー,Pamięć mięśniowa,Muskelgedächtnis,Mémoire musculaire,Memoria muscular
+ID_MuscleMemory_UseItThenThrowDuplicatesWithin,"Use it, then throw duplicates within {0}s - they fly to the box automatically",使用后 {0} 秒内扔出的重复卡牌会自动飞进盒子,発動後 {0} 秒以内に投げた重複カードは自動で箱に飛ぶ,"Użyj, a duplikaty odrzucone w ciągu {0} s same polecą do pudełka",Aktiviere sie und wirf dann innerhalb von {0} s Duplikate weg - sie fliegen von selbst in die Kiste,"Active-la, puis lance des doublons pendant {0} s : ils filent tout seuls dans la boîte",Actívala y lanza duplicados durante {0} s: van solos a la caja
+ID_PauseView_GamePaused,Game paused,游戏已暂停,ゲーム一時停止中,Gra wstrzymana,Spiel pausiert,Partie en pause,Partida en pausa
+ID_PauseView_MainMenu,Main Menu,主菜单,メインメニュー,Menu główne,Hauptmenü,Menu principal,Menú principal
+ID_PauseView_Quit,Quit,退出,終了,Wyjdź,Beenden,Quitter,Salir
+ID_PauseView_Save,Save,保存,セーブ,Zapisz,Speichern,Sauvegarder,Guardar
+ID_PauseView_YourProgressIsSavedAutomatically,Your progress is saved automatically.,你的进度会自动保存。,進行状況は自動的に保存されます。,Twój postęp zapisuje się automatycznie.,Dein Fortschritt wird automatisch gespeichert.,Ta progression est sauvegardée automatiquement.,Tu progreso se guarda automáticamente.
+ID_Playmaker_HandSortSCooldownIs20,Hand Sort's cooldown is 20% shorter,整理手牌的冷却时间缩短 20%,手札整理のクールタイムが20%短縮,Czas odnowienia Sortowania ręki krótszy o 20%,Abklingzeit der Handsortierung um 20 % kürzer,Le temps de recharge du tri de la main est réduit de 20 %,El tiempo de recarga de Ordenar la mano es un 20 % menor
+ID_Playmaker_Playmaker,Playmaker,组织者,プレイメーカー,Rozgrywający,Spielmacher,Meneur de jeu,Director de juego
+ID_SetSense_InTheAlbumTheIconOf,"In the album, the icon of every set you are holding a new card from gently pulses",在卡册中，你手中持有的非重复卡牌对应卡组图标会轻轻闪烁,アルバムで、新しいカードを持っているセットのアイコンがやさしく脈打つ,"W albumie delikatnie pulsuje ikona każdego zestawu, z którego trzymasz nową kartę","Im Album pulsiert das Symbol jeder Serie, von der du eine neue Karte dabeihast","Dans l'album, l'icône de chaque série dont tu portes une nouvelle carte pulse doucement","En el álbum, el icono de cada serie de la que llevas una carta nueva late suavemente"
+ID_SetSense_SetSense,Set sense,卡组直觉,セットセンス,Czutka zestawu,Serien-Spürsinn,Sens des séries,Instinto de serie
+ID_SettingsView_AlbumOpenClose,Album open/close,打开/关闭卡册,アルバムの開閉,Otwórz/zamknij album,Album öffnen/schließen,Ouvrir/fermer l'album,Abrir/cerrar el álbum
+ID_SettingsView_Apply,Apply,应用,適用,Zastosuj,Übernehmen,Appliquer,Aplicar
+ID_SettingsView_Audio,Audio,音频,サウンド,Dźwięk,Audio,Audio,Audio
+ID_SettingsView_Autosave,Autosave,自动保存,オートセーブ,Autozapis,Autospeichern,Sauvegarde auto,Guardado automático
+ID_SettingsView_CameraFieldOfView,Camera Field of View,视野范围,視野角,Pole widzenia kamery,Sichtfeld der Kamera,Champ de vision,Campo de visión
+ID_SettingsView_CardDown,Card down,下一张卡牌,カードを下へ,Karta w dół,Karte runter,Carte vers le bas,Carta abajo
+ID_SettingsView_CardMagnet,Card magnet,卡牌磁铁,カードマグネット,Magnes na karty,Kartenmagnet,Aimant à cartes,Imán de cartas
+ID_SettingsView_CardsStackHandSwap,Cards stack/hand swap,展开/收拢手牌,山札・手札の切り替え,Przełącz stos/rękę,Stapel/Hand wechseln,Basculer pile/main,Cambiar montón/mano
+ID_SettingsView_CardUp,Card up,上一张卡牌,カードを上へ,Karta w górę,Karte rauf,Carte vers le haut,Carta arriba
+ID_SettingsView_Close,Close,关闭,閉じる,Zamknij,Schließen,Fermer,Cerrar
+ID_SettingsView_Deadzone,Deadzone,死区,デッドゾーン,Martwa strefa,Totzone,Zone morte,Zona muerta
+ID_SettingsView_DisplayMode,Display mode,显示模式,表示モード,Tryb wyświetlania,Anzeigemodus,Mode d'affichage,Modo de pantalla
+ID_SettingsView_EnvironmentVolume,Environment volume,环境音量,環境音の音量,Głośność otoczenia,Umgebungslautstärke,Volume de l'ambiance,Volumen del entorno
+ID_SettingsView_FlipInspectedCard,Flip inspected card,翻转查看中的卡牌,見ているカードを裏返す,Odwróć oglądaną kartę,Betrachtete Karte umdrehen,Retourner la carte examinée,Girar la carta que examinas
+ID_SettingsView_FPSLimit,FPS limit,帧率上限,FPS上限,Limit FPS,FPS-Grenze,Limite de FPS,Límite de FPS
+ID_SettingsView_Gamepad,Gamepad,手柄,コントローラー,Kontroler,Controller,Manette,Mando
+ID_SettingsView_General,General,通用,一般,Ogólne,Allgemein,Général,General
+ID_SettingsView_HandSort,Hand sort,整理手牌,手札整理,Sortowanie ręki,Handsortierung,Trier la main,Ordenar la mano
+ID_SettingsView_Info,Info,说明,情報,Info,Info,Infos,Información
+ID_SettingsView_InspectCard,Inspect card,查看卡牌,カードを見る,Obejrzyj kartę,Karte betrachten,Examiner la carte,Examinar carta
+ID_SettingsView_Interact,Interact,互动,インタラクト,Interakcja,Interagieren,Interagir,Interactuar
+ID_SettingsView_InvertMouseXAxis,Invert mouse X axis,反转鼠标 X 轴,マウスX軸を反転,Odwróć oś X myszy,Maus-X-Achse umkehren,Inverser l'axe X de la souris,Invertir eje X del ratón
+ID_SettingsView_InvertMouseYAxis,Invert mouse Y axis,反转鼠标 Y 轴,マウスY軸を反転,Odwróć oś Y myszy,Maus-Y-Achse umkehren,Inverser l'axe Y de la souris,Invertir eje Y del ratón
+ID_SettingsView_InvertXAxis,Invert X axis,反转 X 轴,X軸を反転,Odwróć oś X,X-Achse umkehren,Inverser l'axe X,Invertir eje X
+ID_SettingsView_InvertYAxis,Invert Y axis,反转 Y 轴,Y軸を反転,Odwróć oś Y,Y-Achse umkehren,Inverser l'axe Y,Invertir eje Y
+ID_SettingsView_Keyboard,Keyboard,键盘,キーボード,Klawiatura,Tastatur,Clavier,Teclado
+ID_SettingsView_Levitate,Levitate,悬浮术,レビテート,Lewitacja,Schweben,Lévitation,Levitar
+ID_SettingsView_MasterVolume,Master volume,主音量,全体音量,Głośność główna,Gesamtlautstärke,Volume général,Volumen general
+ID_SettingsView_MouseSensitivity,Mouse sensitivity,鼠标灵敏度,マウス感度,Czułość myszy,Mausempfindlichkeit,Sensibilité de la souris,Sensibilidad del ratón
+ID_SettingsView_MouseWheelSensitivity,Mouse wheel sensitivity,滚轮灵敏度,ホイール感度,Czułość kółka myszy,Mausrad-Empfindlichkeit,Sensibilité de la molette,Sensibilidad de la rueda
+ID_SettingsView_MuscleMemory,Muscle Memory,肌肉记忆,マッスルメモリー,Pamięć mięśniowa,Muskelgedächtnis,Mémoire musculaire,Memoria muscular
+ID_SettingsView_MusicVolume,Music volume,音乐音量,音楽の音量,Głośność muzyki,Musiklautstärke,Volume de la musique,Volumen de la música
+ID_SettingsView_NextPageAlbum,Next page (Album),下一页（卡册）,次のページ（アルバム）,Następna strona (album),Nächste Seite (Album),Page suivante (album),Página siguiente (álbum)
+ID_SettingsView_Off,Off,关,オフ,Wył.,Aus,Non,No
+ID_SettingsView_On,On,开,オン,Wł.,Ein,Oui,Sí
+ID_SettingsView_PreviousPageAlbum,Previous page (Album),上一页（卡册）,前のページ（アルバム）,Poprzednia strona (album),Vorherige Seite (Album),Page précédente (album),Página anterior (álbum)
+ID_SettingsView_Quality,Quality,画质,画質,Jakość,Qualität,Qualité,Calidad
+ID_SettingsView_ResetAllToDefaults,Reset all to defaults,全部恢复默认,すべて初期設定に戻す,Przywróć ustawienia domyślne,Alles zurücksetzen,Tout réinitialiser,Restablecer todo
+ID_SettingsView_Resolution,Resolution,分辨率,解像度,Rozdzielczość,Auflösung,Résolution,Resolución
+ID_SettingsView_Sensitivity,Sensitivity,灵敏度,感度,Czułość,Empfindlichkeit,Sensibilité,Sensibilidad
+ID_SettingsView_ShowHints,Show hints,显示提示,ヒントを表示,Pokazuj podpowiedzi,Hinweise anzeigen,Afficher les astuces,Mostrar consejos
+ID_SettingsView_SmartAlbumOpen,Smart album open,智能翻页,スマートアルバム,Sprytne otwieranie albumu,Direktes Öffnen des Albums,Ouverture ciblée de l'album,Apertura inteligente del álbum
+ID_SettingsView_SoundEffectsVolume,Sound effects volume,音效音量,効果音の音量,Głośność efektów,Soundeffekt-Lautstärke,Volume des effets sonores,Volumen de los efectos
+ID_SettingsView_Sprint,Sprint,冲刺,ダッシュ,Sprint,Sprinten,Sprint,Esprintar
+ID_SettingsView_TurnCameraWithoutHoldingRMB,Turn camera without holding RMB,无需按住右键即可转动视角,右クリックを押さずに視点を回す,Obracaj kamerą bez trzymania PPM,Kamera ohne Halten der rechten Maustaste drehen,Tourner la caméra sans maintenir le clic droit,Girar la cámara sin mantener el clic derecho
+ID_SettingsView_UpgradesOpenClose,Upgrades open/close,打开/关闭升级,アップグレードの開閉,Otwórz/zamknij ulepszenia,Verbesserungen öffnen/schließen,Ouvrir/fermer les améliorations,Abrir/cerrar mejoras
+ID_SettingsView_Vibrations,Vibrations,震动,振動,Wibracje,Vibration,Vibrations,Vibración
+ID_SettingsView_Video,Video,画面,映像,Obraz,Grafik,Vidéo,Vídeo
+ID_SettingsView_VSync,VSync,垂直同步,垂直同期,Synchronizacja pionowa,VSync,VSync,VSync
+ID_SettingsView_Zoom,Zoom,缩放,ズーム,Przybliżenie,Zoom,Zoom,Zoom
+ID_SkillItem_ExtraCardSlot,Extra card slot,额外卡槽,カードスロット追加,Dodatkowe miejsce na kartę,Zusätzlicher Kartenplatz,Emplacement de carte en plus,Espacio extra para cartas
+ID_SkillItem_IncreaseHowManyCardsYouCan,Increase how many cards you can hold at once,增加可同时持有的卡牌数量,一度に持てるカードの枚数を増やす,"Zwiększa liczbę kart, które możesz trzymać naraz","Erhöht, wie viele Karten du gleichzeitig halten kannst",Augmente le nombre de cartes que tu peux porter à la fois,Aumenta cuántas cartas puedes llevar a la vez
+ID_SkillItem_PERMAMENT,PERMANENT,永久,永続,STAŁE,DAUERHAFT,PERMANENT,PERMANENTE
+ID_SkillItem_UPGRADE,UPGRADE,升级,アップグレード,ULEPSZ,VERBESSERN,AMÉLIORER,MEJORAR
+ID_SmartAlbumOpen_OpensAlbumOnCorrectSetAnd,Opens album on correct set and page for current card,打开卡册时直接跳转到当前卡牌所属的卡组页面,今持っているカードのセットとページでアルバムを開く,Otwiera album na zestawie i stronie trzymanej karty,Öffnet das Album direkt bei der Serie und der Seite der aktuellen Karte,Ouvre l'album à la bonne série et à la bonne page pour la carte en main,Abre el álbum en la serie y la página correctas para la carta actual
+ID_Sprint_BornToRun,Born to run,天生会跑,走るために生まれた,Bieganie we krwi,Zum Laufen geboren,La course dans le sang,Naciste para correr
+ID_Sprint_GrantsYouSprintAbility,Grants you sprint ability,获得冲刺能力,ダッシュができるようになる,Pozwala sprintować,Gibt dir die Fähigkeit zu sprinten,Te donne la capacité de sprinter,Te da la capacidad de esprintar
+ID_TaskItem_Completed,completed,已完成,達成済み,ukończone,erledigt,terminé,completado
+ID_TaskItem_HowToUnlock,How to unlock,解锁条件,解放条件,Jak odblokować,So schaltest du es frei,Comment débloquer,Cómo desbloquear
+ID_TaskItem_Progress,Progress,进度,進捗,Postęp,Fortschritt,Progression,Progreso
+ID_TaskItem_UNLOCK,UNLOCK,解锁,解放,ODBLOKUJ,FREISCHALTEN,DÉBLOQUER,DESBLOQUEAR
+ID_TaskItem_UpgradeAlreadyInUse,Upgrade already in use,该升级已解锁,このアップグレードは使用中,Ulepszenie już aktywne,Verbesserung bereits aktiv,Amélioration déjà active,Mejora ya activa
+ID_TheySenseMore_DuplicatesOnTheFloorTurnGray,Duplicates on the floor turn gray,地上的重复卡牌会变成灰色,床の重複カードがグレーになる,Duplikaty na podłodze stają się szare,Duplikate auf dem Boden werden grau,Les doublons au sol deviennent gris,Los duplicados del suelo se vuelven grises
+ID_TheySenseMore_TheySenseMore,They sense more...,它们的感官更为灵敏……,彼らはもっと感じ取っている…,One to czują...,Sie spüren mehr...,Ils sentent plus de choses...,Perciben más...
+ID_Traveler_EverySkillSCooldownIs20,Every skill's cooldown is 20% shorter,所有技能的冷却时间缩短 20%,すべてのスキルのクールタイムが20%短縮,Czas odnowienia każdej umiejętności krótszy o 20%,Abklingzeit aller Fähigkeiten um 20 % kürzer,Le temps de recharge de toutes les compétences est réduit de 20 %,El tiempo de recarga de todas las habilidades es un 20 % menor
+ID_Traveler_Traveler,Traveler,旅行者,トラベラー,Podróżnik,Reisender,Voyageur,Viajero
+ID_UpgradesView_AvailableSkillPoints,available skill points,可用技能点,使用可能なスキルポイント,dostępne punkty umiejętności,verfügbare Fähigkeitspunkte,points de compétence disponibles,puntos de habilidad disponibles
+ID_UpgradesView_CompleteAWholeSetToGet,Complete a whole set to get 2 skill points,集齐一整套卡牌可获得 2 点技能点,セットを1つ完成させるとスキルポイントを2獲得,"Ukończ cały zestaw, by zdobyć 2 pkt umiejętności",Vervollständige eine ganze Serie für 2 Fähigkeitspunkte,Complète une série entière pour gagner 2 points de compétence,Completa una serie entera y gana 2 puntos de habilidad
+ID_UpgradesView_Earn1SkillPointForEach,Earn 1 skill point for each completed page,每完成一页可获得 1 点技能点,ページを1つ埋めるごとにスキルポイントを1獲得,"Ukończ całą stronę, by zdobyć 1 pkt umiejętności",1 Fähigkeitspunkt für jede fertige Seite,1 point de compétence par page terminée,1 punto de habilidad por cada página completada
+ID_UpgradesView_SKILLUPGRADES,SKILL UPGRADES,技能升级,スキルアップグレード,ULEPSZENIA UMIEJĘTNOŚCI,FÄHIGKEITEN,COMPÉTENCES,HABILIDADES
+ID_UpgradesView_UPGRADES,UPGRADES,升级,アップグレード,ULEPSZENIA,VERBESSERUNGEN,AMÉLIORATIONS,MEJORAS
+ID_WiderVision_ReduceTheGrayFogAndReveal,Reduce the gray fog and reveal more of the area,减少灰雾，扩大可视范围,灰色の霧が薄くなり、より広く見渡せる,Zmniejsza szarą mgłę i odsłania więcej otoczenia,Verringert den grauen Nebel und zeigt mehr vom Raum,Réduit le brouillard gris et dévoile davantage la pièce,Reduce la niebla gris y revela más de la zona
+ID_WiderVision_WiderVision,Wider vision,开拓视野,広い視界,Szersze spojrzenie,Weitsicht,Vision élargie,Visión más amplia
+ID_MainMenu_FeedbackForm,"<b>Feedback
+Form</b>","反馈
 表单","フィードバック
 フォーム","Formularz
-opinii"
+opinii","Feedback-
+Formular","Formulaire
+d'avis","Formulario
+de opinión"
 ID_LetterView_ClickHereToSeeHandwrittenText,"Click here to see
 handwritten text","点击这里查看
 手写字体","ここをクリックで
 手書き文字に","Kliknij tutaj, aby zobaczyć
-pismo odręczne"
+pismo odręczne","Hier klicken für die
+handschriftliche Fassung","Clique ici pour voir
+le texte manuscrit","Haz clic aquí para ver
+el texto manuscrito"
 ID_LetterView_ClickHereToSeePlainText,"Click here to see
 plain text","点击这里查看
 普通字体","ここをクリックで
 標準文字に","Kliknij tutaj, aby zobaczyć
-zwykły tekst"
+zwykły tekst","Hier klicken für den
+reinen Text","Clique ici pour voir
+le texte imprimé","Haz clic aquí para ver
+el texto normal"
 ID_LetterView_MiraFinchTheWanderingCollector,"Mira Finch
-<i><size=20>~The Wandering Collector</size></i>","Mira Finch
-<i><size=20>~漫游收藏家</size></i>","Mira Finch
+<i><size=20>~The Wandering Collector</size></i>","米拉•芬奇
+<i><size=20>~流浪收藏家</size></i>","Mira Finch
 <i><size=20>~さすらいのコレクター</size></i>","Mira Finch
-<i><size=20>~Wędrująca Kolekcjonerka</size></i>"
-ID_GameplayScene_TheGrandCollector,The Grand Collector,伟大收藏家,グランドコレクター,Wielki Kolekcjoner
-ID_MainMenuView_LastPlayed,Last played: {0:dd.MM.yyyy. HH:mm},上次游玩：{0:dd.MM.yyyy. HH:mm},最終プレイ：{0:dd.MM.yyyy. HH:mm},Ostatnia gra: {0:dd.MM.yyyy. HH:mm}
+<i><size=20>~Wędrująca Kolekcjonerka</size></i>","Mira Finch
+<i><size=20>~Die wandernde Sammlerin</size></i>","Mira Finch
+<i><size=20>~La Collectionneuse errante</size></i>","Mira Finch
+<i><size=20>~La Coleccionista errante</size></i>"
+ID_GameplayScene_TheGrandCollector,The Grand Collector,大收藏家,グランドコレクター,Wielki Kolekcjoner,Der Große Sammler,Le Grand Collectionneur,El Gran Coleccionista
+ID_MainMenuView_LastPlayed,Last played: {0:yyyy-MM-dd HH:mm},上次游玩：{0:yyyy年M月d日 HH:mm},最終プレイ：{0:yyyy年M月d日 HH:mm},"Ostatnia gra: {0:dd.MM.yyyy, HH:mm}","Zuletzt gespielt: {0:dd.MM.yyyy, HH:mm}",Dernière partie : {0:dd/MM/yyyy HH:mm},Última partida: {0:dd/MM/yyyy HH:mm}
 ID_GameplayScene_AllRightIWillAdmitOne,"All right.
 I will admit one thing.
 Most people would have given up by now.
 You haven’t.
 Do not mistake this for praise.
 The title of Grand Collector is still taken.","好吧。
-有一件事我承认。
-换成别人，此刻早就放弃了。
-你没有。
-别把这话当成赞美。
-伟大收藏家的头衔，依然有主。","いいだろう。
+有件事我得承认。
+换作其他人，此刻应该早就放弃了。
+但你没有。
+别以为我这是在夸你。
+大收藏家的头衔依然属于我。","いいだろう。
 ひとつだけ認めてやる。
 普通の者なら、もう投げ出している頃だ。
 お前は違った。
@@ -281,33 +287,60 @@ Przyznam jedną rzecz.
 Większość ludzi już by się poddała.
 Ty nie.
 Nie bierz tego za pochwałę.
-Tytuł Wielkiego Kolekcjonera jest wciąż zajęty."
+Tytuł Wielkiego Kolekcjonera jest wciąż zajęty.","Also gut.
+Eines gebe ich zu.
+Die meisten hätten längst aufgegeben.
+Du nicht.
+Verwechsle das nicht mit einem Lob.
+Der Titel des Großen Sammlers ist weiterhin besetzt.","Très bien.
+J'admettrai une chose.
+La plupart des gens auraient déjà abandonné.
+Pas toi.
+Ne prends pas cela pour un compliment.
+Le titre de Grand Collectionneur est toujours pris.","Está bien.
+Admitiré una cosa.
+Casi todos ya habrían abandonado.
+Tú no.
+No lo confundas con un elogio.
+El título de Gran Coleccionista sigue ocupado."
 ID_GameplayScene_AProperCollectorNeverSearchesFor,"A proper Collector never searches for the right page.
 The right page simply… presents itself.
 But please.
 Keep flipping through them manually.
-It’s adorable.","真正的收藏家从不去找对的那一页。
-对的那一页……自会现身。
-不过请继续。
+It’s adorable.","真正的收藏家从来不必费心翻找。
+对的那一页自然会……出现在眼前。
+不过，请继续。
 继续一页一页地翻吧。
-挺可爱的。","真のコレクターは、正しいページを探したりしない。
+还挺可爱的。","真のコレクターは、正しいページを探したりしない。
 正しいページが……ひとりでに現れるのだ。
 だが、どうぞ続けてくれ。
 一枚ずつ手でめくるといい。
-実に愛らしい。","Prawdziwy Kolekcjoner nigdy nie szuka właściwej strony.
+実に愛らしい。","Kto naprawdę zna się na kolekcjonowaniu, nigdy nie szuka właściwej strony.
 Właściwa strona sama się… pojawia.
 Ale proszę.
 Przewracaj je dalej ręcznie.
-To urocze."
+To urocze.","Wer wirklich etwas vom Sammeln versteht, sucht nie nach der richtigen Seite.
+Die richtige Seite... zeigt sich einfach.
+Aber bitte.
+Blättere ruhig weiter von Hand.
+Es ist zum Entzücken.","Quand on sait vraiment collectionner, on ne cherche jamais la bonne page.
+La bonne page... se présente d'elle-même.
+Mais je t'en prie.
+Continue de les feuilleter à la main.
+C'est adorable.","Quien sabe coleccionar de verdad nunca busca la página correcta.
+La página correcta... se presenta sola.
+Pero por favor.
+Sigue pasándolas a mano.
+Es entrañable."
 ID_GameplayScene_ASmallConfessionIMayHave,"A small confession:
 I may have gotten a little carried away here.
 Even I didn’t realize you owned this many cards.
 You have a problem.
 I respect it.","一点小小的坦白：
-我在这里可能稍微玩过头了。
-连我都没想到你竟有这么多卡牌。
-你这毛病不轻。
-但我敬佩。","少しばかり告白しよう。
+我这次可能稍微有点做过头了。
+我都没想到，你居然拥有这么多卡牌。
+你这收藏瘾可真不轻。
+我很佩服。","少しばかり告白しよう。
 ここでは、いささか調子に乗りすぎたかもしれん。
 これほどの枚数を持っていたとは、私も気づかなかった。
 お前は病んでいる。
@@ -315,7 +348,19 @@ I respect it.","一点小小的坦白：
 chyba trochę się tu poniosłem.
 Nawet ja nie wiedziałem, że masz tyle kart.
 Masz problem.
-Szanuję to."
+Szanuję to.","Ein kleines Geständnis:
+Ich habe es hier vielleicht ein wenig übertrieben.
+Selbst ich wusste nicht, wie viele Karten du besitzt.
+Du hast ein Problem.
+Das respektiere ich.","Petite confession :
+je me suis peut-être un peu emporté, ici.
+Même moi, j'ignorais que tu possédais autant de cartes.
+Tu as un problème.
+Je le respecte.","Una pequeña confesión:
+quizá se me fue un poco la mano aquí.
+Ni yo sabía que tenías tantas cartas.
+Tienes un problema.
+Lo respeto."
 ID_GameplayScene_IDistinctlyRememberLeavingSeveralHundred,"I distinctly remember leaving several hundred cards here.
 
 There were cards here.
@@ -326,13 +371,13 @@ Where are the cards?!...
 
 P.S. Stop doing that.","我清清楚楚记得，在这里留下了几百张卡牌。
 
-这里本来有卡牌。
+这里原本有卡牌的。
 
-很多卡牌。
+一大堆卡牌。
 
-卡牌到哪儿去了？！……
+那些卡牌都到哪儿去了？！……
 
-附：别再这么干了。","確かにここに数百枚のカードを置いたはずだ。
+附言：别再这么干了。","確かにここに数百枚のカードを置いたはずだ。
 
 ここにはカードがあった。
 
@@ -348,16 +393,40 @@ Dużo kart.
 
 Gdzie są te karty?!...
 
-PS Przestań to robić."
+PS Przestań to robić.","Ich erinnere mich genau, hier mehrere Hundert Karten hinterlassen zu haben.
+
+Hier waren Karten.
+
+Viele Karten.
+
+Wo sind die Karten?!...
+
+PS: Hör auf damit.","Je me souviens très bien avoir laissé plusieurs centaines de cartes ici.
+
+Il y avait des cartes, ici.
+
+Beaucoup de cartes.
+
+Où sont les cartes ?!...
+
+P.-S. : arrête ça.","Recuerdo perfectamente haber dejado aquí varios cientos de cartas.
+
+Aquí había cartas.
+
+Muchas cartas.
+
+¿¡Dónde están las cartas!?...
+
+P. D.: deja de hacer eso."
 ID_GameplayScene_IVeBeenCheckingOnYour,"I’ve been checking on your progress.
 Purely for entertainment, obviously.
 And yet…
 There seem to be considerably fewer cards on the floor.
-How irritating.","我一直在关注你的进度。
-当然，纯粹是为了消遣。
-然而……
-地上的卡牌似乎少了不少。
-真是恼人。","お前の進み具合を見ていた。
+How irritating.","我一直在留意你的进展。
+当然，纯粹是为了看个乐子。
+不过……
+地上的卡牌似乎明显变少了。
+真是让人不爽。","お前の進み具合を見ていた。
 無論、ただの娯楽としてだ。
 それにしても……
 床のカードが、随分と減っているようだが。
@@ -365,20 +434,32 @@ How irritating.","我一直在关注你的进度。
 Wyłącznie dla rozrywki, oczywiście.
 A jednak…
 Na podłodze zostało znacznie mniej kart.
-Jakie to irytujące."
+Jakie to irytujące.","Ich habe deine Fortschritte verfolgt.
+Rein zur Unterhaltung, versteht sich.
+Und doch...
+Es scheinen deutlich weniger Karten auf dem Boden zu liegen.
+Wie ärgerlich.","J'ai suivi tes progrès.
+Purement pour me divertir, évidemment.
+Et pourtant...
+Il semble y avoir bien moins de cartes au sol.
+Que c'est agaçant.","He estado siguiendo tus progresos.
+Solo por entretenimiento, por supuesto.
+Y aun así...
+Parece haber bastantes menos cartas en el suelo.
+Qué fastidio."
 ID_GameplayScene_StillGoingGoodALittleSecret,"Still going?
 Good.
 A little secret about our dear Grand Collector:
 He hates being ignored.
 So whatever you do…
 don’t imagine his face every time you neatly put another card back where it belongs.
-That would be terribly immature.","还在继续？
+That would be terribly immature.","还在坚持？
 很好。
-关于我们那位亲爱的伟大收藏家，有个小秘密：
-他最讨厌被人无视。
-所以千万不要……
-每次把一张卡牌整整齐齐放回原处时，就想象他的表情。
-那可太不成熟了。","まだ続けてるんだ？
+咱们那位亲爱的大收藏家有个小秘密：
+他最受不了被人无视。
+所以，无论如何……
+每当你把卡牌整整齐齐放回原处时，千万别去脑补他的表情。
+那可就太幼稚了。","まだ続けてるんだ？
 いいね。
 あの「グランドコレクター」さまについて、ちょっとした秘密。
 あの人、無視されるのが大嫌いなんだ。
@@ -390,17 +471,35 @@ Mała tajemnica o naszym drogim Wielkim Kolekcjonerze:
 nie znosi, gdy się go ignoruje.
 Więc cokolwiek robisz…
 nie wyobrażaj sobie jego miny za każdym razem, gdy odkładasz kolejną kartę na miejsce.
-To byłoby strasznie niedojrzałe."
+To byłoby strasznie niedojrzałe.","Immer noch dabei?
+Gut.
+Ein kleines Geheimnis über unseren teuren Großen Sammler:
+Er hasst es, ignoriert zu werden.
+Was du also auch tust...
+stell dir bitte nicht sein Gesicht vor, jedes Mal, wenn du eine weitere Karte ordentlich dorthin zurücklegst, wo sie hingehört.
+Das wäre furchtbar unreif.","Toujours là ?
+Bien.
+Un petit secret au sujet de notre cher Grand Collectionneur :
+il déteste être ignoré.
+Alors quoi que tu fasses...
+ne t'imagine surtout pas son visage chaque fois que tu remets soigneusement une carte à sa place.
+Ce serait terriblement puéril.","¿Sigues ahí?
+Bien.
+Un pequeño secreto sobre nuestro querido Gran Coleccionista:
+odia que lo ignoren.
+Así que, hagas lo que hagas...
+no te imagines su cara cada vez que dejas otra carta justo donde le corresponde.
+Eso sería tremendamente infantil."
 ID_GameplayScene_WaitWasThatMagicNoSurely,"Wait.
 Was that magic?
 No.
 Surely not.
 You probably just got lucky.
 Do it again.","等等。
-那是魔法吗？
+刚才那是魔法吗？
 不。
 绝无可能。
-你大概只是运气好。
+你可能只是运气好。
 再来一次。","待て。
 今のは魔法か？
 いや。
@@ -411,7 +510,22 @@ To była magia?
 Nie.
 Z pewnością nie.
 Zwyczajnie ci się poszczęściło.
-Zrób to jeszcze raz."
+Zrób to jeszcze raz.","Warte.
+War das Magie?
+Nein.
+Sicher nicht.
+Du hattest wohl nur Glück.
+Mach es noch einmal.","Attends.
+C'était de la magie ?
+Non.
+Sûrement pas.
+Tu as juste eu de la chance.
+Refais-le.","Espera.
+¿Eso ha sido magia?
+No.
+Seguro que no.
+Habrás tenido suerte.
+Hazlo otra vez."
 ID_GameplayScene_YouFoundAllUniqueWandsNicely,"You found all Unique Wands!
 Nicely done.
 
@@ -420,35 +534,59 @@ The Featherquill Wand was always my favorite.
 
 Actually… it still is.
 
-I use it to this day.","你找齐了所有独特魔杖！
+I use it to this day.","你找齐了所有的珍奇魔杖！
 干得漂亮。
 
-一个小秘密：其中几根曾是我自己收藏的一部分。
-羽笔魔杖一直是我最爱的一根。
+告诉你一个小秘密：其中几根魔杖曾是我的个人藏品。
+我那时最喜欢的，就是“Featherquill Wand”。
 
 其实……现在依然是。
 
-我至今仍在用它。","独特な杖をすべて見つけたな！
+我至今还在用它。","独特な杖をすべて見つけたな！
 見事だ。
 
 ひとつ秘密を。あのうち数本は、かつて私の収蔵品だった。
-羽ペンの杖は、昔からのお気に入りでな。
+「Featherquill Wand」は、昔からのお気に入りでな。
 
 いや……今もそうだ。
 
-今日に至るまで使っている。","Znalazłeś wszystkie Wyjątkowe różdżki!
+今日に至るまで使っている。","Udało ci się znaleźć wszystkie Unikatowe różdżki!
 Dobra robota.
 
 Mała tajemnica: kilka z nich należało kiedyś do mojej własnej kolekcji.
-Różdżka Piórowa zawsze była moją ulubioną.
+Featherquill Wand od zawsze była moją ulubioną różdżką.
 
 Właściwie… nadal jest.
 
-Używam jej do dziś."
-ID_GameplayScene_HeyIHeardWhatHappenedLet,"Hey.
+Używam jej do dziś.","Du hast alle Einzigartigen Zauberstäbe gefunden!
+Gut gemacht.
+
+Ein kleines Geheimnis: einige davon gehörten einst zu meiner eigenen Sammlung.
+„Featherquill Wand“ war schon immer mein Lieblingszauberstab.
+
+Genauer gesagt... er ist es noch.
+
+Ich benutze ihn bis heute.","Tu as trouvé toutes les Baguettes uniques !
+Joli travail.
+
+Un petit secret : certaines d'entre elles appartenaient à ma propre collection.
+La « Featherquill Wand » a toujours été ma préférée.
+
+D'ailleurs... elle l'est encore.
+
+Je m’en sers encore aujourd’hui.","¡Has encontrado todas las Varitas únicas!
+Bien hecho.
+
+Un pequeño secreto: algunas de ellas formaban parte de mi propia colección.
+La «Featherquill Wand» siempre fue mi favorita.
+
+De hecho... todavía lo es.
+
+La sigo usando a día de hoy."
+ID_GameplayScene_HeyIHeardWhatHappenedLet,"Hey. 
 I heard what happened.
 
-Let me guess.
+Let me guess. 
 Dramatic entrance?
 Magic everywhere?
 Ridiculous handwritten notes?
@@ -461,21 +599,21 @@ It doesn’t. Patience does.
 
 Well… patience and a very good album.
 You’ve got this.","嘿。
-我听说了发生的事。
+发生的事我都听说了。
 
 让我猜猜。
-戏剧性的登场？
+戏剧性的出场？
 到处都是魔法？
-还有荒唐的手写字条？
+还有那些可笑的手写字条？
 
-对，这就是他的作风。
-别被那位「伟大」收藏家搞得心烦。
+嗯，一听就是他的作风。
+别让那位「大」收藏家影响到你。
 
-他以为魔法能让人成为出色的收藏家。
-其实不是。是耐心。
+他以为会魔法就能成为了不起的收藏家。
+其实不然。有耐心才是。
 
-嗯……耐心，再加一本很好的相册。
-你没问题的。","やあ。
+嗯……耐心，再加一本好用的卡册。
+你一定能行的。","やあ。
 何があったか聞いたよ。
 
 当ててみせようか。
@@ -501,11 +639,56 @@ Absurdalne odręczne liściki?
 No tak. To brzmi jak on.
 Nie daj się zdołować „Wielkiemu” Kolekcjonerowi.
 
-Uważa, że magia czyni kogoś wielkim Kolekcjonerem.
-Nie czyni. Cierpliwość czyni.
+Uważa, że magia wystarczy, by świetnie kolekcjonować.
+Nie wystarczy. Potrzeba cierpliwości.
 
 No… cierpliwość i naprawdę dobry album.
-Dasz radę."
+Dasz radę.","Hey.
+Ich habe gehört, was passiert ist.
+
+Lass mich raten.
+Dramatischer Auftritt?
+Magie überall?
+Lächerliche handgeschriebene Zettel?
+
+Ja. Das klingt nach ihm.
+Lass dich vom ""Großen"" Sammler nicht runterziehen.
+
+Er glaubt, Magie allein reiche aus, um großartig zu sammeln.
+Das tut sie nicht. Dafür braucht es Geduld.
+
+Nun ja... Geduld und ein sehr gutes Album.
+Du schaffst das.","Salut.
+J'ai appris ce qui s'est passé.
+
+Laisse-moi deviner.
+Entrée théâtrale ?
+De la magie partout ?
+Des petits mots manuscrits ridicules ?
+
+Oui. Ça lui ressemble bien.
+Ne laisse pas le ""Grand"" Collectionneur t'atteindre.
+
+Il croit que la magie suffit pour exceller dans l’art de collectionner.
+C’est faux. Il faut de la patience.
+
+Enfin... la patience et un très bon album.
+Tu vas y arriver.","Hola.
+Me he enterado de lo que pasó.
+
+Déjame adivinar.
+¿Entrada dramática?
+¿Magia por todas partes?
+¿Notas manuscritas ridículas?
+
+Sí. Eso suena a él.
+No dejes que el ""Gran"" Coleccionista te afecte.
+
+Cree que la magia basta para dominar el arte de coleccionar.
+No es así. Hace falta paciencia.
+
+Bueno... la paciencia y un álbum muy bueno.
+Tú puedes."
 ID_GameplayScene_IStoppedByTheRoomLooks,"I stopped by.
 The room looks different.
 You know what’s funny?
@@ -513,14 +696,14 @@ He scattered the cards because he wanted to prove you weren’t a real Collector
 But a real Collector isn’t the person who can scatter a thousand cards with magic.
 It’s the person willing to pick up the thousandth one.
 Finish the collection.
-Then make sure he sees it.","我来过一趟。
-房间看起来不一样了。
+Then make sure he sees it.","我刚刚来过一趟。
+房间看起来大变样了。
 你知道最好笑的是什么吗？
-他把卡牌撒得满地，是想证明你不是真正的收藏家。
-可真正的收藏家，不是那个能用魔法撒出一千张卡牌的人。
-而是那个愿意把第一千张捡起来的人。
-把收藏完成吧。
-然后一定要让他看见。","ちょっと寄ってみたよ。
+他把卡牌撒得满地都是，想证明你算不上一个真正的收藏家。
+但真正的收藏家，不是那个能用魔法撒出一千张卡牌的人。
+而是那个愿意把第一千张卡牌捡起来的人。
+去完成你的收藏吧。
+然后，一定要让他好好瞧瞧。","ちょっと寄ってみたよ。
 部屋の様子が変わってる。
 おかしいと思わない？
 あの人がカードをばらまいたのは、あなたが本物のコレクターじゃないと証明したかったから。
@@ -530,11 +713,32 @@ Then make sure he sees it.","我来过一趟。
 そして、必ずあの人に見せてあげて。","Wpadłam na chwilę.
 Pokój wygląda inaczej.
 Wiesz, co jest zabawne?
-Rozsypał te karty, bo chciał dowieść, że nie jesteś prawdziwym Kolekcjonerem.
-Ale prawdziwy Kolekcjoner to nie ktoś, kto potrafi magią rozsypać tysiąc kart.
-To ktoś, kto zechce podnieść tę tysiączną.
+Rozsypał te karty, bo chciał udowodnić, że kolekcjonowanie nie jest dla ciebie.
+Ale prawdziwe kolekcjonowanie nie polega na tym, by magią rozsypać tysiąc kart.
+Polega na gotowości, by podnieść tę tysiączną.
 Ukończ kolekcję.
-A potem dopilnuj, żeby ją zobaczył."
+A potem dopilnuj, żeby ją zobaczył.","Ich war kurz da.
+Der Raum sieht anders aus.
+Weißt du, was komisch ist?
+Er hat die Karten verstreut, weil er beweisen wollte, dass das Sammeln nichts für dich ist.
+Aber echtes Sammeln bedeutet nicht, tausend Karten mit Magie zu verstreuen.
+Es bedeutet, bereit zu sein, die tausendste aufzuheben.
+Mach die Sammlung fertig.
+Und dann sorg dafür, dass er sie sieht.","Je suis passée.
+La pièce a changé.
+Tu sais ce qui est amusant ?
+Il a éparpillé les cartes pour prouver que collectionner n’était pas fait pour toi.
+Mais collectionner pour de vrai, ce n’est pas éparpiller mille cartes par magie.
+C’est accepter de ramasser la millième.
+Termine la collection.
+Et puis fais en sorte qu’il la voie.","Pasé por allí.
+La habitación está distinta.
+¿Sabes qué tiene gracia?
+Esparció las cartas porque quería demostrar que esto de coleccionar no era para ti.
+Pero coleccionar de verdad no consiste en esparcir mil cartas con magia.
+Consiste en tener la voluntad de recoger la número mil.
+Termina la colección.
+Y luego asegúrate de que él la vea."
 ID_GameplayScene_MiraIWantedToAskWhether,"Mira,
 I wanted to ask whether you might consider joining me on my next expedition.
 Not because I require assistance.
@@ -542,18 +746,18 @@ Naturally.
 I simply find that these journeys are… better when you are there.
 You make the quiet parts less quiet.
 
-And I suppose I..
+And I suppose I…
 No. It doesn't make any sense.
-Forget this.","米拉：
-我想问问，你是否愿意考虑与我同行下一次远征。
-并非因为我需要帮手。
-自然不是。
-我只是觉得，这些旅程……有你在时会更好些。
-你让那些安静的时刻，不那么安静。
+Forget this.","米拉，
+我想问问，下次探险你是否愿意与我同行。
+当然，不是因为我需要帮手。
+很显然。
+我只是觉得，这些旅程……有你在会更好一些。
+你让那些安静的时刻显得没那么冷清了。
 
 而且我想我……
-不。这毫无道理。
-忘掉这封信吧。","ミラ、
+不，这根本说不通。
+你就当没看到吧。","ミラ、
 次の遠征に同行してもらえないかと、訊いてみたかった。
 助けが必要というわけではない。
 当然のことだ。
@@ -571,7 +775,34 @@ Sprawiasz, że ciche chwile są mniej ciche.
 
 I przypuszczam, że ja…
 Nie. To nie ma żadnego sensu.
-Zapomnij o tym."
+Zapomnij o tym.","Mira,
+ich wollte fragen, ob du mich auf meiner nächsten Expedition begleiten möchtest.
+Nicht, weil ich Hilfe bräuchte.
+Natürlich nicht.
+Ich stelle nur fest, dass diese Reisen... besser sind, wenn du dabei bist.
+Du machst die stillen Momente weniger still.
+
+Und ich nehme an, ich…
+Nein. Das ergibt keinen Sinn.
+Vergiss das.","Mira,
+je voulais te demander si tu envisagerais de m'accompagner lors de ma prochaine expédition.
+Non pas que j'aie besoin d'aide.
+Naturellement.
+Je constate simplement que ces voyages sont... meilleurs quand tu es là.
+Tu rends les moments de silence moins silencieux.
+
+Et je suppose que je…
+Non. Cela n'a aucun sens.
+Oublie ceci.","Mira,
+quería preguntarte si te plantearías acompañarme en mi próxima expedición.
+No porque necesite ayuda.
+Naturalmente.
+Simplemente he notado que estos viajes son... mejores cuando estás.
+Haces que los momentos de silencio sean menos silenciosos.
+
+Y supongo que yo…
+No. No tiene ningún sentido.
+Olvida esto."
 ID_GameplayScene_MiraThereIsSomethingIVe,"Mira,
 There is something I’ve been meaning to tell you.
 Your company is… pleasant.
@@ -584,19 +815,19 @@ So, if you ever wished to join me for another expedition…
 I suppose I could make room for you.
 
 Do not read too much into that.
-P.S. Please don’t mention this letter.","米拉：
+P.S. Please don’t mention this letter.","米拉，
 有件事我一直想告诉你。
 与你相处……很愉快。
-比与多数人相处都愉快。
-其实，愉快得多。
+比和大多数人相处都愉快。
+事实上，是愉快得多。
 
-你不在的时候，我有时会察觉到。
-这颇为不便。
-所以，若你哪天想再随我远征一次……
-我想我可以为你腾出位置。
+你不在的时候，我偶尔会有些在意。
+这可有点麻烦。
+所以，要是你哪天想再和我一起去探险……
+我想我可以给你留个位置。
 
-别过度解读这句话。
-附：请别提起这封信。","ミラ、
+别想太多。
+附言：请别提起这封信。","ミラ、
 ずっと伝えようと思っていたことがある。
 君と過ごす時間は……心地よい。
 たいていの相手よりも心地よい。
@@ -611,7 +842,7 @@ P.S. Please don’t mention this letter.","米拉：
 追伸：この手紙のことは、どうか口にしないでくれ。","Miro,
 jest coś, co od dawna chciałem ci powiedzieć.
 Twoje towarzystwo jest… przyjemne.
-Przyjemniejsze niż większość.
+Przyjemniejsze niż towarzystwo większości ludzi.
 Właściwie znacznie przyjemniejsze.
 
 Czasem zauważam, kiedy cię nie ma.
@@ -620,7 +851,43 @@ Więc gdybyś kiedyś chciała wyruszyć ze mną na kolejną wyprawę…
 przypuszczam, że mógłbym znaleźć dla ciebie miejsce.
 
 Nie doszukuj się w tym zbyt wiele.
-PS Proszę, nie wspominaj o tym liście."
+PS Proszę, nie wspominaj o tym liście.","Mira,
+es gibt etwas, das ich dir sagen wollte.
+Deine Gesellschaft ist... angenehm.
+Angenehmer als die der meisten anderen.
+Erheblich angenehmer, um genau zu sein.
+
+Mir fällt manchmal auf, wenn du nicht da bist.
+Was unpraktisch ist.
+Wenn du also je Lust hättest, mich auf eine weitere Expedition zu begleiten...
+ließe sich wohl ein Platz für dich finden.
+
+Lies nicht zu viel hinein.
+PS: Bitte erwähne diesen Brief nicht.","Mira,
+il y a quelque chose que je voulais te dire.
+Ta compagnie est... agréable.
+Plus agréable que celle de la plupart des gens.
+Considérablement plus, en vérité.
+
+Il m'arrive de remarquer ton absence.
+Ce qui est fort peu pratique.
+Alors si tu souhaitais un jour m'accompagner lors d'une autre expédition...
+je suppose que je pourrais te faire une place.
+
+N'y vois rien de plus.
+P.-S. : ne mentionne pas cette lettre, je te prie.","Mira,
+hay algo que llevo tiempo queriendo decirte.
+Tu compañía es... agradable.
+Más agradable que la de la mayoría de la gente.
+Considerablemente más, de hecho.
+
+A veces noto cuando no estás.
+Lo cual resulta inconveniente.
+Así que, si alguna vez quisieras acompañarme en otra expedición...
+supongo que podría hacerte sitio.
+
+No le des más vueltas de las necesarias.
+P. D.: por favor, no menciones esta carta."
 ID_GameplayScene_SoYouReallyThoughtYouCould,"So… you really thought you could challenge The Grand Collector?
 
 I may have left your little collection in a bit of a mess.
@@ -631,14 +898,14 @@ Of course, it would be much easier if you had my talents.
 You don’t have any magical collecting abilities, do you?
 …Do you?
 
-Good luck.","所以……你真以为自己能挑战伟大收藏家？
+Good luck.","所以……你真以为自己能挑战大收藏家？
 
-我大概把你那小小的收藏弄得有点乱。
-把这一切重新整理好，应该够你忙上一阵子。
+我可能把你那点收藏弄得有那么一点乱。
+把这些东西全都整理归位，应该够你忙上一阵子了。
 很长、很长的一阵子。
 
-当然，若你有我的天赋，会轻松得多。
-你可没有什么魔法收藏能力，对吧？
+当然，如果你有我这样的天赋，事情就简单多了。
+你可没有什么魔法能力来收集卡牌，对吧？
 ……对吧？
 
 祝你好运。","つまり……本気でグランドコレクターに挑めると思ったのか？
@@ -651,17 +918,47 @@ Good luck.","所以……你真以为自己能挑战伟大收藏家？
 お前に魔法の収集能力などありはしないだろう？
 ……ないだろうな？
 
-健闘を祈る。","Więc… naprawdę sądziłeś, że możesz rzucić wyzwanie Wielkiemu Kolekcjonerowi?
+健闘を祈る。","Więc… naprawdę przyszło ci do głowy rzucić wyzwanie Wielkiemu Kolekcjonerowi?
 
 Zdaje się, że zostawiłem twoją małą kolekcję w lekkim nieładzie.
 Poskładanie tego wszystkiego powinno zająć ci chwilę.
 Bardzo, bardzo długą chwilę.
 
-Oczywiście byłoby znacznie łatwiej, gdybyś miał moje talenty.
+Oczywiście z moimi talentami byłoby znacznie łatwiej.
 Nie masz żadnych magicznych zdolności kolekcjonerskich, prawda?
 …Prawda?
 
-Powodzenia."
+Powodzenia.","Also... du dachtest wirklich, du könntest es mit dem Großen Sammler aufnehmen?
+
+Ich habe deine kleine Sammlung vielleicht etwas in Unordnung gebracht.
+Das alles wieder zusammenzusetzen dürfte dich eine Weile beschäftigen.
+Eine sehr, sehr lange Weile.
+
+Natürlich wäre es viel leichter, hättest du meine Gaben.
+Du hast doch keine magischen Sammelfähigkeiten, oder?
+...Oder doch?
+
+Viel Glück.","Alors... tu pensais vraiment pouvoir défier le Grand Collectionneur ?
+
+J'ai peut-être laissé ta petite collection dans un certain désordre.
+Remettre tout cela en ordre devrait t'occuper un moment.
+Un très, très long moment.
+
+Bien sûr, ce serait beaucoup plus simple si tu avais mes talents.
+Tu n'as aucun pouvoir magique de collection, n'est-ce pas ?
+...N'est-ce pas ?
+
+Bonne chance.","Así que... ¿de verdad creías que podías desafiar al Gran Coleccionista?
+
+Quizá haya dejado tu pequeña colección algo revuelta.
+Volver a ordenar todo esto debería darte trabajo durante un buen rato.
+Un rato muy, muy largo.
+
+Por supuesto, sería mucho más fácil si tuvieras mis dones.
+No tendrás poderes mágicos de coleccionista, ¿verdad?
+...¿Verdad?
+
+Buena suerte."
 ID_LetterView_SoYouReallyThoughtYouCould,"So… you really thought you could challenge the one true Collector?
 
 I may have left your little collection in a bit of a mess.
@@ -672,14 +969,14 @@ Of course, it would be much easier if you had my talents.
 You don’t have any magical collecting abilities, do you?
 …Do you?
 
-Good luck.","所以……你真以为自己能挑战唯一真正的收藏家？
+Good luck.","所以……你真以为自己能挑战唯一的真•大收藏家？
 
-我大概把你那小小的收藏弄得有点乱。
-把这一切重新整理好，应该够你忙上一阵子。
+我可能把你那点收藏弄得有那么一点乱。
+把这些东西全都整理归位，应该够你忙上一阵子了。
 很长、很长的一阵子。
 
-当然，若你有我的天赋，会轻松得多。
-你可没有什么魔法收藏能力，对吧？
+当然，如果你有我这样的天赋，事情就简单多了。
+你可没有什么魔法能力来收集卡牌，对吧？
 ……对吧？
 
 祝你好运。","つまり……本気で唯一無二のコレクターに挑めると思ったのか？
@@ -692,17 +989,47 @@ Good luck.","所以……你真以为自己能挑战唯一真正的收藏家？
 お前に魔法の収集能力などありはしないだろう？
 ……ないだろうな？
 
-健闘を祈る。","Więc… naprawdę sądziłeś, że możesz rzucić wyzwanie jedynemu prawdziwemu Kolekcjonerowi?
+健闘を祈る。","Więc… naprawdę przyszło ci do głowy rzucić wyzwanie jedynemu prawdziwemu Kolekcjonerowi?
 
 Zdaje się, że zostawiłem twoją małą kolekcję w lekkim nieładzie.
 Poskładanie tego wszystkiego powinno zająć ci chwilę.
 Bardzo, bardzo długą chwilę.
 
-Oczywiście byłoby znacznie łatwiej, gdybyś miał moje talenty.
+Oczywiście z moimi talentami byłoby znacznie łatwiej.
 Nie masz żadnych magicznych zdolności kolekcjonerskich, prawda?
 …Prawda?
 
-Powodzenia."
+Powodzenia.","Also... du dachtest wirklich, du könntest es mit dem einzig wahren Sammler aufnehmen?
+
+Ich habe deine kleine Sammlung vielleicht etwas in Unordnung gebracht.
+Das alles wieder zusammenzusetzen dürfte dich eine Weile beschäftigen.
+Eine sehr, sehr lange Weile.
+
+Natürlich wäre es viel leichter, hättest du meine Gaben.
+Du hast doch keine magischen Sammelfähigkeiten, oder?
+...Oder doch?
+
+Viel Glück.","Alors... tu pensais vraiment pouvoir défier l'unique véritable Collectionneur ?
+
+J'ai peut-être laissé ta petite collection dans un certain désordre.
+Remettre tout cela en ordre devrait t'occuper un moment.
+Un très, très long moment.
+
+Bien sûr, ce serait beaucoup plus simple si tu avais mes talents.
+Tu n'as aucun pouvoir magique de collection, n'est-ce pas ?
+...N'est-ce pas ?
+
+Bonne chance.","Así que... ¿de verdad creías que podías desafiar al único Coleccionista verdadero?
+
+Quizá haya dejado tu pequeña colección algo revuelta.
+Volver a ordenar todo esto debería darte trabajo durante un buen rato.
+Un rato muy, muy largo.
+
+Por supuesto, sería mucho más fácil si tuvieras mis dones.
+No tendrás poderes mágicos de coleccionista, ¿verdad?
+...¿Verdad?
+
+Buena suerte."
 ID_LetterView_LetItBeKnownThatThe,"Let it be known that the bearer of this certificate has demonstrated the patience, dedication, and curiosity worthy of a true Collector.
 
 Having restored a collection once thought impossible to complete,
@@ -715,16 +1042,16 @@ and
 <b>Lucien Vale</b>, The Grand Collector
 
 May no card remain lost,
-and no collection remain unfinished.","兹证明，本证书持有者已展现出堪称真正收藏家的耐心、专注与好奇心。
+and no collection remain unfinished.","兹证明，本证书持有者已展现出真正的收藏家应具备的耐心、专注与好奇心。
 
-其修复了一份曾被认为无法完成的收藏，
+鉴于其已将一度被认为无法集齐的收藏恢复完整，
 特此正式授予其称号
 收藏家
 
 推荐人
-<b>Mira Finch</b>，漫游收藏家
+米拉•芬奇，流浪收藏家
 与
-<b>Lucien Vale</b>，伟大收藏家
+卢西恩•韦尔，大收藏家
 
 愿再无卡牌遗失，
 愿再无收藏未竟。","この証書の持ち主が、真のコレクターにふさわしい根気、献身、そして好奇心を示したことを、ここに証する。
@@ -735,15 +1062,15 @@ and no collection remain unfinished.","兹证明，本证书持有者已展现�
 と認める。
 
 推薦者
-<b>Mira Finch</b>、さすらいのコレクター
+Mira Finch、さすらいのコレクター
 および
-<b>Lucien Vale</b>、グランドコレクター
+Lucien Vale、グランドコレクター
 
 失われるカードのなきことを、
-未完のコレクションのなきことを。","Niniejszym zaświadcza się, że okaziciel tego certyfikatu wykazał cierpliwość, poświęcenie i ciekawość godne prawdziwego Kolekcjonera.
+未完のコレクションのなきことを。","Niniejszym zaświadcza się, że przy odtwarzaniu tej kolekcji wykazano cierpliwość, poświęcenie i ciekawość godne prawdziwego Kolekcjonera.
 
-Przywróciwszy kolekcję uznaną kiedyś za niemożliwą do ukończenia,
-zostaje oficjalnie uznany za
+Za odtworzenie kolekcji uznawanej niegdyś za niemożliwą do ukończenia
+niniejszym oficjalnie przyznaje się tytuł
 <b>Kolekcjonera</b>
 
 Z rekomendacji
@@ -752,60 +1079,106 @@ oraz
 <b>Luciena Vale</b>, Wielkiego Kolekcjonera
 
 Niech żadna karta nie pozostanie zagubiona,
-a żadna kolekcja nieukończona."
-ID_Rebind_Title,Rebind {0},重新绑定 {0},{0} を再設定,Zmiana przypisania: {0}
-ID_Rebind_PromptGamepad,Press any button to rebind {0}. Press {1} to cancel.,按任意按键重新绑定 {0}。按 {1} 取消。,任意のボタンで {0} を再設定。{1} でキャンセル。,"Naciśnij dowolny przycisk, aby przypisać {0}. Naciśnij {1}, aby anulować."
-ID_Rebind_PromptKeyboard,Press any key to rebind {0}. Press Escape to cancel.,按任意键重新绑定 {0}。按 Esc 取消。,任意のキーで {0} を再設定。Esc でキャンセル。,"Naciśnij dowolny klawisz, aby przypisać {0}. Naciśnij Escape, aby anulować."
-ID_Settings_BindingConflict,Binding conflict,按键冲突,キーの重複,Konflikt przypisania
-ID_Settings_BindingConflictBody,{0} is already assigned to {1}. Are you sure you want to override it?,{0} 已分配给「{1}」。确定要覆盖吗？,{0} はすでに「{1}」に割り当てられています。上書きしますか？,{0} jest już przypisane do „{1}”. Czy na pewno chcesz to nadpisać?
-ID_Settings_Saved,Settings saved,设置已保存,設定を保存しました,Ustawienia zapisane
-ID_Settings_SavedBody,Your changes have been applied and saved.,更改已应用并保存。,変更を適用して保存しました。,Zmiany zostały zastosowane i zapisane.
-ID_Settings_Unsaved,Unsaved changes,未保存的更改,未保存の変更,Niezapisane zmiany
-ID_Settings_UnsavedBody,You have unsaved changes. Are you sure you want to leave without saving them?,你有未保存的更改。确定要不保存就离开吗？,未保存の変更があります。保存せずに戻りますか？,Masz niezapisane zmiany. Czy na pewno chcesz wyjść bez ich zapisania?
-ID_Pause_ProgressSaved,Progress saved,进度已保存,進行状況を保存しました,Postęp zapisany
-ID_Pause_ProgressSavedBody,Your progress has been saved.,你的进度已保存。,進行状況を保存しました。,Twój postęp został zapisany.
-ID_Pause_ReturnToMainMenu,Return to main menu?,返回主菜单？,メインメニューに戻りますか？,Wrócić do menu głównego?
-ID_Pause_ReturnBody,Your progress will be saved before you leave.,离开前会自动保存进度。,戻る前に進行状況は保存されます。,Twój postęp zostanie zapisany przed wyjściem.
-ID_Pause_QuitGame,Quit the game?,退出游戏？,ゲームを終了しますか？,Wyjść z gry?
-ID_Pause_QuitBody,Your progress will be saved before the game closes.,关闭游戏前会自动保存进度。,終了前に進行状況は保存されます。,Twój postęp zostanie zapisany przed zamknięciem gry.
-ID_Settings_Unlimited,Unlimited,无限制,無制限,Bez limitu
-ID_Settings_FullscreenBorderless,Fullscreen (Borderless),全屏（无边框）,フルスクリーン（ボーダーレス）,Pełny ekran (bez ramki)
-ID_Settings_FullscreenExclusive,Fullscreen (Exclusive),全屏（独占）,フルスクリーン（専有）,Pełny ekran (wyłączny)
-ID_Settings_Windowed,Windowed,窗口化,ウィンドウ,Okno
-ID_Quality_Performant,Performant,性能优先,パフォーマンス重視,Wydajność
-ID_Quality_Balanced,Balanced,均衡,バランス,Zrównoważona
-ID_Quality_HighFidelity,High Fidelity,高画质,高画質,Wysoka jakość
-ID_LetterView_PlainText,Plain text,普通字体,標準の書体,Zwykły tekst
-ID_LetterView_Handwriting,Handwriting,手写字体,手書き,Pismo odręczne
-ID_SettingsView_Language,Language,语言,言語,Język
-ID_SettingsView_TranslateSetNames,Translate card set names?,翻译卡牌套组名称？,カードセット名を翻訳する？,Tłumaczyć nazwy zestawów kart?
-ID_Pause_CollectionProgress,Collection progress: {0}/{1},收集进度：{0}/{1},コレクション進捗：{0}/{1},Postęp kolekcji: {0}/{1}
-ID_Pause_TimePlayed,Time played: {0},游玩时间：{0},プレイ時間：{0},Czas gry: {0}
-ID_Pause_AutoSaveOff,Your progress is NOT saved automatically!,你的进度不会自动保存！,進行状況は自動保存されません！,Twój postęp NIE jest zapisywany automatycznie!
-ID_Upgrades_Completed,Completed,已完成,達成済み,Ukończone
-ID_Upgrades_MaxedOut,Maxed out,已满级,最大レベル,Maksimum
-ID_Upgrades_Level,Level {0}/{1},等级 {0}/{1},レベル {0}/{1},Poziom {0}/{1}
-ID_Upgrades_Cost,Cost: {0} skill points,花费：{0} 技能点,コスト：{0} スキルポイント,Koszt: {0} pkt umiejętności
-ID_Upgrades_Cooldown,Cooldown: {0}s,冷却：{0} 秒,クールタイム：{0}秒,Odnowienie: {0} s
-ID_Upgrades_TaskSets,Fully complete {0} {1} to unlock this ability,集齐 {0} {1}即可解锁此能力,{0} {1}をすべて完成させると解放,"Ukończ w całości {0} {1}, aby odblokować tę zdolność"
-ID_Upgrades_TaskPages,Fully complete {0} pages to unlock this ability,集齐 {0} 页即可解锁此能力,{0} ページをすべて埋めると解放,"Ukończ w całości {0} stron, aby odblokować tę zdolność"
-ID_Upgrades_TaskAnySets,Fully complete {0} sets to unlock this ability,集齐 {0} 个套组即可解锁此能力,{0} セットをすべて完成させると解放,"Ukończ w całości {0} zestawów, aby odblokować tę zdolność"
-ID_Upgrades_TaskDuplicates,Put {0} duplicates away in the box to unlock this ability,将 {0} 张重复卡牌放进盒子即可解锁此能力,重複カードを {0} 枚箱に入れると解放,"Włóż {0} duplikatów do pudełka, aby odblokować tę zdolność"
-ID_Upgrades_Remaining,{0} {1} remaining,还剩 {0} {1},残り {0} {1},"pozostało: {0} {1}"
-ID_Upgrades_UnitSet,set,套组,セット,zestaw
-ID_Upgrades_UnitSets,sets,套组,セット,zestawów
-ID_Upgrades_UnitPage,page,页,ページ,strona
-ID_Upgrades_UnitPages,pages,页,ページ,stron
-ID_Upgrades_UnitDuplicate,duplicate,重复卡牌,重複カード,duplikat
-ID_Upgrades_UnitDuplicates,duplicates,重复卡牌,重複カード,duplikatów
-ID_Upgrades_Permanent,Permanent,永久,永続,Stałe
-ID_Upgrades_Skill,Skill,技能,スキル,Umiejętność
-ID_Finale_CollectedCards,Collected cards: {0}/{1},已收集卡牌：{0}/{1},集めたカード：{0}/{1},Zebrane karty: {0}/{1}
-ID_Finale_CardsPickedUp,Cards picked up: {0},拾起的卡牌：{0},拾ったカード：{0},Podniesione karty: {0}
-ID_Finale_CardsThrown,Cards thrown: {0},投出的卡牌：{0},投げたカード：{0},Rzucone karty: {0}
-ID_Finale_SkillsUsed,Skills used: {0},使用的技能：{0},使用したスキル：{0},Użyte umiejętności: {0}
-ID_Finale_Playtime,Playtime: {0},游戏时长：{0},プレイ時間：{0},Czas gry: {0}
-ID_Finale_SessionsPlayed,Sessions played: {0},游戏次数：{0},プレイ回数：{0},Liczba sesji: {0}
-ID_Finale_DistanceTraveled,Distance traveled: {0},行走距离：{0},移動距離：{0},Przebyty dystans: {0}
-ID_Finale_CorrectStreak,Correctly placed streak: {0},连续正确放置：{0},連続で正しく配置：{0},Seria trafnych ułożeń: {0}
-ID_Finale_CompletionDate,Completion date: {0},完成日期：{0},完成日：{0},Data ukończenia: {0}
+a żadna kolekcja nieukończona.","Hiermit wird bestätigt, dass die Wiederherstellung dieser Sammlung von einer Geduld, Hingabe und Neugier zeugt, die einer wahren Sammellegende würdig sind.
+
+Für die Wiederherstellung einer Sammlung, die einst als unvollendbar galt,
+wird hiermit offiziell der Titel
+<b>Sammellegende</b>
+verliehen.
+
+Auf Empfehlung von
+<b>Mira Finch</b>, der wandernden Sammlerin,
+und
+<b>Lucien Vale</b>, dem Großen Sammler
+
+Möge keine Karte verloren bleiben
+und keine Sammlung unvollendet.","Qu’il soit attesté que la personne titulaire de ce certificat a fait preuve d’une patience, d’un dévouement et d’une curiosité dignes d’une véritable légende de la collection.
+
+Après avoir restauré une collection que l’on croyait impossible à achever,
+cette personne reçoit officiellement le titre de
+<b>Légende de la collection</b>
+
+Sur recommandation de
+<b>Mira Finch</b>, la Collectionneuse errante,
+et de
+<b>Lucien Vale</b>, le Grand Collectionneur
+
+Qu’aucune carte ne demeure perdue,
+et qu’aucune collection ne demeure inachevée.","Conste que la persona titular de este certificado ha demostrado la paciencia, la dedicación y la curiosidad propias de una auténtica leyenda del coleccionismo.
+
+Tras restaurar una colección que se creía imposible de completar,
+esta persona recibe oficialmente el título de
+<b>Leyenda del Coleccionismo</b>
+
+Por recomendación de
+<b>Mira Finch</b>, la Coleccionista errante,
+y de
+<b>Lucien Vale</b>, el Gran Coleccionista
+
+Que ninguna carta quede perdida,
+ni ninguna colección sin terminar."
+ID_Rebind_Title,Rebind {0},重新绑定 {0},{0} を再設定,Zmiana przypisania: {0},{0} neu belegen,Réassigner {0},Reasignar {0}
+ID_Rebind_PromptGamepad,Press any button to rebind {0}. Press {1} to cancel.,按任意按键重新绑定 {0}。按 {1} 取消。,任意のボタンで {0} を再設定。{1} でキャンセル。,"Naciśnij dowolny przycisk, aby przypisać {0}. Naciśnij {1}, aby anulować.",Drücke eine beliebige Taste für {0}. {1} bricht ab.,Appuie sur n'importe quel bouton pour réassigner {0}. {1} pour annuler.,Pulsa cualquier botón para reasignar {0}. Pulsa {1} para cancelar.
+ID_Rebind_PromptKeyboard,Press any key to rebind {0}. Press Escape to cancel.,按任意键重新绑定 {0}。按 Esc 取消。,任意のキーで {0} を再設定。Esc でキャンセル。,"Naciśnij dowolny klawisz, aby przypisać {0}. Naciśnij Escape, aby anulować.",Drücke eine beliebige Taste für {0}. Escape bricht ab.,Appuie sur n'importe quelle touche pour réassigner {0}. Échap pour annuler.,Pulsa cualquier tecla para reasignar {0}. Pulsa Escape para cancelar.
+ID_Settings_BindingConflict,Binding conflict,按键冲突,キーの重複,Konflikt przypisania,Belegungskonflikt,Conflit de touches,Conflicto de asignación
+ID_Settings_BindingConflictBody,{0} is already assigned to {1}. Are you sure you want to override it?,{0} 已分配给「{1}」。确定要覆盖吗？,{0} はすでに「{1}」に割り当てられています。上書きしますか？,{0} jest już przypisane do „{1}”. Czy na pewno chcesz to nadpisać?,{0} ist bereits mit {1} belegt. Möchtest du sie wirklich überschreiben?,{0} est déjà assigné à {1}. Veux-tu vraiment le remplacer ?,{0} ya está asignado a {1}. ¿Quieres sustituirlo de todos modos?
+ID_Settings_Saved,Settings saved,设置已保存,設定を保存しました,Ustawienia zapisane,Einstellungen gespeichert,Paramètres sauvegardés,Ajustes guardados
+ID_Settings_SavedBody,Your changes have been applied and saved.,更改已应用并保存。,変更を適用して保存しました。,Zmiany zostały zastosowane i zapisane.,Deine Änderungen wurden übernommen und gespeichert.,Tes modifications ont été appliquées et sauvegardées.,Tus cambios se han aplicado y guardado.
+ID_Settings_Unsaved,Unsaved changes,未保存的更改,未保存の変更,Niezapisane zmiany,Nicht gespeicherte Änderungen,Modifications non sauvegardées,Cambios sin guardar
+ID_Settings_UnsavedBody,You have unsaved changes. Are you sure you want to leave without saving them?,你有未保存的更改。确定要不保存就离开吗？,未保存の変更があります。保存せずに戻りますか？,Masz niezapisane zmiany. Czy na pewno chcesz wyjść bez ich zapisania?,"Du hast nicht gespeicherte Änderungen. Möchtest du wirklich gehen, ohne sie zu speichern?",Tu as des modifications non sauvegardées. Veux-tu vraiment partir sans les enregistrer ?,Tienes cambios sin guardar. ¿Quieres salir sin guardarlos?
+ID_Pause_ProgressSaved,Progress saved,进度已保存,進行状況を保存しました,Postęp zapisany,Fortschritt gespeichert,Progression sauvegardée,Progreso guardado
+ID_Pause_ProgressSavedBody,Your progress has been saved.,你的进度已保存。,進行状況を保存しました。,Twój postęp został zapisany.,Dein Fortschritt wurde gespeichert.,Ta progression a été sauvegardée.,Se ha guardado tu progreso.
+ID_Pause_ReturnToMainMenu,Return to main menu?,返回主菜单？,メインメニューに戻りますか？,Wrócić do menu głównego?,Zurück zum Hauptmenü?,Retourner au menu principal ?,¿Volver al menú principal?
+ID_Pause_ReturnBody,Your progress will be saved before you leave.,离开前会自动保存进度。,戻る前に進行状況は保存されます。,Twój postęp zostanie zapisany przed wyjściem.,Dein Fortschritt wird vor dem Verlassen gespeichert.,Ta progression sera sauvegardée avant de partir.,Tu progreso se guardará antes de salir.
+ID_Pause_QuitGame,Quit the game?,退出游戏？,ゲームを終了しますか？,Wyjść z gry?,Spiel beenden?,Quitter le jeu ?,¿Salir del juego?
+ID_Pause_QuitBody,Your progress will be saved before the game closes.,关闭游戏前会自动保存进度。,終了前に進行状況は保存されます。,Twój postęp zostanie zapisany przed zamknięciem gry.,Dein Fortschritt wird vor dem Schließen gespeichert.,Ta progression sera sauvegardée avant la fermeture.,Tu progreso se guardará antes de cerrar el juego.
+ID_Settings_Unlimited,Unlimited,无限制,無制限,Bez limitu,Unbegrenzt,Illimité,Sin límite
+ID_Settings_FullscreenBorderless,Fullscreen (Borderless),全屏（无边框）,フルスクリーン（ボーダーレス）,Pełny ekran (bez ramki),Vollbild (randlos),Plein écran (sans bordure),Pantalla completa (sin bordes)
+ID_Settings_FullscreenExclusive,Fullscreen (Exclusive),全屏（独占）,フルスクリーン（専有）,Pełny ekran (wyłączny),Vollbild (exklusiv),Plein écran (exclusif),Pantalla completa (exclusiva)
+ID_Settings_Windowed,Windowed,窗口化,ウィンドウ,Okno,Fenster,Fenêtré,En ventana
+ID_Quality_Performant,Performance,性能优先,パフォーマンス重視,Wydajność,Leistung,Performances,Rendimiento
+ID_Quality_Balanced,Balanced,均衡,バランス,Zrównoważona,Ausgewogen,Équilibré,Equilibrado
+ID_Quality_HighFidelity,High Fidelity,高画质,高画質,Wysoka jakość,Hohe Qualität,Haute fidélité,Alta fidelidad
+ID_LetterView_PlainText,Plain text,普通字体,標準の書体,Zwykły tekst,Reiner Text,Texte imprimé,Texto normal
+ID_LetterView_Handwriting,Handwriting,手写字体,手書き,Pismo odręczne,Handschrift,Manuscrit,Manuscrito
+ID_SettingsView_Language,Language,语言,言語,Język,Sprache,Langue,Idioma
+ID_SettingsView_TranslateSetNames,Translate card set names?,翻译卡组名称,カードセット名を翻訳する？,Tłumaczyć nazwy zestawów kart?,Seriennamen übersetzen?,Traduire les noms de séries ?,¿Traducir los nombres de las series?
+ID_Pause_CollectionProgress,Collection progress: {0}/{1},收集进度：{0}/{1},コレクション進捗：{0}/{1},Postęp kolekcji: {0}/{1},Sammlungsfortschritt: {0}/{1},Progression de la collection : {0}/{1},Progreso de la colección: {0}/{1}
+ID_Pause_TimePlayed,Time played: {0},游玩时间：{0},プレイ時間：{0},Czas gry: {0},Spielzeit: {0},Temps de jeu : {0},Tiempo jugado: {0}
+ID_Pause_AutoSaveOff,Your progress is NOT saved automatically!,你的进度不会自动保存！,進行状況は自動保存されません！,Twój postęp NIE jest zapisywany automatycznie!,Dein Fortschritt wird NICHT automatisch gespeichert!,Ta progression n'est PAS sauvegardée automatiquement !,¡Tu progreso NO se guarda automáticamente!
+ID_Upgrades_Completed,Completed,已完成,達成済み,Ukończone,Erledigt,Terminé,Completado
+ID_Upgrades_MaxedOut,Maxed out,已满级,最大レベル,Maksimum,Maximum,Au maximum,Al máximo
+ID_Upgrades_Level,Level {0}/{1},等级 {0}/{1},レベル {0}/{1},Poziom {0}/{1},Stufe {0}/{1},Niveau {0}/{1},Nivel {0}/{1}
+ID_Upgrades_Cost,Cost: {0} skill points,花费：{0} 技能点,コスト：{0} スキルポイント,Koszt: {0} pkt umiejętności,Kosten: {0} Fähigkeitspunkte,Coût : {0} points de compétence,Coste: {0} puntos de habilidad
+ID_Upgrades_Cooldown,Cooldown: {0}s,冷却：{0} 秒,クールタイム：{0}秒,Odnowienie: {0} s,Abklingzeit: {0} s,Recharge : {0} s,Recarga: {0} s
+ID_Upgrades_TaskSets,Complete {0} to unlock this ability,集齐 {0} 即可解锁此能力,{0}をすべて完成させるとこの能力が解放される,"Ukończ w całości {0}, aby odblokować tę zdolność","Vervollständige {0}, um diese Fähigkeit freizuschalten",Complète entièrement {0} pour débloquer cette capacité,Completa {0} por completo para desbloquear esta habilidad
+ID_Upgrades_TaskPages,Fully complete {0} pages to unlock this ability,集齐 {0} 页即可解锁此能力,{0} ページをすべて埋めると解放,"Ukończ w całości {0} stron, aby odblokować tę zdolność","Vervollständige {0} Seiten, um diese Fähigkeit freizuschalten",Complète entièrement {0} pages pour débloquer cette capacité,Completa del todo {0} páginas para desbloquear esta habilidad
+ID_Upgrades_TaskAnySets,Fully complete {0} sets to unlock this ability,集齐 {0} 套卡组即可解锁此能力,{0} セットをすべて完成させると解放,"Ukończ w całości {0} zestawów, aby odblokować tę zdolność","Vervollständige {0} Serien, um diese Fähigkeit freizuschalten",Complète entièrement {0} séries pour débloquer cette capacité,Completa del todo {0} series para desbloquear esta habilidad
+ID_Upgrades_TaskDuplicates,Put {0} duplicates away in the box to unlock this ability,将 {0} 张重复卡牌放进盒子即可解锁此能力,重複カードを {0} 枚箱に入れると解放,"Włóż {0} duplikatów do pudełka, aby odblokować tę zdolność","Leg {0} Duplikate in die Kiste, um diese Fähigkeit freizuschalten",Range {0} doublons dans la boîte pour débloquer cette capacité,Guarda {0} duplicados en la caja para desbloquear esta habilidad
+ID_Upgrades_Remaining,Remaining — {1}: {0},剩余{1}：{0},残りの{1}：{0},Pozostało — {1}: {0},Noch offen – {1}: {0},Reste à faire — {1} : {0},Pendiente — {1}: {0}
+ID_Upgrades_UnitSet,set,卡组,セット,zestaw,Serie,série,serie
+ID_Upgrades_UnitSets,sets,卡组,セット,zestawy,Serien,séries,series
+ID_Upgrades_UnitPage,page,页,ページ,strona,Seite,page,página
+ID_Upgrades_UnitPages,pages,页,ページ,strony,Seiten,pages,páginas
+ID_Upgrades_UnitDuplicate,duplicate,重复卡牌,重複カード,duplikat,Duplikat,doublon,duplicado
+ID_Upgrades_UnitDuplicates,duplicates,重复卡牌,重複カード,duplikaty,Duplikate,doublons,duplicados
+ID_Upgrades_Permanent,Permanent,永久,永続,Stałe,Dauerhaft,Permanent,Permanente
+ID_Upgrades_Skill,Skill,技能,スキル,Umiejętność,Fähigkeit,Compétence,Habilidad
+ID_Finale_CollectedCards,Collected cards: {0}/{1},已收集卡牌：{0}/{1},集めたカード：{0}/{1},Zebrane karty: {0}/{1},Gesammelte Karten: {0}/{1},Cartes collectées : {0}/{1},Cartas conseguidas: {0}/{1}
+ID_Finale_CardsPickedUp,Cards picked up: {0},捡起的卡牌数：{0},拾ったカード：{0},Podniesione karty: {0},Aufgehobene Karten: {0},Cartes ramassées : {0},Cartas recogidas: {0}
+ID_Finale_CardsThrown,Cards thrown: {0},扔出的卡牌数：{0},投げたカード：{0},Rzucone karty: {0},Geworfene Karten: {0},Cartes lancées : {0},Cartas lanzadas: {0}
+ID_Finale_SkillsUsed,Skills used: {0},技能使用次数：{0},使用したスキル：{0},Użyte umiejętności: {0},Genutzte Fähigkeiten: {0},Compétences utilisées : {0},Habilidades usadas: {0}
+ID_Finale_Playtime,Playtime: {0},游戏时长：{0},プレイ時間：{0},Czas gry: {0},Spielzeit: {0},Temps de jeu : {0},Tiempo jugado: {0}
+ID_Finale_SessionsPlayed,Sessions played: {0},游戏次数：{0},プレイ回数：{0},Liczba sesji: {0},Spielsitzungen: {0},Sessions jouées : {0},Sesiones jugadas: {0}
+ID_Finale_DistanceTraveled,Distance traveled: {0},行走距离：{0},移動距離：{0},Przebyty dystans: {0},Zurückgelegte Strecke: {0},Distance parcourue : {0},Distancia recorrida: {0}
+ID_Finale_CorrectStreak,Longest correctly placed streak: {0},最长放置连击：{0},正しく配置した最長連続記録：{0},Najdłuższa seria trafnych ułożeń: {0},Längste Serie richtiger Ablagen: {0},Meilleure série de placements corrects : {0},Mejor racha de aciertos: {0}
+ID_Finale_CompletionDate,Completion date: {0},完成日期：{0},完成日：{0},Data ukończenia: {0},Abschlussdatum: {0},Date d'achèvement : {0},Fecha de finalización: {0}
+ID_SettingsView_Shift,Shift,Shift,Shift,Shift,Shift,Shift,Shift
+ID_SettingsView_LMB,LMB,鼠标左键,マウスの左ボタン,LPM,LMT,Clic G.,Clic izq.
+ID_SettingsView_Tab,Tab,Tab,Tab,Tab,Tab,Tab,Tab
+ID_SettingsView_Space,Space,空格键,スペースキー,Spacja,Leertaste,Espace,Espacio
+ID_MainMenuView_Settings,<b>Settings</b>,设置,設定,Ustawienia,Einstellungen,Paramètres,Ajustes
+ID_Settings_AlphabeticalAtRisk,Alphabetical run at risk,字母顺序风险提示,アルファベット順の挑戦が危険,Kolejność alfabetyczna zagrożona,Alphabetischer Lauf in Gefahr,Défi alphabétique en danger,Racha alfabética en peligro
+ID_Settings_AlphabeticalAtRiskBody,"The album lists its sets alphabetically in the language you are reading. Changing this reorders them, and the cards you have already filed would no longer be in order - so this save could no longer earn the A-to-Z achievement. Change it anyway?",卡册中的卡组按你所选语言的字母顺序排列。更改此项会重新排序，你已归档的卡牌将不再符合顺序，因此本存档将无法再获得“从 A 到 Z”成就。仍要更改吗？,アルバムのセットは、あなたが読んでいる言語の順で並んでいます。これを変えると並び順が変わり、すでに収めたカードは順番どおりでなくなるため、このセーブでは「AからZ」の実績を獲得できなくなります。それでも変更しますか？,"Album porządkuje zestawy alfabetycznie w języku, w którym je czytasz. Ta zmiana przestawi ich kolejność, a karty, które już ułożyłeś/aś, przestaną być po kolei - ten zapis nie zdobędzie już osiągnięcia „od A do Z”. Zmienić mimo to?","Das Album listet seine Serien alphabetisch in der Sprache auf, in der du sie liest. Diese Änderung stellt sie um, und die bereits eingeordneten Karten wären nicht mehr in der richtigen Reihenfolge - dieser Spielstand könnte den A-bis-Z-Erfolg dann nicht mehr erreichen. Trotzdem ändern?","L'album classe ses séries par ordre alphabétique dans la langue que tu lis. Ce changement les réorganise, et les cartes déjà classées ne seraient plus dans l'ordre : cette sauvegarde ne pourrait plus obtenir le succès « de A à Z ». Changer quand même ?","El álbum ordena sus series alfabéticamente en el idioma en el que las lees. Este cambio las reordena, y las cartas que ya has colocado dejarían de estar en orden, así que esta partida no podría conseguir el logro «de A a Z». ¿Cambiarlo de todos modos?"
+ID_Settings_AlphabeticalIntact,A to Z: still possible in this save - every card so far went in alphabetical order.,从 A 到 Z：本存档仍有希望——目前每张卡牌都是按字母顺序归档的。,AからZ：このセーブではまだ可能です - ここまでのカードはすべて順番どおりに収まっています。,Od A do Z: w tym zapisie wciąż możliwe - dotąd każda karta trafiła na swoje miejsce po kolei.,A bis Z: in diesem Spielstand noch möglich - bisher ging jede Karte in der richtigen Reihenfolge hinein.,"De A à Z : encore possible dans cette sauvegarde - jusqu'ici, chaque carte a été classée dans l'ordre.",De A a Z: aún es posible en esta partida: hasta ahora cada carta ha entrado en orden.
+ID_Settings_AlphabeticalBroken,A to Z: no longer possible in this save - a card went in out of alphabetical order.,从 A 到 Z：本存档已无法达成——有卡牌未按字母顺序归档。,AからZ：このセーブでは不可能です - 順番を飛ばして収めたカードがあります。,Od A do Z: w tym zapisie już niemożliwe - któraś karta trafiła do albumu nie po kolei.,A bis Z: in diesem Spielstand nicht mehr möglich - eine Karte ging außerhalb der Reihenfolge hinein.,De A à Z : plus possible dans cette sauvegarde - une carte a été classée hors de l'ordre.,De A a Z: ya no es posible en esta partida: una carta entró fuera de orden.
