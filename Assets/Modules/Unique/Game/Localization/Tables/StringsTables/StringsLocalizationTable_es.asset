@@ -1361,6 +1361,39 @@ MonoBehaviour:
       fuera de orden."
     m_Metadata:
       m_Items: []
+  - m_Id: 81106920480919552
+    m_Localized: Pedir a Mira que te ayude a encontrar las cartas que faltan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251200
+    m_Localized: "Mira te ayudar\xE1 cuando falten {0} cartas o menos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251201
+    m_Localized: "\xBFPedir ayuda a Mira?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251202
+    m_Localized: "Mira reunir\xE1 todas las cartas que siguen sueltas por la habitaci\xF3n
+      y las dejar\xE1 junto a la caja de duplicados. Las cartas de tu mano, del \xE1lbum
+      y de la caja se quedan donde est\xE1n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251203
+    m_Localized: "Mira ha buscado por la habitaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251204
+    m_Localized: "Mira ha dejado las cartas que encontr\xF3 junto a la caja de duplicados.
+      Cartas encontradas: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251205
+    m_Localized: "Mira no ha encontrado ninguna carta suelta por la habitaci\xF3n.
+      Si tu colecci\xF3n a\xFAn no est\xE1 completa, revisa las cartas de tu mano
+      y busca cartas grises en el \xE1lbum: est\xE1n en el sitio equivocado."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

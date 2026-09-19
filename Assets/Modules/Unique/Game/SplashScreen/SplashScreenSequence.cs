@@ -207,21 +207,28 @@ namespace Vesolovsky.Game.SplashScreen
         private void Start() => Begin(destroyCancellationToken).Forget();
 
         /// <summary>
-        /// Starts the splash: the next scene begins loading behind it straight away, and the
-        /// animation waits for the engine to settle before it starts playing.
+        /// Starts the splash: once the engine has settled and the splash has drawn itself, the next
+        /// scene starts loading behind it and the animation plays over the load.
         ///
         /// Both halves are about the same thing - a splash exists to be the thing on screen while
-        /// the game loads. Loading first means the wait happens underneath the animation instead
-        /// of after it; waiting to start means the animation is not eaten by the very start-up
-        /// hitch it is there to cover.
+        /// the game loads. Loading underneath the animation means the wait happens there instead
+        /// of after it; waiting for a settled frame means the animation is not eaten by the very
+        /// start-up hitch it is there to cover.
+        ///
+        /// The load must not start before that settled frame. The splash's first frame still pulls
+        /// a few objects in synchronously (its canvas builds for the first time), and a synchronous
+        /// load made while a scene is loading asynchronously makes Unity finish that whole load on
+        /// the main thread before it returns. For the menu that is every card texture it holds,
+        /// read from disk with the window frozen: fourteen seconds on a cold hard drive, and
+        /// Windows calls the game "not responding" after five. Starting the load once the splash
+        /// has drawn keeps all of it in the background.
         /// </summary>
         private async UniTaskVoid Begin(CancellationToken token)
         {
-            BeginLoadingNextScene();
-
             if (await Core.Utils.FrameTiming.WaitForSettledFrame(token))
                 return;
 
+            BeginLoadingNextScene();
             Play();
         }
 

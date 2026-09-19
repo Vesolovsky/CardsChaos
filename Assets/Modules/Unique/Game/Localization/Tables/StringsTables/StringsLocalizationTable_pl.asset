@@ -1380,6 +1380,40 @@ MonoBehaviour:
       karta trafi\u0142a do albumu nie po kolei."
     m_Metadata:
       m_Items: []
+  - m_Id: 81106920480919552
+    m_Localized: "Popro\u015B Mir\u0119 o pomoc w szukaniu brakuj\u0105cych kart"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251200
+    m_Localized: "Mira pomo\u017Ce, gdy b\u0119dzie brakowa\u0107 najwy\u017Cej {0}
+      kart."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251201
+    m_Localized: "Poprosi\u0107 Mir\u0119 o pomoc?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251202
+    m_Localized: "Mira zbierze wszystkie karty, kt\xF3re wci\u0105\u017C le\u017C\u0105
+      luzem w pokoju, i zostawi je obok pude\u0142ka na duplikaty. Karty w r\u0119ce,
+      w albumie i w pude\u0142ku zostan\u0105 na swoich miejscach."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251203
+    m_Localized: "Mira przeszuka\u0142a pok\xF3j"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251204
+    m_Localized: "Mira zostawi\u0142a znalezione karty obok pude\u0142ka na duplikaty.
+      Znalezione karty: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251205
+    m_Localized: "Mira nie znalaz\u0142a w pokoju \u017Cadnych le\u017C\u0105cych
+      kart. Je\u015Bli kolekcja wci\u0105\u017C jest niekompletna, sprawd\u017A karty
+      w r\u0119ce i poszukaj szarych kart w albumie - s\u0105 w z\u0142ym miejscu."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -1372,6 +1372,40 @@ MonoBehaviour:
       a \xE9t\xE9 class\xE9e hors de l'ordre."
     m_Metadata:
       m_Items: []
+  - m_Id: 81106920480919552
+    m_Localized: "Demander \xE0 Mira de t'aider \xE0 trouver les cartes manquantes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251200
+    m_Localized: "Mira t'aidera d\xE8s qu'il manquera {0} cartes ou moins."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251201
+    m_Localized: "Demander de l'aide \xE0 Mira\_?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251202
+    m_Localized: "Mira va rassembler toutes les cartes qui tra\xEEnent encore dans
+      la pi\xE8ce et les laisser \xE0 c\xF4t\xE9 de la bo\xEEte \xE0 doublons. Les
+      cartes dans ta main, dans l'album et dans la bo\xEEte restent o\xF9 elles sont."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251203
+    m_Localized: "Mira a fouill\xE9 la pi\xE8ce"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251204
+    m_Localized: "Mira a laiss\xE9 les cartes trouv\xE9es \xE0 c\xF4t\xE9 de la bo\xEEte
+      \xE0 doublons. Cartes trouv\xE9es\_: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251205
+    m_Localized: "Mira n'a trouv\xE9 aucune carte qui tra\xEEne dans la pi\xE8ce.
+      Si ta collection n'est pas encore compl\xE8te, v\xE9rifie les cartes dans ta
+      main et cherche les cartes grises dans l'album\_: elles ne sont pas \xE0 la
+      bonne place."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

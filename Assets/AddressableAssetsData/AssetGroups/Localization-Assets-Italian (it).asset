@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-Assets-Italian (it)
+  m_EditorClassIdentifier: 
+  m_GroupName: Localization-Assets-Italian (it)
+  m_Data:
+    m_SerializedData: []
+  m_GUID: ba7bf7afbefcd7d4aa69ec1ce637b9e2
+  m_SerializeEntries:
+  - m_GUID: 2ab67d9088750c94790f4b7292b7a300
+    m_Address: it_Body
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 421f0633e9212dd40ae3a3709b03a8cf
+    m_Address: it_BodyItalic
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 78a552976d59852458364ca3eb6f2469
+    m_Address: it_BodySemiBold
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 81044c024e4154e46ab78c6efc45bd75
+    m_Address: it_Handwriting
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 916d9d9a499c5a247872ee4b63915ff4
+    m_Address: it_Display
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b23cd28a9f4fd1446bb38f91b394338b
+    m_Address: it_BodyBold
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 2d61bd0d62eb649488d0c9a1e4721ae2, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: eb0b155ee60acc446954c1f34a5f1c16, type: 2}
+    - {fileID: 11400000, guid: 751c0eea2e8b1c14eb805470278c8c7d, type: 2}

@@ -69,7 +69,25 @@ namespace Vesolovsky.Game.Localization.Editor
         /// game already ships was checked against their alphabets, and Montserrat, Patrick Hand and
         /// Alex Brush each cover all three completely. Only the Display row moves - see below.
         /// </summary>
-        public static readonly string[] LocaleCodes = { "en", "ja", "zh", "pl", "de", "fr", "es" };
+        /// <remarks>
+        /// Italian, Dutch, Turkish and both Portuguese variants were added last and, like German,
+        /// French and Spanish, cost no new fonts: Montserrat, Patrick Hand and Alex Brush were each
+        /// checked against their alphabets and cover them completely, Turkish dotless i and the
+        /// Portuguese tilde vowels included.
+        ///
+        /// Russian is the first Latin-alphabet-free language that is not CJK. Montserrat carries
+        /// the whole Cyrillic range, so the body of the interface is free; the two hand-lettered
+        /// roles are not, and take Caveat and Marck Script - see the rows below.
+        ///
+        /// Portuguese ships as two locales rather than one. Steam lists them separately and the two
+        /// audiences do not read each other's wording as native, so they are separate columns in
+        /// the CSV and separate tables here, never a copy of one another.
+        /// </remarks>
+        public static readonly string[] LocaleCodes =
+        {
+            "en", "ja", "zh", "pl", "de", "fr", "es",
+            "it", "nl", "tr", "pt-PT", "pt-BR", "ru",
+        };
 
         /// <summary>
         /// Source font files that need a TMP font asset generated for them. The English faces
@@ -103,6 +121,15 @@ namespace Vesolovsky.Game.Localization.Editor
             // Patrick Hand is the nearest thing on Google Fonts: upright hand-printed, same stroke
             // weight, same casual voice, and complete Polish including capitals.
             ($"{FontsRoot}/PatrickHand/PatrickHand-Regular.ttf", 1024, false),
+
+            // Russian's two hand-lettered roles. Patrick Hand and Alex Brush have no Cyrillic at
+            // all - checked against their character maps - so Russian is the one language that
+            // needed new faces, and these two were picked to sit in the same seats: Caveat is
+            // upright hand-printing like Patrick Hand, Marck Script is a calligraphic hand like
+            // Alex Brush. Both cover Latin as well, which matters because names printed on the
+            // cards stay Latin inside Russian sentences.
+            ($"{FontsRoot}/Caveat/Caveat-Regular.ttf", 1024, false),
+            ($"{FontsRoot}/MarckScript/MarckScript-Regular.ttf", 1024, false),
 
             // These two already have assets; they are listed so the tool corrects them rather than
             // creates them. Both were authored Static with ~95 glyphs baked in, which is why
@@ -177,6 +204,16 @@ namespace Vesolovsky.Game.Localization.Editor
                 ["de"] = $"{FontsRoot}/Montserrat/Montserrat-Regular SDF.asset",
                 ["fr"] = $"{FontsRoot}/Montserrat/Montserrat-Regular SDF.asset",
                 ["es"] = $"{FontsRoot}/Montserrat/Montserrat-Regular SDF.asset",
+                ["it"] = $"{FontsRoot}/Montserrat/Montserrat-Regular SDF.asset",
+                ["nl"] = $"{FontsRoot}/Montserrat/Montserrat-Regular SDF.asset",
+                ["tr"] = $"{FontsRoot}/Montserrat/Montserrat-Regular SDF.asset",
+                ["pt-PT"] = $"{FontsRoot}/Montserrat/Montserrat-Regular SDF.asset",
+                ["pt-BR"] = $"{FontsRoot}/Montserrat/Montserrat-Regular SDF.asset",
+
+                // Russian rides the same asset: Montserrat's character map holds the full Cyrillic
+                // block in every weight, so the body of the interface is one font in eleven
+                // languages.
+                ["ru"] = $"{FontsRoot}/Montserrat/Montserrat-Regular SDF.asset",
             },
             // English keeps its heavy display face. Japanese and Chinese deliberately do not get a
             // heavy one: a CJK glyph packs a dozen strokes into the same square a Latin letter has
@@ -201,6 +238,15 @@ namespace Vesolovsky.Game.Localization.Editor
                 ["de"] = $"{FontsRoot}/PatrickHand/PatrickHand-Regular SDF.asset",
                 ["fr"] = $"{FontsRoot}/PatrickHand/PatrickHand-Regular SDF.asset",
                 ["es"] = $"{FontsRoot}/PatrickHand/PatrickHand-Regular SDF.asset",
+                ["it"] = $"{FontsRoot}/PatrickHand/PatrickHand-Regular SDF.asset",
+                ["nl"] = $"{FontsRoot}/PatrickHand/PatrickHand-Regular SDF.asset",
+                ["tr"] = $"{FontsRoot}/PatrickHand/PatrickHand-Regular SDF.asset",
+                ["pt-PT"] = $"{FontsRoot}/PatrickHand/PatrickHand-Regular SDF.asset",
+                ["pt-BR"] = $"{FontsRoot}/PatrickHand/PatrickHand-Regular SDF.asset",
+
+                // Caveat is Russian's Patrick Hand: upright hand-printing at the same stroke
+                // weight and the same casual voice, with the Cyrillic Patrick Hand does not have.
+                ["ru"] = $"{FontsRoot}/Caveat/Caveat-Regular SDF.asset",
             },
             [FontRole.Handwriting] = new()
             {
@@ -215,6 +261,15 @@ namespace Vesolovsky.Game.Localization.Editor
                 ["de"] = $"{FontsRoot}/AlexBrushRegular/AlexBrush-Regular SDF.asset",
                 ["fr"] = $"{FontsRoot}/AlexBrushRegular/AlexBrush-Regular SDF.asset",
                 ["es"] = $"{FontsRoot}/AlexBrushRegular/AlexBrush-Regular SDF.asset",
+                ["it"] = $"{FontsRoot}/AlexBrushRegular/AlexBrush-Regular SDF.asset",
+                ["nl"] = $"{FontsRoot}/AlexBrushRegular/AlexBrush-Regular SDF.asset",
+                ["tr"] = $"{FontsRoot}/AlexBrushRegular/AlexBrush-Regular SDF.asset",
+                ["pt-PT"] = $"{FontsRoot}/AlexBrushRegular/AlexBrush-Regular SDF.asset",
+                ["pt-BR"] = $"{FontsRoot}/AlexBrushRegular/AlexBrush-Regular SDF.asset",
+
+                // Marck Script is Russian's Alex Brush - a slanted calligraphic hand with the same
+                // ceremony to it, which is what the certificate and the letters are asking for.
+                ["ru"] = $"{FontsRoot}/MarckScript/MarckScript-Regular SDF.asset",
             },
             // Both weighted body roles fall back to Regular in Japanese and Chinese, for the reason
             // given on Display. English still gets its SemiBold and Bold, because Latin letters
@@ -228,6 +283,12 @@ namespace Vesolovsky.Game.Localization.Editor
                 ["de"] = $"{FontsRoot}/Montserrat/Montserrat-SemiBold SDF.asset",
                 ["fr"] = $"{FontsRoot}/Montserrat/Montserrat-SemiBold SDF.asset",
                 ["es"] = $"{FontsRoot}/Montserrat/Montserrat-SemiBold SDF.asset",
+                ["it"] = $"{FontsRoot}/Montserrat/Montserrat-SemiBold SDF.asset",
+                ["nl"] = $"{FontsRoot}/Montserrat/Montserrat-SemiBold SDF.asset",
+                ["tr"] = $"{FontsRoot}/Montserrat/Montserrat-SemiBold SDF.asset",
+                ["pt-PT"] = $"{FontsRoot}/Montserrat/Montserrat-SemiBold SDF.asset",
+                ["pt-BR"] = $"{FontsRoot}/Montserrat/Montserrat-SemiBold SDF.asset",
+                ["ru"] = $"{FontsRoot}/Montserrat/Montserrat-SemiBold SDF.asset",
             },
             [FontRole.BodyBold] = new()
             {
@@ -238,6 +299,12 @@ namespace Vesolovsky.Game.Localization.Editor
                 ["de"] = $"{FontsRoot}/Montserrat/Montserrat-Bold SDF.asset",
                 ["fr"] = $"{FontsRoot}/Montserrat/Montserrat-Bold SDF.asset",
                 ["es"] = $"{FontsRoot}/Montserrat/Montserrat-Bold SDF.asset",
+                ["it"] = $"{FontsRoot}/Montserrat/Montserrat-Bold SDF.asset",
+                ["nl"] = $"{FontsRoot}/Montserrat/Montserrat-Bold SDF.asset",
+                ["tr"] = $"{FontsRoot}/Montserrat/Montserrat-Bold SDF.asset",
+                ["pt-PT"] = $"{FontsRoot}/Montserrat/Montserrat-Bold SDF.asset",
+                ["pt-BR"] = $"{FontsRoot}/Montserrat/Montserrat-Bold SDF.asset",
+                ["ru"] = $"{FontsRoot}/Montserrat/Montserrat-Bold SDF.asset",
             },
             [FontRole.BodyItalic] = new()
             {
@@ -248,6 +315,12 @@ namespace Vesolovsky.Game.Localization.Editor
                 ["de"] = $"{FontsRoot}/Montserrat/Montserrat-Italic SDF.asset",
                 ["fr"] = $"{FontsRoot}/Montserrat/Montserrat-Italic SDF.asset",
                 ["es"] = $"{FontsRoot}/Montserrat/Montserrat-Italic SDF.asset",
+                ["it"] = $"{FontsRoot}/Montserrat/Montserrat-Italic SDF.asset",
+                ["nl"] = $"{FontsRoot}/Montserrat/Montserrat-Italic SDF.asset",
+                ["tr"] = $"{FontsRoot}/Montserrat/Montserrat-Italic SDF.asset",
+                ["pt-PT"] = $"{FontsRoot}/Montserrat/Montserrat-Italic SDF.asset",
+                ["pt-BR"] = $"{FontsRoot}/Montserrat/Montserrat-Italic SDF.asset",
+                ["ru"] = $"{FontsRoot}/Montserrat/Montserrat-Italic SDF.asset",
             },
         };
     }

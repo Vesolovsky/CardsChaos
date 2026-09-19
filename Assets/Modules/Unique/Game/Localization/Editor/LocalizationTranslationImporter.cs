@@ -40,7 +40,20 @@ namespace Vesolovsky.Game.Localization.Editor
         private const string TranslationsPath = "Docs/LocalizationTranslations.csv";
 
         [MenuItem(MenuRoot + "10 - Import Translations", false, 80)]
-        public static void ImportTranslations()
+        public static void ImportTranslations() => Import(onlyNewKeys: false);
+
+        /// <summary>
+        /// The same import, touching only keys the table does not have yet. For adding a handful of
+        /// new strings to a game that has shipped: the tables also carry corrections made straight in
+        /// Unity's table editor that the file may not have caught up with, and a full import would
+        /// quietly write the file's older wording back over them. Here every existing key is left
+        /// exactly as it is; a new key is created from the English column and gets every language
+        /// the file has for it.
+        /// </summary>
+        [MenuItem(MenuRoot + "10a - Import New Keys Only", false, 81)]
+        public static void ImportNewKeysOnly() => Import(onlyNewKeys: true);
+
+        private static void Import(bool onlyNewKeys)
         {
             if (!File.Exists(TranslationsPath))
             {
@@ -123,6 +136,7 @@ namespace Vesolovsky.Game.Localization.Editor
             var missingKeys = new List<string>();
             var created = new List<string>();
             int blank = 0;
+            int leftUntouched = 0;
 
             foreach (StringTable table in targets.Values)
                 written[table.LocaleIdentifier.Code] = 0;
@@ -162,6 +176,11 @@ namespace Vesolovsky.Game.Localization.Editor
                             source.Value = row[englishColumn];
                     }
                 }
+                else if (onlyNewKeys)
+                {
+                    leftUntouched++;
+                    continue;
+                }
 
                 foreach (KeyValuePair<int, StringTable> target in targets)
                 {
@@ -189,14 +208,18 @@ namespace Vesolovsky.Game.Localization.Editor
             foreach (StringTable table in targets.Values)
                 EditorUtility.SetDirty(table);
 
-            AssetDatabase.SaveAssets();
-
+            // The English table and the shared key list are marked before the save, not after it:
+            // a key created here lives in the shared data, and marked afterwards it stayed in memory
+            // until something else happened to save the project - a build could go out without it.
             if (english != null)
                 EditorUtility.SetDirty(english);
 
             EditorUtility.SetDirty(collection.SharedData);
 
-            Report(collection, written, created, missingKeys, unknownColumns, blank);
+            AssetDatabase.SaveAssets();
+
+            Report(collection, written, created, missingKeys, unknownColumns, blank,
+                onlyNewKeys ? leftUntouched : -1);
         }
 
         /// <summary>
@@ -286,10 +309,16 @@ namespace Vesolovsky.Game.Localization.Editor
             List<string> created,
             List<string> missingKeys,
             List<string> unknownColumns,
-            int blank)
+            int blank,
+            int leftUntouched)
         {
             var report = new StringBuilder();
-            report.AppendLine($"{LogPrefix} imported from {TranslationsPath}\n");
+            report.AppendLine(leftUntouched >= 0
+                ? $"{LogPrefix} imported NEW KEYS ONLY from {TranslationsPath}\n"
+                : $"{LogPrefix} imported from {TranslationsPath}\n");
+
+            if (leftUntouched >= 0)
+                report.AppendLine($"  existing keys left untouched: {leftUntouched}");
 
             foreach (KeyValuePair<string, int> pair in written.OrderBy(p => p.Key))
                 report.AppendLine($"  {pair.Key,-4} written: {pair.Value}");

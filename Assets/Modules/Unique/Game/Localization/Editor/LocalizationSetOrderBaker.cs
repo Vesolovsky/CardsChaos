@@ -52,6 +52,13 @@ namespace Vesolovsky.Game.Localization.Editor
         {
             ("en", "en-US"), ("pl", "pl-PL"), ("de", "de-DE"), ("fr", "fr-FR"),
             ("es", "es-ES"), ("zh", "zh-CN"), ("ja", "ja-JP"),
+
+            // Turkish is the one below that sorts by rules an English eye would call wrong:
+            // dotless i comes before dotted i, and that is exactly why the culture decides rather
+            // than an ordinal compare. Both Portuguese locales collate identically, but they are
+            // baked separately because their set names are translated separately.
+            ("it", "it-IT"), ("nl", "nl-NL"), ("tr", "tr-TR"),
+            ("pt-PT", "pt-PT"), ("pt-BR", "pt-BR"), ("ru", "ru-RU"),
         };
 
         [MenuItem(MenuRoot + "13 - Bake Album Set Order", false, 84)]

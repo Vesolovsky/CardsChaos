@@ -1347,6 +1347,34 @@ MonoBehaviour:
     m_Key: ID_Settings_AlphabeticalBroken
     m_Metadata:
       m_Items: []
+  - m_Id: 81106920480919552
+    m_Key: ID_SettingsView_AskMiraToHelpFindTheMissing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251200
+    m_Key: ID_Settings_MiraWillHelpOnceFewMissing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251201
+    m_Key: ID_Settings_AskMiraForHelpTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251202
+    m_Key: ID_Settings_AskMiraForHelpBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251203
+    m_Key: ID_Settings_MiraSearchedTheRoomTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251204
+    m_Key: ID_Settings_MiraFoundCardsBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251205
+    m_Key: ID_Settings_MiraFoundNothingBody
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

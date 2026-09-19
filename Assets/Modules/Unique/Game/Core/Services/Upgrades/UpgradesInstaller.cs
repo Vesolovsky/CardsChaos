@@ -136,6 +136,12 @@ namespace Vesolovsky.Game.Services.Upgrades
             // screen's; the screen only sees the interface.
             Container.Bind<IAlphabeticalRunGuard>().To<AlphabeticalRunGuard>().AsSingle();
 
+            // The settings screen's "ask Mira to help find the missing cards" row. Bound here for the
+            // same reason as the guard above: the room and its cards are the game's, and the screen
+            // only sees the interface - in the menu, where there is no room to search, nothing binds
+            // it and the row stays hidden.
+            Container.Bind<IMissingCardsHelp>().To<MissingCardsHelp>().AsSingle();
+
             // Announces a finished task on the HUD, so a player who is not in the upgrades screen
             // still hears that there is a reward waiting. NonLazy for the same reason.
             Container.BindInterfacesTo<TaskCompletionAnnouncer>().AsSingle().NonLazy();

@@ -44,29 +44,47 @@ MonoBehaviour:
   m_BuildAddressablesWithPlayerBuild: 0
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
+  - {fileID: 11400000, guid: 837a906d730ffce4484df86f346f2742, type: 2}
   - {fileID: 11400000, guid: 2171136c6057c2c4eb279b157b6d00fc, type: 2}
   - {fileID: 11400000, guid: faad7a4f00f0d1947b79f6df5c91d53f, type: 2}
   - {fileID: 11400000, guid: 0b8252b15275e2c4a809a67e39ff1e63, type: 2}
   - {fileID: 11400000, guid: 35c7a06c535f9a044afd3ba88b2ff2a8, type: 2}
   - {fileID: 11400000, guid: 62fa77f74cf094e45836ee8a07245015, type: 2}
+  - {fileID: 11400000, guid: c4cff3d3607e4a64682d624f7ee6520f, type: 2}
   - {fileID: 11400000, guid: 2fad428523c38f8449d8b5156d64dcff, type: 2}
   - {fileID: 11400000, guid: b8f9c351c060ef449a77b4b683c9bcc1, type: 2}
+  - {fileID: 11400000, guid: 59fc867c31e540d43a6fd008d400bb7e, type: 2}
+  - {fileID: 11400000, guid: 24e0be114e12918408bb72862082fa9e, type: 2}
+  - {fileID: 11400000, guid: 00a856a75db845f41bbe97e6074e44c6, type: 2}
+  - {fileID: 11400000, guid: a79725cb531cb7443bfc5a1df6e3e341, type: 2}
   - {fileID: 11400000, guid: c0e592729359c0a41923504ae624523c, type: 2}
   - {fileID: 11400000, guid: c5e24e73a32ba384bb3a7fd30b473c98, type: 2}
+  - {fileID: 11400000, guid: 1395940517488ef4b83950f0ba67a62b, type: 2}
   - {fileID: 11400000, guid: f894dbcd1888e2c489baf9491b9227a7, type: 2}
   - {fileID: 11400000, guid: 49b8d91db96429b4aa9a9d4e4d14a576, type: 2}
   - {fileID: 11400000, guid: 687a7fde7b586914bbcd33565bb0f90c, type: 2}
   - {fileID: 11400000, guid: 7419034f353be6d4e8d7e4dec5be09d9, type: 2}
+  - {fileID: 11400000, guid: 89dc444a0cc07d3479d9e29cbdb1f35d, type: 2}
+  - {fileID: 11400000, guid: 7c70f87782bece346ae5decf53a22fa1, type: 2}
   - {fileID: 11400000, guid: 9bdbee51763277746a1901de317fbfe4, type: 2}
   - {fileID: 11400000, guid: 33749046bcc2a634084a3698082750a0, type: 2}
   - {fileID: 11400000, guid: e336ef8fff256dd4b9a0ed77089ca82a, type: 2}
   - {fileID: 11400000, guid: d1e0bf89d910ce84dbc1d26de3ea2665, type: 2}
   - {fileID: 11400000, guid: f63c79549e7855d4e90da5fe1e5f98a0, type: 2}
+  - {fileID: 11400000, guid: 03febefca1314db4dac58642e7fafeab, type: 2}
   - {fileID: 11400000, guid: 37aa601f3a58e0d4a96509b572aa7614, type: 2}
+  - {fileID: 11400000, guid: 352e034eb5d63a549aee8700e49c2aef, type: 2}
+  - {fileID: 11400000, guid: e2fc5458e47c3cf4f9313c58bd8dd19b, type: 2}
+  - {fileID: 11400000, guid: 4730c6bba68572349b38e55e80b4131a, type: 2}
   - {fileID: 11400000, guid: 53677b8a692bf124cbf2799385956fdb, type: 2}
+  - {fileID: 11400000, guid: 04470dd19766c07408f9fd3fde701d7e, type: 2}
+  - {fileID: 11400000, guid: 60cf83243d29c5f4298c0e9e5cded56f, type: 2}
   - {fileID: 11400000, guid: 67fcdfa29b12dab4480cd591ff60557c, type: 2}
+  - {fileID: 11400000, guid: fb01b5df3dcc9d04697118d13534b3e7, type: 2}
+  - {fileID: 11400000, guid: 67e9b723d3cb3e24f9622a2984a2e144, type: 2}
   - {fileID: 11400000, guid: a77278978cb90ff48878ae5de6c38646, type: 2}
   - {fileID: 11400000, guid: 6be650b51d1fd274a8fb8e3799a7c087, type: 2}
+  - {fileID: 11400000, guid: 4d5443bac039b9640abbe23079ef9f58, type: 2}
   - {fileID: 11400000, guid: fd87c297d04438e4aa5ff4ab60348f4e, type: 2}
   - {fileID: 11400000, guid: 37e71897efe9ac941af0352ead3223df, type: 2}
   - {fileID: 11400000, guid: 8777a7927e419af468df8b7e4a1ee9af, type: 2}
@@ -128,6 +146,7 @@ MonoBehaviour:
     - Locale-th
     - Locale-tr
     - Locale-uk
+    - Locale-nl
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 3e25b08f523bc7e429a7ad0c9633e05e, type: 2}

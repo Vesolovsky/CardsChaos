@@ -97,6 +97,18 @@ namespace Vesolovsky.Game.Views
                  "Leave empty to hide only the text.")]
         [SerializeField] private GameObject alphabeticalRunSection;
 
+        [Tooltip("Optional. \"Ask Mira to help find the missing cards\": gathers every card still " +
+                 "lying loose in the room onto the Missing Cards Drop Spot. Its label is written " +
+                 "from code in every language, so the label must NOT carry a LocalizeStringEvent - " +
+                 "remove it if this button was copied from another one, or that event will " +
+                 "overwrite the text.")]
+        [SerializeField] private VButton missingCardsButton;
+
+        [Tooltip("Optional. The row the button sits in. It only appears once few enough cards are " +
+                 "missing for Mira to help - and never in the main menu, or in a room with no drop " +
+                 "spot. Leave empty to show and hide only the button.")]
+        [SerializeField] private GameObject missingCardsSection;
+
         [Tooltip("The interface language. Unlike every other control on this screen it takes " +
                  "effect the moment it is changed rather than waiting for Apply - see " +
                  "OnLanguageChanged for why. Its options are filled in at runtime from the " +
@@ -169,6 +181,7 @@ namespace Vesolovsky.Game.Views
 
         // Absent outside a game: the main menu has no album and no run to protect.
         private IAlphabeticalRunGuard _alphabeticalRun;
+        private IMissingCardsHelp _missingCards;
         private IView _activePopup;
         private KeyBindEntry _pendingRebindEntry;
 
@@ -399,10 +412,12 @@ namespace Vesolovsky.Game.Views
         [Inject]
         private void InjectSettings(
             DynamicViewsCanvas dynamicViewsCanvas,
-            [InjectOptional] IAlphabeticalRunGuard alphabeticalRun)
+            [InjectOptional] IAlphabeticalRunGuard alphabeticalRun,
+            [InjectOptional] IMissingCardsHelp missingCards)
         {
             _dynamicViewsCanvas = dynamicViewsCanvas;
             _alphabeticalRun = alphabeticalRun;
+            _missingCards = missingCards;
         }
 
         protected override void InitialViewSetup(IViewInitData viewInitData)
@@ -459,6 +474,7 @@ namespace Vesolovsky.Game.Views
             translateSetNamesToggle?.onValueChanged.AddListener(OnTranslateSetNamesChangedChecked);
 
             generalResetButton?.Bind(OnResetGeneral);
+            missingCardsButton?.Bind(OnMissingCardsClicked);
 
             if (keyBindEntries != null)
             {
@@ -1117,6 +1133,119 @@ namespace Vesolovsky.Game.Views
             alphabeticalRunText.SetText(LocalizedText.Get(_alphabeticalRun.IsIntact
                 ? "A to Z: still possible in this save - every card so far went in alphabetical order."
                 : "A to Z: no longer possible in this save - a card went in out of alphabetical order."));
+        }
+
+        /// <summary>
+        /// The "ask Mira" row. It only appears once few enough cards are missing for the cards
+        /// still lying around to be the lost ones - before that it is nothing the player needs, and
+        /// in the menu or a room with no drop spot it is nothing they could use at all.
+        /// </summary>
+        private void RefreshMissingCardsRow()
+        {
+            bool show = _missingCards != null && _missingCards.CanHelp;
+
+            if (missingCardsSection != null)
+                missingCardsSection.SetActive(show);
+            else
+                missingCardsButton?.gameObject.SetActive(show);
+
+            if (!show || missingCardsButton == null)
+                return;
+
+            missingCardsButton.SetText(LocalizedText.Get("Ask Mira to help find the missing cards"));
+            missingCardsButton.interactable = true;
+        }
+
+        private void OnMissingCardsClicked()
+        {
+            if (_missingCards == null || !_missingCards.CanHelp || _activePopup != null || _isClosing)
+                return;
+
+            AskMiraForHelp().Forget();
+        }
+
+        /// <summary>
+        /// Asks first, because the cards move for good, then gathers them and says how it went.
+        /// The answer waits for the question to leave the screen, so the two popups never stand on
+        /// top of each other.
+        /// </summary>
+        private async UniTask AskMiraForHelp()
+        {
+            if (!TryBeginPopupFlow())
+                return;
+
+            int? gathered = null;
+            IView question;
+
+            try
+            {
+                question = await ShowPopup(
+                    LocalizedText.Get("Ask Mira for help?"),
+                    LocalizedText.Get(
+                        "Mira will gather every card still lying loose in the room and leave them " +
+                        "next to the duplicates box. Cards in your hand, in the album and in the box " +
+                        "stay where they are."),
+                    ConfirmationPopupButtons.ConfirmAndDecline,
+                    confirmAction: () =>
+                    {
+                        _activePopup = null; // The popup unloads itself after this callback.
+
+                        try
+                        {
+                            gathered = _missingCards?.GatherLooseCards() ?? 0;
+                        }
+                        catch (Exception exception)
+                        {
+                            // Reported rather than left to escape into the popup's button handler;
+                            // with no count to report, no answer is shown either.
+                            Debug.LogException(exception, this);
+                        }
+                    },
+                    declineAction: () => _activePopup = null);
+            }
+            finally
+            {
+                _popupFlowBusy = false;
+            }
+
+            if (question == null)
+                return;
+
+            bool cancelled = await UniTask
+                .WaitUntil(() => _isClosing || !IsStillLoaded(question),
+                    cancellationToken: destroyCancellationToken)
+                .SuppressCancellationThrow();
+
+            if (cancelled || _isClosing || gathered == null)
+                return;
+
+            await ShowPopup(
+                LocalizedText.Get("Mira searched the room"),
+                gathered.Value > 0
+                    ? LocalizedText.Format(
+                        "Mira left the cards she found next to the duplicates box. Cards found: {0}",
+                        gathered.Value)
+                    : LocalizedText.Get(
+                        "Mira found no cards lying around the room. If your collection is still " +
+                        "incomplete, check the cards in your hand and look for gray cards in the " +
+                        "album - those are in the wrong place."),
+                ConfirmationPopupButtons.Confirm,
+                confirmAction: () => _activePopup = null);
+        }
+
+        private bool IsStillLoaded(IView view)
+        {
+            if (view is UnityEngine.Object unityObject && unityObject == null)
+                return false;
+
+            IReadOnlyList<IView> loaded = SceneViewsService.LoadedViews;
+            for (int i = 0; i < loaded.Count; i++)
+            {
+                if (ReferenceEquals(loaded[i], view))
+                    return true;
+            }
+
+            return false;
         }
 
         /// <summary>
@@ -1969,6 +2098,7 @@ namespace Vesolovsky.Game.Views
         {
             RefreshGeneralControls();
             RefreshAlphabeticalRunLine();
+            RefreshMissingCardsRow();
             RefreshInputControls();
             RefreshVideoControls();
             RefreshAudioControls();

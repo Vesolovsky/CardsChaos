@@ -1366,6 +1366,39 @@ MonoBehaviour:
       ging au\xDFerhalb der Reihenfolge hinein."
     m_Metadata:
       m_Items: []
+  - m_Id: 81106920480919552
+    m_Localized: Mira bitten, beim Suchen der fehlenden Karten zu helfen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251200
+    m_Localized: "Mira hilft dir, sobald h\xF6chstens {0} Karten fehlen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251201
+    m_Localized: Mira um Hilfe bitten?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251202
+    m_Localized: Mira sammelt alle Karten ein, die noch lose im Zimmer herumliegen,
+      und legt sie neben die Duplikate-Kiste. Karten in deiner Hand, im Album und
+      in der Kiste bleiben, wo sie sind.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251203
+    m_Localized: Mira hat das Zimmer durchsucht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251204
+    m_Localized: 'Mira hat die gefundenen Karten neben die Duplikate-Kiste gelegt.
+      Gefundene Karten: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251205
+    m_Localized: "Mira hat im Zimmer keine herumliegenden Karten gefunden. Wenn deine
+      Sammlung noch nicht vollst\xE4ndig ist, sieh dir die Karten in deiner Hand
+      an und such im Album nach grauen Karten - die stecken am falschen Platz."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

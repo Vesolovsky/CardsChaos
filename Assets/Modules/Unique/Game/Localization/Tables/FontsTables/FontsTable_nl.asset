@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97269afb30aa84742ae3f3342603618a, type: 3}
+  m_Name: FontsTable_nl
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: nl
+  m_SharedData: {fileID: 11400000, guid: fdb33a8b99fe6a740b7b3fa888bb324c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 74415783582060544
+    m_Localized: f246f2aa3f38acc4596cf8e63dd49396
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74415796815089664
+    m_Localized: d46bba8f220d04249b2de6c0f7dab819
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74415798320844800
+    m_Localized: b4028d35bc6b8ec47b99c7dedce694bf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74415800019537920
+    m_Localized: 56d4c8f64a2826c4cb4f9c039b8d7a3a
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74415801382686720
+    m_Localized: 470d0dbeb4a57c948a97bf6e325778dc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74415802758418432
+    m_Localized: e2621bc728c37db45815bd6db8bc9400
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

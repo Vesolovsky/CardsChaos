@@ -1256,6 +1256,39 @@ MonoBehaviour:
       alphabetical order.'
     m_Metadata:
       m_Items: []
+  - m_Id: 81106920480919552
+    m_Localized: Ask Mira to help find the missing cards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251200
+    m_Localized: Mira will help once {0} or fewer cards are missing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251201
+    m_Localized: Ask Mira for help?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251202
+    m_Localized: Mira will gather every card still lying loose in the room and leave
+      them next to the duplicates box. Cards in your hand, in the album and in the
+      box stay where they are.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251203
+    m_Localized: Mira searched the room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251204
+    m_Localized: 'Mira left the cards she found next to the duplicates box. Cards
+      found: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251205
+    m_Localized: Mira found no cards lying around the room. If your collection is
+      still incomplete, check the cards in your hand and look for gray cards in the
+      album - those are in the wrong place.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
