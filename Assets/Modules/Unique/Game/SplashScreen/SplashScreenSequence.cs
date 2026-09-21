@@ -2,12 +2,13 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using PrimeTween;
 using RoboRyanTron.SceneReference;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Vesolovsky.Core.Services.Input;
 using UnityEngine.UI;
-using Vesolovsky.Core.Utils;
 using VInspector;
+using System.Threading.Tasks;
 
 namespace Vesolovsky.Game.SplashScreen
 {
@@ -46,6 +47,8 @@ namespace Vesolovsky.Game.SplashScreen
     ///  - <see cref="cameraShakeTarget"/>: the scene camera, jolted on impact (moves the world).
     ///  - <see cref="uiShakeTarget"/>: a UI transform jolted on impact (moves the lockup).
     ///    Defaults to this component's own transform.
+    ///  - <see cref="loadingText"/>: optional "Loading..." line, shown once the logo has landed if
+    ///    the next scene is still loading. Keep its object active; the splash hides it itself.
     /// </summary>
     [AddComponentMenu("Vesolovsky/Game/Splash Screen Sequence")]
     [DisallowMultipleComponent]
@@ -354,7 +357,9 @@ namespace Vesolovsky.Game.SplashScreen
                 return;
 
             if (WasSkipPressed())
+            {
                 _sequence.Complete(); // snaps to the end and fires OnSequenceFinished.
+            }
         }
 
         private void OnSequenceFinished()
@@ -363,6 +368,7 @@ namespace Vesolovsky.Game.SplashScreen
                 return;
 
             _finished = true;
+
             Leave(destroyCancellationToken).Forget();
         }
 
@@ -441,7 +447,6 @@ namespace Vesolovsky.Game.SplashScreen
             color.a = alpha;
             graphic.color = color;
         }
-
         private static bool WasSkipPressed()
         {
             if (ActiveInputScheme.AnyButtonPressedThisFrame())
