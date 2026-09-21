@@ -1466,6 +1466,29 @@ MonoBehaviour:
       naar grijze kaarten - die zitten op de verkeerde plek.
     m_Metadata:
       m_Items: []
+  - m_Id: 81969840345534464
+    m_Localized: "Of camera draaien zonder rechterknop ingedrukt te houden: Instellingen
+      \u2192 Toetsenbord"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981833949433856
+    m_Localized: Tilt buiten de grijze mist tot 10 kaarten uit dezelfde serie op
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959808
+    m_Localized: 'Ontgrendelt Zweven: tilt buiten de grijze mist tot 10 kaarten uit
+      dezelfde serie op'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959809
+    m_Localized: Vermindert de grijze mist, laat meer van de kamer zien en vergroot
+      het bereik van Zweven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959810
+    m_Localized: Er lagen geen kaarten uit deze serie buiten de grijze mist
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

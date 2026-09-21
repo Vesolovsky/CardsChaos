@@ -1406,6 +1406,30 @@ MonoBehaviour:
       bonne place."
     m_Metadata:
       m_Items: []
+  - m_Id: 81969840345534464
+    m_Localized: "Ou tourner la cam\xE9ra sans maintenir le clic droit\_: Param\xE8tres
+      \u2192 Clavier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981833949433856
+    m_Localized: "Hors du brouillard gris, soul\xE8ve jusqu'\xE0 10\_cartes de la
+      m\xEAme s\xE9rie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959808
+    m_Localized: "D\xE9bloque la l\xE9vitation\_: hors du brouillard gris, soul\xE8ve
+      jusqu'\xE0 10\_cartes de la m\xEAme s\xE9rie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959809
+    m_Localized: "R\xE9duit le brouillard gris, d\xE9voile davantage la pi\xE8ce
+      et \xE9tend la port\xE9e de la l\xE9vitation"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959810
+    m_Localized: "Aucune carte de cette s\xE9rie hors du brouillard gris"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

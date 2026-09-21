@@ -1397,6 +1397,29 @@ MonoBehaviour:
       cinzentas no \xE1lbum - est\xE3o no s\xEDtio errado."
     m_Metadata:
       m_Items: []
+  - m_Id: 81969840345534464
+    m_Localized: "Ou rodar a c\xE2mara sem manter o bot\xE3o direito: Defini\xE7\xF5es
+      \u2192 Teclado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981833949433856
+    m_Localized: "Fora do nevoeiro cinzento, levanta at\xE9 10\_cartas da mesma s\xE9rie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959808
+    m_Localized: "Desbloqueia Levitar: fora do nevoeiro cinzento, levanta at\xE9
+      10 cartas da mesma s\xE9rie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959809
+    m_Localized: "Reduz o nevoeiro cinzento, revela mais do espa\xE7o e aumenta o
+      alcance de Levitar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959810
+    m_Localized: "N\xE3o havia cartas desta s\xE9rie fora do nevoeiro cinzento"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

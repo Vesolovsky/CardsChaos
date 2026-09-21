@@ -1417,6 +1417,30 @@ MonoBehaviour:
       grigie nell'album: sono nel posto sbagliato."
     m_Metadata:
       m_Items: []
+  - m_Id: 81969840345534464
+    m_Localized: "Oppure ruota la telecamera senza tenere premuto il tasto destro:
+      Impostazioni \u2192 Tastiera"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981833949433856
+    m_Localized: "Fuori dalla nebbia grigia, solleva fino a 10\_carte della stessa
+      serie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959808
+    m_Localized: 'Sblocca Levitazione: fuori dalla nebbia grigia, solleva fino a
+      10 carte della stessa serie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959809
+    m_Localized: "Riduce la nebbia grigia, rivela una zona pi\xF9 ampia e aumenta
+      la portata di Levitazione"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959810
+    m_Localized: Non c'erano carte di questa serie fuori dalla nebbia grigia
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

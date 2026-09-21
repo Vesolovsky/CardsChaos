@@ -1405,6 +1405,30 @@ MonoBehaviour:
       ara - onlar yanl\u0131\u015F yerde."
     m_Metadata:
       m_Items: []
+  - m_Id: 81969840345534464
+    m_Localized: "Ya da sa\u011F tu\u015Fu bas\u0131l\u0131 tutmadan kameray\u0131
+      \xE7evir: Ayarlar \u2192 Klavye"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981833949433856
+    m_Localized: "Gri sisin d\u0131\u015F\u0131ndaki, se\xE7ili kartla ayn\u0131
+      seriden en fazla 10 kart\u0131 havaya kald\u0131r\u0131r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959808
+    m_Localized: "Havaland\u0131r'\u0131 a\xE7ar: gri sisin d\u0131\u015F\u0131ndaki,
+      ayn\u0131 seriden en fazla 10 kart\u0131 havaya kald\u0131r\u0131r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959809
+    m_Localized: "Gri sisi azalt\u0131r, \xE7evrenin daha fazlas\u0131n\u0131 g\xF6sterir
+      ve Havaland\u0131r'\u0131n menzilini art\u0131r\u0131r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959810
+    m_Localized: "Gri sisin d\u0131\u015F\u0131nda bu seriden kart yoktu"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

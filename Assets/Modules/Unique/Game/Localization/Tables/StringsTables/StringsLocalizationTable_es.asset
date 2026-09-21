@@ -1394,6 +1394,29 @@ MonoBehaviour:
       y busca cartas grises en el \xE1lbum: est\xE1n en el sitio equivocado."
     m_Metadata:
       m_Items: []
+  - m_Id: 81969840345534464
+    m_Localized: "O girar la c\xE1mara sin mantener el clic derecho: Ajustes \u2192
+      Teclado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981833949433856
+    m_Localized: Fuera de la niebla gris, eleva hasta 10 cartas de la misma serie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959808
+    m_Localized: 'Desbloquea Levitar: fuera de la niebla gris, eleva hasta 10 cartas
+      de la misma serie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959809
+    m_Localized: "Reduce la niebla gris, revela m\xE1s de la zona y ampl\xEDa el
+      alcance de Levitar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959810
+    m_Localized: "No hab\xEDa cartas de esta serie fuera de la niebla gris"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

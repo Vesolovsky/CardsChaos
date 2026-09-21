@@ -4649,6 +4649,7 @@ MonoBehaviour:
   - Id: 0
     Text: '{2} to rotate camera'
     TextGamepad: '{0} to look around'
+    KeyboardNote: "Or turn camera without holding RMB: Settings \u2192 Keyboard"
     ActionName: glyph:<Gamepad>/rightStick
     SecondActionName: 
     ThirdActionName: glyph:RMBRotate
@@ -4725,7 +4726,7 @@ MonoBehaviour:
     Disableable: 0
     Important: 0
   - Id: 11
-    Text: No cards from this set were nearby
+    Text: No cards from this set outside the gray fog
     TextGamepad: 
     ActionName: 
     SecondActionName: 

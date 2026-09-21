@@ -312,6 +312,11 @@ namespace Vesolovsky.Game.Services.Save
                     $"{CurrentCardInventoryRevision}; preserving every saved card.");
             }
 
+            // Before anything else takes a card: a house-of-cards member whose own saved row still
+            // stands it in its slot gets that row. It has to come first, because everything below
+            // picks between duplicate copies by distance, and a house copy is often the nearest.
+            Card[] houseSlotCards = ClaimHouseSlots(byRef, world.GroundCards);
+
             // Use exactly the rows LocalCardAlbum accepts. A corrupt file can contain two rows for
             // one slot; consuming both here while the album keeps only the first would delete a
             // legitimate physical card.
@@ -342,18 +347,24 @@ namespace Vesolovsky.Game.Services.Save
 
             if (world.GroundCards != null)
             {
-                foreach (SavedGroundCard saved in world.GroundCards)
+                for (int i = 0; i < world.GroundCards.Count; i++)
                 {
+                    SavedGroundCard saved = world.GroundCards[i];
                     if (saved == null)
                         continue;
 
                     Vector3 position = saved.Position.ToVector3();
                     Quaternion rotation = saved.Rotation.ToQuaternion();
 
-                    Card card = TakeOrCreate(
-                        byRef, saved.SetId, saved.Number, position, rotation, saved.ContainerId,
-                        preferOutsideContainers: false,
-                        canReconcile ? authoredCounts : null);
+                    Card card = houseSlotCards != null ? houseSlotCards[i] : null;
+                    if (card == null)
+                    {
+                        card = TakeOrCreate(
+                            byRef, saved.SetId, saved.Number, position, rotation, saved.ContainerId,
+                            preferOutsideContainers: false,
+                            canReconcile ? authoredCounts : null);
+                    }
+
                     if (card == null)
                         continue;
 
@@ -647,6 +658,68 @@ namespace Vesolovsky.Game.Services.Save
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Pairs every house-of-cards member with its own saved row - a plain floor row that stands
+        /// it exactly in its slot - and takes it out of the pool, so no other row can have it.
+        /// Returns the cards indexed like <paramref name="ground"/>, or null when there are none.
+        ///
+        /// A house member and its duplicate twin share one identity, so to the rest of the restore
+        /// they are interchangeable, and it picks between them by distance: the album removal from
+        /// the world origin, the hand from its anchor, a floor row from wherever it lies. The house
+        /// copies stand near the middle of the room and usually win - the house copy was destroyed
+        /// for a filed twin, or lifted into the hand for a held one, and the twin was set down in
+        /// its slot instead. The twin looks the same but is no member, so the house read as broken
+        /// and could never come down again. A row that stands a member in its own slot can only
+        /// have come from the card that was standing there, so claiming those first puts every
+        /// member back where it was and leaves the other roles to the twins.
+        /// </summary>
+        private static Card[] ClaimHouseSlots(
+            Dictionary<CardRef, List<Card>> byRef,
+            List<SavedGroundCard> ground)
+        {
+            if (ground == null)
+                return null;
+
+            Card[] claimed = null;
+
+            for (int i = 0; i < ground.Count; i++)
+            {
+                SavedGroundCard saved = ground[i];
+
+                // A card stored in a container is not standing in a house, whatever its pose.
+                if (saved == null || !string.IsNullOrEmpty(saved.ContainerId))
+                    continue;
+
+                var key = new CardRef(saved.SetId, saved.Number);
+                if (!byRef.TryGetValue(key, out List<Card> copies))
+                    continue;
+
+                Vector3 position = saved.Position.ToVector3();
+                Quaternion rotation = saved.Rotation.ToQuaternion();
+
+                for (int c = 0; c < copies.Count; c++)
+                {
+                    Card candidate = copies[c];
+                    if (candidate == null || candidate.House == null ||
+                        !candidate.House.IsOwnSlot(candidate, position, rotation))
+                    {
+                        continue;
+                    }
+
+                    claimed ??= new Card[ground.Count];
+                    claimed[i] = candidate;
+
+                    copies.RemoveAt(c);
+                    if (copies.Count == 0)
+                        byRef.Remove(key);
+
+                    break;
+                }
+            }
+
+            return claimed;
         }
 
         private static void RemoveFiledCards(

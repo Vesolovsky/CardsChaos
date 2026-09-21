@@ -77,6 +77,12 @@ namespace Vesolovsky.Game.Services.Upgrades
             Container.Bind<ISkillCooldownModifiers>().To<SkillCooldownModifiers>().AsSingle();
             Container.Bind<ILevitateTargeting>().To<LevitateTargeting>().AsSingle();
 
+            // How far the player can see - the fog revealer's clear circle with Wider Vision applied -
+            // answered by the WiderVisionApplier on the FoWRevealer object. Levitate reads it live so
+            // its reach ends where the fog begins. Taken optionally there, so a scene without the
+            // applier only loses that link rather than failing to build the skills.
+            Container.Bind<IPlayerSight>().FromComponentInHierarchy().AsSingle();
+
             // "Is the clock stopped" - set by the pause menu, read by anything that runs on game
             // time (currently the skill cooldowns).
             Container.Bind<IPauseState>().To<PauseState>().AsSingle();

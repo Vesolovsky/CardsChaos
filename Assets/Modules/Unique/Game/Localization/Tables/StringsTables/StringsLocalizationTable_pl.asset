@@ -1414,6 +1414,29 @@ MonoBehaviour:
       w r\u0119ce i poszukaj szarych kart w albumie - s\u0105 w z\u0142ym miejscu."
     m_Metadata:
       m_Items: []
+  - m_Id: 81969840345534464
+    m_Localized: "Lub obracaj kamer\u0105 bez trzymania PPM: Ustawienia \u2192 Klawiatura"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981833949433856
+    m_Localized: "Poza szar\u0105 mg\u0142\u0105 unosi do 10 kart z zestawu wybranej
+      karty"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959808
+    m_Localized: "Odblokowuje Lewitacj\u0119 - poza szar\u0105 mg\u0142\u0105 unosi
+      do 10 kart z zestawu wybranej karty"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959809
+    m_Localized: "Zmniejsza szar\u0105 mg\u0142\u0119, ods\u0142ania wi\u0119cej
+      otoczenia i zwi\u0119ksza zasi\u0119g Lewitacji"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959810
+    m_Localized: "Poza szar\u0105 mg\u0142\u0105 nie ma kart z tego zestawu"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

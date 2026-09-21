@@ -14,12 +14,20 @@ namespace Vesolovsky.Game.Services.Skills
     public class LevitateSettings : ScriptableObject
     {
         [Header("Reach")]
-        [Tooltip("How far from the player a set-mate may be and still be raised, in world units. " +
-                 "Also the range the 'They sense more...' pulse watches.")]
+        [Tooltip("How far past the edge of the fog of war's clear circle Levitate still reaches, in " +
+                 "world units. Its reach is that circle - so it grows with Wider Vision - and this " +
+                 "takes in the first sliver of the soft edge, which still reads as clear. 0 stops " +
+                 "it exactly where the fog begins. Also the range the HUD pulse watches.")]
+        [SerializeField] private float fogEdgeReach = 0.1f;
+
+        [Tooltip("Fallback reach around the camera, in world units - used only if the scene has no " +
+                 "fog of war sight to follow (no Wider Vision Applier found).")]
         [SerializeField] private float radius = 4f;
 
-        [Tooltip("Most cards a single cast raises, nearest first. Zero means no limit.")]
-        [SerializeField] private int maxCards = 8;
+        [Tooltip("Most cards a single cast raises, nearest first. Zero means no limit. The Levitate " +
+                 "and 'Is this magic?...' descriptions state this number in every language - " +
+                 "change them with it.")]
+        [SerializeField] private int maxCards = 10;
 
         [Header("Float")]
         [Tooltip("How far each card rises off the table, in world units.")]
@@ -44,6 +52,7 @@ namespace Vesolovsky.Game.Services.Skills
                  "seconds. A scan is not free, so this is polled rather than run every frame.")]
         [SerializeField] private float targetPollInterval = 0.2f;
 
+        public float FogEdgeReach => fogEdgeReach;
         public float Radius => radius;
         public int MaxCards => maxCards;
         public float RiseHeight => riseHeight;

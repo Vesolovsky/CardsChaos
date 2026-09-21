@@ -2,13 +2,15 @@ using System.Collections.Generic;
 using CardsChaos.Cards;
 using UnityEngine;
 using Vesolovsky.Core.Services;
+using Vesolovsky.Game.Services.Upgrades;
 using Zenject;
 
 namespace Vesolovsky.Game.Services.Skills
 {
     /// <summary>
-    /// Finds the floor cards Levitate can raise: set-mates of the selected card lying near the
-    /// player and not already in the air or in hand.
+    /// Finds the floor cards Levitate can raise: set-mates of the selected card lying within the
+    /// player's clear view - the fog of war's clear circle, which Wider Vision widens - and not
+    /// already in the air or in hand.
     ///
     /// Both the skill (which raises them) and the HUD pulse (which only asks whether any are there)
     /// read from here, so the two never disagree about what counts as a target. The pulse asks every
@@ -18,7 +20,8 @@ namespace Vesolovsky.Game.Services.Skills
     public interface ILevitateTargeting
     {
         /// <summary>
-        /// Every raisable set-mate near the player, nearest first and capped by the settings' max.
+        /// Every raisable set-mate in the player's clear view, nearest first and capped by the
+        /// settings' max.
         /// Empty when nothing selected or nothing qualifies. Allocates a fresh list for the caller.
         /// </summary>
         List<Card> FindTargets();
@@ -36,37 +39,46 @@ namespace Vesolovsky.Game.Services.Skills
         private readonly ICameraService _cameraService;
         private readonly LevitateSettings _settings;
 
+        // The fog's clear circle. Optional so a scene without a revealer to follow still has a
+        // working skill - it falls back to the settings' radius around the camera.
+        private readonly IPlayerSight _sight;
+
         private float _cachedAt = float.NegativeInfinity;
         private bool _cachedHasTargets;
 
         [Inject]
-        public LevitateTargeting(CardHand hand, ICameraService cameraService, LevitateSettings settings)
+        public LevitateTargeting(
+            CardHand hand,
+            ICameraService cameraService,
+            LevitateSettings settings,
+            [InjectOptional] IPlayerSight sight)
         {
             _hand = hand;
             _cameraService = cameraService;
             _settings = settings;
+            _sight = sight;
         }
 
         public List<Card> FindTargets()
         {
             var targets = new List<Card>();
 
-            if (!TryGetContext(out string setId, out Vector3 eye))
+            if (!TryGetContext(out string setId, out Vector3 center, out float radius))
                 return targets;
 
-            float radiusSqr = _settings.Radius * _settings.Radius;
+            float radiusSqr = radius * radius;
 
             // Walked off the registry rather than swept out of the scene: the registry already
             // holds every card there is, and FindObjectsByType would allocate an array of the
             // room's whole card list - a thousand-odd entries - to find the handful in reach.
             CardRegistry.ForEach((_, card) =>
             {
-                if (IsEligible(card, setId, eye, radiusSqr))
+                if (IsEligible(card, setId, center, radiusSqr))
                     targets.Add(card);
             });
 
             targets.Sort((a, b) =>
-                HorizontalSqrDistance(a, eye).CompareTo(HorizontalSqrDistance(b, eye)));
+                HorizontalSqrDistance(a, center).CompareTo(HorizontalSqrDistance(b, center)));
 
             int max = _settings.MaxCards;
             if (max > 0 && targets.Count > max)
@@ -90,38 +102,61 @@ namespace Vesolovsky.Game.Services.Skills
 
         private bool AnyTarget()
         {
-            if (!TryGetContext(out string setId, out Vector3 eye))
+            if (!TryGetContext(out string setId, out Vector3 center, out float radius))
                 return false;
 
-            float radiusSqr = _settings.Radius * _settings.Radius;
+            float radiusSqr = radius * radius;
 
             // The pulse asks this several times a second for as long as Levitate is owned, so it
             // stops at the first card that qualifies and never touches the scene graph.
-            return CardRegistry.Any(card => IsEligible(card, setId, eye, radiusSqr));
+            return CardRegistry.Any(card => IsEligible(card, setId, center, radiusSqr));
         }
 
         /// <summary>
-        /// The set to match and the point to measure from, or false when there is nothing selected
+        /// The set to match and the reach to measure it in, or false when there is nothing selected
         /// to read a set from.
         /// </summary>
-        private bool TryGetContext(out string setId, out Vector3 eye)
+        private bool TryGetContext(out string setId, out Vector3 center, out float radius)
         {
             setId = null;
-            eye = Vector3.zero;
+            center = Vector3.zero;
+            radius = 0f;
 
             Card selected = _hand.SelectedCard;
             if (selected == null || selected.Identity == null)
                 return false;
 
             setId = selected.Identity.SetId;
-            eye = _cameraService.MainCamera != null
-                ? _cameraService.MainCamera.transform.position
-                : Vector3.zero;
+            GetReach(out center, out radius);
 
             return !string.IsNullOrEmpty(setId);
         }
 
-        private static bool IsEligible(Card card, string setId, Vector3 eye, float radiusSqr)
+        /// <summary>
+        /// Where reach is measured from and how far it goes. Normally the fog of war's own clear
+        /// circle plus a sliver of its soft edge, so Levitate stops where the fog begins and grows
+        /// with Wider Vision on its own. Only a scene with no revealer to follow falls back to the
+        /// settings' fixed radius around the camera.
+        /// </summary>
+        private void GetReach(out Vector3 center, out float radius)
+        {
+            // ClearRadius is asked before Center on purpose: _sight is a plain C# reference, so a
+            // destroyed applier still reads as non-null here, and ClearRadius is what goes through
+            // Unity's own null check on the revealer and bows out with zero.
+            if (_sight != null && _sight.ClearRadius > 0f)
+            {
+                center = _sight.Center;
+                radius = _sight.ClearRadius + _settings.FogEdgeReach;
+                return;
+            }
+
+            center = _cameraService.MainCamera != null
+                ? _cameraService.MainCamera.transform.position
+                : Vector3.zero;
+            radius = _settings.Radius;
+        }
+
+        private static bool IsEligible(Card card, string setId, Vector3 center, float radiusSqr)
         {
             if (card == null || card.IsHeld || CardStackContainer.IsStored(card) ||
                 card.Identity == null || card.Identity.SetId != setId)
@@ -135,16 +170,17 @@ namespace Vesolovsky.Game.Services.Skills
             if (card.GetComponent<LevitatingCard>() != null)
                 return false;
 
-            return HorizontalSqrDistance(card, eye) <= radiusSqr;
+            return HorizontalSqrDistance(card, center) <= radiusSqr;
         }
 
         /// <summary>
         /// Distance on the floor plane, so the radius reads as "how far across the room" and does
-        /// not shrink or grow with how high the camera happens to sit above the table.
+        /// not shrink or grow with how high the camera happens to sit above the table - the same
+        /// flat measure the fog uses.
         /// </summary>
-        private static float HorizontalSqrDistance(Card card, Vector3 eye)
+        private static float HorizontalSqrDistance(Card card, Vector3 center)
         {
-            Vector3 delta = card.transform.position - eye;
+            Vector3 delta = card.transform.position - center;
             delta.y = 0f;
             return delta.sqrMagnitude;
         }

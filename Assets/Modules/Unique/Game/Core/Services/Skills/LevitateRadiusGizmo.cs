@@ -1,24 +1,30 @@
 using UnityEngine;
+using Vesolovsky.Game.Services.Upgrades;
 
 namespace Vesolovsky.Game.Services.Skills
 {
     /// <summary>
-    /// Editor-only visual aid for balancing Levitate's reach. Draws the radius from
-    /// <see cref="LevitateSettings"/> as a wire ring on the ground around this object, so the
-    /// otherwise-invisible number is easy to judge in the scene. The ring is flat and centred on
-    /// the object's floor position because that is exactly how targeting measures distance -
-    /// horizontal (XZ) from the camera, height ignored (see <see cref="LevitateTargeting"/>).
+    /// Editor-only visual aid for balancing Levitate's reach. Draws the reach as a wire ring on the
+    /// ground, so the otherwise-invisible number is easy to judge in the scene. The ring is flat
+    /// because that is exactly how targeting measures distance - horizontal (XZ), height ignored
+    /// (see <see cref="LevitateTargeting"/>).
     ///
-    /// Drop it on the main gameplay camera - the same transform targeting reads - and assign the
-    /// LevitateSettings asset wired on UpgradesInstaller. It reads the radius every redraw, so the
-    /// ring follows the value live as it is dragged. Gizmos never render in a build; this is a
-    /// scene-view helper only.
+    /// With a Wider Vision Applier assigned, the ring is what targeting uses: the fog of war's
+    /// clear circle plus the settings' fog edge reach - the authored level-0 circle in edit mode,
+    /// the live one in play. Without one it draws the settings' fallback radius around this object;
+    /// drop it on the main gameplay camera for that. It reads the values every redraw, so the ring
+    /// follows them live. Gizmos never render in a build; this is a scene-view helper only.
     /// </summary>
     [AddComponentMenu("CardsChaos/Debug/Levitate Radius Gizmo")]
     public class LevitateRadiusGizmo : MonoBehaviour
     {
         [Tooltip("The same LevitateSettings asset wired on UpgradesInstaller.")]
         [SerializeField] private LevitateSettings settings;
+
+        [Tooltip("The Wider Vision Applier on the FoWRevealer object. When set, the ring is drawn " +
+                 "exactly where targeting measures: the fog's clear circle plus the settings' fog " +
+                 "edge reach. Left empty, it draws the fallback radius around this object.")]
+        [SerializeField] private WiderVisionApplier sight;
 
         [Tooltip("World Y the ring sits at - set it to the table/floor height so it reads as the " +
                  "reach across the room.")]
@@ -45,11 +51,16 @@ namespace Vesolovsky.Game.Services.Skills
 
         private void Draw()
         {
-            if (settings == null || settings.Radius <= 0f)
+            if (settings == null)
                 return;
 
-            float radius = settings.Radius;
-            Vector3 origin = transform.position;
+            bool followsFog = sight != null && sight.ClearRadius > 0f;
+            float radius = followsFog ? sight.ClearRadius + settings.FogEdgeReach : settings.Radius;
+            Vector3 origin = followsFog ? sight.Center : transform.position;
+
+            if (radius <= 0f)
+                return;
+
             Vector3 center = new Vector3(origin.x, groundHeight, origin.z);
 
             Gizmos.color = color;
@@ -65,8 +76,8 @@ namespace Vesolovsky.Game.Services.Skills
                 prev = next;
             }
 
-            // A dropline from the camera down to the ring's centre, so the ring reads as "around
-            // here" rather than floating free.
+            // A dropline from the ring's measuring point down to its centre, so the ring reads as
+            // "around here" rather than floating free.
             Gizmos.DrawLine(origin, center);
         }
     }

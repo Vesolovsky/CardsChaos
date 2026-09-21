@@ -1399,6 +1399,30 @@ MonoBehaviour:
       an und such im Album nach grauen Karten - die stecken am falschen Platz."
     m_Metadata:
       m_Items: []
+  - m_Id: 81969840345534464
+    m_Localized: "Oder Kamera ohne Halten der rechten Maustaste drehen: Einstellungen
+      \u2192 Tastatur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981833949433856
+    m_Localized: "Hebt au\xDFerhalb des grauen Nebels bis zu 10\_passende Karten
+      an"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959808
+    m_Localized: "Schaltet Schweben frei - hebt au\xDFerhalb des grauen Nebels bis
+      zu 10\_passende Karten an"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959809
+    m_Localized: Verringert den grauen Nebel, zeigt mehr vom Raum - und Schweben
+      reicht weiter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959810
+    m_Localized: Keine Karten aus dieser Serie ausserhalb des grauen Nebels
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

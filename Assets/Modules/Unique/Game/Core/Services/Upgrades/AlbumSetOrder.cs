@@ -27,10 +27,11 @@ namespace Vesolovsky.Game.Services.Upgrades
 
         private List<CardSetDefinition> _current;
 
-        // What the cached order was built for, so a settings-applied that changed something else
-        // does not throw the album's list away for nothing.
+        // The language the cached order was built in, so a settings-applied that changed something
+        // else does not throw the album's list away for nothing. Only Reconsider moves the cache on
+        // to a new language - reading it must not (see GetOrderedSets). The translate setting needs
+        // no key of its own: CurrentLocale already folds it in, and it is all Build depends on.
         private string _cachedLocale;
-        private bool _cachedTranslate;
 
         [Inject]
         public AlbumSetOrder(ICardCatalog catalog, [InjectOptional] IGameSettingsService gameSettings)
@@ -57,17 +58,26 @@ namespace Vesolovsky.Game.Services.Upgrades
                 _gameSettings.Applied -= OnSettingsApplied;
         }
 
+        /// <summary>
+        /// The order as it was last announced: built on the first ask, then kept until
+        /// <see cref="Reconsider"/> drops it. Deliberately not rebuilt here when the language or the
+        /// setting has moved.
+        ///
+        /// It used to be, and that swallowed the Changed the album rebuilds on. The album view hears
+        /// the same locale-changed and settings-applied events this service does, and its handlers
+        /// read the order (the set name under the hand pile is looked up through it). Nothing
+        /// guarantees which handler runs first, and when the view's did, that read quietly rebuilt
+        /// the cache for the new language, Reconsider found nothing to announce, and the set buttons
+        /// renamed themselves in the new language while standing in the old order - whenever a card
+        /// was in hand. The A-to-Z watch missed the reorder the same way.
+        /// </summary>
         public IReadOnlyList<CardSetDefinition> GetOrderedSets()
         {
-            string locale = CurrentLocale;
-            bool translate = TranslateNames;
-
-            if (_current != null && _cachedLocale == locale && _cachedTranslate == translate)
+            if (_current != null)
                 return _current;
 
-            _current = Build(locale, translate);
-            _cachedLocale = locale;
-            _cachedTranslate = translate;
+            _cachedLocale = CurrentLocale;
+            _current = Build(_cachedLocale, TranslateNames);
 
             return _current;
         }
@@ -136,7 +146,7 @@ namespace Vesolovsky.Game.Services.Upgrades
         /// </summary>
         private void Reconsider()
         {
-            if (_current != null && _cachedLocale == CurrentLocale && _cachedTranslate == TranslateNames)
+            if (_current != null && _cachedLocale == CurrentLocale)
                 return;
 
             _current = null;

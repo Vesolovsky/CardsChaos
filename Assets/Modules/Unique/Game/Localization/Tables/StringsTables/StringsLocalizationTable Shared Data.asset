@@ -1375,6 +1375,26 @@ MonoBehaviour:
     m_Key: ID_Settings_MiraFoundNothingBody
     m_Metadata:
       m_Items: []
+  - m_Id: 81969840345534464
+    m_Key: ID_GameplayHudView_OrTurnCameraWithoutHoldingRMB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981833949433856
+    m_Key: ID_Levitate_RaiseUpTo10OfThe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959808
+    m_Key: ID_IsThisMagic_UnlocksLevitateRaiseUpTo10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959809
+    m_Key: ID_WiderVision_ReduceTheGrayFogToReveal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959810
+    m_Key: ID_GameplayHudView_NoCardsFromThisSetOutside
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -1401,6 +1401,29 @@ MonoBehaviour:
       e procure cartas cinza no \xE1lbum - elas est\xE3o no lugar errado."
     m_Metadata:
       m_Items: []
+  - m_Id: 81969840345534464
+    m_Localized: "Ou girar a c\xE2mera sem segurar o bot\xE3o direito: Configura\xE7\xF5es
+      \u2192 Teclado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981833949433856
+    m_Localized: "Fora da n\xE9voa cinza, ergue at\xE9 10 cartas da mesma s\xE9rie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959808
+    m_Localized: "Desbloqueia Levitar: fora da n\xE9voa cinza, ergue at\xE9 10 cartas
+      da mesma s\xE9rie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959809
+    m_Localized: "Reduz a n\xE9voa cinza, revela mais do ambiente e aumenta o alcance
+      de Levitar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959810
+    m_Localized: "N\xE3o havia cartas desta s\xE9rie fora da n\xE9voa cinza"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

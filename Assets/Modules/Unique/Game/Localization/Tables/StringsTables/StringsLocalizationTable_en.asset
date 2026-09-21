@@ -1289,6 +1289,29 @@ MonoBehaviour:
       album - those are in the wrong place.
     m_Metadata:
       m_Items: []
+  - m_Id: 81969840345534464
+    m_Localized: "Or turn camera without holding RMB: Settings \u2192 Keyboard"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981833949433856
+    m_Localized: Raise up to 10 of the selected card's set-mates outside the gray
+      fog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959808
+    m_Localized: Unlocks Levitate - raise up to 10 of the selected card's set-mates
+      outside the gray fog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959809
+    m_Localized: Reduce the gray fog to reveal more of the area and extend Levitate's
+      reach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959810
+    m_Localized: No cards from this set outside the gray fog
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

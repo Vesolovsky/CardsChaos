@@ -12,9 +12,12 @@ namespace Vesolovsky.Game.Services.Upgrades
     /// direct reference to the <see cref="FogOfWarRevealer"/> to write, which is a scene object the
     /// container does not hold. The revealer's authored radius is the level-0 value, read once so
     /// it can be restored, and each bought level replaces it with that level's radius.
+    ///
+    /// It also answers <see cref="IPlayerSight"/>, which Levitate reads so its reach ends where
+    /// the fog begins.
     /// </summary>
     [AddComponentMenu("CardsChaos/Upgrades/Wider Vision Applier")]
-    public class WiderVisionApplier : MonoBehaviour
+    public class WiderVisionApplier : MonoBehaviour, IPlayerSight
     {
         [Tooltip("The revealer whose ViewRadius this widens. Its authored radius is the starting, " +
                  "un-upgraded view.")]
@@ -26,6 +29,13 @@ namespace Vesolovsky.Game.Services.Upgrades
         private IUpgradeService _upgrades;
         private float _baseRadius;
         private bool _baseCaptured;
+
+        // IPlayerSight. Read straight off the revealer rather than worked out from the level, so it
+        // is the authored radius before the first push and the bought level's after, and it never
+        // disagrees with what the fog is drawing. transform.position rather than the revealer's
+        // eye position so the edit-time gizmo can read it too; the eye offset only moves Y anyway.
+        public Vector3 Center => revealer != null ? revealer.transform.position : transform.position;
+        public float ClearRadius => revealer != null ? revealer.ViewRadius : 0f;
 
         // Injected as a method so the reference is guaranteed set before it is used; the container
         // injects scene components during context startup, well before the upgrade state is pushed.

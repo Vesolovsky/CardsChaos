@@ -49,6 +49,14 @@ namespace Vesolovsky.Game.Views.GameplayHud
             [TextArea]
             public string TextGamepad;
 
+            [Tooltip("Optional. A smaller second line under Text, shown only on keyboard and " +
+                     "mouse - never on a pad. For pointing a mouse player at a setting that " +
+                     "changes what the hint just taught (the camera hint names the mouse-look " +
+                     "option). Plain words, no {0}: it is translated on its own, so adding one " +
+                     "never changes Text's lookup.")]
+            [TextArea]
+            public string KeyboardNote;
+
             [Tooltip("Optional. A GameInputActions name whose current key is written into the {0} " +
                      "of Text - e.g. Throw. Leave empty for a hint that names no key.")]
             public string ActionName;
@@ -108,6 +116,14 @@ namespace Vesolovsky.Game.Views.GameplayHud
         [Header("Hints")]
         [Tooltip("Every hint the HUD can raise, one entry per id.")]
         [SerializeField] private List<HintDefinition> hints = new List<HintDefinition>();
+
+        [Header("Keyboard note")]
+        [Tooltip("How big a hint's Keyboard Note line is next to the main line.")]
+        [SerializeField, Range(0.4f, 1f)] private float keyboardNoteScale = 0.7f;
+
+        [Tooltip("Seconds added to a hint's hold while its Keyboard Note is showing - a second " +
+                 "line needs a moment longer to read. A pad never sees the note and never waits.")]
+        [SerializeField, Min(0f)] private float keyboardNoteExtraHold = 2f;
 
         [Header("Fade")]
         [SerializeField] private float fadeInDuration = 0.4f;
@@ -266,7 +282,10 @@ namespace Vesolovsky.Game.Views.GameplayHud
             if (definition.StartDelay > 0f)
                 await UniTask.Delay(TimeSpan.FromSeconds(definition.StartDelay), cancellationToken: ct);
 
-            Apply(definition);
+            // Decided once, as the hint goes up, so the words on screen and the time they are
+            // given always agree.
+            string note = KeyboardNoteFor(definition);
+            Apply(definition, note);
 
             if (group == null)
                 return;
@@ -278,8 +297,9 @@ namespace Vesolovsky.Game.Views.GameplayHud
                 if (definition.Important)
                     StartPulse();
 
-                if (definition.HoldDuration > 0f)
-                    await UniTask.Delay(TimeSpan.FromSeconds(definition.HoldDuration), cancellationToken: ct);
+                float hold = definition.HoldDuration + (note != null ? keyboardNoteExtraHold : 0f);
+                if (hold > 0f)
+                    await UniTask.Delay(TimeSpan.FromSeconds(hold), cancellationToken: ct);
 
                 // The pulse is deliberately still running through the fade: stopping it first
                 // would snap the hint back to size in full view, and the snap is the one part of
@@ -345,11 +365,32 @@ namespace Vesolovsky.Game.Views.GameplayHud
             }
         }
 
-        private void Apply(HintDefinition definition)
+        private void Apply(HintDefinition definition, string note)
         {
-            GlyphText.Write(text, Compose(definition));
+            string line = Compose(definition);
+
+            // Added after the key is written in, never before: the note is plain words, and keeping
+            // it out of string.Format means a stray brace in it can never take the hint down.
+            if (note != null)
+                line += $"\n<size={Mathf.RoundToInt(keyboardNoteScale * 100f)}%>{note}</size>";
+
+            GlyphText.Write(text, line);
 
             SetIcon(IconFor(definition));
+        }
+
+        /// <summary>
+        /// The translated note shown under a hint on keyboard and mouse, or null - on a pad, or for a
+        /// hint that has none. Looked up by its own English, apart from Text, so giving a hint a note
+        /// never changes the key its main line is found by. Trimmed, because the lookup is an exact
+        /// match and a stray newline pasted into the field would miss it in every language.
+        /// </summary>
+        private static string KeyboardNoteFor(HintDefinition definition)
+        {
+            if (ActiveInputScheme.IsGamepad || string.IsNullOrWhiteSpace(definition.KeyboardNote))
+                return null;
+
+            return LocalizedText.Get(definition.KeyboardNote.Trim());
         }
 
         /// <summary>
