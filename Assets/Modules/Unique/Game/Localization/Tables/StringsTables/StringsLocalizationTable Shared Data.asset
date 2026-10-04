@@ -1395,6 +1395,18 @@ MonoBehaviour:
     m_Key: ID_GameplayHudView_NoCardsFromThisSetOutside
     m_Metadata:
       m_Items: []
+  - m_Id: 82203769191223296
+    m_Key: ID_GameplayHudView_ADuplicatePutItInThe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972032
+    m_Key: ID_Settings_MiraWillGatherEveryCardStill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972033
+    m_Key: ID_Settings_MiraLeftTheCardsSheFound
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

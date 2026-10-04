@@ -1183,8 +1183,8 @@ namespace Vesolovsky.Game.Views
                     LocalizedText.Get("Ask Mira for help?"),
                     LocalizedText.Get(
                         "Mira will gather every card still lying loose in the room and leave them " +
-                        "next to the duplicates box. Cards in your hand, in the album and in the box " +
-                        "stay where they are."),
+                        "on the coffee table next to the TV. Cards in your hand, in the album and in " +
+                        "the duplicates box stay where they are."),
                     ConfirmationPopupButtons.ConfirmAndDecline,
                     confirmAction: () =>
                     {
@@ -1223,7 +1223,7 @@ namespace Vesolovsky.Game.Views
                 LocalizedText.Get("Mira searched the room"),
                 gathered.Value > 0
                     ? LocalizedText.Format(
-                        "Mira left the cards she found next to the duplicates box. Cards found: {0}",
+                        "Mira left the cards she found on the coffee table next to the TV. Cards found: {0}",
                         gathered.Value)
                     : LocalizedText.Get(
                         "Mira found no cards lying around the room. If your collection is still " +

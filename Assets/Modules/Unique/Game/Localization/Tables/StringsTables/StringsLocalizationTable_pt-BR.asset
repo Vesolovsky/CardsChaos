@@ -1424,6 +1424,21 @@ MonoBehaviour:
     m_Localized: "N\xE3o havia cartas desta s\xE9rie fora da n\xE9voa cinza"
     m_Metadata:
       m_Items: []
+  - m_Id: 82203769191223296
+    m_Localized: Uma repetida! Na caixa perto da escrivaninha, no meio do quarto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972032
+    m_Localized: "A Mira vai juntar todas as cartas que ainda est\xE3o soltas pelo
+      quarto e deix\xE1-las na mesinha ao lado da TV. As cartas na sua m\xE3o, no
+      \xE1lbum e na caixa de repetidas ficam onde est\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972033
+    m_Localized: 'A Mira deixou as cartas que encontrou na mesinha ao lado da TV.
+      Cartas encontradas: {0}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -1417,6 +1417,21 @@ MonoBehaviour:
     m_Localized: "No hab\xEDa cartas de esta serie fuera de la niebla gris"
     m_Metadata:
       m_Items: []
+  - m_Id: 82203769191223296
+    m_Localized: "\xA1Duplicado! A la caja junto al escritorio, en medio de la habitaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972032
+    m_Localized: "Mira reunir\xE1 todas las cartas que siguen sueltas por la habitaci\xF3n
+      y las dejar\xE1 en la mesita junto a la tele. Las cartas de tu mano, del \xE1lbum
+      y de la caja de duplicados se quedan donde est\xE1n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972033
+    m_Localized: "Mira ha dejado las cartas que encontr\xF3 en la mesita junto a
+      la tele. Cartas encontradas: {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

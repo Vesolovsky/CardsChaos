@@ -4765,7 +4765,7 @@ MonoBehaviour:
     Disableable: 0
     Important: 0
   - Id: 15
-    Text: You just found a duplicate - put it in the box near the TV
+    Text: A duplicate! Put it in the box by the desk in the middle of the room
     TextGamepad: 
     ActionName: 
     SecondActionName: 

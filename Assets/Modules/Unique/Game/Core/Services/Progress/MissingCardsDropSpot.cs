@@ -5,8 +5,8 @@ namespace Vesolovsky.Game.Services.Progress
     /// <summary>
     /// Where Mira leaves the cards she rounds up for a player who cannot find the last of their
     /// collection. Put it on an empty object lying on a clear, flat surface the player can always
-    /// reach - the settings screen tells the player where to look, so keep it next to the
-    /// duplicates box.
+    /// reach - the settings screen tells the player where to look ("on the coffee table next to
+    /// the TV"), so move that text with it if the spot ever moves.
     ///
     /// The cards are laid flat, face up, in a grid centred on this object: its up axis is the side
     /// the cards face, and its forward axis is where the top edge of each card points. Select the

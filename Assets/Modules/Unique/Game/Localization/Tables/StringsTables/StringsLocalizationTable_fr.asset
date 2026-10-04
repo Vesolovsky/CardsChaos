@@ -1430,6 +1430,23 @@ MonoBehaviour:
     m_Localized: "Aucune carte de cette s\xE9rie hors du brouillard gris"
     m_Metadata:
       m_Items: []
+  - m_Id: 82203769191223296
+    m_Localized: "Un doublon\_! Dans la bo\xEEte pr\xE8s du bureau, au milieu de
+      la pi\xE8ce"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972032
+    m_Localized: "Mira va rassembler toutes les cartes qui tra\xEEnent encore dans
+      la pi\xE8ce et les laisser sur la table basse \xE0 c\xF4t\xE9 de la t\xE9l\xE9.
+      Les cartes dans ta main, dans l'album et dans la bo\xEEte \xE0 doublons restent
+      o\xF9 elles sont."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972033
+    m_Localized: "Mira a laiss\xE9 les cartes trouv\xE9es sur la table basse \xE0
+      c\xF4t\xE9 de la t\xE9l\xE9. Cartes trouv\xE9es\_: {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

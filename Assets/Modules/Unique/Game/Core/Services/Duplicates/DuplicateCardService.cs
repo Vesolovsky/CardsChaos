@@ -197,7 +197,7 @@ namespace Vesolovsky.Game.Services.Duplicates
         /// <summary>
         /// A card the album has no room for has just come up off the floor - its twin is filed
         /// already, or the player is now carrying both copies. That is the first moment the box by
-        /// the TV is worth knowing about, so the hint is raised on every such pickup and the
+        /// the desk is worth knowing about, so the hint is raised on every such pickup and the
         /// presenter, which shows a one-time hint once, decides when it has been said enough.
         /// </summary>
         private void OnCardPickedUp(Card card)

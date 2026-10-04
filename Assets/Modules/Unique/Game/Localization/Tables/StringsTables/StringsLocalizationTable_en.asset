@@ -1312,6 +1312,22 @@ MonoBehaviour:
     m_Localized: No cards from this set outside the gray fog
     m_Metadata:
       m_Items: []
+  - m_Id: 82203769191223296
+    m_Localized: A duplicate! Put it in the box by the desk in the middle of the
+      room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972032
+    m_Localized: Mira will gather every card still lying loose in the room and leave
+      them on the coffee table next to the TV. Cards in your hand, in the album and
+      in the duplicates box stay where they are.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972033
+    m_Localized: 'Mira left the cards she found on the coffee table next to the TV.
+      Cards found: {0}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

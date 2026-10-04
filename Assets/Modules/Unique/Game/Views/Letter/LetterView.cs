@@ -1,7 +1,9 @@
 using Vesolovsky.Core.Localization;
+using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.UISystem;
@@ -57,6 +59,11 @@ namespace Vesolovsky.Game.Views
 
         private bool _showingPlainFont;
 
+        // Whether this letter offers the swap at all, decided once when it opens. A pad reaches
+        // TogglePlainFont through LetterInspector rather than through the button, so the guard
+        // there reads this same answer instead of working it out a second time.
+        private bool _canSwapFont;
+
         protected override void InitialViewSetup(IViewInitData viewInitData)
         {
             bool certificate = ViewModel.IsCertificate;
@@ -86,18 +93,13 @@ namespace Vesolovsky.Game.Views
 
             // Nothing to make legible on the certificate - it carries its own fixed message in a
             // font of its own, and there is no author's hand to swap out of.
-            // Hidden outside English as well. The button's whole offer is "swap this handwriting
-            // for something plainer", and the plain reading font is a Latin face with no kana and
-            // no hanzi - taking it would turn a readable note into a page of boxes. In those
-            // languages the letter is already shown in a legible localized hand, so there is
-            // nothing the button could usefully do.
-            bool canSwapFont = !certificate && !LocalizedFonts.NeedsLocalizedFont;
+            _canSwapFont = !certificate && PlainFontSuitsLanguage();
 
             if (plainFontButton != null)
             {
-                plainFontButton.gameObject.SetActive(canSwapFont);
+                plainFontButton.gameObject.SetActive(_canSwapFont);
 
-                if (canSwapFont)
+                if (_canSwapFont)
                 {
                     plainFontButton.onClick.AddListener(TogglePlainFont);
                     RefreshPlainFontLabel();
@@ -159,7 +161,7 @@ namespace Vesolovsky.Game.Views
         {
             // Guarded here rather than only where the button is built, because the pad reaches this
             // through LetterInspector's flip button instead of through the button at all.
-            if (LocalizedFonts.NeedsLocalizedFont)
+            if (!_canSwapFont)
                 return;
 
             _showingPlainFont = !_showingPlainFont;
@@ -168,6 +170,29 @@ namespace Vesolovsky.Game.Views
             ApplyFont(signatureText, _authoredSignatureFont);
 
             RefreshPlainFontLabel();
+        }
+
+        /// <summary>
+        /// Whether the plain reading font can stand in for the handwriting in the current language.
+        ///
+        /// Not in Japanese or Chinese: there the letter is already drawn in a clear localized hand,
+        /// and the plain font is a Latin and Cyrillic face with no kana or hanzi of its own. Every
+        /// other language is written in a script that face draws in full, so a hand that is hard
+        /// to read gets the same way out as in English. Asked by locale code rather than through
+        /// <see cref="LocalizedFonts.NeedsLocalizedFont"/>, which answers a different question -
+        /// whether the handwriting itself has to change - and is true for every language but English.
+        /// </summary>
+        private static bool PlainFontSuitsLanguage()
+        {
+            if (!LocalizationSettings.HasSettings || LocalizationSettings.SelectedLocale == null)
+                return true;
+
+            string code = LocalizationSettings.SelectedLocale.Identifier.Code;
+            if (string.IsNullOrEmpty(code))
+                return true;
+
+            return !code.StartsWith("ja", StringComparison.OrdinalIgnoreCase)
+                   && !code.StartsWith("zh", StringComparison.OrdinalIgnoreCase);
         }
 
         private void ApplyFont(VText text, TMPro.TMP_FontAsset authoredFont)

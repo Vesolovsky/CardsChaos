@@ -1423,6 +1423,21 @@ MonoBehaviour:
     m_Localized: Keine Karten aus dieser Serie ausserhalb des grauen Nebels
     m_Metadata:
       m_Items: []
+  - m_Id: 82203769191223296
+    m_Localized: Ein Duplikat! Leg es in die Kiste beim Schreibtisch mitten im Zimmer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972032
+    m_Localized: Mira sammelt alle Karten ein, die noch lose im Zimmer herumliegen,
+      und legt sie auf den Couchtisch neben dem Fernseher. Karten in deiner Hand,
+      im Album und in der Duplikate-Kiste bleiben, wo sie sind.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972033
+    m_Localized: 'Mira hat die gefundenen Karten auf den Couchtisch neben dem Fernseher
+      gelegt. Gefundene Karten: {0}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -1437,6 +1437,22 @@ MonoBehaviour:
     m_Localized: "Poza szar\u0105 mg\u0142\u0105 nie ma kart z tego zestawu"
     m_Metadata:
       m_Items: []
+  - m_Id: 82203769191223296
+    m_Localized: "To duplikat \u2014 wrzu\u0107 go do pude\u0142ka przy biurku na
+      \u015Brodku pokoju."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972032
+    m_Localized: "Mira zbierze wszystkie karty, kt\xF3re wci\u0105\u017C le\u017C\u0105
+      luzem w pokoju, i zostawi je na stoliku obok telewizora. Karty w r\u0119ce,
+      w albumie i w pude\u0142ku na duplikaty zostan\u0105 na swoich miejscach."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972033
+    m_Localized: "Mira zostawi\u0142a znalezione karty na stoliku obok telewizora.
+      Znalezione karty: {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

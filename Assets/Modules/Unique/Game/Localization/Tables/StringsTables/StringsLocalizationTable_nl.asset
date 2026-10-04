@@ -1489,6 +1489,21 @@ MonoBehaviour:
     m_Localized: Er lagen geen kaarten uit deze serie buiten de grijze mist
     m_Metadata:
       m_Items: []
+  - m_Id: 82203769191223296
+    m_Localized: Een dubbele kaart! In de doos bij het bureau midden in de kamer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972032
+    m_Localized: Mira verzamelt alle kaarten die nog los in de kamer liggen en legt
+      ze op het tafeltje naast de tv. Kaarten in je hand, in het album en in de doos
+      met dubbele kaarten blijven waar ze zijn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972033
+    m_Localized: 'Mira heeft de gevonden kaarten op het tafeltje naast de tv gelegd.
+      Gevonden kaarten: {0}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

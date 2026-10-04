@@ -1429,6 +1429,22 @@ MonoBehaviour:
     m_Localized: "Gri sisin d\u0131\u015F\u0131nda bu seriden kart yoktu"
     m_Metadata:
       m_Items: []
+  - m_Id: 82203769191223296
+    m_Localized: "Bir kopya! Odan\u0131n ortas\u0131ndaki \xE7al\u0131\u015Fma masas\u0131n\u0131n
+      yan\u0131ndaki kutuya at"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972032
+    m_Localized: "Mira odada h\xE2l\xE2 ortada duran t\xFCm kartlar\u0131 toplay\u0131p
+      televizyonun yan\u0131ndaki sehpan\u0131n \xFCst\xFCne b\u0131rakacak. Elindeki,
+      alb\xFCmdeki ve kopyalar kutusundaki kartlar olduklar\u0131 yerde kal\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972033
+    m_Localized: "Mira buldu\u011Fu kartlar\u0131 televizyonun yan\u0131ndaki sehpan\u0131n
+      \xFCst\xFCne b\u0131rakt\u0131. Bulunan kartlar: {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

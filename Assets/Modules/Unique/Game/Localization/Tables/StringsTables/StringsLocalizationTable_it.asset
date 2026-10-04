@@ -1441,6 +1441,21 @@ MonoBehaviour:
     m_Localized: Non c'erano carte di questa serie fuori dalla nebbia grigia
     m_Metadata:
       m_Items: []
+  - m_Id: 82203769191223296
+    m_Localized: Un doppione! Nella scatola vicino alla scrivania in mezzo alla stanza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972032
+    m_Localized: "Mira raccoglier\xE0 tutte le carte ancora sparse nella stanza e
+      le lascer\xE0 sul tavolino accanto alla TV. Le carte che hai in mano, nell'album
+      e nella scatola dei doppioni restano dove sono."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972033
+    m_Localized: 'Mira ha lasciato le carte trovate sul tavolino accanto alla TV.
+      Carte trovate: {0}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

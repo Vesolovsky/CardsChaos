@@ -53,6 +53,11 @@ namespace Vesolovsky.Game.Services.Save
         // neither runs while the live scene is still the authored starting state.
         private bool _worldReady;
 
+        // Cards the restore destroyed for the album this frame. Destroy only lands at the end of the
+        // frame, so until then they still read as live cards lying in the room, and the clearance
+        // pass must neither move them nor stack anything on them.
+        private readonly HashSet<Card> _filedOnLoad = new HashSet<Card>();
+
         [Inject]
         public WorldSaveService(
             ISaveService<GameSave> saveService,
@@ -121,6 +126,10 @@ namespace Vesolovsky.Game.Services.Save
                 TryApplyPlayerPose(worldResult.World);
             }
 
+            // Outside the block above on purpose: a new game has no saved room, but its authored
+            // cards can still lie where a piece of furniture now stands.
+            int cleared = TryClearCardsFromVolumes();
+
             RestoreCooldowns(save.SkillCooldowns);
 
             // Measure movement-dirtiness from wherever the camera ended up, restored or authored.
@@ -142,6 +151,80 @@ namespace Vesolovsky.Game.Services.Save
                 save.World = worldResult.World;
                 _saveCoordinator.MarkDirty();
                 LogReconciliation(worldResult);
+            }
+
+            // Cards moved out of a box are only moved in the live room until the next save writes
+            // them; the pass would move them again on every load until then, which is harmless.
+            if (cleared > 0)
+                _saveCoordinator.MarkDirty();
+        }
+
+        /// <summary>
+        /// Moves loose cards that the room just restored inside a piece of furniture - the
+        /// duplicates box, when it has been moved onto where they lie - to beside it, so every card
+        /// stays where the player can see and take it. See <see cref="CardClearanceVolume"/>.
+        ///
+        /// Everything here is guarded: this runs on the load path before world capture is switched
+        /// on, and an exception escaping it would leave the player's progress silently unsaved for
+        /// the whole session. A card that cannot be moved is simply left where it was.
+        /// </summary>
+        private int TryClearCardsFromVolumes()
+        {
+            try
+            {
+                CardClearanceVolume[] volumes = UnityEngine.Object.FindObjectsByType<CardClearanceVolume>(
+                    FindObjectsInactive.Exclude,
+                    FindObjectsSortMode.None);
+                if (volumes.Length == 0)
+                    return 0;
+
+                // Only cards lying loose in the room: not in the hand or under inspection, not
+                // standing in a house of cards, not stored in a container, not about to be filed.
+                var loose = new List<Card>();
+                foreach (Card card in UnityEngine.Object.FindObjectsByType<Card>(
+                             FindObjectsInactive.Exclude,
+                             FindObjectsSortMode.None))
+                {
+                    if (card == null || _filedOnLoad.Contains(card) || card.Identity == null ||
+                        card.IsHeld || card.IsInspected || card.House != null ||
+                        CardStackContainer.IsStored(card))
+                    {
+                        continue;
+                    }
+
+                    loose.Add(card);
+                }
+
+                int moved = 0;
+                foreach (CardClearanceVolume volume in volumes)
+                {
+                    if (volume == null)
+                        continue;
+
+                    try
+                    {
+                        moved += volume.Clear(loose);
+                    }
+                    catch (Exception exception)
+                    {
+                        Debug.LogError(
+                            $"[{nameof(WorldSaveService)}] Could not clear cards out of '{volume.name}'.",
+                            volume);
+                        Debug.LogException(exception, volume);
+                    }
+                }
+
+                return moved;
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError($"[{nameof(WorldSaveService)}] The card clearance pass failed.");
+                Debug.LogException(exception);
+                return 0;
+            }
+            finally
+            {
+                _filedOnLoad.Clear();
             }
         }
 
@@ -320,7 +403,7 @@ namespace Vesolovsky.Game.Services.Save
             // Use exactly the rows LocalCardAlbum accepts. A corrupt file can contain two rows for
             // one slot; consuming both here while the album keeps only the first would delete a
             // legitimate physical card.
-            RemoveFiledCards(byRef, effectiveAlbum);
+            RemoveFiledCards(byRef, effectiveAlbum, _filedOnLoad);
 
             var held = new List<Card>();
             if (world.HeldCards != null)
@@ -724,7 +807,8 @@ namespace Vesolovsky.Game.Services.Save
 
         private static void RemoveFiledCards(
             Dictionary<CardRef, List<Card>> byRef,
-            List<AlbumPlacement> album)
+            List<AlbumPlacement> album,
+            HashSet<Card> filed)
         {
             if (album == null)
                 return;
@@ -740,6 +824,7 @@ namespace Vesolovsky.Game.Services.Save
                 if (card == null)
                     continue;
 
+                filed.Add(card);
                 UnityEngine.Object.Destroy(card.gameObject);
             }
         }

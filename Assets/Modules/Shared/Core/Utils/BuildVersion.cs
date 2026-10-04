@@ -9,7 +9,7 @@ namespace Vesolovsky.Core
         /// <summary>
         /// MajorVersion.Variant
         /// </summary>
-        public const string CURRENT_VERSION = "0.46";
+        public const string CURRENT_VERSION = "0.49";
         
         [SerializeField] private VText versionText;
 
