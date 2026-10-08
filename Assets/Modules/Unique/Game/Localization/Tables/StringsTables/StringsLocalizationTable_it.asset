@@ -887,7 +887,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807692
-    m_Localized: La corsa nel sangue
+    m_Localized: Nato per correre
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807693
@@ -1454,6 +1454,218 @@ MonoBehaviour:
   - m_Id: 82203769228972033
     m_Localized: 'Mira ha lasciato le carte trovate sul tavolino accanto alla TV.
       Carte trovate: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429276934144
+    m_Localized: Carica partita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265792
+    m_Localized: Scegli uno slot di salvataggio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265793
+    m_Localized: Slot {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265794
+    m_Localized: Slot vuoto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265795
+    m_Localized: Impossibile leggere questo salvataggio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460096
+    m_Localized: Sovrascrivere lo slot {0}?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460097
+    m_Localized: "La partita salvata in questo slot verr\xE0 cancellata."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460098
+    m_Localized: "Scegli una modalit\xE0 di gioco"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460099
+    m_Localized: Classica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460100
+    m_Localized: Scoperta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460101
+    m_Localized: Tutte le categorie sono nell'album fin dall'inizio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460102
+    m_Localized: Le categorie sono in ordine alfabetico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460103
+    m_Localized: Si possono ottenere tutti gli obiettivi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460104
+    m_Localized: L'album inizia senza categorie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460105
+    m_Localized: Apri l'album con una carta in mano per scoprirne la categoria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460106
+    m_Localized: Disponi le categorie nell'ordine che preferisci
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460107
+    m_Localized: "Non si pu\xF2 ottenere l'obiettivo \xABdalla A alla Z\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460108
+    m_Localized: Raccogli una carta per scoprirne la categoria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460109
+    m_Localized: Clicca e tieni premuto per riordinare le categorie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460110
+    m_Localized: Tieni premuto {0} per riordinare le categorie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460111
+    m_Localized: '{0} per posizionare, {1} per annullare'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460112
+    m_Localized: "L'album elenca le serie in ordine alfabetico nella lingua in cui
+      lo leggi. Cambiando questa impostazione l'ordine cambia e le carte gi\xE0 sistemate
+      in alcuni dei tuoi salvataggi non saranno pi\xF9 in ordine, quindi quei salvataggi
+      non potranno pi\xF9 ottenere l'obiettivo \xABdalla A alla Z\xBB. Vuoi cambiarla
+      comunque?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470379556864
+    m_Localized: Lettere {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277120
+    m_Localized: Lettere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277121
+    m_Localized: Trovate {0} di {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277122
+    m_Localized: Non ancora trovata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277123
+    m_Localized: Apri/chiudi lettere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87608089315332096
+    m_Localized: Certificato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909454061568
+    m_Localized: Apri/chiudi menu circolare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810304
+    m_Localized: Nel menu circolare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810305
+    m_Localized: Prima raccogli una carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810306
+    m_Localized: Hai le mani piene
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781824
+    m_Localized: Niente da ordinare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781825
+    m_Localized: Album
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781826
+    m_Localized: Potenziamenti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781827
+    m_Localized: Passa alla mano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781828
+    m_Localized: Passa al mucchio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086503936000
+    m_Localized: La sfida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044864
+    m_Localized: Dove sono le carte?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044865
+    m_Localized: La pagina giusta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044866
+    m_Localized: Una piccola confessione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044867
+    m_Localized: Dimentica questo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044868
+    m_Localized: Non farci caso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044869
+    m_Localized: Era magia?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044870
+    m_Localized: Che fastidio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044871
+    m_Localized: "Non \xE8 un complimento"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044872
+    m_Localized: Pazienza, non magia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044873
+    m_Localized: Odia essere ignorato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044874
+    m_Localized: La millesima carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044875
+    m_Localized: Le mie vecchie bacchette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044876
+    m_Localized: La collezione, ricomposta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044877
+    m_Localized: Premi <b>{0}</b> per aprire il menu circolare
     m_Metadata:
       m_Items: []
   references:

@@ -26,6 +26,23 @@ namespace Vesolovsky.Game.Services.Upgrades
         IReadOnlyList<CardSetDefinition> PreviewOrderedSets(string localeCode, bool translateNames);
 
         /// <summary>
+        /// Which order <see cref="GetOrderedSets"/> is, named by the language it is alphabetical
+        /// in: the interface language's code while set names are translated, English's while they
+        /// are not - that pair is all the order is decided by. Same key, same order.
+        ///
+        /// For remembering in a save which order its A-to-Z run was last held against, so a run
+        /// is judged again only when the order it is filed under has actually moved - not every
+        /// time its game is loaded.
+        /// </summary>
+        string CurrentOrderKey { get; }
+
+        /// <summary>
+        /// The key of the order <see cref="PreviewOrderedSets"/> would list for the same
+        /// arguments, changing nothing.
+        /// </summary>
+        string PreviewOrderKey(string localeCode, bool translateNames);
+
+        /// <summary>
         /// The order has changed: the language moved, or the translate-set-names setting did.
         /// Anything holding the order - the album's own list, the A-to-Z watch - has to re-read it.
         /// </summary>

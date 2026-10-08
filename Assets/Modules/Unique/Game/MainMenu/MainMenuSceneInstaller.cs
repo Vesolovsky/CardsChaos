@@ -51,11 +51,17 @@ namespace Vesolovsky.Game.MainMenu
                 // guard because the order is over the catalog - there is nothing to order without.
                 Container.BindInterfacesTo<AlbumSetOrder>().AsSingle().NonLazy();
 
-                // And the A-to-Z run, read off the save. There is one save in this game, so the
-                // language dropdown on the menu's own settings screen can cost the player a run
-                // just as surely as the one in the pause menu: it has to warn first, and give the
-                // run up if they go ahead. NonLazy because the giving-up half listens for the
-                // order changing rather than waiting to be asked.
+                // And what the list shows, so the menu's display case of a Discovery game holds
+                // only the sets that game has found, in the order its player arranged them - and
+                // can be rearranged from here too. A Classic game reads the order above unchanged.
+                // Inside the same guard for the same reason: it is a list of catalog sets.
+                Container.BindInterfacesTo<AlbumSetList>().AsSingle().NonLazy();
+
+                // And the A-to-Z run, read off the saves. The language dropdown on the menu's own
+                // settings screen can cost the player a run just as surely as the one in the pause
+                // menu - the loaded game's, and with save slots any other Classic game's too: it
+                // has to warn first, and give the run up if they go ahead. NonLazy because the
+                // giving-up half listens for the order changing rather than waiting to be asked.
                 Container.BindInterfacesTo<SavedAlphabeticalRunGuard>().AsSingle().NonLazy();
             }
             else

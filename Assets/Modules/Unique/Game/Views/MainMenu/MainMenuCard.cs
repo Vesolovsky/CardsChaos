@@ -123,6 +123,14 @@ namespace Vesolovsky.Game.Views.MainMenu
         /// <summary>Whether this card is part of the menu at all - Continue is not, on a fresh save.</summary>
         public bool IsShown => gameObject.activeSelf;
 
+        /// <summary>
+        /// The object that takes the pad's focus for this card - the face, which carries the button.
+        /// For handing the focus back to the card that opened a popup once the popup has gone,
+        /// rather than leaving the focus keeper to pick whichever card happens to sit highest in
+        /// the bowed fan. Null when the card has no button.
+        /// </summary>
+        public GameObject FocusTarget => button != null ? button.gameObject : null;
+
         private void Awake()
         {
             EnsureCached();

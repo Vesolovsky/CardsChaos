@@ -9,10 +9,16 @@ namespace Vesolovsky.Game.Views.MainMenu
     {
         None = 0,
 
-        /// <summary>Picks the current save back up. Only present once a game has actually been started.</summary>
+        /// <summary>
+        /// Picks the last-played slot back up. Only present once a game has actually been started
+        /// in it.
+        /// </summary>
         Continue,
 
-        /// <summary>Wipes the save and starts over. Asks first, but only when there is something to lose.</summary>
+        /// <summary>
+        /// Opens the save-slot popup to start a fresh game: pick a slot, then a mode. Asks before
+        /// overwriting a slot that holds a game.
+        /// </summary>
         NewGame,
 
         Settings,
@@ -32,5 +38,12 @@ namespace Vesolovsky.Game.Views.MainMenu
         /// every card after it somebody else's job.
         /// </summary>
         Feedback,
+
+        /// <summary>
+        /// Opens the save-slot popup to pick up any slot that holds a game, not only the last one
+        /// played - which is all Continue offers. Shown under exactly the same rule as Continue.
+        /// Sits right after Continue in the fan, but here at the end, for the reason above.
+        /// </summary>
+        LoadGame,
     }
 }

@@ -42,6 +42,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "ToggleLetters",
+                    "type": "Button",
+                    "id": "cd6939e1-8e2b-4d29-80e1-b8d4561fa3e6",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Sprint",
                     "type": "Button",
                     "id": "502ec740-997b-45ad-b548-27ac035dc5fc",
@@ -99,6 +108,15 @@
                     "name": "Levitate",
                     "type": "Button",
                     "id": "598b7841-23ee-b223-c1df-9a03b2c90c30",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ToggleSkillWheel",
+                    "type": "Button",
+                    "id": "7c11d200-0003-4000-8000-000000000001",
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
@@ -240,6 +258,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "AlbumCategoryMove",
+                    "type": "Button",
+                    "id": "786c2d8e-afb0-4dfe-b845-1b735aac4158",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "UiScroll",
                     "type": "Value",
                     "id": "7c11d200-0001-4000-8000-000000000008",
@@ -291,6 +318,17 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "ToggleUpgrades",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2d4e70c6-987a-46cc-88b5-095f12f7bf1b",
+                    "path": "<Keyboard>/l",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ToggleLetters",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -538,12 +576,23 @@
                 },
                 {
                     "name": "",
-                    "id": "7c11d200-0002-4000-8000-00000000000b",
+                    "id": "7c11d200-0003-4000-8000-000000000002",
                     "path": "<Gamepad>/buttonNorth",
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
-                    "action": "Levitate",
+                    "action": "ToggleSkillWheel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7c11d200-0003-4000-8000-000000000003",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ToggleSkillWheel",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -742,6 +791,17 @@
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "AlbumCategoryNext",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8a6c688e-9ce7-4e98-9520-19c1931f9ae0",
+                    "path": "<Gamepad>/buttonNorth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "AlbumCategoryMove",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

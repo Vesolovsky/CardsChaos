@@ -44,6 +44,23 @@ namespace Vesolovsky.Core.Services
         /// </summary>
         public static bool RoomIsLive { get; private set; }
 
+        /// <summary>
+        /// Set by a room UI that has just handed the room back but is not finished with it - the skill
+        /// wheel, between committing to a pick and performing it. The camera treats it exactly like a
+        /// held lock for the purpose of STARTING a mouse-look drag.
+        ///
+        /// It exists because handing the room back is not instantaneous in effect: the things the
+        /// wheel opens refuse while the room is held, so it has to be free for a frame or two before
+        /// the pick fires. Mouse look would re-open its drag in that window and turn the view on
+        /// whatever was left of the flick that picked - a permanent change, landing exactly as the
+        /// panel they picked appears over it. A flag rather than a longer hold, because a longer hold
+        /// is the thing that made the pick refuse in the first place.
+        ///
+        /// Static for the same reason <see cref="RoomIsLive"/> is: the camera reads it without an
+        /// opinion about who set it, and whoever sets it clears it on every path out.
+        /// </summary>
+        public static bool MouseLookSuppressed { get; set; }
+
         public bool IsLocked => _holders.Count > 0;
 
         public WorldInteractionLock()

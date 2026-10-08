@@ -13,6 +13,12 @@ namespace Vesolovsky.Game.Services.Skills
     /// the set and page from the selected card and asks the album to open there through the focus
     /// channel; higher levels only shorten the cooldown, which the skill service handles, so there
     /// is nothing level-dependent to do here.
+    ///
+    /// Nothing here knows about game modes, and nothing needs to. In a Discovery game the card in
+    /// hand is often from a set that is not on the album's list yet - but opening the album with a
+    /// card in hand is exactly what discovers its set, and the album does that discovering before
+    /// it looks for the set this asks for (CardAlbumView.OnAlbumFocusRequested). So the request is
+    /// the same in both modes, and in both it lands on a set that is there to be shown.
     /// </summary>
     public class SmartAlbumOpenSkill : ISkillHandler
     {

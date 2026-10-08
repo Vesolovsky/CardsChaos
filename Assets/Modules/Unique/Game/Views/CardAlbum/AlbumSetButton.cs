@@ -64,11 +64,30 @@ namespace Vesolovsky.Game.Views.Album
                  "Only the icon; the inner shadow keeps its own colour so the depth survives.")]
         [SerializeField] private Color pulseIconColor = new Color(0.765f, 0.573f, 0.345f, 1f);
 
+        [Header("Discovered")]
+        [Tooltip("Discovery games only. Seconds for the glow to come up when the category first " +
+                 "appears; it goes back down over the same time. A one-off flash, not a badge - " +
+                 "nothing is left marking the category once it has been noticed.")]
+        [SerializeField, Min(0f)] private float discoveredFlashDuration = 0.3f;
+
+        [Tooltip("The kick the whole row takes as it appears, alongside the flash.")]
+        [SerializeField] private Vector3 discoveredPunch = new Vector3(0.08f, 0.08f, 0f);
+
+        [SerializeField, Min(0f)] private float discoveredPunchDuration = 0.35f;
+
         private Action<AlbumSetButton> _clicked;
 
         // The player's "translate set names" setting, as it stood when this button was bound.
         private bool _translateName;
         private Tween _glowTween;
+
+        // Whether this is the open set, as last stated by the album - so the one-off "discovered"
+        // flash knows not to take the glow away from the set the spread is showing. NonSerialized
+        // like the punch below: it is runtime state, and a row left "selected" by one play session
+        // must not carry that into the next across a domain reload.
+        [NonSerialized] private bool _selected;
+
+        [NonSerialized] private Tween _punchTween;
 
         private bool _pulsing;
 
@@ -83,6 +102,20 @@ namespace Vesolovsky.Game.Views.Album
 
         /// <summary>The set this button opens. Null until <see cref="Bind"/> has run.</summary>
         public CardSetDefinition Set { get; private set; }
+
+        /// <summary>
+        /// Where a ring drawn "on this row" should sit - the icon, which is the part of the row the
+        /// eye goes to first. The album's pad reorder fills its hold ring here. Falls back to the
+        /// whole row when the prefab has neither a pulse target nor an icon.
+        /// </summary>
+        public RectTransform RingAnchor
+        {
+            get
+            {
+                RectTransform target = PulseTarget;
+                return target != null ? target : (RectTransform)transform;
+            }
+        }
 
         /// <summary>
         /// Points the button at a set. <paramref name="translateName"/> carries the player's
@@ -133,6 +166,8 @@ namespace Vesolovsky.Game.Views.Album
 
         public void SetSelected(bool selected, bool immediately = false)
         {
+            _selected = selected;
+
             float target = selected ? selectedAlpha : 0f;
 
             if (_glowTween.isAlive)
@@ -151,6 +186,57 @@ namespace Vesolovsky.Game.Views.Album
 
             _glowTween = Tween.Alpha(
                 innerGlow, target, selected ? fadeInDuration : fadeOutDuration, fadeEase);
+        }
+
+        /// <summary>
+        /// The one-time "you found this" a category gets as it appears in a Discovery game: the
+        /// glow flashes up and back down, and the row gives a small kick. Returns how long that takes
+        /// from now, delay included, so the album knows when its reveal is over.
+        ///
+        /// The flash rides on the same tween handle the selection glow uses, which is what keeps the
+        /// two from fighting: opening this set mid-flash stops the flash and fades the glow up to
+        /// stay, exactly as opening any set does. And it is skipped on the set that is already open,
+        /// whose glow means "this is the spread you are looking at" and must not be blinked away.
+        /// </summary>
+        public float PlayDiscoveredHighlight(float delay)
+        {
+            delay = Mathf.Max(0f, delay);
+            float flash = 0f;
+
+            if (!_selected && innerGlow != null && discoveredFlashDuration > 0f)
+            {
+                if (_glowTween.isAlive)
+                    _glowTween.Stop();
+
+                SetGlowAlpha(0f);
+
+                // Up and back down again as one tween, so a single Stop - from SetSelected - ends
+                // the whole flash rather than leaving half of a sequence behind it.
+                _glowTween = Tween.Alpha(
+                    innerGlow, 0f, selectedAlpha, discoveredFlashDuration, Ease.OutQuad,
+                    cycles: 2, cycleMode: CycleMode.Yoyo, startDelay: delay,
+                    useUnscaledTime: true);
+
+                flash = discoveredFlashDuration * 2f;
+            }
+
+            float punch = 0f;
+
+            if (discoveredPunchDuration > 0f && discoveredPunch != Vector3.zero)
+            {
+                if (_punchTween.isAlive)
+                    _punchTween.Stop();
+
+                transform.localScale = Vector3.one;
+
+                _punchTween = Tween.PunchScale(
+                    transform, discoveredPunch, discoveredPunchDuration, startDelay: delay,
+                    useUnscaledTime: true);
+
+                punch = discoveredPunchDuration;
+            }
+
+            return delay + Mathf.Max(flash, punch);
         }
 
         /// <summary>
@@ -244,6 +330,9 @@ namespace Vesolovsky.Game.Views.Album
         {
             if (_glowTween.isAlive)
                 _glowTween.Stop();
+
+            if (_punchTween.isAlive)
+                _punchTween.Stop();
         }
 
         // The set list is built once when the album opens, so a language changed while it is on

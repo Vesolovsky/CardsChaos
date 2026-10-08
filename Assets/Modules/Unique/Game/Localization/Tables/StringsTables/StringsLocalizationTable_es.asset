@@ -1432,6 +1432,217 @@ MonoBehaviour:
       la tele. Cartas encontradas: {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 86898429276934144
+    m_Localized: Cargar partida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265792
+    m_Localized: Elige una ranura de guardado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265793
+    m_Localized: Ranura {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265794
+    m_Localized: "Ranura vac\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265795
+    m_Localized: No se puede leer esta partida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460096
+    m_Localized: "\xBFSobrescribir la ranura {0}?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460097
+    m_Localized: "La partida guardada en esta ranura se borrar\xE1."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460098
+    m_Localized: Elige un modo de juego
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460099
+    m_Localized: "Cl\xE1sico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460100
+    m_Localized: Descubrimiento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460101
+    m_Localized: "Todas las categor\xEDas est\xE1n en el \xE1lbum desde el principio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460102
+    m_Localized: "Las categor\xEDas se ordenan alfab\xE9ticamente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460103
+    m_Localized: Se pueden conseguir todos los logros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460104
+    m_Localized: "El \xE1lbum empieza sin categor\xEDas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460105
+    m_Localized: "Abre el \xE1lbum con una carta en la mano para descubrir su categor\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460106
+    m_Localized: "Ordena las categor\xEDas como prefieras"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460107
+    m_Localized: "No se puede conseguir el logro \xABde A a Z\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460108
+    m_Localized: "Recoge una carta para descubrir su categor\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460109
+    m_Localized: "Haz clic y mant\xE9n pulsado para reordenar las categor\xEDas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460110
+    m_Localized: "Mant\xE9n pulsado {0} para reordenar las categor\xEDas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460111
+    m_Localized: '{0} para colocar, {1} para cancelar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460112
+    m_Localized: "El \xE1lbum ordena sus series alfab\xE9ticamente en el idioma en
+      el que las lees. Este cambio las reordena, y las cartas ya colocadas en algunas
+      de tus partidas dejar\xEDan de estar en orden, as\xED que esas partidas no
+      podr\xEDan conseguir el logro \xABde A a Z\xBB. \xBFCambiarlo de todos modos?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470379556864
+    m_Localized: Cartas {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277120
+    m_Localized: Cartas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277121
+    m_Localized: Encontradas {0} de {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277122
+    m_Localized: "A\xFAn no encontrada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277123
+    m_Localized: Abrir/cerrar cartas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87608089315332096
+    m_Localized: Certificado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909454061568
+    m_Localized: "Abrir/cerrar men\xFA circular"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810304
+    m_Localized: "En el men\xFA circular"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810305
+    m_Localized: Primero recoge una carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810306
+    m_Localized: Tienes la mano llena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781824
+    m_Localized: Nada que ordenar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781825
+    m_Localized: "\xC1lbum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781826
+    m_Localized: Mejoras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781827
+    m_Localized: Cambiar a la mano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781828
+    m_Localized: "Cambiar al mont\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086503936000
+    m_Localized: "El desaf\xEDo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044864
+    m_Localized: "\xBFD\xF3nde est\xE1n las cartas?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044865
+    m_Localized: "La p\xE1gina correcta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044866
+    m_Localized: "Una peque\xF1a confesi\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044867
+    m_Localized: Olvida esto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044868
+    m_Localized: No le des vueltas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044869
+    m_Localized: "\xBFEso fue magia?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044870
+    m_Localized: "Qu\xE9 irritante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044871
+    m_Localized: No es un elogio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044872
+    m_Localized: Paciencia, no magia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044873
+    m_Localized: Odia que lo ignoren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044874
+    m_Localized: "La carta n\xFAmero mil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044875
+    m_Localized: Mis viejas varitas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044876
+    m_Localized: "La colecci\xF3n, restaurada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044877
+    m_Localized: "Pulsa <b>{0}</b> para abrir el men\xFA circular"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

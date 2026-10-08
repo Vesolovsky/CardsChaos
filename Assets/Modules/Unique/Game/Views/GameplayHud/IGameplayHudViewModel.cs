@@ -51,9 +51,27 @@ namespace Vesolovsky.Game.Views
         /// </summary>
         bool MouseLook { get; }
 
+        /// <summary>How many letters the player has read, and how many there are to find.</summary>
+        int LettersRead { get; }
+
+        int LettersTotal { get; }
+
+        /// <summary>Raised when a letter is read, so the readout can re-count and kick.</summary>
+        event Action LettersChanged;
+
+        /// <summary>
+        /// Raised once the room is the player's again after they have read a letter they had not
+        /// read before - the moment the letters readout should point at itself, so the player
+        /// learns where what they just read is kept and how many are still out there.
+        /// </summary>
+        event Action LettersAttentionRequested;
+
         void ToggleAlbum();
 
         void ToggleUpgrades();
+
+        /// <summary>Opens the shelf of letters. A no-op while something else holds the room.</summary>
+        void OpenLetterArchive();
 
         void ToggleHandLayout();
 

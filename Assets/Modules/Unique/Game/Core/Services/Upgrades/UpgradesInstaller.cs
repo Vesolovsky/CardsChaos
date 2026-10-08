@@ -53,6 +53,14 @@ namespace Vesolovsky.Game.Services.Upgrades
             // Interfaces rather than the one: the order now follows the interface language and the
             // translate-set-names setting, so it has subscriptions to take out and put back.
             Container.BindInterfacesTo<AlbumSetOrder>().AsSingle().NonLazy();
+
+            // What the album's category list actually shows: the order above, passed straight
+            // through in a Classic game; the sets found so far, in the player's own order, in a
+            // Discovery game. Beside the order rather than instead of it, because the A-to-Z watch
+            // must go on reading the alphabetical order and never a list the player can rearrange.
+            // NonLazy so it is already forwarding the order's changes before the album first asks.
+            Container.BindInterfacesTo<AlbumSetList>().AsSingle().NonLazy();
+
             Container.Bind<IAlbumFocusRequest>().To<AlbumFocusRequest>().AsSingle();
 
             // The HUD's channel to open the album and upgrades screens. Bound here beside the
@@ -63,6 +71,11 @@ namespace Vesolovsky.Game.Services.Upgrades
             // The reverse line: a scene service raising a HUD hint (e.g. the letter-arrival service
             // announcing "New letter arrived"). Bound beside the panels channel for the same reason.
             Container.Bind<IHudHints>().To<HudHints>().AsSingle();
+
+            // The wheel of everything the HUD can do - the only way a pad, or a player with mouse
+            // look on, reaches any of it. NonLazy because it reads the button that opens it; nothing
+            // resolves it except the presenter that draws it, which only exists while the HUD does.
+            Container.BindInterfacesTo<HudWheel>().AsSingle().NonLazy();
 
             // NonLazy: nothing resolves it, it only listens. Bound here rather than beside the card
             // table because the room's events it watches - the hint channel above, a house coming

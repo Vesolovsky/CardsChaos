@@ -81,8 +81,12 @@ namespace Vesolovsky.Game.Views.GameplayHud
                      "hides the icon rather than falling back to the mouse one.")]
             public Sprite IconGamepad;
 
-            [Tooltip("Seconds to wait once this hint reaches the front of the queue before it fades " +
-                     "in. Let the scene settle before the very first nudge; leave 0 for the rest.")]
+            [Tooltip("Seconds to wait before the session's first hint fades in, so the scene can " +
+                     "settle before the very first nudge. Only the first one waits: every hint " +
+                     "after it follows the one before by Gap Duration alone, so two start-of-" +
+                     "session hints play back to back instead of the second holding itself off. " +
+                     "Worth setting on any hint that could come up first - which one that is " +
+                     "depends on the player's settings.")]
             public float StartDelay;
 
             [Tooltip("Seconds the hint holds fully shown before it fades out. Per hint - a 'how to' " +
@@ -160,6 +164,15 @@ namespace Vesolovsky.Game.Views.GameplayHud
         private bool _running;
         private bool _enabled = true;
 
+        // Whether something drawn over the HUD is asking the hint to stay out of sight. NonSerialized
+        // for the same reason as the tween handles below: it is a moment, not a setting, and has no
+        // business surviving an edit-to-play reload.
+        [NonSerialized] private bool _suppressed;
+
+        // Whether the session's first nudge has already played, so that only it waits out a
+        // StartDelay. NonSerialized for the same reason as the rest here.
+        [NonSerialized] private bool _settled;
+
         // NonSerialized because Unity keeps private fields across an edit-to-play domain reload,
         // and a live tween handle and a scale captured in a previous play session have no business
         // surviving into the next one.
@@ -188,6 +201,28 @@ namespace Vesolovsky.Game.Views.GameplayHud
         /// own as the queue stops feeding it. A one-time hint refused while off is not marked seen,
         /// so it can still teach its lesson if hints are turned back on and it is raised again.
         /// </summary>
+        /// <summary>
+        /// Puts the hint out of sight while something is drawn over the HUD - the wheel, which covers
+        /// the same middle of the screen and would otherwise have two sentences on top of each other.
+        ///
+        /// Only the drawing: the queue, the timers and the one-time record are all left alone, so a
+        /// hint that was up comes back when the wheel goes and a hint that was waiting still gets its
+        /// turn. Deliberately NOT <see cref="SetEnabled"/>, which is the player's own "show hints"
+        /// setting and drops queued hints on the floor - a hint dropped that way has already been
+        /// written down as seen, so it would be spent without ever being read.
+        /// </summary>
+        public void SetSuppressed(bool suppressed) => _suppressed = suppressed;
+
+        // Held down here rather than by cancelling the fade, because the fade owns this alpha and two
+        // things writing one value is the bug this avoids. The tween goes on running underneath and
+        // takes the alpha back the moment the suppression lifts, at whatever point of its own it has
+        // reached by then - which is exactly where the hint should be.
+        private void LateUpdate()
+        {
+            if (_suppressed && group != null && group.alpha != 0f)
+                group.alpha = 0f;
+        }
+
         public void SetEnabled(bool enabled)
         {
             _enabled = enabled;
@@ -278,9 +313,20 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
         private async UniTask PlayAsync(HintDefinition definition, CancellationToken ct)
         {
+            // The settle belongs to the session's first nudge and to nothing after it. Which hint
+            // that turns out to be is up to the player: the camera line for most, the wheel line
+            // for someone with mouse look on, who never sees the camera one. Once the first has
+            // played, the rest follow it by the queue's gap alone - a second start-of-session hint
+            // sitting out its own delay here reads as the HUD having simply gone quiet.
+            //
             // The wait is spent hidden, so nothing of the previous hint lingers during it.
-            if (definition.StartDelay > 0f)
-                await UniTask.Delay(TimeSpan.FromSeconds(definition.StartDelay), cancellationToken: ct);
+            if (!_settled)
+            {
+                _settled = true;
+
+                if (definition.StartDelay > 0f)
+                    await UniTask.Delay(TimeSpan.FromSeconds(definition.StartDelay), cancellationToken: ct);
+            }
 
             // Decided once, as the hint goes up, so the words on screen and the time they are
             // given always agree.

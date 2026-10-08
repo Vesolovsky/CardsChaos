@@ -114,6 +114,11 @@ namespace Vesolovsky.Game.Services.Skills
 
         public bool IsReady(SkillId id) => IsUnlocked(id) && GetCooldownRemaining(id) <= 0f;
 
+        // Asked of the handler rather than answered here, so it can never drift from the condition
+        // TryActivate itself checks one line later.
+        public bool CanActivate(SkillId id) =>
+            _handlers.TryGetValue(id, out ISkillHandler handler) && handler.CanActivate();
+
         public bool IsActive(SkillId id) => GetActiveRemaining(id) > 0f;
 
         public float GetActiveRemaining(SkillId id) =>

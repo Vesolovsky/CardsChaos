@@ -99,6 +99,18 @@ namespace Vesolovsky.Game.Views.Album
         public bool IsCarrying => _dragSource != null;
 
         /// <summary>
+        /// While true the pointer keeps the screen but answers none of its buttons: the stick does
+        /// not move it, the grab does not lift and the inspect does not open. Set by the album for
+        /// as long as a category is being picked up or moved, when A means "put it down here" and
+        /// the same press must not also open the card the pointer happens to rest on.
+        ///
+        /// Holding rather than not ticking at all, so the pointer stays drawn where it was and the
+        /// button navigator stays stood down - a cursor that is simply never ticked looks exactly
+        /// like one that has handed the screen back.
+        /// </summary>
+        public bool InputHeld { get; set; }
+
+        /// <summary>
         /// Runs one frame of the pad's album. Call it only while the album is open and the close-up
         /// is not - the close-up is a layer above this one and owns the buttons while it is up.
         /// </summary>
@@ -146,6 +158,14 @@ namespace Vesolovsky.Game.Views.Album
 
                 _carriedAt = FocusPosition();
                 _activatedFrame = Time.frameCount;
+            }
+
+            // See InputHeld. Nothing can be in the air here: a category cannot be picked up while a
+            // card is being carried, so there is no carry for this to leave stranded.
+            if (InputHeld)
+            {
+                CustomCursor.PointerOverridePosition = IsCarrying ? _carriedAt : FocusPosition();
+                return;
             }
 
             StepFocus();

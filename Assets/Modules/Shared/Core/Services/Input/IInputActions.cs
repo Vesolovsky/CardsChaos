@@ -34,6 +34,14 @@ namespace Vesolovsky.Core.Services.Input
         /// </summary>
         string DisplayFor(string actionName, InputScheme scheme);
 
+        /// <summary>
+        /// An action's binding PATH on one kind of hardware, effective path so a re-bind is included,
+        /// or empty when it has none there. Where <see cref="DisplayFor"/> is for showing a control to
+        /// the player, this is for comparing two of them - which the re-bind conflict check needs for
+        /// the actions a player is not allowed to move and which therefore never appear in a draft.
+        /// </summary>
+        string PathFor(string actionName, InputScheme scheme);
+
         InputRebindDraft CreateRebindDraft();
 
         /// <summary>
@@ -114,6 +122,18 @@ namespace Vesolovsky.Core.Services.Input
         public const string AlbumCategoryNext = "AlbumCategoryNext";
 
         /// <summary>
+        /// Picking up the album's open category to move it up or down the list - held, on a pad,
+        /// until it lifts; pressed again to put it down. Only a Discovery game's list is the
+        /// player's to arrange, so only there does it do anything.
+        ///
+        /// Gamepad only: a mouse simply presses and holds the row it wants to move. Deliberately
+        /// left out of both re-bindable lists, like the two category steps above - it lives on Y,
+        /// which in the album no re-bindable action uses, and the album's hint names it by glyph
+        /// rather than by a binding the player could have moved.
+        /// </summary>
+        public const string AlbumCategoryMove = "AlbumCategoryMove";
+
+        /// <summary>
         /// Opening the close-up on the card in hand. Gamepad only, and it exists because the pad
         /// aims down the middle of the screen: the hand is authored well below that, so a pad player
         /// can never look at their own cards and the mouse's "click the card you are holding" has
@@ -135,6 +155,27 @@ namespace Vesolovsky.Core.Services.Input
         /// of its own with nothing to share, and re-binds like anything else.
         /// </summary>
         public const string Info = "Info";
+
+        /// <summary>
+        /// Opening the letters shelf - every letter the player has read, and how many are still out
+        /// there. Pressed again, or Escape, closes it.
+        ///
+        /// Keyboard only. On a pad there is no button left to give it - every one is spoken for -
+        /// and the HUD's count, which is the other half of this, cannot be clicked without a cursor;
+        /// reaching the shelf on a pad is the HUD focus mode's business, not a binding's.
+        /// </summary>
+        public const string ToggleLetters = "ToggleLetters";
+
+        /// <summary>
+        /// Opening the wheel of everything the HUD can do - the skills, the album, the upgrades
+        /// screen, the letters shelf, the hand's pile and fan. Pressed again, or Escape, closes it.
+        ///
+        /// It exists because two audiences cannot reach the HUD with a pointer at all. A pad has no
+        /// cursor, and the HUD is deliberately beyond the reach of the pad's focus. And a player with
+        /// the mouse-look option on has no cursor either: the camera holds it for as long as the room
+        /// is theirs. Both of them get the same wheel, on a button of their own.
+        /// </summary>
+        public const string ToggleSkillWheel = "ToggleSkillWheel";
 
         /// <summary>Walking the room. Gamepad only - the keyboard keeps its own WASD reading.</summary>
         public const string Move = "Move";
@@ -166,6 +207,11 @@ namespace Vesolovsky.Core.Services.Input
             // Keyboard only. The pad's half of this shares a button with switching the hand and
             // must stay where it is; see Info.
             Info,
+
+            // Keyboard only, because it has no pad binding at all to re-bind; see ToggleLetters.
+            ToggleLetters,
+
+            ToggleSkillWheel,
         };
 
         public static IReadOnlyList<string> RebindableActionNames { get; } =
@@ -180,6 +226,12 @@ namespace Vesolovsky.Core.Services.Input
         /// buttons; backing out and the pause menu, which every screen leans on to get out; and
         /// bringing up the HUD labels, which shares its button with switching the hand and only
         /// works as a pair with it.
+        ///
+        /// Two more are absent for reasons of their own. The wheel's north button is the way a pad
+        /// reaches everything the HUD can do, so moving it could leave a pad with no way into the
+        /// album, the upgrades screen or the letters shelf at all. And Levitate has no pad binding
+        /// left to move: the wheel took its button, and on a pad it is cast from the wheel. It keeps
+        /// its own key on the keyboard, where it is re-bindable as it always was.
         /// </summary>
         private static readonly string[] GamepadRebindableActionNamesInternal =
         {
@@ -197,7 +249,6 @@ namespace Vesolovsky.Core.Services.Input
             CardMagnet,
             HandSort,
             SmartAlbumOpen,
-            Levitate,
             MuscleMemory,
             AlbumPreviousPage,
             AlbumNextPage,
@@ -254,9 +305,37 @@ namespace Vesolovsky.Core.Services.Input
                 { AlbumPreviousPage, InputActionContext.Album },
                 { AlbumNextPage, InputActionContext.Album },
 
+                // Read only by the album, so it may share Y with the wheel, which is the room's.
+                { AlbumCategoryMove, InputActionContext.Album },
+
+                // Walking the category list, read by the album and nowhere else. They ship on the
+                // d-pad's up and down, which the room reads as Hand Sort and Muscle Memory, and that
+                // pairing is only sound because these two are the album's alone.
+                { AlbumCategoryPrevious, InputActionContext.Album },
+                { AlbumCategoryNext, InputActionContext.Album },
+
+                // Holding the HUD's labels out. Read by the room - CardInputController and the HUD -
+                // and by nothing drawn over it.
+                { Info, InputActionContext.Room },
+
+                // The wheel of everything on the HUD, opened and closed from the room. Room rather
+                // than a context of its own, which is what lets it share the pad's north button with
+                // the album's category move - the arrangement Levitate had there before it.
+                { ToggleSkillWheel, InputActionContext.Room },
+
+                // Opening the letters shelf from the room, and closing it from inside - which is a
+                // close-up over the room, like a letter or a card held up to the light.
+                { ToggleLetters, InputActionContext.Room | InputActionContext.CloseUp },
+
                 // Carrying a card across the hand, which the hand answers wherever it is drawn.
                 { HandStepUp, InputActionContext.Everywhere },
                 { HandStepDown, InputActionContext.Everywhere },
+
+                // Deliberately absent, which reads as everywhere: Cancel and Back really are read
+                // by every screen in the game and by the wheel out in the room, Pause is read both
+                // to open the pause menu and to close it, and Move, Look and UiScroll are sticks no
+                // button can collide with. They are listed here rather than in the table so the
+                // next reader can tell a decision from an oversight.
             };
 
         /// <summary>
@@ -427,6 +506,13 @@ namespace Vesolovsky.Core.Services.Input
                 string gamepadPath = FindGamepadPath(actionName);
                 if (!string.IsNullOrEmpty(gamepadPath))
                     return GamepadGlyphs.Format(gamepadPath);
+
+                // An action with no pad binding at all - the letters shelf, Levitate since the
+                // wheel took its button. Falling through from here would reach the re-bindable list,
+                // which is the KEYBOARD one, and answer a pad player with a keycap for a key they
+                // may not even have. Nothing is the honest answer: a label built on this trims the
+                // brackets away and reads as the bare phrase.
+                return string.Empty;
             }
 
             if (!TryGetBindingInfo(actionName, out GameInputBindingInfo bindingInfo))
@@ -439,6 +525,11 @@ namespace Vesolovsky.Core.Services.Input
             // friendly title casing and no glyphs, because that list is read rather than glanced at.
             return GamepadGlyphs.Format(bindingInfo.EffectivePath);
         }
+
+        public string PathFor(string actionName, InputScheme scheme) =>
+            FindPath(
+                actionName,
+                scheme == InputScheme.Gamepad ? GamepadBindingGroup : KeyboardMouseBindingGroup);
 
         public string DisplayFor(string actionName, InputScheme scheme)
         {

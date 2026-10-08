@@ -1407,6 +1407,214 @@ MonoBehaviour:
     m_Key: ID_Settings_MiraLeftTheCardsSheFound
     m_Metadata:
       m_Items: []
+  - m_Id: 86898429276934144
+    m_Key: ID_MainMenuView_LoadGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265792
+    m_Key: ID_SaveSlots_ChooseASaveSlot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265793
+    m_Key: ID_SaveSlots_Slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265794
+    m_Key: ID_SaveSlots_EmptySlot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265795
+    m_Key: ID_SaveSlots_ThisSaveCantBeRead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460096
+    m_Key: ID_SaveSlots_OverwriteSlot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460097
+    m_Key: ID_SaveSlots_TheGameSavedInThisSlot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460098
+    m_Key: ID_GameMode_ChooseAGameMode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460099
+    m_Key: ID_GameMode_Classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460100
+    m_Key: ID_GameMode_Discovery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460101
+    m_Key: ID_GameMode_EveryCategoryIsInTheAlbum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460102
+    m_Key: ID_GameMode_CategoriesAreListedAlphabetically
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460103
+    m_Key: ID_GameMode_EveryAchievementCanBeEarned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460104
+    m_Key: ID_GameMode_TheAlbumStartsWithNoCategories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460105
+    m_Key: ID_GameMode_OpenTheAlbumWithACardIn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460106
+    m_Key: ID_GameMode_ArrangeTheCategoriesInAnyOrder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460107
+    m_Key: ID_GameMode_TheAToZAchievementCantBe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460108
+    m_Key: ID_CardAlbumView_PickUpACardToDiscover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460109
+    m_Key: ID_CardAlbumView_ClickAndHoldToReorderCategories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460110
+    m_Key: ID_CardAlbumView_HoldToReorderCategories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460111
+    m_Key: ID_CardAlbumView_ToPlaceToCancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460112
+    m_Key: ID_Settings_AlphabeticalAtRiskBodySaves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470379556864
+    m_Key: ID_GameplayHudView_Letters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277120
+    m_Key: ID_LetterArchiveView_Letters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277121
+    m_Key: ID_LetterArchiveView_FoundOf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277122
+    m_Key: ID_LetterArchiveView_NotFoundYet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277123
+    m_Key: ID_SettingsView_LettersOpenClose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87608089315332096
+    m_Key: ID_LetterArchiveView_Certificate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909454061568
+    m_Key: ID_SettingsView_WheelMenuOpenClose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810304
+    m_Key: ID_SettingsView_InTheWheelMenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810305
+    m_Key: ID_HudWheel_PickUpACardFirst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810306
+    m_Key: ID_HudWheel_YourHandIsFull
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781824
+    m_Key: ID_HudWheel_NothingToSort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781825
+    m_Key: ID_HudWheel_Album
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781826
+    m_Key: ID_HudWheel_Upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781827
+    m_Key: ID_HudWheel_SwitchToHand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781828
+    m_Key: ID_HudWheel_SwitchToPile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086503936000
+    m_Key: ID_LetterTitle_TheChallenge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044864
+    m_Key: ID_LetterTitle_WhereAreTheCards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044865
+    m_Key: ID_LetterTitle_TheRightPage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044866
+    m_Key: ID_LetterTitle_ASmallConfession
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044867
+    m_Key: ID_LetterTitle_ForgetThis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044868
+    m_Key: ID_LetterTitle_DoNotReadIntoIt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044869
+    m_Key: ID_LetterTitle_WasThatMagic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044870
+    m_Key: ID_LetterTitle_HowIrritating
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044871
+    m_Key: ID_LetterTitle_NotPraise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044872
+    m_Key: ID_LetterTitle_PatienceNotMagic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044873
+    m_Key: ID_LetterTitle_HeHatesBeingIgnored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044874
+    m_Key: ID_LetterTitle_TheThousandthCard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044875
+    m_Key: ID_LetterTitle_MyOldWands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044876
+    m_Key: ID_LetterTitle_TheCollectionRestored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044877
+    m_Key: ID_GameplayHudView_PressToOpenTheWheelMenu
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

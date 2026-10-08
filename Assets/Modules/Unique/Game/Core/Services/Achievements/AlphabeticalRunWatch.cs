@@ -78,6 +78,10 @@ namespace Vesolovsky.Game.Services.Achievements
     /// album cannot tell the difference between a collection built in order and one built at random
     /// and then finished. Once broken it stays broken for that save; only a new game starts a fresh
     /// run.
+    ///
+    /// Only a Classic game has a run. A Discovery album has no alphabetical order to follow - the
+    /// player discovers the categories and arranges them as they like - so there the watch has
+    /// nothing to watch, and the run reads as broken whatever the file says.
     /// </summary>
     public class AlphabeticalRunWatch : IAlphabeticalRun, IInitializable, IDisposable
     {
@@ -121,8 +125,9 @@ namespace Vesolovsky.Game.Services.Achievements
             _setOrder.Changed += OnOrderChanged;
 
             // Nothing can be filed before the save is in, so subscribing above is enough for the
-            // watching itself. This is only to settle an old save's run as soon as the file lands,
-            // rather than leaving it to whoever asks first.
+            // watching itself. This is to settle an old save's run as soon as the file lands,
+            // rather than leaving it to whoever asks first - and to hold the run against the order
+            // the album is in now, which may not be the one it was last played in.
             ResolveWhenLoaded(_loadCts.Token).Forget();
         }
 
@@ -146,6 +151,10 @@ namespace Vesolovsky.Game.Services.Achievements
         /// language, a future in-game control, a mod - lands here, and a run that no longer fits
         /// its order has to be given up wherever the change came from. The screen asks; this
         /// decides.
+        ///
+        /// A run that survives is stamped with the new order, so the next load knows it has
+        /// already been held against it. A move back onto the order the run was last held against
+        /// is not judged at all - see <see cref="AlphabeticalRunRule.IsJudgedOnReorder"/>.
         /// </summary>
         private void OnOrderChanged()
         {
@@ -154,8 +163,7 @@ namespace Vesolovsky.Game.Services.Achievements
             if (State != AlphabeticalRunState.Intact)
                 return;
 
-            if (!SurvivesOrder(_setOrder.GetOrderedSets()))
-                BreakRun();
+            HoldAgainstCurrentOrder(onLoad: false);
         }
 
         public bool HasFiledAnything
@@ -189,6 +197,41 @@ namespace Vesolovsky.Game.Services.Achievements
                 setId => _progress.IsSetCompleted(setId),
                 setId => _album.CountCorrect(setId) > 0);
 
+        /// <summary>
+        /// Settles the run once the save is in, then holds it against the album's order as it
+        /// stands now - if that order is not the one the run was last held against.
+        ///
+        /// That second half is for the save slots. The language is global, so switching it reorders
+        /// the album of every slot - but only the slot being played has its run given up there and
+        /// then, by <see cref="OnOrderChanged"/>. The others are not loaded and cannot be; their
+        /// files still say "intact", stamped with an order that has since moved. This is where they
+        /// catch up: the first time such a slot is played again, a run that no longer fits the
+        /// order it finds is given up exactly as it would have been had it been the one on screen
+        /// when the language changed. A player who switched back before loading it has cost it
+        /// nothing, and finds it so.
+        ///
+        /// Only a run whose file records a different order is judged
+        /// (<see cref="AlphabeticalRunRule.IsJudgedOnLoad"/>). Loading a game in the order it was
+        /// left in asks nothing of it. And a save from before the order was recorded is stamped
+        /// with the order it finds and not judged: its run may have been kept under an order the
+        /// album no longer has (it was once sorted at runtime, by the machine's own culture), and
+        /// it must not be failed against one it was never held to. Most such saves arrive here
+        /// stamped already - the menu's guard puts the same unjudged stamp on the save the game
+        /// boots onto (<see cref="SavedAlphabeticalRunGuard"/>), so it is in place before the
+        /// player can go off to another slot - and this catches the rest: chiefly a save with no
+        /// list of finished sets for the menu to judge by, stamped here by the same load that
+        /// seeds that list, and the rare one whose stamp could not be written before the player
+        /// left it for another slot.
+        ///
+        /// It cannot give up a run that is legitimately intact under the order it finds. The run
+        /// is only ever kept intact while every card filed went in with every earlier set
+        /// finished, which is exactly the shape the rule accepts. It is judged through the same
+        /// album and progress tally as every card filed - both built from this save the first time
+        /// they are read after it lands, so neither can be caught half-loaded while the other is
+        /// not, and an old save missing its finished-set list is seeded exactly as the rest of the
+        /// game sees it rather than read as having finished nothing. And it is only asked of a run
+        /// already marked intact, so it can only ever give one up, never restore one.
+        /// </summary>
         private async UniTaskVoid ResolveWhenLoaded(CancellationToken token)
         {
             bool canceled = await UniTask
@@ -198,7 +241,42 @@ namespace Vesolovsky.Game.Services.Achievements
             if (canceled)
                 return;
 
-            _ = State;
+            if (State != AlphabeticalRunState.Intact)
+                return;
+
+            HoldAgainstCurrentOrder(onLoad: true);
+        }
+
+        /// <summary>
+        /// Judges the run against the order the album is in now if
+        /// <see cref="AlphabeticalRunRule"/> says it has to be, and records that order as the one
+        /// the run was last held against - whether it survived or not, so the same order is never
+        /// asked about twice. Only called with the run intact, and in a Classic game - a Discovery
+        /// game's run reads as broken, so its file is never stamped.
+        /// </summary>
+        private void HoldAgainstCurrentOrder(bool onLoad)
+        {
+            GameSave save = _saveService.CurrentSave;
+            if (save == null)
+                return;
+
+            // Read together, so the key stamped names the very order judged.
+            IReadOnlyList<CardSetDefinition> order = _setOrder.GetOrderedSets();
+            string key = _setOrder.CurrentOrderKey;
+
+            string heldAgainst = save.AlphabeticalRunOrder;
+            if (heldAgainst == key)
+                return;
+
+            bool judged = onLoad
+                ? AlphabeticalRunRule.IsJudgedOnLoad(heldAgainst, key)
+                : AlphabeticalRunRule.IsJudgedOnReorder(heldAgainst, key);
+
+            if (judged && !SurvivesOrder(order))
+                save.AlphabeticalRun = AlphabeticalRunState.Broken;
+
+            save.AlphabeticalRunOrder = key;
+            _saveCoordinator.MarkDirty();
         }
 
         /// <summary>
@@ -208,6 +286,12 @@ namespace Vesolovsky.Game.Services.Achievements
         /// album with anything at all in it is taken as broken. Only an untouched one keeps the
         /// run - which is the same thing the achievement asks for anyway: build it from the start,
         /// in order.
+        ///
+        /// A game that is not Classic has no run at all, and reads as broken. Such a game is
+        /// created broken; this settles one that somehow is not - unrecorded, or marked intact -
+        /// and writes it down, so the file says the same thing the game does. That matters beyond
+        /// this build: an older build knows nothing of modes and would load a Discovery game as a
+        /// Classic one, and it must find nothing there it could award the A-to-Z on.
         /// </summary>
         private AlphabeticalRunState State
         {
@@ -216,6 +300,17 @@ namespace Vesolovsky.Game.Services.Achievements
                 GameSave save = _saveService.CurrentSave;
                 if (save == null)
                     return AlphabeticalRunState.Unknown;
+
+                if (save.Mode != GameMode.Classic)
+                {
+                    if (save.AlphabeticalRun != AlphabeticalRunState.Broken)
+                    {
+                        save.AlphabeticalRun = AlphabeticalRunState.Broken;
+                        _saveCoordinator.MarkDirty();
+                    }
+
+                    return AlphabeticalRunState.Broken;
+                }
 
                 if (save.AlphabeticalRun != AlphabeticalRunState.Unknown)
                     return save.AlphabeticalRun;

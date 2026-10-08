@@ -889,7 +889,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807692
-    m_Localized: La course dans le sang
+    m_Localized: "N\xE9 pour courir"
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807693
@@ -1445,6 +1445,218 @@ MonoBehaviour:
   - m_Id: 82203769228972033
     m_Localized: "Mira a laiss\xE9 les cartes trouv\xE9es sur la table basse \xE0
       c\xF4t\xE9 de la t\xE9l\xE9. Cartes trouv\xE9es\_: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429276934144
+    m_Localized: Charger une partie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265792
+    m_Localized: Choisis un emplacement de sauvegarde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265793
+    m_Localized: Emplacement {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265794
+    m_Localized: Emplacement vide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265795
+    m_Localized: Cette sauvegarde est illisible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460096
+    m_Localized: "\xC9craser l'emplacement {0}\_?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460097
+    m_Localized: "La partie sauvegard\xE9e dans cet emplacement sera effac\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460098
+    m_Localized: Choisis un mode de jeu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460099
+    m_Localized: Classique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460100
+    m_Localized: "D\xE9couverte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460101
+    m_Localized: "Toutes les cat\xE9gories sont dans l'album d\xE8s le d\xE9part"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460102
+    m_Localized: "Les cat\xE9gories sont class\xE9es par ordre alphab\xE9tique"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460103
+    m_Localized: "Tous les succ\xE8s peuvent \xEAtre obtenus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460104
+    m_Localized: "L'album commence sans aucune cat\xE9gorie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460105
+    m_Localized: "Ouvre l'album avec une carte en main pour d\xE9couvrir sa cat\xE9gorie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460106
+    m_Localized: "Range les cat\xE9gories dans l'ordre de ton choix"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460107
+    m_Localized: "Le succ\xE8s \xAB\_de A \xE0 Z\_\xBB ne peut pas \xEAtre obtenu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460108
+    m_Localized: "Ramasse une carte pour d\xE9couvrir sa cat\xE9gorie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460109
+    m_Localized: "Clique et maintiens pour r\xE9organiser les cat\xE9gories"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460110
+    m_Localized: "Maintiens {0} pour r\xE9organiser les cat\xE9gories"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460111
+    m_Localized: '{0} pour placer, {1} pour annuler'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460112
+    m_Localized: "L'album classe ses s\xE9ries par ordre alphab\xE9tique dans la
+      langue que tu lis. Ce changement les r\xE9organise, et les cartes d\xE9j\xE0
+      class\xE9es dans certaines de tes sauvegardes ne seraient plus dans l'ordre\_:
+      ces sauvegardes ne pourraient plus obtenir le succ\xE8s \xAB\_de A \xE0 Z\_\xBB.
+      Changer quand m\xEAme\_?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470379556864
+    m_Localized: Lettres {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277120
+    m_Localized: Lettres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277121
+    m_Localized: "{0} sur {1} trouv\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277122
+    m_Localized: "Pas encore trouv\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277123
+    m_Localized: Ouvrir/fermer les lettres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87608089315332096
+    m_Localized: Certificat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909454061568
+    m_Localized: Ouvrir/fermer le menu circulaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810304
+    m_Localized: Dans le menu circulaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810305
+    m_Localized: Ramasse d'abord une carte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810306
+    m_Localized: Ta main est pleine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781824
+    m_Localized: "Rien \xE0 trier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781825
+    m_Localized: Album
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781826
+    m_Localized: "Am\xE9liorations"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781827
+    m_Localized: "Passer \xE0 la main"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781828
+    m_Localized: "Passer \xE0 la pile"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086503936000
+    m_Localized: "Le d\xE9fi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044864
+    m_Localized: "O\xF9 sont les cartes\_?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044865
+    m_Localized: La bonne page
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044866
+    m_Localized: Un petit aveu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044867
+    m_Localized: "Oublie \xE7a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044868
+    m_Localized: N'y vois rien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044869
+    m_Localized: "\xC9tait-ce de la magie\_?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044870
+    m_Localized: "Comme c'est aga\xE7ant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044871
+    m_Localized: Ce n'est pas un compliment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044872
+    m_Localized: La patience, pas la magie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044873
+    m_Localized: "Il d\xE9teste \xEAtre ignor\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044874
+    m_Localized: "La milli\xE8me carte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044875
+    m_Localized: Mes anciennes baguettes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044876
+    m_Localized: "La collection, restaur\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044877
+    m_Localized: Appuie sur <b>{0}</b> pour ouvrir le menu circulaire
     m_Metadata:
       m_Items: []
   references:

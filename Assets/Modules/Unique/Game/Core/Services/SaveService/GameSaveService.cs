@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Vesolovsky.Core;
@@ -126,6 +127,37 @@ namespace Vesolovsky.Game.Services.Save
         public AlphabeticalRunState AlphabeticalRun { get; set; }
 
         /// <summary>
+        /// The album order <see cref="AlphabeticalRun"/> was last held against, as
+        /// <see cref="Vesolovsky.Game.Services.Upgrades.IAlbumSetOrder.CurrentOrderKey"/> names it
+        /// (the language the album was alphabetical in). It is what lets a load tell "the order has
+        /// moved since this run was last looked at" - the language was changed while another save
+        /// slot was being played - from "same order as ever", so a run is only judged again when
+        /// there is a new order to judge it against.
+        ///
+        /// Null on a save written before it was recorded, and on a new game. The watch stamps it
+        /// the first time the game is loaded, without judging: a run kept under an older order -
+        /// the album used to be sorted at runtime, by the machine's own culture - must not be put
+        /// on trial against one it was never held to. Ignored in a Discovery game, which has no
+        /// run.
+        /// </summary>
+        public string AlphabeticalRunOrder { get; set; }
+
+        /// <summary>
+        /// How this game is played. Fixed when the game is started and never changed after.
+        /// <see cref="GameMode.Classic"/> on every save written before modes existed - see
+        /// <see cref="GameMode"/> for why that has to be the zero value.
+        /// </summary>
+        public GameMode Mode { get; set; }
+
+        /// <summary>
+        /// <see cref="GameMode.Discovery"/> only: the ids of the sets the player has discovered, in
+        /// the order the player has arranged them - top of the album's category list first. One
+        /// list answers both "is it discovered?" and "where does it sit?". Null in a Classic game,
+        /// whose list is every set in alphabetical order and is not the player's to arrange.
+        /// </summary>
+        public List<string> DiscoveredSets { get; set; }
+
+        /// <summary>
         /// Deep copy for the off-thread write. Every collection is a fresh instance so the writer
         /// thread never shares one with gameplay code; the elements are safe to share because none
         /// of them (AlbumPlacement, the saved-card records) is mutated in place after it is created.
@@ -165,6 +197,11 @@ namespace Vesolovsky.Game.Services.Save
                 HasFlippedCard = HasFlippedCard,
                 Endgame = Endgame?.Clone(),
                 AlphabeticalRun = AlphabeticalRun,
+                AlphabeticalRunOrder = AlphabeticalRunOrder,
+                Mode = Mode,
+                DiscoveredSets = DiscoveredSets == null
+                    ? null
+                    : new List<string>(DiscoveredSets),
             };
         }
 
@@ -189,6 +226,24 @@ namespace Vesolovsky.Game.Services.Save
 
     public class GameSaveService : SaveService<GameSave>
     {
+        /// <summary>
+        /// How many save slots the game offers. Slot 1 is the original <c>gameSave.json</c>.
+        /// Raising this later is safe - a new slot is simply an empty one - but lowering it would
+        /// hide a slot a player may have a game in.
+        /// </summary>
+        public const int SLOT_COUNT = 3;
+
+        public override int SlotCount => SLOT_COUNT;
+
+        /// <summary>
+        /// Boot's test for "is the last-played slot worth loading" - the same test the slot picker,
+        /// Continue and the A-to-Z guard use, so boot can never land on a slot those call empty
+        /// while another slot holds a game.
+        /// </summary>
+        protected override bool IsStartedSave(GameSave save) => save.IsStarted();
+
+        protected override DateTime? LastPlayedAtOf(GameSave save) => save?.PlayerStats?.LastPlayedAt;
+
         protected override GameSave CreateInitialSave()
         {
             return new GameSave()
@@ -226,6 +281,15 @@ namespace Vesolovsky.Game.Services.Save
                 // the A-Z. Written explicitly rather than left at the enum's zero, which means
                 // "a save from before this was tracked".
                 AlphabeticalRun = AlphabeticalRunState.Intact,
+
+                // Held against no order yet: the watch stamps the one the album is in the first
+                // time the game is loaded - an empty album fits any order, so there is nothing to
+                // judge until then.
+                AlphabeticalRunOrder = null,
+
+                // The game as it shipped, until the player starting a game picks otherwise.
+                Mode = GameMode.Classic,
+                DiscoveredSets = null,
             };
         }
 
@@ -302,8 +366,15 @@ namespace Vesolovsky.Game.Services.Save
             CurrentSave.Endgame = null;
 
             // An empty album has broken no order, so a new game may earn the A-Z however the last
-            // one was filed.
+            // one was filed - and it has not been held against any order yet, whichever one the
+            // last game was.
             CurrentSave.AlphabeticalRun = AlphabeticalRunState.Intact;
+            CurrentSave.AlphabeticalRunOrder = null;
+
+            // The mode belonged to the game that has just been thrown away too. Whoever starts the
+            // new one sets its own, after this.
+            CurrentSave.Mode = GameMode.Classic;
+            CurrentSave.DiscoveredSets = null;
         }
     }
 }

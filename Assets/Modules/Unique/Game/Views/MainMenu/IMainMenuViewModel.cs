@@ -7,8 +7,8 @@ namespace Vesolovsky.Game.Views
     public interface IMainMenuViewModel : IViewModel
     {
         /// <summary>
-        /// Whether there is a game to go back to. This is what decides if the Continue card is
-        /// part of the fan at all, and whether New Game has anything to warn about.
+        /// Whether the last-played slot holds a game to go back to. This is what decides if the
+        /// Continue and Load Game cards are part of the fan at all.
         /// </summary>
         bool HasStartedGame { get; }
 
@@ -32,9 +32,21 @@ namespace Vesolovsky.Game.Views
         DateTime? LastPlayedAt { get; }
 
         /// <summary>
-        /// Throws the save away and writes the empty one straight to disk, so the fresh start
-        /// survives even if the game is killed before it reaches the room.
+        /// Writes the loaded slot down as the last played, for Continue, before the room loads.
+        ///
+        /// Continue plays the slot that is already loaded, and on nearly every launch that is the
+        /// one the last-played pointer names anyway. Not when boot could not open the pointer's
+        /// slot - another program holding the file for a moment - and fell back to another
+        /// started slot for this session alone, leaving the pointer where it was so the next
+        /// launch tries the right game again. A player who continues into the fallback has made
+        /// it their last-played game, and this is where that gets recorded; without it the next
+        /// launch would quietly take them back to the other one.
+        ///
+        /// Returns the slot service's answer (see <c>ISaveSlots.LoadSlotAsync</c>), and false as
+        /// well when it has not answered within a moment. Never throws. Continue goes on into the
+        /// game whatever this returns - it is a nicety, and Continue is the card that must always
+        /// work.
         /// </summary>
-        UniTask StartNewGame();
+        UniTask<bool> PrepareContinueAsync();
     }
 }

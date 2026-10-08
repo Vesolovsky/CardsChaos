@@ -1,13 +1,16 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using Cysharp.Threading.Tasks;
 using RoboRyanTron.SceneReference;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using Vesolovsky.Core;
 using Vesolovsky.Core.Audio;
 using Vesolovsky.Core.Localization;
+using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.UISystem;
 using Vesolovsky.Core.UISystem.UIComponents;
 using Vesolovsky.Game.Localization;
@@ -20,25 +23,30 @@ namespace Vesolovsky.Game.Views
     /// The main menu. A fan of cards, and each one is a way out of this screen.
     ///
     /// The cards are authored in the prefab, one object each, and this only says what a click on
-    /// each of them means. Two of the seven are conditional rather than fixed:
+    /// each of them means. A few of them are more than a fixed destination:
     /// <list type="bullet">
-    /// <item>Continue is only in the fan when there is a game to go back to, and carries the
-    /// collection count read off the save.</item>
-    /// <item>New Game only asks before it wipes anything. With no save there is nothing to warn
-    /// about, and a confirmation that says the progress will be lost would simply be untrue.</item>
+    /// <item>Continue and Load Game are only in the fan when the last-played slot holds a game to
+    /// go back to - one rule for both, so they come and go together. Continue carries when that
+    /// game was last played.</item>
+    /// <item>New Game and Load Game both open the save-slot popup, which does the choosing - a slot,
+    /// and for a new game a mode - and asks before it overwrites anything. New Game opens it even
+    /// for a player with no game at all: the slots are the first decision, and skipping the popup
+    /// would quietly make it for them.</item>
+    /// <item>Album carries the collection count of the last-played slot.</item>
     /// </list>
     ///
-    /// Settings and the album come up over the menu as their own views on the dynamic canvas, the
-    /// same way the pause menu opens them; everything else either loads a scene or leaves the
-    /// process. Scenes are left through the shared transition, and the fan is dealt back off the
-    /// table first, so the menu never simply blinks out.
+    /// Settings, the album and the slot popup come up over the menu as their own views on the
+    /// dynamic canvas, the same way the pause menu opens its panels; everything else either loads a
+    /// scene or leaves the process. Scenes are left through the shared transition, and the fan is
+    /// dealt back off the table first, so the menu never simply blinks out.
     /// </summary>
     public class MainMenuView : View<IMainMenuViewModel>
     {
         [SerializeField] private MainMenuCardFan fan;
 
         [Header("Scenes")]
-        [Tooltip("Loaded by Continue and by New Game once its save has been wiped.")]
+        [Tooltip("Loaded by Continue, and by the save-slot popup once it has a game ready - a new " +
+                 "one started, or another slot loaded.")]
         [SerializeField] private SceneReference gameplayScene;
 
         [SerializeField] private SceneReference creditsScene;
@@ -52,13 +60,6 @@ namespace Vesolovsky.Game.Views
         [Tooltip("The second line on the Album card. {0} is the cards placed correctly, {1} " +
                  "every card there is to place.")]
         [SerializeField] private string albumProgressFormat = "Cards collected {0}/{1}";
-
-        [Header("New game")]
-        [SerializeField] private string newGameTitle = "Start a new game?";
-
-        [SerializeField, TextArea]
-        private string newGameDescription =
-            "This will erase your current progress and start a new save. This cannot be undone.";
 
         [Header("Links")]
         [Tooltip("Opened by the Discord card. Left empty the card does nothing but say so in the " +
@@ -75,6 +76,9 @@ namespace Vesolovsky.Game.Views
         private bool _isLeaving;
         private bool _isOpeningPanel;
 
+        // Continue is writing down the last-played slot and the room has not started loading yet.
+        [NonSerialized] private bool _isContinuing;
+
         [Inject]
         private void InjectMenu(
             ISceneTransition sceneTransition,
@@ -85,8 +89,8 @@ namespace Vesolovsky.Game.Views
         }
 
         /// <summary>
-        /// Where Settings, the album and the confirmation popup are put. The dynamic canvas when
-        /// the scene has one - it draws over the menu and is what every other screen in the game
+        /// Where Settings, the album and the save-slot popup are put. The dynamic canvas when the
+        /// scene has one - it draws over the menu and is what every other screen in the game
         /// uses - and this view's own transform as a fallback so a bare test scene still works.
         /// </summary>
         private Transform PanelParent =>
@@ -116,22 +120,34 @@ namespace Vesolovsky.Game.Views
             fan.CardClicked += OnCardClicked;
 
             // Settled before the deal so the arc is struck around the cards that are actually
-            // there - with Continue away, the remaining six close the fan up rather than leaving
-            // a hole at the left-hand end.
+            // there - with Continue and Load Game away, the rest close the fan up rather than
+            // leaving a hole at the left-hand end.
             fan.ApplyLayout();
         }
 
         /// <summary>
-        /// The two cards that say something about the save behind them, rather than only naming
-        /// where they go: Continue carries when it was last played, and Album carries how much of
-        /// the collection is in. Both lines simply do not appear when the save cannot answer -
-        /// an empty line is better than a made-up date or an invented "0/0".
+        /// The cards that depend on the save behind them, rather than only naming where they go:
+        /// Continue and Load Game are there only when there is a game to go back to, Continue
+        /// carries when it was last played, and Album carries how much of the collection is in.
+        /// The lines simply do not appear when the save cannot answer - an empty line is better
+        /// than a made-up date or an invented "0/0".
+        ///
+        /// Showing or hiding a card only marks the fan as needing a new arc; whoever calls this is
+        /// what strikes it, before the deal, so a card never pops in or out of a fan already laid.
         /// </summary>
         private void ApplyCardLines()
         {
-            // Continue is in the fan only when there is something to continue.
+            // Continue and Load Game are in the fan only when there is something to continue. One
+            // rule for both: a Load Game card with nothing to load would open a popup of empty
+            // slots, none of which can be clicked.
             bool hasSave = ViewModel.HasStartedGame;
             fan.SetCardShown(MainMenuAction.Continue, hasSave);
+            fan.SetCardShown(MainMenuAction.LoadGame, hasSave);
+
+            // The Load Game card is authored as a copy of Continue, sub-line object and all, and
+            // has nothing of its own to say there. Cleared explicitly so the copied line - or
+            // whatever placeholder text it was authored with - never shows on it.
+            SetCardLine(MainMenuAction.LoadGame, string.Empty);
 
             if (hasSave)
             {
@@ -158,17 +174,29 @@ namespace Vesolovsky.Game.Views
 
         private void OnCardClicked(MainMenuCard card)
         {
-            if (_isLeaving)
+            // No card answers while the menu is on its way out, while Continue is still writing
+            // down the slot, or while a panel is coming up or standing over the fan - not only the
+            // cards that open panels. A panel covers the fan and holds the pad's focus, so once it
+            // is up no click gets here anyway; what this closes is the few frames a panel spends
+            // loading before it covers anything. A Continue or Credits clicked in that window used
+            // to start a scene load that the popup then opened over, fully live - and a slot
+            // switched in it would have been swapping the save under the gameplay scene being
+            // built from it.
+            if (_isLeaving || _isContinuing || _isOpeningPanel || HasPanelOpen())
                 return;
 
             switch (card.Action)
             {
                 case MainMenuAction.Continue:
-                    LoadScene(gameplayScene).Forget();
+                    ContinueGame().Forget();
                     break;
 
                 case MainMenuAction.NewGame:
-                    NewGame().Forget();
+                    OpenSaveSlots(SaveSlotsPurpose.NewGame, card).Forget();
+                    break;
+
+                case MainMenuAction.LoadGame:
+                    OpenSaveSlots(SaveSlotsPurpose.LoadGame, card).Forget();
                     break;
 
                 case MainMenuAction.Settings:
@@ -203,6 +231,49 @@ namespace Vesolovsky.Game.Views
         }
 
         /// <summary>
+        /// Continue: into the room with the slot that is already loaded, once that slot has been
+        /// written down as the last played (see <see cref="IMainMenuViewModel.PrepareContinueAsync"/>
+        /// for when that matters).
+        ///
+        /// The note is a nicety and Continue is the card that must always work, so a refusal - or a
+        /// disk too slow to answer - is a warning in the log and the room loads exactly as it
+        /// always has. The fan ignores every card while the note is written, so a second click
+        /// cannot start a second load and nothing can open over a menu about to leave.
+        /// </summary>
+        private async UniTaskVoid ContinueGame()
+        {
+            _isContinuing = true;
+
+            bool recorded = false;
+
+            try
+            {
+                recorded = await ViewModel.PrepareContinueAsync();
+            }
+            catch (Exception exception)
+            {
+                Debug.LogException(exception, this);
+            }
+
+            // Cleared before the load rather than after: LoadScene marks the menu as leaving before
+            // its first await, so the fan never has a frame in between - and if the load cannot even
+            // start (no scene assigned) the menu is left answering, as it always was.
+            _isContinuing = false;
+
+            if (this == null)
+                return;
+
+            if (!recorded)
+            {
+                Debug.LogWarning($"[{nameof(MainMenuView)}] Could not record the loaded slot as the " +
+                                 "last played before continuing; continuing anyway. The next launch " +
+                                 "may open the slot the last-played note still names.", this);
+            }
+
+            LoadScene(gameplayScene).Forget();
+        }
+
+        /// <summary>
         /// The album opened from the menu is a display case: every card the player has filed, and
         /// no way to move any of them. Same view, same prefab - the read-only flag is the only
         /// difference, and the album's own dependencies on the room are simply not there to
@@ -216,26 +287,34 @@ namespace Vesolovsky.Game.Views
             };
         }
 
-        private async UniTaskVoid NewGame()
+        /// <summary>
+        /// Brings up the save-slot popup, for a new game or for loading one.
+        ///
+        /// The popup does all of the choosing and all of the save work itself, through the slot
+        /// service - this view never touches the save. It only answers the popup's two outcomes,
+        /// handed over as callbacks because a view cannot reach another view's container: a game
+        /// is ready, so the room is loaded exactly as Continue loads it; or the player backed out,
+        /// so the pad's focus goes back to the card they came from.
+        /// </summary>
+        private async UniTaskVoid OpenSaveSlots(SaveSlotsPurpose purpose, MainMenuCard openedFrom)
         {
-            // Nothing to lose, so nothing to ask about. A confirmation that promises to erase
-            // progress the player does not have is worse than no confirmation at all.
-            if (!ViewModel.HasStartedGame)
-            {
-                await StartNewGame();
-                return;
-            }
-
             if (_isOpeningPanel || HasPanelOpen())
                 return;
 
-            var definition = new ConfirmationPopupViewDefinition
+            bool popupStartedTheGame = false;
+
+            var definition = new SaveSlotsViewDefinition
             {
-                ViewModelInitData = new ConfirmationPopupViewModelInitData(
-                    LocalizedText.Get(newGameTitle),
-                    LocalizedText.Get(newGameDescription),
-                    ConfirmationPopupButtons.ConfirmAndDecline,
-                    confirmAction: () => StartNewGame().Forget())
+                ViewModelInitData = new SaveSlotsViewModelInitData
+                {
+                    Purpose = purpose,
+                    OnReadyToPlay = () =>
+                    {
+                        popupStartedTheGame = true;
+                        LoadScene(gameplayScene).Forget();
+                    },
+                    OnClosed = () => FocusCard(openedFrom),
+                }
             };
 
             _isOpeningPanel = true;
@@ -250,12 +329,58 @@ namespace Vesolovsky.Game.Views
             {
                 _isOpeningPanel = false;
             }
+
+            // The fan answers nothing while the popup is coming up, so nothing should have set the
+            // menu leaving in the meantime. Should anything ever manage it, the popup is not left
+            // standing over the scene change - the scene hide may have taken its list of views
+            // before this one was on it, and then nothing else takes it down - where a slot
+            // switched in it would be swapping the save under the gameplay scene being built from
+            // it. Unless the popup is itself the reason the menu is leaving: that one stays, inert,
+            // until the scene change takes it away with the menu, as it always does.
+            if (this != null && _isLeaving && !popupStartedTheGame)
+                UnloadSaveSlotsPopups();
         }
 
-        private async UniTask StartNewGame()
+        private void UnloadSaveSlotsPopups()
         {
-            await ViewModel.StartNewGame();
-            await LoadScene(gameplayScene);
+            if (SceneViewsService == null)
+                return;
+
+            // Copied first: unloading takes a view off the very list being walked.
+            var popups = new List<SaveSlotsView>();
+
+            foreach (IView view in SceneViewsService.LoadedViews)
+            {
+                if (view is SaveSlotsView popup && popup != null)
+                    popups.Add(popup);
+            }
+
+            foreach (SaveSlotsView popup in popups)
+                popup.Unload(immediately: true).Forget();
+        }
+
+        /// <summary>
+        /// Hands the pad's focus back to a card, once the popup it opened has gone.
+        ///
+        /// Without this the focus keeper finds the menu with nothing selected and picks the card
+        /// that sits highest on screen - the middle of the bowed fan - so a player who backed out
+        /// of New Game lands on Settings or the album instead of where they were. Pad only: on a
+        /// mouse nothing is meant to be selected, and lighting a card the cursor is not on would
+        /// leave it raised under nothing.
+        /// </summary>
+        private void FocusCard(MainMenuCard card)
+        {
+            if (_isLeaving || !ActiveInputScheme.IsGamepad || EventSystem.current == null)
+                return;
+
+            if (card == null || !card.IsShown)
+                return;
+
+            GameObject target = card.FocusTarget;
+            if (target == null || !target.activeInHierarchy)
+                return;
+
+            EventSystem.current.SetSelectedGameObject(target);
         }
 
         private async UniTask LoadScene(SceneReference scene)
@@ -342,7 +467,8 @@ namespace Vesolovsky.Game.Views
         /// <summary>
         /// Whether something is already up over the menu. Without it a second click while a panel
         /// is loading - or while one is open behind its own backdrop - would stack a duplicate on
-        /// top of it. Mirrors the guard the pause menu uses for the same reason.
+        /// top of it. Mirrors the guard the pause menu uses for the same reason. Every panel this
+        /// menu can raise has to be named here; one that is missing can be opened twice.
         /// </summary>
         private bool HasPanelOpen()
         {
@@ -352,7 +478,10 @@ namespace Vesolovsky.Game.Views
             foreach (IView view in SceneViewsService.LoadedViews)
             {
                 if (view.IsShown &&
-                    (view is SettingsView || view is CardAlbumView || view is ConfirmationPopupView))
+                    (view is SettingsView
+                     || view is CardAlbumView
+                     || view is ConfirmationPopupView
+                     || view is SaveSlotsView))
                 {
                     return true;
                 }

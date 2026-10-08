@@ -165,13 +165,37 @@ namespace Vesolovsky.Game.Services.Achievements
             // The whole collection, filed in the album's own A-to-Z order. The order half of it is
             // the run watch's business - it has been latching every card the player filed since the
             // save began; all this adds is that the collection is actually finished.
-            if (_alphabeticalRun != null && _alphabeticalRun.IsIntact && IsCollectionComplete())
+            if (IsClassicGame
+                && _alphabeticalRun != null
+                && _alphabeticalRun.IsIntact
+                && IsCollectionComplete())
+            {
                 _achievements.Unlock(AchievementId.AlbumAlphabetical);
+            }
 
             // The one-card endgame set. Filing its card is the last move in the game, which is what
             // this marks - not the "all cards filed" moment that slid the card out in the first place.
             if (_progress.IsSetCompleted(GameAchievements.EndgameSetId))
                 _achievements.Unlock(AchievementId.TheCollector);
+        }
+
+        /// <summary>
+        /// Whether the game being played is a Classic one - the only mode the A-to-Z can be earned
+        /// in. A Discovery album lists its categories in whatever order the player has put them,
+        /// so "filled A to Z" would mean nothing there, or be free.
+        ///
+        /// The run is already broken in such a game - it is created that way, and the watch reads
+        /// it so whatever the file says - so this is a second lock on the same door. It is here as
+        /// well because this is the line that actually talks to Steam, and an achievement handed
+        /// out by mistake is not one anybody can fairly take back from the player.
+        /// </summary>
+        private bool IsClassicGame
+        {
+            get
+            {
+                GameSave save = _saveService?.CurrentSave;
+                return save != null && save.Mode == GameMode.Classic;
+            }
         }
 
         private bool AreAllCompleted(string[] setIds)

@@ -201,7 +201,10 @@ namespace Vesolovsky.Core.Services
 
             Mouse mouse = Mouse.current;
 
-            if (_worldLock.IsLocked)
+            // The suppression flag counts as held: a room UI that has handed the room back but is
+            // still finishing - the skill wheel, between a pick and performing it - must not have the
+            // camera re-open a drag and turn on the residue of the flick that picked.
+            if (_worldLock.IsLocked || WorldInteractionLock.MouseLookSuppressed)
             {
                 if (mouse != null)
                     EndDrag(mouse);

@@ -12,5 +12,7 @@ namespace Vesolovsky.Game.UISystem
         Settings = 305290,
         Letter = 643611,
         MainMenu = 218004,
+        SaveSlots = 731952,
+        LetterArchive = 482157,
     }
 }

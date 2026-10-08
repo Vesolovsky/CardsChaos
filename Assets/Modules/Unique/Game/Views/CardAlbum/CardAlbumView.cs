@@ -3,6 +3,7 @@ using CardsChaos.Cards;
 using CardsChaos.Cards.Album;
 using Cysharp.Threading.Tasks;
 using PrimeTween;
+using TMPro;
 using UniRx;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -11,6 +12,7 @@ using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 using Vesolovsky.Core.Audio;
+using Vesolovsky.Core.Localization;
 using Vesolovsky.Core.Services;
 using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.Services.Settings;
@@ -43,8 +45,33 @@ namespace Vesolovsky.Game.Views
     /// It is also the close-up's <see cref="IFlipHintState"/>: the close-up teaches how to turn a
     /// card over, and whether that still needs teaching is a question about the save, which the
     /// view already has a view model to ask.
+    ///
+    /// <b>Discovery games.</b> The list down the side starts empty and gains a category each time
+    /// the album is opened holding a card from a set not listed yet; the player can drag the list
+    /// into any order (<see cref="AlbumCategoryReorder"/>, which this view hosts). Every path that
+    /// does any of that is behind <see cref="ICardAlbumViewModel.IsDiscovery"/>, so a Classic album
+    /// runs exactly the code it ran before modes existed. The one thing to keep in mind about the
+    /// Discovery half: in the room this view is built once, at scene start, which can be before the
+    /// save has loaded - when nothing yet says it is a Discovery game, and the list is built as a
+    /// Classic one. So membership is brought in line with the save on every open
+    /// (<see cref="SyncSetButtons"/>) rather than trusted from setup.
+    ///
+    /// Expected hierarchy for the Discovery-only pieces, all inside the categories panel and all
+    /// switched off by code in a Classic game, so a Classic album looks exactly as it did:
+    /// <code>
+    /// DefaultAlbumLayout/CategoriesPanel   [NoDragScrollRect]
+    ///   CategoriesLabel                    "CATEGORIES" (unchanged)
+    ///   CategoriesCounter                  -> counterLabel: "3/50", right end of the header row
+    ///   Content (viewport, RectMask2D)     exactly as authored; nothing here ever moves it
+    ///     Buttons                          -> setButtonsContainer, a vertical layout group
+    ///       ReorderHint                    -> reorderHintLabel: a row of the list, above the sets
+    ///       EmptyState                     -> emptyStateLabel: likewise
+    ///   Scrollbar Vertical                 (unchanged)
+    /// ...somewhere drawn over the whole album, outside every mask:
+    ///   CategoryHoldRing                   -> holdRing: Image, Filled / Radial 360, raycasts off
+    /// </code>
     /// </summary>
-    public class CardAlbumView : View<ICardAlbumViewModel>, IFlipHintState
+    public class CardAlbumView : View<ICardAlbumViewModel>, IFlipHintState, IAlbumCategoryReorderHost
     {
         [Header("Sets")]
         [Tooltip("The vertical layout the set buttons are spawned into.")]
@@ -128,6 +155,52 @@ namespace Vesolovsky.Game.Views
                  "been earned. Left empty the points are still paid, just never announced here.")]
         [SerializeField] private AlbumSkillPointLabel skillPointLabel;
 
+        [Header("Discovery")]
+        [Tooltip("Discovery games only. Shown in the categories panel while no category has been " +
+                 "found yet. Written by code (\"Pick up a card to discover its category\", " +
+                 "translated) - give it a font-style event for the Body role, never a " +
+                 "LocalizeStringEvent. Switched off in a Classic game.")]
+        [SerializeField] private TMP_Text emptyStateLabel;
+
+        [Tooltip("Discovery games only. \"3/50\" - categories found out of all there are - at the " +
+                 "end of the CATEGORIES header row. Switched off in a Classic game.")]
+        [SerializeField] private TMP_Text counterLabel;
+
+        [Tooltip("Discovery games only. The one line under the header saying how to rearrange the " +
+                 "list: \"Click and hold...\" on a mouse, \"Hold [Y]...\" on a pad, and \"[Y] to " +
+                 "place, [B] to cancel\" while a category is lifted on a pad. Carries a button " +
+                 "glyph, so it must sit under no stencil Mask. Switched off in a Classic game.")]
+        [SerializeField] private TMP_Text reorderHintLabel;
+
+        [Tooltip("Discovery games only. The ring that fills while a category is held, around the " +
+                 "pointer on a mouse and on the category's icon on a pad. An Image set to Filled, " +
+                 "Radial 360; drawn over the whole album and outside every mask; its raycasts are " +
+                 "switched off by code. Optional - without it a held category still lifts.")]
+        [SerializeField] private Image holdRing;
+
+        [Tooltip("How picking a category up and moving it feels. See AlbumCategoryReorder.")]
+        [SerializeField] private AlbumCategoryReorder.Tuning reorderTuning = new AlbumCategoryReorder.Tuning();
+
+        [Tooltip("Seconds a newly discovered category takes to fade in.")]
+        [SerializeField, Min(0f)] private float revealFadeDuration = 0.35f;
+
+        [Tooltip("Seconds between one newly discovered category starting to appear and the next, " +
+                 "when several are found at once.")]
+        [SerializeField, Min(0f)] private float revealStagger = 0.08f;
+
+        [Tooltip("Discovery games only. How much further down the category list (its viewport and " +
+                 "its scrollbar) starts, to make room for the reorder hint under the CATEGORIES " +
+                 "header. Added from code on top of the prefab's own layout, which is the Classic " +
+                 "one and must stay so - author the panel for Classic and tune only this for Discovery.")]
+
+        // The words the Discovery-only labels say, in English - which is what the string table is
+        // looked up by, so they must match it to the character. Constants rather than fields, so a
+        // prefab can never quietly drift away from the table.
+        private const string EmptyStateLine = "Pick up a card to discover its category";
+        private const string ReorderHintMouseLine = "Click and hold to reorder categories";
+        private const string ReorderHintPadLine = "Hold {0} to reorder categories";
+        private const string ReorderHintLiftedLine = "{0} to place, {1} to cancel";
+
         private readonly List<AlbumSetButton> _setButtons = new List<AlbumSetButton>();
 
         // The same accumulate-then-step rule the pile out in the room uses, so one notch means one
@@ -149,6 +222,11 @@ namespace Vesolovsky.Game.Views
         // The album lists its sets alphabetically in the language they are shown in, so this is
         // what says the list has to be built again in a different order.
         private IAlbumSetOrder _setOrder;
+
+        // What the list shows - the order above in a Classic game, passed straight through, so its
+        // Changed is the order's Changed there. Listened to in place of the order whenever it is
+        // bound; see OnSetListChanged.
+        private IAlbumSetList _setList;
         private InputAction _toggleAction;
         private InputAction _flipCardAction;
         private InputAction _previousPageAction;
@@ -236,6 +314,41 @@ namespace Vesolovsky.Game.Views
         // mouse down and picking a pad up. Per view rather than static: it is about these labels.
         private bool _pagingKeysAnnounced;
 
+        // Picking categories up and moving them, Discovery only. Built for every album and simply
+        // never started in a Classic one: whether this is a Discovery game is not known until the
+        // save has loaded, which can be after this view was set up.
+        [System.NonSerialized] private AlbumCategoryReorder _reorder;
+
+        // Rows for categories just discovered, built invisible and waiting for the album's open
+        // animation to finish so their arrival can be seen. Normally emptied by the same open that
+        // filled it; an album shut before then keeps them for the next open.
+        [System.NonSerialized] private readonly List<AlbumSetButton> _pendingReveal =
+            new List<AlbumSetButton>();
+
+        // The reveal is playing - or about to, behind the open animation - until this, unscaled.
+        // Nothing may pick a row up or rebuild the list under it before then. This and the flags
+        // below are NonSerialized for the same reason as the resolved scroll above: a value left
+        // over from the last play session (a reveal "still waiting", a setup "already done") would
+        // otherwise survive the domain reload into the next one.
+        [System.NonSerialized] private float _revealEndsAt;
+        [System.NonSerialized] private bool _awaitingReveal;
+
+        // Counts Discovery opens, so a reveal waiting on an open animation that was cut short - the
+        // album shut and opened again before it finished - knows it is no longer the current one.
+        [System.NonSerialized] private int _openGeneration;
+
+        // Set for the length of a Smart Album Open's own ViewModel.Open, which says "this open
+        // already knows which set it wants" - so the reveal must not turn to the hand's set instead.
+        [System.NonSerialized] private bool _focusRequestOpening;
+
+        // A Classic rebuild asked for while the list was busy, run as soon as it is not. Defensive:
+        // nothing makes a Classic list busy today.
+        [System.NonSerialized] private bool _setListRebuildDeferred;
+
+        // Set at the end of setup. The Discovery labels are rewritten from handlers that can fire
+        // before it (a language change), and there is nothing for them to describe until then.
+        [System.NonSerialized] private bool _isSetUp;
+
         // The focus channel is optional so the album still builds while the upgrade system is
         // being wired up; Smart Album Open simply does nothing until its installer is present.
         [Inject]
@@ -248,9 +361,11 @@ namespace Vesolovsky.Game.Views
             [InjectOptional] IInputActions input,
             [InjectOptional] ISkillGate skillGate,
             [InjectOptional] IGameSettingsService gameSettings,
-            [InjectOptional] IAlbumSetOrder setOrder)
+            [InjectOptional] IAlbumSetOrder setOrder,
+            [InjectOptional] IAlbumSetList setList)
         {
             _setOrder = setOrder;
+            _setList = setList;
 
             _container = container;
             _albumFocus = albumFocus;
@@ -271,15 +386,43 @@ namespace Vesolovsky.Game.Views
 
             // The list's order, not just its words. Separate from the locale hook above because
             // the setting moves it too, and because the order service is the one thing that knows
-            // whether the order actually changed.
-            if (_setOrder != null)
-                _setOrder.Changed += RebuildSetButtons;
+            // whether the order actually changed. Heard through the set list where there is one,
+            // which passes the order's changes on in a Classic game and keeps them to itself in a
+            // Discovery game, whose order is the player's.
+            if (_setList != null)
+                _setList.Changed += OnSetListChanged;
+            else if (_setOrder != null)
+                _setOrder.Changed += OnSetListChanged;
         }
 
         private void OnSelectedLocaleChanged(Locale locale)
         {
             RefreshSetNameHeader(TranslateSetNames);
             RefreshHandSetName();
+            RefreshDiscoveryChrome();
+        }
+
+        /// <summary>
+        /// The list has to be read again: in a Classic game, the alphabetical order moved under a
+        /// new language or the translate-names setting. Built again from scratch, exactly as before.
+        ///
+        /// Never in a Discovery game - the order there belongs to the player, and which sets are on
+        /// it is caught up on every open (see <see cref="SyncSetButtons"/>) - and never while a row
+        /// is being moved or a reveal is playing, both of which would have their rows destroyed
+        /// out from under them. Neither can happen in a Classic game, so there it is never put off.
+        /// </summary>
+        private void OnSetListChanged()
+        {
+            if (ViewModel != null && ViewModel.IsDiscovery)
+                return;
+
+            if (IsSetListBusy)
+            {
+                _setListRebuildDeferred = true;
+                return;
+            }
+
+            RebuildSetButtons();
         }
 
         /// <summary>
@@ -377,7 +520,14 @@ namespace Vesolovsky.Game.Views
                 // hardware alike, which is the case that had the labels still offering Q and E to
                 // a player who had just picked up a pad.
                 _input.BindingsChanged += RefreshPagingKeys;
+
+                // The reorder hint names Y by its glyph, which moves with the same two things.
+                _input.BindingsChanged += RefreshReorderHint;
             }
+
+            // The hint also has a mouse wording and a pad wording, so it follows the hardware even
+            // where there is no input service to say the bindings changed.
+            ActiveInputScheme.Changed += OnInputSchemeChanged;
 
             if (drag != null && pages != null)
             {
@@ -385,6 +535,12 @@ namespace Vesolovsky.Game.Views
                     drag, pages, handPile, finalLayout, inspector,
                     GetComponentInParent<Canvas>(), _input);
             }
+
+            // Built whatever the game, and inert in a Classic one: nothing starts it there, and no
+            // row ever gets the grip that lets a mouse reach it. See _reorder.
+            _reorder = new AlbumCategoryReorder(
+                this, setButtonsContainer, SetButtonsScroll, holdRing,
+                GetComponentInParent<Canvas>(), reorderTuning, _input, _toggleAction);
 
             ViewModel.IsOpen
                 .Subscribe(OnIsOpenChanged)
@@ -394,6 +550,15 @@ namespace Vesolovsky.Game.Views
             // album has no notion yet of which one the player was last looking at.
             if (_setButtons.Count > 0)
                 OpenSet(_setButtons[0]);
+
+            _isSetUp = true;
+
+            // A Discovery list built now - the save already in - can be rearranged straight away.
+            // And the Discovery-only labels are put up, or put away for a Classic game.
+            if (ViewModel.IsDiscovery)
+                EnsureRowGrips();
+
+            RefreshDiscoveryChrome();
 
             if (_readOnly)
                 OpenAsDisplayCase();
@@ -410,10 +575,20 @@ namespace Vesolovsky.Game.Views
 
             AudioService.Play(AudioSFXKey.AlbumOpen);
 
+            // A Discovery game's display case shows what that game has found, in its player's
+            // order - and nothing is discovered from here, there being no hand to discover from.
+            bool discovery = ViewModel.IsDiscovery;
+
+            if (discovery)
+                SyncSetButtons();
+
             RefreshAlbumDisplay();
 
             // A finished game opens on the closing spread rather than on the sets.
             ApplyEndgameMode();
+
+            if (discovery)
+                EnsureSomeSetOpen();
 
             ScrollToOpenSet();
 
@@ -421,6 +596,9 @@ namespace Vesolovsky.Game.Views
                 pages.SetFullResolutionEnabled(true);
 
             AnnouncePagingKeys();
+
+            if (discovery)
+                RefreshDiscoveryChrome();
         }
 
         /// <summary>
@@ -543,6 +721,19 @@ namespace Vesolovsky.Game.Views
             // can never close the card and the album in one frame - only one place reads it.
             if (inspector != null && inspector.IsOpen)
             {
+                // Nothing ticks the category reorder while the card is up, so a row let go of a
+                // moment before - on a pad the A that opened this card can follow the Y that put
+                // the row down within its slide, and a mouse can click a card just as quickly -
+                // would stand frozen mid-slide behind the close-up, the list's layout switched off,
+                // until the card was put away. So the slide is put in place here, within a frame of
+                // the card coming up, while its fade-in has barely begun. Abort rather than only
+                // FinishSettling, which it includes, so that a hold or a lift - which nothing lets
+                // the close-up open over, short of a mouse and a pad used at once - ends unmoved as
+                // well, as MayReorder promises it does when the close-up comes up, instead of
+                // resuming behind the player's back once the card goes. Does nothing in a Classic
+                // album, whose reorder never leaves rest.
+                _reorder?.Abort();
+
                 // The close-up owns the pad while it is up. This cursor is not ticked on these
                 // frames, so on a screen where the button navigator is running instead of it - the
                 // finished album's closing spread - nothing else would stop the navigator stepping
@@ -555,7 +746,13 @@ namespace Vesolovsky.Game.Views
                 return;
             }
 
-            if (_toggleAction != null && _toggleAction.WasPressedThisFrame())
+            // A category being picked up or moved owns the buttons before anything below reads
+            // them - in particular before the album key, which on a pad is the same B that sends a
+            // lifted category back, and before Escape and the right button further down. One press,
+            // one meaning: it cancels the move and leaves the album open.
+            bool reorderOwnsInput = TickCategoryReorder();
+
+            if (!reorderOwnsInput && _toggleAction != null && _toggleAction.WasPressedThisFrame())
             {
                 Toggle();
                 _roomFreeLastFrame = WorldInteractionLock.RoomIsLive;
@@ -579,10 +776,18 @@ namespace Vesolovsky.Game.Views
             {
                 // The pad drives the album through a pointer that jumps between the pile and the
                 // slots; see AlbumGamepadCursor. Ticked before the paging below so a card being
-                // carried can hold the pages still while it is in the air.
+                // carried can hold the pages still while it is in the air. Held - drawn but deaf -
+                // while a category is being moved, when A means "put it down" and not "open this".
+                if (_gamepadCursor != null)
+                    _gamepadCursor.InputHeld = reorderOwnsInput;
+
                 _gamepadCursor?.Tick();
 
-                HandleGamepadHandStep();
+                if (!reorderOwnsInput)
+                    HandleGamepadHandStep();
+
+                // Still read while a category is moved: on a pad its steps move the lifted row
+                // instead of the open set - see StepCategory.
                 HandleGamepadCategories();
 
                 // The wheel reorders the hand from anywhere on the album, not only while the cursor
@@ -590,8 +795,11 @@ namespace Vesolovsky.Game.Views
                 // hand however far the cursor has wandered. The room owns the wheel only while the
                 // album is shut (this view holds the world lock while it is open), so the two never
                 // both act on one notch.
-                HandleHandScroll();
-                HandlePagingKeys();
+                if (!reorderOwnsInput)
+                {
+                    HandleHandScroll();
+                    HandlePagingKeys();
+                }
 
                 // Escape only ever closes. Bound the other way round it would fight every other
                 // panel that wants the same key to back out of itself. Refused once the endgame has
@@ -610,7 +818,7 @@ namespace Vesolovsky.Game.Views
                                         && Mouse.current != null
                                         && Mouse.current.rightButton.wasPressedThisFrame);
 
-                if (closePressed)
+                if (closePressed && !reorderOwnsInput)
                     TryClose();
             }
             else if (!ViewModel.IsOpen.Value)
@@ -621,8 +829,34 @@ namespace Vesolovsky.Game.Views
                 _gamepadCursor?.Deactivate();
             }
 
+            if (_setListRebuildDeferred && !IsSetListBusy)
+            {
+                _setListRebuildDeferred = false;
+                OnSetListChanged();
+            }
+
             ApplySkillGate(ViewModel.IsOpen.Value);
             _roomFreeLastFrame = WorldInteractionLock.RoomIsLive;
+        }
+
+        /// <summary>
+        /// Runs the category reorder's frame and says whether this frame's presses are its. Ticked
+        /// only while the album is open and past the frame it opened on - the same guard the rest of
+        /// the album's input sits behind - or while a gesture is still in progress. Never started in
+        /// a game whose list cannot be rearranged, so in a Classic game this is always false and
+        /// everything below runs exactly as it always has.
+        /// </summary>
+        private bool TickCategoryReorder()
+        {
+            if (_reorder == null)
+                return false;
+
+            bool live = ViewModel.IsOpen.Value && Time.frameCount != _openedFrame;
+
+            if (_reorder.IsActive || (live && ViewModel.CanReorderSets))
+                _reorder.Tick();
+
+            return _reorder.OwnsInputThisFrame;
         }
 
         /// <summary>
@@ -657,6 +891,10 @@ namespace Vesolovsky.Game.Views
         protected override void OnDisable()
         {
             base.OnDisable();
+
+            // A category still up would leave the list with its layout switched off and its rows
+            // where the player had dragged them, for good. Put back, unmoved, before anything else.
+            _reorder?.Abort();
 
             _gamepadCursor?.Deactivate();
             ApplySkillGate(false);
@@ -753,6 +991,25 @@ namespace Vesolovsky.Game.Views
         {
             if (delta == 0 || _setButtons.Count == 0)
                 return;
+
+            // While a category is up on a pad, the same steps - d-pad or stick, wind-up and all -
+            // move it instead. While one is only being held they do nothing: the hold is on the
+            // open set, and changing the open set would quietly drop it. Nor on the frame a row was
+            // let go of, whose presses were the reorder's. A row merely sliding home is the player's
+            // no longer, so it is put in place at once and the step goes ahead.
+            if (_reorder != null)
+            {
+                if (_reorder.IsLiftedOnPad)
+                {
+                    _reorder.StepLifted(delta);
+                    return;
+                }
+
+                if (_reorder.OwnsInputThisFrame)
+                    return;
+
+                _reorder.FinishSettling();
+            }
 
             int current = _openSet != null ? _setButtons.IndexOf(_openSet) : -1;
             if (current < 0)
@@ -885,6 +1142,21 @@ namespace Vesolovsky.Game.Views
         {
             if (finalLayout != null && finalLayout.IsSealed)
                 return;
+
+            if (_reorder != null)
+            {
+                // Not with a category in the player's hand, nor on the frame one was let go of -
+                // the press that sent it back is spent on that. Every close input is already read
+                // as "send it back" while one is up; this is for the ways out that do not come
+                // through there, such as the menu album's close button and the HUD's album button.
+                if (_reorder.OwnsInputThisFrame)
+                    return;
+
+                // A row only sliding home has been let go of, its move already kept or refused, so
+                // it is put in place at once and the album closes as asked. Refusing until it got
+                // there dropped the press - nothing reads it again once the rows have settled.
+                _reorder.FinishSettling();
+            }
 
             // The menu's album is a view in its own right rather than a panel the room keeps
             // around, so closing it means it is gone. Guarded because the close animation gives
@@ -1077,11 +1349,24 @@ namespace Vesolovsky.Game.Views
                 AlbumSetButton button = _container.InstantiatePrefabForComponent<AlbumSetButton>(
                     setButtonPrefab, setButtonsContainer);
 
-                button.Bind(set, OpenSet, TranslateSetNames);
+                button.Bind(set, OnSetButtonClicked, TranslateSetNames);
                 button.SetProgress(ViewModel.CountFiled(set.SetId));
 
                 _setButtons.Add(button);
             }
+        }
+
+        /// <summary>
+        /// A click on a category row: opens its set - unless that "click" is the release that just
+        /// put a lifted row down, which is a move and not a request to look at anything. In a
+        /// Classic album no row is ever lifted, so this is always simply <see cref="OpenSet"/>.
+        /// </summary>
+        private void OnSetButtonClicked(AlbumSetButton button)
+        {
+            if (_reorder != null && _reorder.SwallowsClick)
+                return;
+
+            OpenSet(button);
         }
 
         private void BindPagingButtons()
@@ -1144,12 +1429,34 @@ namespace Vesolovsky.Game.Views
             if (ViewModel == null)
                 return;
 
+            // In a Discovery game the set asked for may not be on the list yet - the skill works
+            // from the card in hand, and opening the album with that card is exactly what discovers
+            // its set. So the discovery happens first, here, or the lookup below would find no row,
+            // the album would stay shut and the skill's cooldown would be spent on nothing. The new
+            // rows are built hidden and revealed once the open animation has played, as on any open.
+            bool discovery = ViewModel.IsDiscovery;
+
+            if (discovery)
+            {
+                SyncSetButtons();
+                DiscoverHandSets();
+
+                // Already open (nothing opens the skill over the album today, but nothing forbids
+                // it either): there is no open animation to wait for.
+                if (ViewModel.IsOpen.Value)
+                    RevealPending();
+            }
+
             AlbumSetButton button = _setButtons.Find(b => b.Set != null && b.Set.SetId == setId);
             if (button == null)
                 return;
 
             if (!ViewModel.IsOpen.Value)
+            {
+                _focusRequestOpening = discovery;
                 ViewModel.Open();
+                _focusRequestOpening = false;
+            }
 
             OpenSet(button);
             ScrollToOpenSet();
@@ -1323,6 +1630,12 @@ namespace Vesolovsky.Game.Views
         /// Read off the hand rather than off the fan's own list as well. They hold the same order,
         /// but the hand is the model: it cannot be mid-reconcile, and it does not depend on this
         /// view happening to be subscribed to Changed after the fan is.
+        ///
+        /// The set itself comes straight from the catalog, not from the list down the side. A
+        /// Discovery list holds only the sets found so far, and the card in hand is very often from
+        /// one that is not on it yet - its name belongs under the pile all the same. Asking the
+        /// catalog also keeps this out of the list's order altogether, which this label used to
+        /// read from inside the very locale handler the order was being rebuilt in.
         /// </summary>
         private CardSetDefinition FrontHandSet()
         {
@@ -1335,13 +1648,7 @@ namespace Vesolovsky.Game.Views
             if (string.IsNullOrEmpty(setId))
                 return null;
 
-            foreach (CardSetDefinition set in ViewModel.Sets)
-            {
-                if (set != null && set.SetId == setId)
-                    return set;
-            }
-
-            return null;
+            return ViewModel.FindSet(setId);
         }
 
         private void StopSetPulses()
@@ -1361,8 +1668,14 @@ namespace Vesolovsky.Game.Views
             if (previousPageButton != null)
                 previousPageButton.interactable = pages.CanGoPrevious;
 
+            // Blank over an empty Discovery list rather than "1/0": there is no set, so no pages to
+            // count - and the label's authored placeholder must not show either.
             if (pageText != null)
-                pageText.SetText($"{pages.PageIndex + 1}/{pages.PageCount}");
+            {
+                pageText.SetText(ShowsEmptyDiscoveryList
+                    ? string.Empty
+                    : $"{pages.PageIndex + 1}/{pages.PageCount}");
+            }
         }
 
         /// <summary>
@@ -1406,6 +1719,15 @@ namespace Vesolovsky.Game.Views
             if (isOpen)
                 _openedFrame = Time.frameCount;
 
+            // Taken for this open and cleared at once, so it can never leak into a later one.
+            bool openedByFocus = _focusRequestOpening;
+            _focusRequestOpening = false;
+
+            // Nothing closes the album with a category up - every way out is refused or read as
+            // "send it back" - but a shut album must never be left with its list half rearranged.
+            if (!isOpen)
+                _reorder?.Abort();
+
             // The display case is put up by whoever added the view and taken away by unloading it,
             // so showing and hiding from here as well would race that and play the open animation
             // twice. Its own setup is done once, in OpenAsDisplayCase.
@@ -1422,6 +1744,15 @@ namespace Vesolovsky.Game.Views
             {
                 AudioService.Play(AudioSFXKey.AlbumOpen);
 
+                // A Discovery list is caught up with the save before anything reads it: the view
+                // may have been built before the save loaded, as a Classic list, and only now is
+                // there a save to say which sets are on it. The list's Discovery height goes in now
+                // too, for the same reason, so the scroll below measures the list it will be.
+                bool discovery = ViewModel.IsDiscovery;
+
+                if (discovery)
+                    SyncSetButtons();
+
                 // Read the album afresh on every open. The view is built once at scene start, which
                 // can be before the async save load finishes, so the slots and counters it showed
                 // then may be stale-empty; opening always happens long after the save is in.
@@ -1431,13 +1762,36 @@ namespace Vesolovsky.Game.Views
                 // the normal layout. Re-evaluated on every open, so a normal open stays normal.
                 ApplyEndgameMode();
 
+                // The set that was open may have been one the catch-up above took away.
+                if (discovery)
+                    EnsureSomeSetOpen();
+
                 // After the endgame swap, so the list is only measured while it is actually up.
                 ScrollToOpenSet();
 
                 // Also after the swap, which settles whether the paging labels are on screen at all.
                 AnnouncePagingKeys();
 
-                Show(destroyCancellationToken).Forget();
+                if (discovery)
+                {
+                    // The sets in the hand are discovered here, on the open itself, and not once
+                    // the open animation is over: an album shut again inside that animation used to
+                    // discover nothing, so a card thrown away afterwards took its set with it - for
+                    // an album the player did open holding it. Their rows are built invisible and
+                    // only brought in, with the album turned to them, once the animation has played
+                    // (see ShowThenRevealAsync); shut first, they wait for the next open.
+                    //
+                    // After the set-opening and scrolling above, so neither lands on a row this open
+                    // has only just built: until the reveal the list shows what it showed before.
+                    DiscoverHandSets();
+
+                    RefreshDiscoveryChrome();
+                    ShowThenRevealAsync(++_openGeneration, openedByFocus).Forget();
+                }
+                else
+                {
+                    Show(destroyCancellationToken).Forget();
+                }
             }
             else
             {
@@ -1461,8 +1815,12 @@ namespace Vesolovsky.Game.Views
 
             LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
 
-            if (_setOrder != null)
-                _setOrder.Changed -= RebuildSetButtons;
+            if (_setList != null)
+                _setList.Changed -= OnSetListChanged;
+            else if (_setOrder != null)
+                _setOrder.Changed -= OnSetListChanged;
+
+            ActiveInputScheme.Changed -= OnInputSchemeChanged;
 
             if (pages != null)
                 pages.PageChanged -= RefreshPaging;
@@ -1491,9 +1849,595 @@ namespace Vesolovsky.Game.Views
                 _panels.AlbumToggleRequested -= Toggle;
 
             if (_input != null)
+            {
                 _input.BindingsChanged -= RefreshPagingKeys;
+                _input.BindingsChanged -= RefreshReorderHint;
+            }
 
             base.OnDestroy();
+        }
+
+        // ---------------------------------------------------------------------------------------
+        // Discovery: the list catching up with the save, new categories arriving, and the labels
+        // only a Discovery album shows. Nothing below is reached in a Classic game.
+        // ---------------------------------------------------------------------------------------
+
+        /// <summary>
+        /// Whether the category list is in the middle of something that rebuilding it would wreck:
+        /// a row held, lifted or sliding home, or new rows still appearing.
+        /// </summary>
+        private bool IsSetListBusy => (_reorder != null && _reorder.IsActive) || IsRevealing;
+
+        private bool IsRevealing => _awaitingReveal || Time.unscaledTime < _revealEndsAt;
+
+        /// <summary>
+        /// A Discovery game with nothing on show yet - what the empty-state line is for. Nothing on
+        /// show rather than nothing found: the first categories of a game are discovered as the
+        /// album opens but stay invisible until its animation has played, and until then the panel
+        /// should go on saying what it said. A set already open (Smart Album Open turns to one it
+        /// has just discovered) is something on show, so the header naming it is never contradicted.
+        /// </summary>
+        /// <summary>
+        /// Whether the "hold a row to move it" line belongs on screen - and with it the room the list
+        /// gives up for it.
+        ///
+        /// Not before there are two categories to put in an order. One row cannot be reordered and no
+        /// rows certainly cannot, so on a fresh Discovery album the line was an instruction for
+        /// something the player could not do, and it was pushing the list down to say so.
+        /// </summary>
+        private bool ShowsReorderHint =>
+            reorderHintLabel != null
+            && ViewModel != null
+            && ViewModel.IsDiscovery
+            && ViewModel.CanReorderSets
+            && ViewModel.DiscoveredCount >= 2;
+
+        private bool ShowsEmptyDiscoveryList =>
+            ViewModel != null && ViewModel.IsDiscovery && _openSet == null
+            && _setButtons.Count <= PendingRevealCount;
+
+        /// <summary>
+        /// Makes the rows down the side exactly the sets the save says are found, in its order:
+        /// any missing are built, any extra are taken away, and the rows are put in order. Cheap
+        /// when nothing has changed, which is nearly every time.
+        ///
+        /// It exists for one case in particular. In the room this view is built once, at scene
+        /// start, and that can be before the save has loaded - at which point nothing says this is
+        /// a Discovery game, so the list is built as a full Classic one. The first open after the
+        /// save is in is where that is put right, before the player can see it.
+        ///
+        /// Rows added here simply appear - there is nothing new about them, the player found them
+        /// in an earlier session. Only sets discovered on this open get a reveal. Never run under a
+        /// row being moved.
+        /// </summary>
+        private void SyncSetButtons()
+        {
+            if (ViewModel == null || !ViewModel.IsDiscovery
+                || setButtonsContainer == null || setButtonPrefab == null)
+            {
+                return;
+            }
+
+            if (_reorder != null && _reorder.IsActive)
+                return;
+
+            IReadOnlyList<CardSetDefinition> sets = ViewModel.Sets;
+
+            if (!ButtonsMatch(sets))
+            {
+                var existing = new Dictionary<string, AlbumSetButton>(System.StringComparer.Ordinal);
+                var discarded = new List<AlbumSetButton>();
+
+                foreach (AlbumSetButton button in _setButtons)
+                {
+                    if (button == null || button.Set == null || string.IsNullOrEmpty(button.Set.SetId)
+                        || existing.ContainsKey(button.Set.SetId))
+                    {
+                        discarded.Add(button);
+                        continue;
+                    }
+
+                    existing.Add(button.Set.SetId, button);
+                }
+
+                var ordered = new List<AlbumSetButton>(sets.Count);
+
+                foreach (CardSetDefinition set in sets)
+                {
+                    if (set == null || !set.CountsTowardCollection || string.IsNullOrEmpty(set.SetId))
+                        continue;
+
+                    if (existing.TryGetValue(set.SetId, out AlbumSetButton button))
+                    {
+                        existing.Remove(set.SetId);
+                        ordered.Add(button);
+                    }
+                    else
+                    {
+                        ordered.Add(CreateSetButton(set));
+                    }
+                }
+
+                discarded.AddRange(existing.Values);
+
+                foreach (AlbumSetButton button in discarded)
+                    DiscardSetButton(button);
+
+                _setButtons.Clear();
+                _setButtons.AddRange(ordered);
+
+                // Each moved to the end in turn, which leaves them in list order whatever else the
+                // container holds - the prefab keeps a switched-off preview row in there.
+                foreach (AlbumSetButton button in _setButtons)
+                    button.transform.SetAsLastSibling();
+
+                _pendingReveal.RemoveAll(b => b == null || !_setButtons.Contains(b));
+
+                RefreshSetPulses();
+            }
+
+            EnsureRowGrips();
+        }
+
+        private bool ButtonsMatch(IReadOnlyList<CardSetDefinition> sets)
+        {
+            int index = 0;
+
+            foreach (CardSetDefinition set in sets)
+            {
+                if (set == null || !set.CountsTowardCollection || string.IsNullOrEmpty(set.SetId))
+                    continue;
+
+                if (index >= _setButtons.Count)
+                    return false;
+
+                AlbumSetButton button = _setButtons[index];
+                if (button == null || button.Set == null || button.Set.SetId != set.SetId)
+                    return false;
+
+                index++;
+            }
+
+            return index == _setButtons.Count;
+        }
+
+        /// <summary>
+        /// Takes a row away. Switched off before it is destroyed, because Destroy only happens at
+        /// the end of the frame and the list is measured before then - a row still standing in the
+        /// layout would put the scroll in the wrong place. If it was the open set, the spread is
+        /// emptied too: its pages belong to a set the player has not found.
+        /// </summary>
+        private void DiscardSetButton(AlbumSetButton button)
+        {
+            if (button == null)
+                return;
+
+            if (_openSet == button)
+            {
+                _openSet = null;
+
+                if (pages != null)
+                    pages.ShowNothing();
+            }
+
+            button.gameObject.SetActive(false);
+            Destroy(button.gameObject);
+        }
+
+        /// <summary>
+        /// Builds one row for a Discovery list. The same build <see cref="BuildSetButtons"/> does,
+        /// plus the grip that lets a mouse pick the row up.
+        /// </summary>
+        private AlbumSetButton CreateSetButton(CardSetDefinition set)
+        {
+            AlbumSetButton button = _container.InstantiatePrefabForComponent<AlbumSetButton>(
+                setButtonPrefab, setButtonsContainer);
+
+            button.Bind(set, OnSetButtonClicked, TranslateSetNames);
+            button.SetProgress(ViewModel.CountFiled(set.SetId));
+
+            AttachRowGrip(button);
+
+            return button;
+        }
+
+        private void EnsureRowGrips()
+        {
+            foreach (AlbumSetButton button in _setButtons)
+                AttachRowGrip(button);
+        }
+
+        /// <summary>
+        /// Gives a row the grip a mouse picks it up by - only where the list can be rearranged, so
+        /// a Classic row never carries one (see AlbumCategoryRowGrip for why that matters).
+        /// </summary>
+        private void AttachRowGrip(AlbumSetButton button)
+        {
+            if (button == null || _reorder == null || ViewModel == null || !ViewModel.CanReorderSets)
+                return;
+
+            if (!button.TryGetComponent(out AlbumCategoryRowGrip grip))
+                grip = button.gameObject.AddComponent<AlbumCategoryRowGrip>();
+
+            grip.Attach(_reorder, button);
+        }
+
+        private void EnsureSomeSetOpen()
+        {
+            if (_openSet == null && _setButtons.Count > 0)
+                OpenSet(_setButtons[0]);
+        }
+
+        private AlbumSetButton FindButton(CardSetDefinition set)
+        {
+            if (set == null)
+                return null;
+
+            foreach (AlbumSetButton button in _setButtons)
+            {
+                if (button != null && button.Set != null && button.Set.SetId == set.SetId)
+                    return button;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// The Discovery half of opening: the open animation plays, and only then are the rows of
+        /// the sets just discovered brought in - a reveal started any earlier would play behind the
+        /// fade and be missed. The discovering itself has already happened, as the album opened
+        /// (see <see cref="OnIsOpenChanged"/>); only what the player sees of it waits.
+        ///
+        /// After a reveal the album turns to the set of the card on top of the hand, which is very
+        /// likely what the player opened it to file; with nothing new to bring in it is left on
+        /// whatever it was showing. An open that came from Smart Album Open has already been turned
+        /// to the set the skill asked for, and is left there.
+        ///
+        /// Abandoned if the album was shut, or shut and opened again, before the animation finished:
+        /// the rows stay built and invisible, and whichever open next gets through its animation
+        /// brings them in - which is why "anything new" is asked of the rows waiting, not of what
+        /// this open happened to discover.
+        /// </summary>
+        private async UniTask ShowThenRevealAsync(int generation, bool openedByFocus)
+        {
+            _awaitingReveal = true;
+
+            try
+            {
+                await Show(destroyCancellationToken);
+            }
+            finally
+            {
+                if (generation == _openGeneration)
+                    _awaitingReveal = false;
+            }
+
+            if (this == null || generation != _openGeneration || ViewModel == null
+                || !ViewModel.IsOpen.Value || !ViewModel.IsDiscovery)
+            {
+                return;
+            }
+
+            // Whatever changed while the animation played - a card filed onto a set's page, which
+            // the list's safety net counts as found - is caught up before the list is read.
+            SyncSetButtons();
+
+            bool revealing = PendingRevealCount > 0;
+
+            if (revealing && !openedByFocus)
+            {
+                AlbumSetButton handSet = FindButton(FrontHandSet());
+                if (handSet != null)
+                    OpenSet(handSet);
+            }
+
+            EnsureSomeSetOpen();
+
+            if (revealing)
+                ScrollToOpenSet();
+
+            RevealPending();
+        }
+
+        /// <summary>
+        /// Discovers the sets of the cards in hand and builds a row for each one that is new, at the
+        /// bottom of the list, invisible until <see cref="RevealPending"/> brings it in. Returns how
+        /// many rows were built.
+        /// </summary>
+        private int DiscoverHandSets()
+        {
+            if (ViewModel == null || !ViewModel.IsDiscovery
+                || setButtonsContainer == null || setButtonPrefab == null)
+            {
+                return 0;
+            }
+
+            IReadOnlyList<CardSetDefinition> found = ViewModel.DiscoverFromHand();
+            if (found == null || found.Count == 0)
+                return 0;
+
+            int built = 0;
+
+            foreach (CardSetDefinition set in found)
+            {
+                if (set == null || FindButton(set) != null)
+                    continue;
+
+                AlbumSetButton button = CreateSetButton(set);
+                RowGroup(button).alpha = 0f;
+
+                _setButtons.Add(button);
+                _pendingReveal.Add(button);
+                built++;
+            }
+
+            if (built > 0)
+            {
+                RefreshSetPulses();
+                RefreshDiscoveryChrome();
+            }
+
+            return built;
+        }
+
+        /// <summary>
+        /// Brings in every row waiting to be revealed: each fades up and flashes once, a beat after
+        /// the one before. A one-off - nothing is left on the row afterwards to say it is new.
+        /// Rows cannot be picked up, and the list cannot be rebuilt, until it has finished.
+        /// </summary>
+        private void RevealPending()
+        {
+            if (_pendingReveal.Count == 0)
+                return;
+
+            float longest = 0f;
+            int order = 0;
+
+            foreach (AlbumSetButton button in _pendingReveal)
+            {
+                if (button == null)
+                    continue;
+
+                float delay = order * revealStagger;
+                CanvasGroup group = RowGroup(button);
+
+                if (revealFadeDuration > 0f)
+                {
+                    Tween.Alpha(group, 0f, 1f, revealFadeDuration, Ease.OutQuad,
+                        startDelay: delay, useUnscaledTime: true);
+                }
+                else
+                {
+                    group.alpha = 1f;
+                }
+
+                float highlight = button.PlayDiscoveredHighlight(delay);
+                longest = Mathf.Max(longest, delay + revealFadeDuration, highlight);
+
+                order++;
+            }
+
+            _pendingReveal.Clear();
+            _revealEndsAt = Time.unscaledTime + longest;
+
+            // The counter and the empty-state line describe the rows that can be seen, so they move
+            // with the reveal rather than with the discovery that happened behind the open animation.
+            RefreshDiscoveryChrome();
+        }
+
+        /// <summary>
+        /// Rows built for sets just discovered and not brought in yet - invisible, waiting on the
+        /// open animation (or, for an album shut inside it, on the next one).
+        /// </summary>
+        private int PendingRevealCount
+        {
+            get
+            {
+                int count = 0;
+
+                foreach (AlbumSetButton button in _pendingReveal)
+                {
+                    if (button != null)
+                        count++;
+                }
+
+                return count;
+            }
+        }
+
+        /// <summary>
+        /// The row's own fade handle. The row prefab has none, and a fade over each graphic in it
+        /// would fight the glow's and the icon's own colours - so one is added, the first time a
+        /// row is revealed.
+        /// </summary>
+        private static CanvasGroup RowGroup(AlbumSetButton button)
+        {
+            if (!button.TryGetComponent(out CanvasGroup group))
+                group = button.gameObject.AddComponent<CanvasGroup>();
+
+            return group;
+        }
+
+        /// <summary>
+        /// Puts up or puts away everything only a Discovery album shows - the empty-state line, the
+        /// "3/50" counter, the reorder hint and the room the list makes for it - and, while nothing
+        /// is on show, clears the header labels that would otherwise show their authored
+        /// placeholders. In a Classic game this only ever switches those three labels off, and
+        /// leaves the list exactly where the prefab put it.
+        /// </summary>
+        private void RefreshDiscoveryChrome()
+        {
+            if (!_isSetUp)
+                return;
+
+            bool discovery = ViewModel != null && ViewModel.IsDiscovery;
+            bool empty = ShowsEmptyDiscoveryList;
+
+            SetShown(emptyStateLabel, empty);
+            if (empty && emptyStateLabel != null)
+                emptyStateLabel.SetText(LocalizedText.Get(EmptyStateLine));
+
+            // Rows still waiting to be revealed are left out of the count until they are, so the
+            // number goes up with the rows appearing rather than a moment before, behind the fade.
+            SetShown(counterLabel, discovery);
+            if (discovery && counterLabel != null)
+            {
+                int shown = Mathf.Max(0, ViewModel.DiscoveredCount - PendingRevealCount);
+                counterLabel.SetText($"{shown}/{ViewModel.TotalCount}");
+            }
+
+            // Shown or hidden and nothing else: the line is a row of the list's own layout group, so
+            // the rows below close over it on their own.
+            SetShown(reorderHintLabel, ShowsReorderHint);
+            RefreshReorderHint();
+
+            if (empty)
+                ClearSetHeader();
+        }
+
+        /// <summary>
+        /// Blanks the header over the spread. With no set open nothing else ever writes these, and
+        /// left alone they read what the prefab was authored with - a set name and a "10/50" for a
+        /// collection the player has not started.
+        /// </summary>
+        private void ClearSetHeader()
+        {
+            if (setName != null)
+                setName.SetImmediate(string.Empty);
+
+            if (collectionProgressText != null)
+                collectionProgressText.SetText(string.Empty);
+
+            _shownCollectionCount = -1;
+
+            RefreshPaging();
+        }
+
+        /// <summary>
+        /// Writes how to rearrange the list, for whatever the player is holding: a mouse is told to
+        /// click and hold; a pad is told to hold Y, and while a category is lifted on a pad, how to
+        /// put it down or send it back. The glyphs are asked of the pad's own bindings by name, so
+        /// they are right even on the frame the hardware changes.
+        ///
+        /// A pad whose Y the player has given to one of the album's own actions cannot pick a
+        /// category up (see <see cref="AlbumCategoryReorder.PadMoveAvailable"/>), so it is not
+        /// offered Y; it gets the mouse's line, which is still the way to do it. Rewritten on every
+        /// BindingsChanged, which a re-bind raises, so the two always agree.
+        /// </summary>
+        private void RefreshReorderHint()
+        {
+            if (reorderHintLabel == null || !reorderHintLabel.gameObject.activeSelf)
+                return;
+
+            string line;
+
+            bool liftedOnPad = _reorder != null && _reorder.IsLiftedOnPad;
+            bool padCanMove = liftedOnPad || (_reorder != null && _reorder.PadMoveAvailable);
+
+            if (ActiveInputScheme.IsGamepad && _input != null && padCanMove)
+            {
+                string move = _input.DisplayFor(GameInputActions.AlbumCategoryMove, InputScheme.Gamepad);
+
+                line = liftedOnPad
+                    ? LocalizedText.Format(ReorderHintLiftedLine, move,
+                        _input.DisplayFor(GameInputActions.Back, InputScheme.Gamepad))
+                    : LocalizedText.Format(ReorderHintPadLine, move);
+            }
+            else
+            {
+                line = LocalizedText.Get(ReorderHintMouseLine);
+            }
+
+            GlyphText.Write(reorderHintLabel, line);
+        }
+
+        private void OnInputSchemeChanged(InputScheme scheme) => RefreshReorderHint();
+
+        private static void SetShown(Component label, bool shown)
+        {
+            if (label != null && label.gameObject.activeSelf != shown)
+                label.gameObject.SetActive(shown);
+        }
+
+        // ---------------------------------------------------------------------------------------
+        // The album as the category reorder's host. See AlbumCategoryReorder.
+        // ---------------------------------------------------------------------------------------
+
+        IReadOnlyList<AlbumSetButton> IAlbumCategoryReorderHost.SetButtons => _setButtons;
+
+        AlbumSetButton IAlbumCategoryReorderHost.OpenSetButton => _openSet;
+
+        /// <summary>
+        /// Everything that has to be true for a category to be picked up. Only a list that is the
+        /// player's to arrange; never on the frame the album came up on; never while the open
+        /// animation or a reveal is still bringing rows in; never while a card is being dragged or
+        /// carried, or held up close; and never on the closing spread, where the list is not even
+        /// on screen and the album may be sealed.
+        /// </summary>
+        bool IAlbumCategoryReorderHost.MayReorder()
+        {
+            if (ViewModel == null || !ViewModel.CanReorderSets || !ViewModel.IsOpen.Value)
+                return false;
+
+            if (_isUnloading || Time.frameCount == _openedFrame || IsRevealing)
+                return false;
+
+            if (inspector != null && inspector.IsOpen)
+                return false;
+
+            if (drag != null && drag.IsDragging)
+                return false;
+
+            if (_gamepadCursor != null && _gamepadCursor.IsCarrying)
+                return false;
+
+            if (normalLayout != null && !normalLayout.activeInHierarchy)
+                return false;
+
+            if (finalLayout != null && (finalLayout.IsSealed || finalLayout.gameObject.activeInHierarchy))
+                return false;
+
+            return _setButtons.Count > 0;
+        }
+
+        /// <summary>
+        /// Keeps a move: in the save, through the view model, and in this view's own list, which
+        /// has to stay in the order the rows are drawn in for the pad's stepping to walk them right.
+        /// Both clamp the index the same way, so the two cannot come out different.
+        /// </summary>
+        bool IAlbumCategoryReorderHost.CommitReorder(AlbumSetButton button, int newIndex)
+        {
+            if (ViewModel == null || button == null || button.Set == null)
+                return false;
+
+            int from = _setButtons.IndexOf(button);
+            if (from < 0)
+                return false;
+
+            if (!ViewModel.MoveSet(button.Set.SetId, newIndex))
+                return false;
+
+            _setButtons.RemoveAt(from);
+            _setButtons.Insert(Mathf.Clamp(newIndex, 0, _setButtons.Count), button);
+
+            return true;
+        }
+
+        void IAlbumCategoryReorderHost.OnReorderLifted()
+        {
+            // The pick-up is felt as well as seen: a mouse player has been holding still for half a
+            // second, and on a pad the row lifts with the button already down.
+            AudioService?.Play(AudioSFXKey.ButtonClick);
+
+            RefreshReorderHint();
+        }
+
+        void IAlbumCategoryReorderHost.OnReorderEnded(bool moved)
+        {
+            if (moved)
+                AudioService?.Play(AudioSFXKey.ButtonClick);
+
+            RefreshReorderHint();
         }
     }
 }

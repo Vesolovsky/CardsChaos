@@ -82,5 +82,16 @@
         /// placement ghost appears.
         /// </summary>
         StoreDuplicateHere,
+
+        /// <summary>
+        /// Shown once at the start: which button opens the wheel of everything the HUD can do. It is
+        /// the only way into the album, the upgrades screen and the letters shelf for a player on a
+        /// pad or with mouse look on, so it is worth a line of its own at the beginning.
+        ///
+        /// On the end, like every id before it: the values are what the HUD prefab stores against its
+        /// authored hints, so inserting one in the middle slides every entry after it onto the wrong
+        /// hint.
+        /// </summary>
+        OpenSkillWheel,
     }
 }

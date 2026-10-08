@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.Services.Settings;
 using Vesolovsky.Core.UISystem;
+using Vesolovsky.Game.Letters;
 using Vesolovsky.Game.Services.Hud;
 using Vesolovsky.Game.Services.Skills;
 using Vesolovsky.Game.Services.Upgrades;
@@ -33,12 +34,15 @@ namespace Vesolovsky.Game.Views
         private readonly IInputActions _input;
         private readonly IGameSettingsService _settings;
         private readonly ILevitateTargeting _levitateTargeting;
+        private readonly ILetterArchive _letters;
 
         public event Action SkillsChanged;
         public event Action BindingsChanged;
         public event Action HintsEnabledChanged;
         public event Action<SkillId> SkillActivated;
         public event Action<HintId> HintRaised;
+        public event Action LettersChanged;
+        public event Action LettersAttentionRequested;
 
         public CardHand Hand => _hand;
 
@@ -60,7 +64,8 @@ namespace Vesolovsky.Game.Views
             [InjectOptional] IHudHints hudHints,
             [InjectOptional] IInputActions input,
             [InjectOptional] IGameSettingsService settings,
-            [InjectOptional] ILevitateTargeting levitateTargeting)
+            [InjectOptional] ILevitateTargeting levitateTargeting,
+            [InjectOptional] ILetterArchive letters)
         {
             _hand = hand;
             _skills = skills;
@@ -71,6 +76,7 @@ namespace Vesolovsky.Game.Views
             _input = input;
             _settings = settings;
             _levitateTargeting = levitateTargeting;
+            _letters = letters;
 
             _upgrades.Changed += OnUpgradesChanged;
             _skills.Activated += OnSkillActivated;
@@ -83,11 +89,25 @@ namespace Vesolovsky.Game.Views
 
             if (_settings != null)
                 _settings.Applied += OnSettingsApplied;
+
+            if (_letters != null)
+            {
+                _letters.Changed += OnLettersChanged;
+                _letters.ReadingFinished += OnLettersAttentionRequested;
+            }
         }
 
         public void ToggleAlbum() => _panels?.ToggleAlbum();
 
         public void ToggleUpgrades() => _panels?.ToggleUpgrades();
+
+        // Counted off the archive rather than the collection, so the readout and the shelf can
+        // never disagree about how many letters the game has.
+        public int LettersRead => _letters?.ReadCount ?? 0;
+
+        public int LettersTotal => _letters?.TotalCount ?? 0;
+
+        public void OpenLetterArchive() => _letters?.TryOpen();
 
         public void ToggleHandLayout() => _hand.ToggleLayout();
 
@@ -156,6 +176,12 @@ namespace Vesolovsky.Game.Views
             if (_settings != null)
                 _settings.Applied -= OnSettingsApplied;
 
+            if (_letters != null)
+            {
+                _letters.Changed -= OnLettersChanged;
+                _letters.ReadingFinished -= OnLettersAttentionRequested;
+            }
+
             base.Dispose();
         }
 
@@ -170,5 +196,9 @@ namespace Vesolovsky.Game.Views
         private void OnBindingsChanged() => BindingsChanged?.Invoke();
 
         private void OnSettingsApplied(GameSettingsData _) => HintsEnabledChanged?.Invoke();
+
+        private void OnLettersChanged() => LettersChanged?.Invoke();
+
+        private void OnLettersAttentionRequested() => LettersAttentionRequested?.Invoke();
     }
 }

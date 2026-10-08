@@ -66,6 +66,17 @@ namespace Vesolovsky.Core.Services.Input
         /// </summary>
         public static bool Suspended { get; set; }
 
+        /// <summary>
+        /// The same switch, for a UI that runs its own focus out in the ROOM - the skill wheel, which
+        /// drives a ring by angle rather than a selection between buttons.
+        ///
+        /// Separate from <see cref="Suspended"/> on purpose, and not for tidiness. The album's cursor
+        /// clears that one unconditionally every frame the album is shut, so a single write from
+        /// anywhere else is undone within the same frame and re-asserting it per frame is only a coin
+        /// flip over who wrote last. Two flags, one owner each, and no ordering to get right.
+        /// </summary>
+        public static bool SuspendedByRoomUi { get; set; }
+
         [Inject]
         public GamepadUiNavigator(
             [InjectOptional] IInputActions input = null,
@@ -223,6 +234,7 @@ namespace Vesolovsky.Core.Services.Input
         {
             return ActiveInputScheme.IsGamepad
                    && !Suspended
+                   && !SuspendedByRoomUi
                    && !WorldInteractionLock.RoomIsLive;
         }
 

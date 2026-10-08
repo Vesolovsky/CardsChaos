@@ -1328,6 +1328,217 @@ MonoBehaviour:
       Cards found: {0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 86898429276934144
+    m_Localized: <b>Load Game</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265792
+    m_Localized: Choose a save slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265793
+    m_Localized: Slot {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265794
+    m_Localized: Empty slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265795
+    m_Localized: This save can't be read
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460096
+    m_Localized: Overwrite slot {0}?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460097
+    m_Localized: The game saved in this slot will be erased.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460098
+    m_Localized: Choose a game mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460099
+    m_Localized: Classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460100
+    m_Localized: Discovery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460101
+    m_Localized: Every category is in the album from the start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460102
+    m_Localized: Categories are listed alphabetically
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460103
+    m_Localized: Every achievement can be earned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460104
+    m_Localized: The album starts with no categories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460105
+    m_Localized: Open the album with a card in hand to discover its category
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460106
+    m_Localized: Arrange the categories in any order you like
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460107
+    m_Localized: The A-to-Z achievement can't be earned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460108
+    m_Localized: Pick up a card to discover its category
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460109
+    m_Localized: Click and hold to reorder categories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460110
+    m_Localized: Hold {0} to reorder categories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460111
+    m_Localized: '{0} to place, {1} to cancel'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460112
+    m_Localized: The album lists its sets alphabetically in the language you are
+      reading. Changing this reorders them, and the cards already filed in some of
+      your saves would no longer be in order - so those saves could no longer earn
+      the A-to-Z achievement. Change it anyway?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470379556864
+    m_Localized: Letters {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277120
+    m_Localized: Letters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277121
+    m_Localized: Found {0} of {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277122
+    m_Localized: Not found yet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277123
+    m_Localized: Letters open/close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87608089315332096
+    m_Localized: Certificate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909454061568
+    m_Localized: Wheel menu open/close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810304
+    m_Localized: In the wheel menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810305
+    m_Localized: Pick up a card first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810306
+    m_Localized: Your hand is full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781824
+    m_Localized: Nothing to sort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781825
+    m_Localized: Album
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781826
+    m_Localized: Upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781827
+    m_Localized: Switch to hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781828
+    m_Localized: Switch to pile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086503936000
+    m_Localized: The Challenge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044864
+    m_Localized: Where Are the Cards?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044865
+    m_Localized: The Right Page
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044866
+    m_Localized: A Small Confession
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044867
+    m_Localized: Forget This
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044868
+    m_Localized: Do Not Read Into It
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044869
+    m_Localized: Was That Magic?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044870
+    m_Localized: How Irritating
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044871
+    m_Localized: Not Praise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044872
+    m_Localized: Patience, Not Magic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044873
+    m_Localized: He Hates Being Ignored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044874
+    m_Localized: The Thousandth Card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044875
+    m_Localized: My Old Wands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044876
+    m_Localized: The Collection, Restored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044877
+    m_Localized: Press <b>{0}</b> to open the wheel menu
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

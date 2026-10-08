@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using Vesolovsky.Core.Services.Save;
 using Vesolovsky.Core.UISystem.Init;
 using UniRx;
 using UnityEngine;
@@ -8,18 +9,40 @@ using Zenject;
 
 namespace Vesolovsky.Core.Services.Wallet
 {
-    public class WalletService : IWalletService, IAsyncInitializable
+    public class WalletService : IWalletService, IAsyncInitializable, IDisposable
     {
         public event Action<CurrencyType, long> RealCurrencyChanged;
 
         private readonly Dictionary<CurrencyType, IReactiveProperty<long>> _displayedCurrencies;
         private readonly IWallet _wallet;
+        private readonly ISaveLifecycle _saveLifecycle;
 
+        /// <param name="saveLifecycle">
+        /// Optional so a wallet that is not backed by a save (or a game without one) still binds.
+        /// When it is there, the displayed balances are re-read whenever the save behind the wallet
+        /// stops being the game it was.
+        /// </param>
         [Inject]
-        public WalletService(IWallet wallet)
+        public WalletService(IWallet wallet, [InjectOptional] ISaveLifecycle saveLifecycle = null)
         {
             _wallet = wallet;
             _displayedCurrencies = new Dictionary<CurrencyType, IReactiveProperty<long>>();
+            _saveLifecycle = saveLifecycle;
+
+            if (_saveLifecycle == null)
+                return;
+
+            _saveLifecycle.Cleared += ReseedDisplayedCurrencies;
+            _saveLifecycle.SlotChanged += ReseedDisplayedCurrencies;
+        }
+
+        public void Dispose()
+        {
+            if (_saveLifecycle == null)
+                return;
+
+            _saveLifecycle.Cleared -= ReseedDisplayedCurrencies;
+            _saveLifecycle.SlotChanged -= ReseedDisplayedCurrencies;
         }
 
         /// <summary>
@@ -37,6 +60,49 @@ namespace Vesolovsky.Core.Services.Wallet
             }
 
             return UniTask.CompletedTask;
+        }
+
+        /// <summary>
+        /// Takes the displayed balances from the wallet again, after a new game or a change of save
+        /// slot.
+        ///
+        /// The displayed balances are a copy, taken once at boot, that the real ones are then kept
+        /// in step with by delta - <see cref="AddRealCurrency"/> adds the same amount to both. That
+        /// only holds while both started from the same save. Once the save behind the wallet is
+        /// wiped or replaced, every later delta would be added to the old game's figure. The same
+        /// reactive properties are updated rather than replaced, so anything already bound to them
+        /// follows along; a currency the new save does not have reads zero.
+        /// </summary>
+        private void ReseedDisplayedCurrencies()
+        {
+            try
+            {
+                var present = new HashSet<CurrencyType>();
+
+                foreach (CurrencyType type in _wallet.FetchAllCurrencyTypes())
+                {
+                    present.Add(type);
+                    long balance = _wallet.FetchBalance(type);
+
+                    if (_displayedCurrencies.TryGetValue(type, out IReactiveProperty<long> displayed))
+                        displayed.Value = balance;
+                    else
+                        _displayedCurrencies[type] = new ReactiveProperty<long>(balance);
+                }
+
+                foreach (KeyValuePair<CurrencyType, IReactiveProperty<long>> pair in _displayedCurrencies)
+                {
+                    if (!present.Contains(pair.Key))
+                        pair.Value.Value = 0;
+                }
+            }
+            catch (Exception e)
+            {
+                // Raised from the middle of a new game or a slot change. A wallet that cannot read
+                // the new save must not take that change down with it; it will show a stale figure
+                // until the next sync instead.
+                Debug.LogException(e);
+            }
         }
 
         public IReadOnlyReactiveProperty<long> GetDisplayCurrency(CurrencyType type)

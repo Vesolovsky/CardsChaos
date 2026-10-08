@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
 using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
@@ -85,16 +86,18 @@ namespace Vesolovsky.Game.Views
 
         [SerializeField] private VText translateSetNamesValueText;
 
-        [Tooltip("Optional. Says whether this save can still earn the A-to-Z achievement. Shown " +
-                 "wherever this screen is opened from, the menu included - there is one save, so " +
-                 "the answer is the same either way. Needs room for two lines of small text: it " +
-                 "has to explain what it is telling the player, not just label it.")]
+        [Tooltip("Optional. Says whether the save being played - the active slot's - can still " +
+                 "earn the A-to-Z achievement. Shown wherever this screen is opened from, the menu " +
+                 "included - the menu's save is the active slot's too, so the answer is the same " +
+                 "either way. Needs room for two lines of small text: it has to explain what it " +
+                 "is telling the player, not just label it.")]
         [SerializeField] private VText alphabeticalRunText;
 
         [Tooltip("The row the line above sits in - its own label, spacing and background. Taken " +
-                 "away whole when no game has been started yet, because there is no run to report " +
-                 "on and an empty row with a heading over it reads as something failing to load. " +
-                 "Leave empty to hide only the text.")]
+                 "away whole when no game has been started yet, or when the active slot's game is " +
+                 "a Discovery one that cannot earn the achievement, because there is no run to " +
+                 "report on and an empty row with a heading over it reads as something failing to " +
+                 "load. Leave empty to hide only the text.")]
         [SerializeField] private GameObject alphabeticalRunSection;
 
         [Tooltip("Optional. \"Ask Mira to help find the missing cards\": gathers every card still " +
@@ -179,7 +182,8 @@ namespace Vesolovsky.Game.Views
 
         private DynamicViewsCanvas _dynamicViewsCanvas;
 
-        // Absent outside a game: the main menu has no album and no run to protect.
+        // Bound in a game and in the main menu (which reads the run off the save); absent only
+        // where there is no save behind this screen at all, and then there is no run to protect.
         private IAlphabeticalRunGuard _alphabeticalRun;
         private IMissingCardsHelp _missingCards;
         private IView _activePopup;
@@ -1043,7 +1047,8 @@ namespace Vesolovsky.Game.Views
             {
                 ConfirmReorder(
                     () => LocalizationSettings.SelectedLocale = target,
-                    RefreshLanguageDropdown).Forget();
+                    RefreshLanguageDropdown,
+                    _alphabeticalRun.OtherSavesSurviveLanguage(target.Identifier.Code)).Forget();
 
                 return;
             }
@@ -1057,7 +1062,8 @@ namespace Vesolovsky.Game.Views
             {
                 ConfirmReorder(
                     () => OnTranslateSetNamesChanged(value),
-                    () => translateSetNamesToggle?.SetIsOnWithoutNotify(!value)).Forget();
+                    () => translateSetNamesToggle?.SetIsOnWithoutNotify(!value),
+                    _alphabeticalRun.OtherSavesSurviveTranslateNames(value)).Forget();
 
                 return;
             }
@@ -1067,28 +1073,52 @@ namespace Vesolovsky.Game.Views
 
         /// <summary>
         /// Whether a reorder is about to cost the player something worth stopping for: there is a
-        /// run still going with cards already in it, and the new order would not accept them.
-        /// A null answer means nobody is tracking a run - no game behind this screen - which is
-        /// never a reason to interrupt.
+        /// run still going with cards already in it - in the game being played or in another save
+        /// slot - and the new order would not accept them. A null answer means nobody is tracking a
+        /// run - no save behind this screen - which is never a reason to interrupt.
+        ///
+        /// Asked the same way whatever the active slot holds - a Discovery game included. That game
+        /// has no run of its own and the guard never counts it, but the language is global: the
+        /// switch reorders the album of every other slot too, and a Classic game in one of them
+        /// can lose its run to it. The warning then says "some of your saves", which is the truth
+        /// for a player whose open game could not have lost anything. Only the A-to-Z line is
+        /// hidden for a Discovery game (<see cref="RefreshAlphabeticalRunLine"/>), because that
+        /// line is about the open game alone.
         /// </summary>
         private bool WouldCostTheRun(bool? survives) =>
-            _alphabeticalRun != null && _alphabeticalRun.IsWorthProtecting && survives == false;
+            _alphabeticalRun != null
+            && _alphabeticalRun.IsWorthProtecting
+            && survives == false;
 
         /// <summary>
         /// Asks before reordering the album under a run in progress. Confirming makes the change
-        /// and gives up the achievement for this save - the run is broken by whoever notices the
-        /// order moved, not here, so this only has to make the change. Declining puts the control
+        /// and gives up the achievement for every save it costs - the run is broken by whoever
+        /// notices the order moved, not here (the game being played at once, any other slot when
+        /// it is next loaded), so this only has to make the change. Declining puts the control
         /// back where it was, since neither the dropdown nor the toggle has been told to wait.
+        ///
+        /// The wording depends on whose run it is. While only the game being played would lose
+        /// its run the warning says "this save", as it always has; as soon as another slot's would,
+        /// it says "some of your saves" - which covers this one too, and does not leave a player
+        /// with one game open wondering why it talks about others they cannot see.
         /// </summary>
-        private async UniTask ConfirmReorder(Action proceed, Action revert)
+        private async UniTask ConfirmReorder(Action proceed, Action revert, bool otherSavesSurvive)
         {
-            await ShowPopup(
-                LocalizedText.Get("Alphabetical run at risk"),
-                LocalizedText.Get(
+            string body = otherSavesSurvive
+                ? LocalizedText.Get(
                     "The album lists its sets alphabetically in the language you are reading. " +
                     "Changing this reorders them, and the cards you have already filed would no " +
                     "longer be in order - so this save could no longer earn the A-to-Z " +
-                    "achievement. Change it anyway?"),
+                    "achievement. Change it anyway?")
+                : LocalizedText.Get(
+                    "The album lists its sets alphabetically in the language you are reading. " +
+                    "Changing this reorders them, and the cards already filed in some of your " +
+                    "saves would no longer be in order - so those saves could no longer earn the " +
+                    "A-to-Z achievement. Change it anyway?");
+
+            await ShowPopup(
+                LocalizedText.Get("Alphabetical run at risk"),
+                body,
                 ConfirmationPopupButtons.ConfirmAndDecline,
                 confirmAction: () =>
                 {
@@ -1113,14 +1143,18 @@ namespace Vesolovsky.Game.Views
         /// in the run, and it is gone for that save. Worth saying plainly on the screen that can
         /// cost it.
         ///
-        /// Hidden outside a game, where there is no run to report on.
+        /// Hidden outside a game, and for a Discovery game, where there is no run to report on.
         /// </summary>
         private void RefreshAlphabeticalRunLine()
         {
-            // There is one save in this game, so the answer is the same whether this screen was
-            // opened from the room or from the menu. Only a save nobody has played yet has nothing
-            // to say - and then the whole row goes, heading and all.
-            bool hasRun = _alphabeticalRun != null && _alphabeticalRun.IsGameStarted;
+            // About the active slot's save only - the one being played, or the one Continue would
+            // load - and the menu holds that same save, so the answer is the same whether this
+            // screen was opened from the room or from the menu. A save nobody has played yet has
+            // nothing to say, and neither has a Discovery game, which cannot earn the achievement
+            // at all - and then the whole row goes, heading and all.
+            bool hasRun = _alphabeticalRun != null
+                          && _alphabeticalRun.IsGameStarted
+                          && _alphabeticalRun.IsApplicable;
 
             if (alphabeticalRunSection != null)
                 alphabeticalRunSection.SetActive(hasRun);
@@ -1479,6 +1513,44 @@ namespace Vesolovsky.Game.Views
             }
         }
 
+        /// <summary>
+        /// Spells an action's name out as words - "AlbumCategoryPrevious" reads as "Album category
+        /// previous". The last resort for naming a control that has no row of its own, and the only
+        /// text here that is not translated: everything the player reads in the ordinary course of
+        /// things comes from a row's own label.
+        /// </summary>
+        private static string Humanize(string actionName)
+        {
+            if (string.IsNullOrEmpty(actionName))
+                return string.Empty;
+
+            var words = new StringBuilder(actionName.Length + 8);
+
+            for (int i = 0; i < actionName.Length; i++)
+            {
+                char character = actionName[i];
+
+                if (i == 0)
+                {
+                    words.Append(char.ToUpperInvariant(character));
+                    continue;
+                }
+
+                // A capital starts a new word, except inside a run of them - so "UiScroll" does not
+                // come apart into "U i scroll".
+                if (char.IsUpper(character) && !char.IsUpper(actionName[i - 1]))
+                {
+                    words.Append(' ');
+                    words.Append(char.ToLowerInvariant(character));
+                    continue;
+                }
+
+                words.Append(character);
+            }
+
+            return words.ToString();
+        }
+
         private async UniTask ShowConflictPopup(
             KeyBindEntry entry,
             RebindConflictInfo conflict,
@@ -1491,7 +1563,12 @@ namespace Vesolovsky.Game.Views
                 ? FindGamepadEntry(conflict.ConflictingActionName)
                 : FindInputEntry(conflict.ConflictingActionName);
 
-            string conflictingName = conflicting?.DisplayName ?? conflict.ConflictingActionName;
+            // A clash can also be with a control that has no row at all - one the player may not
+            // re-bind, and so has nothing to show them. There is no label to borrow in that case,
+            // so the action's own name is spelled out as words rather than handed over as the
+            // identifier it is written as in the project.
+            string conflictingName = conflicting?.DisplayName
+                                     ?? Humanize(conflict.ConflictingActionName);
 
             await ShowPopup(
                 LocalizedText.Get("Binding conflict"),
@@ -1664,8 +1741,10 @@ namespace Vesolovsky.Game.Views
             }
 
             // Either the row names no action, or it names one this device does not bind - the pad
-            // has no Escape and the keyboard no Start. Its own words are the answer then.
-            return entry.InfoText;
+            // has no Escape and the keyboard no Start. Its own words are the answer then, in the
+            // player's language: an info row's text is authored in English on the prefab and looked
+            // up by that English, the same as every other line written from code.
+            return LocalizedText.Get(entry.InfoText);
         }
 
         private static void SetSliderWithoutNotify(Slider slider, float value)

@@ -144,6 +144,32 @@ namespace Vesolovsky.Game.Views.Album
         }
 
         /// <summary>
+        /// Takes the strip off every set: no pages, no slots, nothing to page through. For a
+        /// Discovery album whose list was first built before the save had loaded - as a full Classic
+        /// list, because nothing yet said otherwise - and turns out not to include the set it had
+        /// opened. Leaving that set's pages up would show the player a category they have not found.
+        ///
+        /// The pages and slots are only switched off, not destroyed; the next <see cref="Show"/>
+        /// switches them back on, the same reuse every set switch relies on.
+        /// </summary>
+        public void ShowNothing()
+        {
+            SetFullResolutionPages(-1);
+
+            if (_slideTween.isAlive)
+                _slideTween.Stop();
+
+            _set = null;
+            PageCount = 0;
+            PageIndex = 0;
+
+            for (int i = 0; i < _pages.Count; i++)
+                _pages[i].gameObject.SetActive(false);
+
+            PageChanged?.Invoke();
+        }
+
+        /// <summary>
         /// Re-reads every slot of the open set from the album, leaving the page position alone.
         /// Used when the album opens, so cards filed in a previous session (which only land in the
         /// save after the async load) show up even though the strip was first built empty.

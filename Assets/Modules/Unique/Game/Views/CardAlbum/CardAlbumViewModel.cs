@@ -49,6 +49,10 @@ namespace Vesolovsky.Game.Views
         private readonly ICardFactory _cardFactory;
         private readonly IWorldInteractionLock _worldLock;
         private readonly IAlbumSetOrder _setOrder;
+
+        // What the list actually shows - see Sets. Optional, like the order beneath it: without it
+        // the album is a Classic one and reads the order (or the bare catalog) as it always did.
+        private readonly IAlbumSetList _setList;
         private readonly IPlayerStats _stats;
         private readonly IUpgradeService _upgrades;
         private readonly PermanentUpgradeDefinition _setSense;
@@ -94,12 +98,25 @@ namespace Vesolovsky.Game.Views
 
         public bool IsEndgameCardFiled => EndgameCard.IsValid;
 
-        // Drawn from the order service rather than straight off the catalog, so the album lists its
-        // sets shuffled by default and A-to-Z once Alphabetical Sets is claimed. The order is read
-        // afresh each time the buttons are built. Falls back to the plain catalog order while the
-        // upgrade system is not yet wired in.
+        // Drawn from the set list service, which in a Classic game is the alphabetical order passed
+        // straight through and in a Discovery game is the sets found so far, in the player's order.
+        // Read afresh each time the buttons are built. Without the list service it falls back to
+        // the order, and without that to the plain catalog order, exactly as it did before modes.
         public IReadOnlyList<CardSetDefinition> Sets =>
-            _setOrder != null ? _setOrder.GetOrderedSets() : _catalog.Sets;
+            _setList != null ? _setList.Sets
+            : _setOrder != null ? _setOrder.GetOrderedSets()
+            : _catalog.Sets;
+
+        public bool IsDiscovery => _setList != null && _setList.IsDiscovery;
+
+        public int DiscoveredCount => _setList != null ? _setList.DiscoveredCount : CountCollectionSets();
+
+        public int TotalCount => _setList != null ? _setList.TotalCount : CountCollectionSets();
+
+        // Discovery only, and deliberately not refused in the read-only album: the order of the
+        // list is not part of the collection, so arranging it from the menu changes nothing a
+        // display case is there to protect.
+        public bool CanReorderSets => IsDiscovery;
 
         // The one set flagged out of the collection - the endgame set. Found by the flag rather than
         // by id so nothing here has to be told which set it is.
@@ -157,7 +174,8 @@ namespace Vesolovsky.Game.Views
             [InjectOptional] IUpgradeService upgrades,
             [InjectOptional] UpgradeCatalog upgradeCatalog,
             [InjectOptional] ISaveService<GameSave> saveService = null,
-            [InjectOptional] ISaveCoordinator saveCoordinator = null)
+            [InjectOptional] ISaveCoordinator saveCoordinator = null,
+            [InjectOptional] IAlbumSetList setList = null)
         {
             _catalog = catalog;
             _album = album;
@@ -165,6 +183,7 @@ namespace Vesolovsky.Game.Views
             _cardFactory = cardFactory;
             _worldLock = worldLock;
             _setOrder = setOrder;
+            _setList = setList;
             _stats = stats;
             _upgrades = upgrades;
             _saveService = saveService;
@@ -237,6 +256,78 @@ namespace Vesolovsky.Game.Views
         }
 
         public int CountFiled(string setId) => _album.CountCorrect(setId);
+
+        public CardSetDefinition FindSet(string setId) =>
+            string.IsNullOrEmpty(setId) ? null : _catalog.FindSet(setId);
+
+        /// <summary>
+        /// Every card in the hand, not only the one on top: the player opened the album carrying
+        /// all of them, and asking them to cycle each card to the top before its category would
+        /// appear would turn a discovery into a chore.
+        ///
+        /// Refused in the read-only album, which has no hand, and wherever the hand is missing. The
+        /// list service does the rest - which sets count, what is already listed, what order a batch
+        /// goes in, and telling the save.
+        /// </summary>
+        public IReadOnlyList<CardSetDefinition> DiscoverFromHand()
+        {
+            if (_setList == null || !IsDiscovery || IsReadOnly || _hand == null
+                || _hand.Cards.Count == 0)
+            {
+                return Array.Empty<CardSetDefinition>();
+            }
+
+            var setIds = new List<string>(_hand.Cards.Count);
+
+            foreach (Card card in _hand.Cards)
+            {
+                string setId = card != null && card.Identity != null ? card.Identity.SetId : null;
+                if (!string.IsNullOrEmpty(setId))
+                    setIds.Add(setId);
+            }
+
+            return _setList.Discover(setIds);
+        }
+
+        /// <summary>
+        /// The move itself is the list service's, which also marks the save dirty. In the room that
+        /// is all it needs: the auto-save and the quit write pick it up, each capturing the room
+        /// first, and when the room is written stays theirs to decide - not every drag's.
+        ///
+        /// The menu's display case is different. No game is being played behind it, so nothing else
+        /// the player does there is going to make a write soon - a reorder left only marked would
+        /// sit in memory until the auto-save interval or the quit, and a crash in between would
+        /// quietly undo it. So there it asks for an ordinary write straight away. Not forced: it is
+        /// skipped if something already wrote the change, it waits out a write in flight or a slot
+        /// change, and it captures whatever contributors are registered, which in the menu is none.
+        /// Not awaited either - the drop must not wait on the disk, and a failed write leaves the
+        /// save dirty for the next one to retry, as every other failed write does.
+        /// </summary>
+        public bool MoveSet(string setId, int index)
+        {
+            if (!CanReorderSets || !_setList.Move(setId, index))
+                return false;
+
+            if (IsReadOnly && _saveCoordinator != null)
+                _saveCoordinator.SaveNow().Forget();
+
+            return true;
+        }
+
+        // Every set that counts toward the collection, for when no list service is bound: a bare
+        // album lists all of them, so all of them are "found".
+        private int CountCollectionSets()
+        {
+            int count = 0;
+
+            foreach (CardSetDefinition set in _catalog.Sets)
+            {
+                if (set != null && set.CountsTowardCollection)
+                    count++;
+            }
+
+            return count;
+        }
 
         /// <summary>
         /// Whether a set's button should breathe - "Set sense", bought once, marking the sets the

@@ -203,7 +203,19 @@ namespace Vesolovsky.Core.Services.Input
             if (IsCapturing)
                 CancelCapture();
 
-            InputRebindDraftEntry entry = GetEntry(actionName);
+            // Reported rather than thrown, and before anything is taken apart. A screen can name an
+            // action this device no longer lets the player move - a row left in a prefab after the
+            // action was taken off the re-bindable list - and the caller has already put a prompt on
+            // screen by the time it asks. Thrown from here, that prompt is left up with no capture
+            // running and no buttons on it, which on a pad is a dead end out of the whole screen.
+            if (!TryGetEntry(actionName, out InputRebindDraftEntry entry))
+            {
+                onFailed?.Invoke(
+                    $"Action '{actionName}' is not part of the re-bindable set for {Scheme}.");
+
+                return;
+            }
+
             InputAction action = _inputActions.Find(actionName);
             if (action == null)
             {
@@ -292,7 +304,10 @@ namespace Vesolovsky.Core.Services.Input
         public RebindConflictInfo FindConflict(string actionName, string candidatePath)
         {
             ThrowIfDisposed();
-            GetEntry(actionName); // Validate the target even if candidatePath is empty.
+
+            // Validates the target even if candidatePath is empty, and carries the shipped default
+            // into the fixed half of the check below.
+            InputRebindDraftEntry target = GetEntry(actionName);
 
             string candidateKey = InputBindingConflict.Normalize(candidatePath);
             if (string.IsNullOrEmpty(candidateKey))
@@ -318,6 +333,74 @@ namespace Vesolovsky.Core.Services.Input
                     continue;
 
                 return new RebindConflictInfo(actionName, entry.ActionName, candidatePath);
+            }
+
+            return FindFixedConflict(actionName, candidatePath, candidateKey, target.DefaultPath);
+        }
+
+        /// <summary>
+        /// The other half of the conflict check: the actions that are live on this device but that the
+        /// player is not allowed to move, so they never appear in a draft.
+        ///
+        /// Without this the check has a blind spot exactly where it matters most. The pad's north
+        /// button carries the skill wheel - the only way a pad reaches the album, the upgrades screen
+        /// and the letters shelf - and the wheel is deliberately not re-bindable for that reason. A
+        /// check that only looked at the editable rows would report that button as free, and the
+        /// player would land a second action on it with no warning at all.
+        ///
+        /// Read off the asset rather than from a list of names, so an action added later is covered
+        /// without anybody remembering to come back here. Reported rather than refused: this is a
+        /// clash the draft cannot resolve by unbinding the other side, so the player is told and the
+        /// decision stays theirs.
+        /// </summary>
+        private RebindConflictInfo FindFixedConflict(
+            string actionName, string candidatePath, string candidateKey, string defaultPath)
+        {
+            InputActionAsset asset = _inputActions.Asset;
+            if (asset == null)
+                return RebindConflictInfo.None(actionName, candidatePath);
+
+            // Putting a row back where the game ships it is never worth a warning. Everything this
+            // half of the check can report is an action the player may not move, so its path is the
+            // shipped one too - which makes any overlap here the arrangement the game was authored
+            // with rather than anything the player did. Several of those are deliberate: Album
+            // open/close shares B with backing out, and Cards swap shares the View button with
+            // holding the HUD's labels out, pairs that work by what reads them and when rather than
+            // by sitting in different parts of the game, so no context can describe them as safe.
+            // Without this, pressing Reset on those rows asked the player to confirm a clash they
+            // had not caused and could not avoid.
+            //
+            // Only the fixed half. A second re-bindable action the player has moved onto this
+            // default is a clash they did cause, and the loop in FindConflict still reports it.
+            if (!string.IsNullOrEmpty(candidateKey)
+                && string.Equals(
+                    candidateKey,
+                    InputBindingConflict.Normalize(defaultPath),
+                    StringComparison.Ordinal))
+                return RebindConflictInfo.None(actionName, candidatePath);
+
+            foreach (InputAction action in asset)
+            {
+                if (string.Equals(action.name, actionName, StringComparison.Ordinal))
+                    continue;
+
+                // Already covered by the loop above, and covered better - that one knows the draft's
+                // pending path rather than the asset's current one.
+                if (TryGetEntry(action.name, out InputRebindDraftEntry _))
+                    continue;
+
+                if (!string.Equals(
+                        InputBindingConflict.Normalize(_inputActions.PathFor(action.name, Scheme)),
+                        candidateKey,
+                        StringComparison.Ordinal))
+                    continue;
+
+                // Two actions on one button is only a clash where both are read at the same moment -
+                // the wheel and the album's category move share the pad's north button on purpose.
+                if (GameInputActions.MayShareBinding(actionName, action.name))
+                    continue;
+
+                return new RebindConflictInfo(actionName, action.name, candidatePath);
             }
 
             return RebindConflictInfo.None(actionName, candidatePath);
@@ -503,15 +586,31 @@ namespace Vesolovsky.Core.Services.Input
 
         private InputRebindDraftEntry GetEntry(string actionName)
         {
-            for (int i = 0; i < _entries.Count; i++)
-            {
-                if (string.Equals(_entries[i].ActionName, actionName, StringComparison.Ordinal))
-                    return _entries[i];
-            }
+            if (TryGetEntry(actionName, out InputRebindDraftEntry entry))
+                return entry;
 
             throw new ArgumentException(
                 $"Action '{actionName}' is not part of the rebindable set for {Scheme}.",
                 nameof(actionName));
+        }
+
+        /// <summary>
+        /// The draft's entry for an action, or false when this device does not let the player move it.
+        /// For the one caller that must not throw - see <see cref="BeginCapture"/>.
+        /// </summary>
+        private bool TryGetEntry(string actionName, out InputRebindDraftEntry entry)
+        {
+            for (int i = 0; i < _entries.Count; i++)
+            {
+                if (string.Equals(_entries[i].ActionName, actionName, StringComparison.Ordinal))
+                {
+                    entry = _entries[i];
+                    return true;
+                }
+            }
+
+            entry = null;
+            return false;
         }
 
         private void ThrowIfDisposed()

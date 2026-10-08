@@ -33,6 +33,11 @@ namespace Vesolovsky.Game.Services.Upgrades
         // no key of its own: CurrentLocale already folds it in, and it is all Build depends on.
         private string _cachedLocale;
 
+        // The key of the cached order (see CurrentOrderKey). Set beside _current, from the same
+        // reading of the language and the setting, so the key and the list it names can never come
+        // from two different moments.
+        private string _currentKey;
+
         [Inject]
         public AlbumSetOrder(ICardCatalog catalog, [InjectOptional] IGameSettingsService gameSettings)
         {
@@ -77,13 +82,42 @@ namespace Vesolovsky.Game.Services.Upgrades
                 return _current;
 
             _cachedLocale = CurrentLocale;
-            _current = Build(_cachedLocale, TranslateNames);
+
+            bool translateNames = TranslateNames;
+            _currentKey = OrderKey(_cachedLocale, translateNames);
+            _current = Build(_cachedLocale, translateNames);
 
             return _current;
         }
 
         public IReadOnlyList<CardSetDefinition> PreviewOrderedSets(
             string localeCode, bool translateNames) => Build(localeCode, translateNames);
+
+        /// <summary>
+        /// The key of the order <see cref="GetOrderedSets"/> hands out - settling that order first
+        /// if nobody has asked for it yet, so the two always describe the same list.
+        /// </summary>
+        public string CurrentOrderKey
+        {
+            get
+            {
+                GetOrderedSets();
+                return _currentKey;
+            }
+        }
+
+        public string PreviewOrderKey(string localeCode, bool translateNames) =>
+            OrderKey(localeCode, translateNames);
+
+        /// <summary>
+        /// The language whose baked order <see cref="Build"/> reads - and so the order's key. One
+        /// place for it, so the key a run is stamped with can never name a different list from
+        /// the one it was judged against.
+        /// </summary>
+        private static string OrderKey(string localeCode, bool translateNames) =>
+            translateNames && !string.IsNullOrEmpty(localeCode)
+                ? localeCode
+                : AlbumSetOrderTable.SourceLocaleCode;
 
         /// <summary>
         /// The language the order is taken in. English while the names are shown in English -
@@ -99,9 +133,7 @@ namespace Vesolovsky.Game.Services.Upgrades
 
         private List<CardSetDefinition> Build(string localeCode, bool translateNames)
         {
-            string code = translateNames && !string.IsNullOrEmpty(localeCode)
-                ? localeCode
-                : AlbumSetOrderTable.SourceLocaleCode;
+            string code = OrderKey(localeCode, translateNames);
 
             IReadOnlyList<string> baked = AlbumSetOrderTable.For(code);
 

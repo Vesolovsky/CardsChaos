@@ -1436,6 +1436,219 @@ MonoBehaviour:
       Cartas encontradas: {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 86898429276934144
+    m_Localized: Carregar jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265792
+    m_Localized: "Escolhe um espa\xE7o para guardar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265793
+    m_Localized: "Espa\xE7o {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265794
+    m_Localized: "Espa\xE7o vazio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265795
+    m_Localized: "N\xE3o \xE9 poss\xEDvel ler este jogo guardado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460096
+    m_Localized: "Substituir o espa\xE7o {0}?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460097
+    m_Localized: "O jogo guardado neste espa\xE7o vai ser apagado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460098
+    m_Localized: Escolhe um modo de jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460099
+    m_Localized: "Cl\xE1ssico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460100
+    m_Localized: Descoberta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460101
+    m_Localized: "Todas as categorias est\xE3o no \xE1lbum desde o in\xEDcio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460102
+    m_Localized: "As categorias est\xE3o por ordem alfab\xE9tica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460103
+    m_Localized: Todas as proezas podem ser obtidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460104
+    m_Localized: "O \xE1lbum come\xE7a sem categorias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460105
+    m_Localized: "Abre o \xE1lbum com uma carta na m\xE3o para descobrires a categoria
+      dela"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460106
+    m_Localized: Organiza as categorias pela ordem que quiseres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460107
+    m_Localized: "N\xE3o \xE9 poss\xEDvel obter a proeza \xABde A a Z\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460108
+    m_Localized: Apanha uma carta para descobrires a categoria dela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460109
+    m_Localized: "Clica e mant\xE9m premido para reordenar as categorias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460110
+    m_Localized: "Mant\xE9m {0} premido para reordenar as categorias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460111
+    m_Localized: '{0} para colocar, {1} para cancelar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460112
+    m_Localized: "O \xE1lbum organiza as s\xE9ries por ordem alfab\xE9tica no idioma
+      em que o est\xE1s a ler. Alterar isto muda a ordem, e as cartas que j\xE1 arrumaste
+      em alguns dos teus jogos guardados deixariam de estar em ordem, pelo que esses
+      jogos guardados j\xE1 n\xE3o poderiam obter a proeza \xABde A a Z\xBB. Alterar
+      mesmo assim?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470379556864
+    m_Localized: Cartas {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277120
+    m_Localized: Cartas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277121
+    m_Localized: '{0} de {1} encontradas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277122
+    m_Localized: "Ainda n\xE3o encontrada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277123
+    m_Localized: Abrir/fechar cartas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87608089315332096
+    m_Localized: Certificado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909454061568
+    m_Localized: Abrir/fechar menu circular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810304
+    m_Localized: No menu circular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810305
+    m_Localized: Primeiro apanha uma carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810306
+    m_Localized: "Tens a m\xE3o cheia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781824
+    m_Localized: Nada para ordenar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781825
+    m_Localized: "\xC1lbum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781826
+    m_Localized: Melhorias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781827
+    m_Localized: "Ir para a m\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781828
+    m_Localized: Ir para o monte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086503936000
+    m_Localized: O desafio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044864
+    m_Localized: "Onde est\xE3o as cartas?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044865
+    m_Localized: "A p\xE1gina certa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044866
+    m_Localized: "Uma pequena confiss\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044867
+    m_Localized: Esquece isto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044868
+    m_Localized: "N\xE3o leias nada nisto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044869
+    m_Localized: Isso foi magia?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044870
+    m_Localized: Que irritante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044871
+    m_Localized: "N\xE3o \xE9 um elogio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044872
+    m_Localized: "Paci\xEAncia, n\xE3o magia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044873
+    m_Localized: Odeia ser ignorado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044874
+    m_Localized: "A mil\xE9sima carta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044875
+    m_Localized: As minhas varinhas antigas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044876
+    m_Localized: "A cole\xE7\xE3o, restaurada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044877
+    m_Localized: Prime <b>{0}</b> para abrir o menu circular
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

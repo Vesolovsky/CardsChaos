@@ -1,20 +1,55 @@
+using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.UISystem;
 using Vesolovsky.Core.UISystem.UIComponents;
+using Zenject;
 
 namespace Vesolovsky.Game.Views
 {
+    /// <summary>
+    /// The shared yes/no (or just OK) question, stacked over whatever asked it.
+    ///
+    /// On a popup with a Decline button, B on a pad and Escape answer Decline - the same as every
+    /// other layer in the game, where those two back out of whatever the player is inside. A popup
+    /// without one (a notice with only OK, a rebind prompt with no buttons at all) ignores them:
+    /// there is no "no" to give, and the screen that raised a rebind prompt reads its own way out.
+    /// </summary>
     public class ConfirmationPopupView : View<IConfirmationPopupViewModel>, IPopup
     {
         [SerializeField] private VText titleText;
         [SerializeField] private VText descriptionText;
         [SerializeField] private VButton confirmButton;
         [SerializeField] private VButton declineButton;
+
+        private InputAction _cancelAction;
+        private InputAction _backAction;
+
+        // Up, finished opening, and not yet answered - the only stretch in which B and Escape
+        // count as Decline. Not while it is still fading in, so a press meant for the screen
+        // behind cannot answer a question the player has not had a chance to read.
+        [NonSerialized] private bool _acceptsBackOut;
+
+        // One answer per question. Without it a second press while the popup fades out - a click
+        // on the other button, or Escape after a click - would run the other callback as well, and
+        // the screen that asked would be told both yes and no.
+        [NonSerialized] private bool _answered;
+
+        [Inject]
+        private void InjectPopupInput([InjectOptional] IInputActions input)
+        {
+            if (input == null)
+                return;
+
+            // Backing out, from either kind of hardware: Escape on the keyboard, B on a pad.
+            _cancelAction = input.Find(GameInputActions.Cancel);
+            _backAction = input.Find(GameInputActions.Back);
+        }
 
         protected override void InitialViewSetup(IViewInitData viewInitData)
         {
@@ -108,6 +143,9 @@ namespace Vesolovsky.Game.Views
             await base.Show(ct, immediately);
 
             FocusDefaultButton();
+
+            // Only if it is still up: a popup shut again mid-open comes back here too.
+            _acceptsBackOut = IsShown;
         }
 
         public override async UniTask Hide(CancellationToken ct, bool immediately = false)
@@ -116,7 +154,41 @@ namespace Vesolovsky.Game.Views
             // is the player's again from the moment they have answered.
             GamepadModalFocus.Release(transform);
 
+            _acceptsBackOut = false;
+
             await base.Hide(ct, immediately);
+        }
+
+        /// <summary>
+        /// B and Escape as Decline.
+        ///
+        /// Read in LateUpdate on purpose. Every screen that can sit under this popup reads the same
+        /// two buttons in its own Update and stands down while the popup is up - the pause menu
+        /// counts it as an overlay, the settings screen while it holds it as its active popup, the
+        /// save-slot popup while its question is open. Answering here, after all of those have run,
+        /// means each of them has already seen the popup still standing on the frame of the press;
+        /// answering in Update would race them, and whichever ran second could take the same press
+        /// as its own and close itself behind the popup. By the next frame the press is spent.
+        ///
+        /// Only the popup in front answers: one stacked over another leaves the one underneath
+        /// alone, because only the front one holds the modal claim.
+        /// </summary>
+        private void LateUpdate()
+        {
+            if (!_acceptsBackOut || _answered || ViewModel == null)
+                return;
+
+            if ((ViewModel.Buttons & ConfirmationPopupButtons.Decline) == 0)
+                return;
+
+            if (GamepadModalFocus.Current != transform)
+                return;
+
+            bool backOut = (_cancelAction != null && _cancelAction.WasPressedThisFrame())
+                           || (_backAction != null && _backAction.WasPressedThisFrame());
+
+            if (backOut)
+                OnDeclineButton();
         }
 
         protected override void OnDestroy()
@@ -160,14 +232,30 @@ namespace Vesolovsky.Game.Views
 
         private void OnConfirmButton()
         {
+            if (!TryAnswer())
+                return;
+
             ViewModel.Confirm();
             Unload().Forget();
         }
 
         private void OnDeclineButton()
         {
+            if (!TryAnswer())
+                return;
+
             ViewModel.Decline();
             Unload().Forget();
+        }
+
+        private bool TryAnswer()
+        {
+            if (_answered)
+                return false;
+
+            _answered = true;
+            _acceptsBackOut = false;
+            return true;
         }
     }
 }

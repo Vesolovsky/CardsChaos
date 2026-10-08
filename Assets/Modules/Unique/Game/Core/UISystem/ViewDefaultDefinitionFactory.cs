@@ -37,6 +37,12 @@ namespace Vesolovsky.Game.UISystem
                 case MainMenuView:
                     return new MainMenuViewDefinition();
 
+                case SaveSlotsView:
+                    return new SaveSlotsViewDefinition();
+
+                case LetterArchiveView:
+                    return new LetterArchiveViewDefinition();
+
                 default:
                     Debug.Log($"Can't create default View Definition. View of type: '{view.GetType()}' not handled.");
                     return null;
@@ -76,6 +82,12 @@ namespace Vesolovsky.Game.UISystem
 
                 case ViewName.MainMenu:
                     return new MainMenuViewDefinition();
+
+                case ViewName.SaveSlots:
+                    return new SaveSlotsViewDefinition();
+
+                case ViewName.LetterArchive:
+                    return new LetterArchiveViewDefinition();
 
                 default:
                     Debug.Log($"Can't create default View Definition. ViewName: '{viewName}' not handled.");

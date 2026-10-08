@@ -888,7 +888,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807692
-    m_Localized: Rennen zit in het bloed
+    m_Localized: Geboren om te rennen
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807693
@@ -1486,7 +1486,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 81981834003959810
-    m_Localized: Er lagen geen kaarten uit deze serie buiten de grijze mist
+    m_Localized: Er liggen geen kaarten uit deze serie buiten de grijze mist
     m_Metadata:
       m_Items: []
   - m_Id: 82203769191223296
@@ -1502,6 +1502,218 @@ MonoBehaviour:
   - m_Id: 82203769228972033
     m_Localized: 'Mira heeft de gevonden kaarten op het tafeltje naast de tv gelegd.
       Gevonden kaarten: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429276934144
+    m_Localized: Spel laden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265792
+    m_Localized: Kies een opslagslot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265793
+    m_Localized: Slot {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265794
+    m_Localized: Leeg slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265795
+    m_Localized: Deze save kan niet worden gelezen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460096
+    m_Localized: Slot {0} overschrijven?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460097
+    m_Localized: Het spel dat in dit slot is opgeslagen, wordt gewist.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460098
+    m_Localized: Kies een spelmodus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460099
+    m_Localized: Klassiek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460100
+    m_Localized: Ontdekking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460101
+    m_Localized: "Alle categorie\xEBn staan vanaf het begin in het album"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460102
+    m_Localized: "Categorie\xEBn staan op alfabetische volgorde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460103
+    m_Localized: Alle prestaties zijn te halen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460104
+    m_Localized: "Het album begint zonder categorie\xEBn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460105
+    m_Localized: Open het album met een kaart in je hand om de categorie ervan te
+      ontdekken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460106
+    m_Localized: "Zet de categorie\xEBn in de volgorde die je wilt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460107
+    m_Localized: "De prestatie \xABvan A tot Z\xBB is niet te halen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460108
+    m_Localized: Raap een kaart op om de categorie ervan te ontdekken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460109
+    m_Localized: "Klik en houd ingedrukt om categorie\xEBn te herschikken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460110
+    m_Localized: "Houd {0} ingedrukt om categorie\xEBn te herschikken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460111
+    m_Localized: '{0} om te plaatsen, {1} om te annuleren'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460112
+    m_Localized: "Het album zet de series op alfabetische volgorde in de taal die
+      je leest. Deze wijziging verandert die volgorde, en de kaarten die je in sommige
+      van je saves al hebt ingevoegd staan dan niet meer op volgorde, dus die saves
+      kunnen de prestatie \xABvan A tot Z\xBB niet meer halen. Toch wijzigen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470379556864
+    m_Localized: Brieven {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277120
+    m_Localized: Brieven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277121
+    m_Localized: '{0} van {1} gevonden'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277122
+    m_Localized: Nog niet gevonden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277123
+    m_Localized: Brieven openen/sluiten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87608089315332096
+    m_Localized: Certificaat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909454061568
+    m_Localized: Wielmenu openen/sluiten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810304
+    m_Localized: In het wielmenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810305
+    m_Localized: Pak eerst een kaart op
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810306
+    m_Localized: Je handen zijn vol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781824
+    m_Localized: Niets te sorteren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781825
+    m_Localized: Album
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781826
+    m_Localized: Verbeteringen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781827
+    m_Localized: Naar je hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781828
+    m_Localized: Naar de stapel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086503936000
+    m_Localized: De uitdaging
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044864
+    m_Localized: Waar zijn de kaarten?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044865
+    m_Localized: De juiste pagina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044866
+    m_Localized: Een kleine bekentenis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044867
+    m_Localized: Vergeet dit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044868
+    m_Localized: Zoek er niets achter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044869
+    m_Localized: Was dat magie?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044870
+    m_Localized: Wat irritant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044871
+    m_Localized: Geen lof
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044872
+    m_Localized: Geduld, geen magie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044873
+    m_Localized: Hij haat het om genegeerd te worden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044874
+    m_Localized: De duizendste kaart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044875
+    m_Localized: Mijn oude toverstaven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044876
+    m_Localized: De verzameling, hersteld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044877
+    m_Localized: Druk op <b>{0}</b> om het wielmenu te openen
     m_Metadata:
       m_Items: []
   references:

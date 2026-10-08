@@ -32,6 +32,9 @@ namespace Vesolovsky.Game.Views
         [Header("Hand counter")]
         [SerializeField] private HudHandCounter handCounter;
 
+        [Header("Letters counter")]
+        [SerializeField] private HudLetterCounter letterCounter;
+
         [Header("Screen buttons")]
         [SerializeField] private HudPanelButton albumButton;
         [SerializeField] private HudPanelButton upgradesButton;
@@ -45,8 +48,16 @@ namespace Vesolovsky.Game.Views
         [Header("Skills")]
         [SerializeField] private HudSkillButton[] skillButtons;
 
+        [Header("Wheel")]
+        [Tooltip("Draws the wheel of everything on this HUD. Held here only so the labels can be " +
+                 "kept down while it is up - the wheel itself is driven by a scene service.")]
+        [SerializeField] private HudWheelPresenter wheel;
+
         private int _shownCount = -1;
         private int _shownMax = -1;
+        private bool _hintsSuppressed;
+        private int _shownLettersRead = -1;
+        private int _shownLettersTotal = -1;
         private bool _wired;
 
         protected override void InitialViewSetup(IViewInitData viewInitData)
@@ -60,6 +71,11 @@ namespace Vesolovsky.Game.Views
             if (upgradesButton != null)
                 upgradesButton.Initialize(
                     ViewModel.ToggleUpgrades, ViewModel.GetActionKeyDisplay(GameInputActions.ToggleUpgrades));
+
+            if (letterCounter != null)
+                letterCounter.Initialize(
+                    ViewModel.OpenLetterArchive,
+                    ViewModel.GetActionKeyDisplay(GameInputActions.ToggleLetters));
 
             if (handSwitchButton != null)
                 handSwitchButton.Initialize(
@@ -84,6 +100,16 @@ namespace Vesolovsky.Game.Views
                 // about a pad.
                 if (ActiveInputScheme.IsGamepad || !ViewModel.MouseLook)
                     hint.Show(HintId.RotateCamera);
+
+                // And which button opens the wheel. Raised for everyone, not only the two audiences
+                // that have no other way in: a keyboard player with a cursor can reach the HUD by
+                // hand, but the wheel is faster and nothing else would ever tell them it is there.
+                //
+                // Queued right behind the camera line, which is all it takes to come second: hints
+                // play one at a time, so this follows the camera one by the queue's own gap. Where
+                // the camera line was skipped it comes first instead, and then it is this hint's
+                // start delay that lets the scene settle.
+                hint.Show(HintId.OpenSkillWheel);
             }
 
             if (skillButtons != null)
@@ -96,6 +122,7 @@ namespace Vesolovsky.Game.Views
             }
 
             RefreshCounts(punch: false);
+            RefreshLetters(punch: false);
 
             CardHand hand = ViewModel.Hand;
             if (hand != null)
@@ -108,6 +135,8 @@ namespace Vesolovsky.Game.Views
             ViewModel.BindingsChanged += RefreshBindings;
             ViewModel.HintsEnabledChanged += OnHintsEnabledChanged;
             ViewModel.HintRaised += OnHintRaised;
+            ViewModel.LettersChanged += OnLettersChanged;
+            ViewModel.LettersAttentionRequested += OnLettersAttentionRequested;
 
             _wired = true;
         }
@@ -145,6 +174,22 @@ namespace Vesolovsky.Game.Views
                 RefreshCounts(punch: false);
 
             TickLabelReveal();
+            TickWheelSuppression();
+        }
+
+        /// <summary>
+        /// Keeps the hints out of sight for as long as the wheel is up. The wheel fills the middle of
+        /// the screen and names whatever is under the pointer there; a hint in the same place reads
+        /// as a second sentence written over the first.
+        /// </summary>
+        private void TickWheelSuppression()
+        {
+            bool wheelShown = wheel != null && wheel.IsWheelShown;
+            if (wheelShown == _hintsSuppressed)
+                return;
+
+            _hintsSuppressed = wheelShown;
+            hint?.SetSuppressed(wheelShown);
         }
 
         /// <summary>
@@ -161,7 +206,11 @@ namespace Vesolovsky.Game.Views
         /// </summary>
         private void TickLabelReveal()
         {
-            bool held = _revealAction != null && _revealAction.IsPressed();
+            // Not while the wheel is up. On a pad the button that brings the labels out is also the
+            // button that backs out of things, so holding it to leave the wheel would otherwise slide
+            // every label in the HUD out from behind the wheel's own scrim.
+            bool held = _revealAction != null && _revealAction.IsPressed()
+                        && (wheel == null || !wheel.IsWheelShown);
 
             if (held)
                 _revealHeldFor += Time.unscaledDeltaTime;
@@ -178,6 +227,7 @@ namespace Vesolovsky.Game.Views
             albumButton?.SetLabelRevealed(revealed);
             upgradesButton?.SetLabelRevealed(revealed);
             handSwitchButton?.SetLabelRevealed(revealed);
+            letterCounter?.SetLabelRevealed(revealed);
 
             if (skillButtons == null)
                 return;
@@ -246,12 +296,49 @@ namespace Vesolovsky.Game.Views
                 ViewModel.GetActionKeyDisplay(GameInputActions.ToggleUpgrades));
             handSwitchButton?.SetKeyDisplay(
                 ViewModel.GetActionKeyDisplay(GameInputActions.ToggleHand));
+            letterCounter?.SetKeyDisplay(
+                ViewModel.GetActionKeyDisplay(GameInputActions.ToggleLetters));
 
             if (skillButtons == null)
                 return;
 
             foreach (HudSkillButton skill in skillButtons)
                 skill?.RefreshBinding();
+        }
+
+        // A letter has been read: the number moved, so the readout re-counts and kicks. The louder
+        // pulse is a separate moment - see OnLettersAttentionRequested - because this one fires
+        // while the note is still open over the HUD.
+        private void OnLettersChanged() => RefreshLetters(punch: true);
+
+        /// <summary>
+        /// The player has finished with a letter and the room is theirs again. The letters readout
+        /// calls attention to itself: of everything on screen it is the only thing that knows where
+        /// what they just read has gone, and how many are still out there to find.
+        /// </summary>
+        private void OnLettersAttentionRequested()
+        {
+            RefreshLetters(punch: false);
+            letterCounter?.PlayAttention();
+        }
+
+        private void RefreshLetters(bool punch)
+        {
+            if (letterCounter == null)
+                return;
+
+            int read = ViewModel.LettersRead;
+            int total = ViewModel.LettersTotal;
+
+            bool moved = read != _shownLettersRead || total != _shownLettersTotal;
+
+            _shownLettersRead = read;
+            _shownLettersTotal = total;
+
+            letterCounter.SetCounts(read, total);
+
+            if (punch && moved)
+                letterCounter.PlayPunch();
         }
 
         private void RefreshCounts(bool punch)
@@ -283,6 +370,8 @@ namespace Vesolovsky.Game.Views
                 ViewModel.BindingsChanged -= RefreshBindings;
                 ViewModel.HintsEnabledChanged -= OnHintsEnabledChanged;
                 ViewModel.HintRaised -= OnHintRaised;
+                ViewModel.LettersChanged -= OnLettersChanged;
+                ViewModel.LettersAttentionRequested -= OnLettersAttentionRequested;
             }
 
             base.OnDestroy();
