@@ -2214,6 +2214,14 @@ namespace Vesolovsky.Game.Views
                 float highlight = button.PlayDiscoveredHighlight(delay);
                 longest = Mathf.Max(longest, delay + revealFadeDuration, highlight);
 
+                // One per category, on the same delay as the row it belongs to, so several found
+                // together are heard as the run they are seen as rather than as a single noise
+                // with three rows behind it. Unscaled like the rest of the reveal, because the
+                // album can be open while the game clock is stopped.
+                Tween.Delay(this, delay,
+                    static view => view.AudioService?.Play(AudioSFXKey.AlbumCategoryDiscovered),
+                    useUnscaledTime: true, warnIfTargetDestroyed: false);
+
                 order++;
             }
 

@@ -1651,6 +1651,23 @@ MonoBehaviour:
     m_Localized: "Dr\xFCcke <b>{0}</b>, um das Radialmen\xFC zu \xF6ffnen"
     m_Metadata:
       m_Items: []
+  - m_Id: 88166932424380416
+    m_Localized: Karten zeigen erst, was sie sind, wenn du sie aufhebst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932466323456
+    m_Localized: Schwere Herausforderung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056487780352
+    m_Localized: Bald kommt ein neuer Level mit neuen Karten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056529723392
+    m_Localized: "Schau dir unser gem\xFCtliches, entspanntes Spiel \xFCbers Einrichten
+      an"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

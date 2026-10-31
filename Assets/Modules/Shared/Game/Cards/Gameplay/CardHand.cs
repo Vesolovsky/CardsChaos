@@ -194,6 +194,14 @@ namespace CardsChaos.Cards
             Changed?.Invoke();
             PickedUp?.Invoke(card);
             _audioService?.Play(AudioSFXKey.CardPickUp);
+
+            // A card that was lying hidden turns over on the way in. Handed the flight time
+            // because the hand is the only thing that knows it, and because the turn should be
+            // finishing as the card arrives rather than starting then. Does nothing at all for an
+            // ordinary card, which is every card in every game not playing the hidden
+            // challenge - and nothing for a hand restored from a save, which comes in through
+            // AttachTo without ever passing here.
+            card.PlayReveal(moveDuration);
             return true;
         }
 
@@ -489,6 +497,12 @@ namespace CardsChaos.Cards
                 return null;
 
             card.StopAnimation();
+
+            // Going up to be read, so any turn still running is finished rather than played out
+            // under the reading light. Card.SetInspected does this too; doing it here as well
+            // means the card is already whole by the time the close-up measures it.
+            card.FinishReveal();
+
             card.transform.SetParent(inspectAnchor, worldPositionStays: true);
 
             return card;

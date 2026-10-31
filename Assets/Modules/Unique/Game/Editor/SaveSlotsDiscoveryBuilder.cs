@@ -154,6 +154,56 @@ namespace Vesolovsky.Game.Views.Editor
             Debug.Log($"{LogPrefix} SaveSlotsView built and registered as '{SaveSlotsAddress}'.");
         }
 
+        /// <summary>
+        /// Adds the hidden-card challenge row to the two mode tiles, and nothing else.
+        ///
+        /// Separate from "Save Slots View" on purpose. That one rebuilds the whole popup from
+        /// scratch - it destroys and re-adds components and re-creates every object at authored
+        /// positions - so running it would throw away anything arranged by hand since. This adds
+        /// one child per tile, wires three fields on the tile's own component, and leaves every
+        /// other object, value and reference exactly as it found them. Running it twice is the
+        /// same as running it once.
+        /// </summary>
+        [MenuItem("Vesolovsky/Build/Save Slots + Discovery/Hidden Cards Toggle (adds only)")]
+        public static void BuildHiddenCardsToggle()
+        {
+            GameObject root = PrefabUtility.LoadPrefabContents(SaveSlotsPrefab);
+
+            try
+            {
+                GameModeTile[] tiles = root.GetComponentsInChildren<GameModeTile>(true);
+                if (tiles.Length == 0)
+                    throw new InvalidOperationException(
+                        $"{SaveSlotsPrefab} has no {nameof(GameModeTile)}; build the Save Slots " +
+                        "View first, or check that this is the right prefab.");
+
+                foreach (GameModeTile tile in tiles)
+                {
+                    BuildHiddenCardsRow((RectTransform)tile.transform, 9f,
+                        out Toggle toggle, out VText label, out VText challenge);
+
+                    var so = new SerializedObject(tile);
+                    SetRef(so, "hiddenCardsToggle", toggle);
+                    SetRef(so, "hiddenCardsLabel", label);
+                    SetRef(so, "challengeLabel", challenge);
+                    so.ApplyModifiedPropertiesWithoutUndo();
+
+                    Debug.Log($"{LogPrefix} Hidden-cards row on '{tile.name}'.");
+                }
+
+                PrefabUtility.SaveAsPrefabAsset(root, SaveSlotsPrefab, out bool saved);
+
+                if (!saved)
+                    throw new InvalidOperationException($"Saving {SaveSlotsPrefab} failed.");
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+
+            Debug.Log($"{LogPrefix} Hidden-cards toggle added to the mode tiles; nothing else touched.");
+        }
+
         [MenuItem("Vesolovsky/Build/Save Slots + Discovery/Album Discovery UI")]
         public static void BuildAlbumDiscoveryUi()
         {
@@ -782,6 +832,10 @@ namespace Vesolovsky.Game.Views.Editor
             SetFloat(scaleSo, "pressScale", 0.98f);
             scaleSo.ApplyModifiedPropertiesWithoutUndo();
 
+            BuildHiddenCardsRow(tile, inset,
+                out Toggle hiddenCardsToggle, out VText hiddenCardsLabel,
+                out VText challengeLabel);
+
             var tileComponent = GetOrAdd<GameModeTile>(tile.gameObject);
             var so = new SerializedObject(tileComponent);
             SetInt(so, "mode", (int)mode);
@@ -792,9 +846,80 @@ namespace Vesolovsky.Game.Views.Editor
             SetRef(so, "nameLabel", nameLabel);
             SetRef(so, "description", description);
             SetRef(so, "bulletsLabel", bullets);
+            SetRef(so, "hiddenCardsToggle", hiddenCardsToggle);
+            SetRef(so, "hiddenCardsLabel", hiddenCardsLabel);
+            SetRef(so, "challengeLabel", challengeLabel);
             so.ApplyModifiedPropertiesWithoutUndo();
 
             return tileComponent;
+        }
+
+
+        /// <summary>
+        /// The hidden-card challenge row on one mode tile. Pulled out of the tile builder so
+        /// it can be added on its own to a prefab somebody has since arranged by hand - see
+        /// the "Hidden Cards Toggle" menu item, which adds this and touches nothing else.
+        /// </summary>
+        private static void BuildHiddenCardsRow(RectTransform tile, float inset,
+            out Toggle hiddenCardsToggle, out VText hiddenCardsLabel, out VText challengeLabel)
+        {
+            // The hidden-card challenge, across the top of the photo. Always visible, unlike the
+            // bullet list below it, which only fades in on hover: a warning the player has to
+            // point at the tile to discover is not a warning.
+            //
+            // The Toggle sits on the row itself rather than on a little box inside it, and the
+            // row's backing is its target graphic. That is what keeps the one dangerous thing
+            // about putting a control on this tile from happening - the tile IS the Start button,
+            // so a click that reaches it starts the game. Every label and image the helpers make
+            // has its raycast turned off, so the backing is the only thing under the pointer
+            // anywhere in the row, and it belongs to the toggle.
+            RectTransform rowRt = EnsureChild(tile, "HiddenCardsRow");
+            rowRt.anchorMin = new Vector2(0f, 1f);
+            rowRt.anchorMax = new Vector2(1f, 1f);
+            rowRt.pivot = new Vector2(0.5f, 1f);
+            rowRt.offsetMin = new Vector2(inset + 12f, -(inset + 86f));
+            rowRt.offsetMax = new Vector2(-(inset + 12f), -(inset + 10f));
+            rowRt.SetSiblingIndex(4);
+
+            var rowBacking = GetOrAdd<Image>(rowRt.gameObject);
+            rowBacking.sprite = null;
+            rowBacking.type = Image.Type.Simple;
+            rowBacking.color = new Color(0f, 0f, 0f, 0.62f);
+            rowBacking.raycastTarget = true;
+
+            Image box = Img(rowRt, "Box", null, Image.Type.Simple, 1f,
+                new Color(Cream.r, Cream.g, Cream.b, 0.22f));
+            box.rectTransform.anchorMin = new Vector2(0f, 0.5f);
+            box.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+            box.rectTransform.pivot = new Vector2(0f, 0.5f);
+            box.rectTransform.anchoredPosition = new Vector2(14f, 0f);
+            box.rectTransform.sizeDelta = new Vector2(34f, 34f);
+
+            Image checkmark = Img(box.transform, "Checkmark", null, Image.Type.Simple, 1f, Gold);
+            Stretch(checkmark.rectTransform, 8f, 8f, 8f, 8f);
+
+            RectTransform hiddenCardsRt = EnsureChild(rowRt, "Label");
+            hiddenCardsRt.anchorMin = new Vector2(0f, 0.5f);
+            hiddenCardsRt.anchorMax = new Vector2(1f, 1f);
+            hiddenCardsRt.offsetMin = new Vector2(60f, 0f);
+            hiddenCardsRt.offsetMax = new Vector2(-10f, -4f);
+            hiddenCardsLabel = Label(hiddenCardsRt, Role.Body, 23f, 14f, Cream,
+                TextAlignmentOptions.MidlineLeft, false, "Cards don't show what they are until you pick them up");
+
+            RectTransform challengeRt = EnsureChild(rowRt, "Challenge");
+            challengeRt.anchorMin = new Vector2(0f, 0f);
+            challengeRt.anchorMax = new Vector2(1f, 0.5f);
+            challengeRt.offsetMin = new Vector2(60f, 4f);
+            challengeRt.offsetMax = new Vector2(-10f, 0f);
+            challengeLabel = Label(challengeRt, Role.BodyBold, 21f, 13f, SoftRed,
+                TextAlignmentOptions.MidlineLeft, false, "Hard challenge");
+
+            hiddenCardsToggle = GetOrAdd<Toggle>(rowRt.gameObject);
+            hiddenCardsToggle.transition = Selectable.Transition.None;
+            hiddenCardsToggle.targetGraphic = rowBacking;
+            hiddenCardsToggle.graphic = checkmark;
+            hiddenCardsToggle.isOn = false;
+
         }
 
         // =========================================================================================

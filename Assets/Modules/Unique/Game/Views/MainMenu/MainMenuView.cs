@@ -76,6 +76,11 @@ namespace Vesolovsky.Game.Views
         private bool _isLeaving;
         private bool _isOpeningPanel;
 
+        [Header("News")]
+        [Tooltip("Optional. The panel of announcements in the corner of the menu. Left empty the " +
+                 "menu simply has no news on it - everything else works unchanged.")]
+        [SerializeField] private MainMenuNewsCarousel news;
+
         // Continue is writing down the last-played slot and the room has not started loading yet.
         [NonSerialized] private bool _isContinuing;
 
@@ -118,6 +123,15 @@ namespace Vesolovsky.Game.Views
             LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
 
             fan.CardClicked += OnCardClicked;
+
+            // The panel keeps itself: its own catalog, its own stepping. All the menu does is
+            // say where a click on it goes, and put it back into the right language.
+            if (news != null)
+            {
+                news.TileActivated += OnNewsTileActivated;
+                news.Rebuild();
+                news.FadeIn();
+            }
 
             // Settled before the deal so the arc is struck around the cards that are actually
             // there - with Continue and Load Game away, the rest close the fan up rather than
@@ -496,6 +510,20 @@ namespace Vesolovsky.Game.Views
         /// behind it. An address that has not been filled in is a line in the log and nothing else -
         /// a card that has nowhere to send anyone should sit there quietly, not throw.
         /// </summary>
+        /// <summary>
+        /// A news tile opened. Behind the very guard the cards are behind, and through the very
+        /// opener the Discord card uses - a tile is a way out of the menu like any other, and a
+        /// link fired while the menu is already loading a scene would be one more thing arriving
+        /// over a game that is being built.
+        /// </summary>
+        private void OnNewsTileActivated(MainMenuNewsItem item)
+        {
+            if (item == null || _isLeaving || _isContinuing || _isOpeningPanel || HasPanelOpen())
+                return;
+
+            OpenLink(item.Url, "news link");
+        }
+
         private void OpenLink(string url, string what)
         {
             if (string.IsNullOrWhiteSpace(url))
@@ -509,12 +537,23 @@ namespace Vesolovsky.Game.Views
             WebLink.Open(url);
         }
 
-        private void OnSelectedLocaleChanged(Locale locale) => ApplyCardLines();
+        private void OnSelectedLocaleChanged(Locale locale)
+        {
+            ApplyCardLines();
+
+            // Written from code for the same reason the card lines are, and refreshed here for
+            // the same reason: no localize component is watching it.
+            if (news != null)
+                news.Refresh();
+        }
 
         protected override void OnDestroy()
         {
             if (fan != null)
                 fan.CardClicked -= OnCardClicked;
+
+            if (news != null)
+                news.TileActivated -= OnNewsTileActivated;
 
             LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
 

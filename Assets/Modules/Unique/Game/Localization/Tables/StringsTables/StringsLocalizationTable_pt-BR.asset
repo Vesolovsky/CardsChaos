@@ -1654,6 +1654,22 @@ MonoBehaviour:
     m_Localized: Pressione <b>{0}</b> para abrir o menu circular
     m_Metadata:
       m_Items: []
+  - m_Id: 88166932424380416
+    m_Localized: "As cartas n\xE3o mostram o que s\xE3o at\xE9 voc\xEA peg\xE1-las"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932466323456
+    m_Localized: "Desafio dif\xEDcil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056487780352
+    m_Localized: "Em breve, um novo n\xEDvel com cartas novas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056529723392
+    m_Localized: "Veja o nosso jogo aconchegante e relaxante sobre organizar m\xF3veis"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

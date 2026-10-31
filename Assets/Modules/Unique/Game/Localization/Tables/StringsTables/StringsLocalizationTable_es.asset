@@ -1643,6 +1643,22 @@ MonoBehaviour:
     m_Localized: "Pulsa <b>{0}</b> para abrir el men\xFA circular"
     m_Metadata:
       m_Items: []
+  - m_Id: 88166932424380416
+    m_Localized: Las cartas no muestran lo que son hasta que las recoges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932466323456
+    m_Localized: "Desaf\xEDo dif\xEDcil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056487780352
+    m_Localized: "Pronto llegar\xE1 un nuevo nivel con cartas nuevas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056529723392
+    m_Localized: Descubre nuestro juego acogedor y relajante sobre colocar muebles
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

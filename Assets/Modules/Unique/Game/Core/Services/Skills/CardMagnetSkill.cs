@@ -180,6 +180,11 @@ namespace Vesolovsky.Game.Services.Skills
                     card.Identity == null || card.Identity.SetId != setId)
                     continue;
 
+                // Hidden cards included, deliberately: the magnet reaches them exactly as it
+                // always has, and each one turns over as it arrives in the hand like any other
+                // card picked up. Hiding changes what a card shows, not what the skills can do
+                // with it.
+
                 candidates.Add(card);
             }
 

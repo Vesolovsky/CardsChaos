@@ -1659,6 +1659,24 @@ MonoBehaviour:
     m_Localized: Appuie sur <b>{0}</b> pour ouvrir le menu circulaire
     m_Metadata:
       m_Items: []
+  - m_Id: 88166932424380416
+    m_Localized: "Les cartes ne montrent pas ce qu\u2019elles sont tant que tu ne
+      les ramasses pas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932466323456
+    m_Localized: "D\xE9fi difficile"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056487780352
+    m_Localized: "Un nouveau niveau avec de nouvelles cartes arrive bient\xF4t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056529723392
+    m_Localized: "D\xE9couvre notre jeu douillet et relaxant sur l\u2019agencement
+      de meubles"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

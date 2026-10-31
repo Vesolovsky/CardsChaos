@@ -100,6 +100,9 @@ namespace Vesolovsky.Game.Services.Progress
             }
 
             // Set by set, in number order, so the layout reads the same way every time it is asked.
+            // Unchanged by the hidden-card challenge: Mira lays the cards out exactly as she
+            // always has, and the ones the player has not picked up yet are simply lying there
+            // still covered.
             lost.Sort((a, b) =>
             {
                 int bySet = string.CompareOrdinal(a.Identity.SetId, b.Identity.SetId);

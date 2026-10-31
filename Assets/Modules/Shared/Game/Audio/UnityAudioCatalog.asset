@@ -131,6 +131,17 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 07d3f24fdba4c57449c745f6134a0bff, type: 3}
     volume: 0.646
     pitchRange: {x: 1, y: 1}
+  - key: 395174
+    clips:
+    - {fileID: 8300000, guid: c75630a639c17f040a2484a40aee2a64, type: 3}
+    - {fileID: 8300000, guid: 17b69e6e857b8924ba9cff684536059f, type: 3}
+    volume: 0.561
+    pitchRange: {x: 1, y: 1}
+  - key: 284961
+    clips:
+    - {fileID: 8300000, guid: 626d4ffc93aff194a820e79124783826, type: 3}
+    volume: 0.561
+    pitchRange: {x: 1, y: 1}
   music:
   - key: 697484
     clips:

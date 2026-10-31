@@ -21,7 +21,7 @@ namespace Vesolovsky.Game.Views
         /// False when that failed, and then nothing has changed. See
         /// <see cref="ISaveSlots.StartNewGameAsync"/>.
         /// </summary>
-        UniTask<bool> StartNewGameAsync(int slot, GameMode mode);
+        UniTask<bool> StartNewGameAsync(int slot, GameMode mode, bool hiddenCards);
 
         /// <summary>
         /// Makes a slot holding a started game the loaded one. False, with nothing changed, when it

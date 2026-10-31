@@ -162,6 +162,10 @@ namespace Vesolovsky.Game.Services.Skills
                 card.Identity == null || card.Identity.SetId != setId)
                 return false;
 
+            // Hidden cards included, deliberately: Levitate raises them exactly as it always has,
+            // and a raised card simply floats with its cover showing until the player takes one,
+            // which is when it turns over. Hiding changes what a card shows, not what it is.
+
             // A card holding up a house of cards is fair game: raising it collapses the house, the
             // same as lifting it by hand would (see LevitatingCard.Begin). So it stays a target.
 

@@ -107,6 +107,35 @@ namespace CardsChaos.Cards
         // here: without it a card simply lights the way it did before any of this existed.
         private CardInspectSettings _closeUp;
 
+        // How a hidden card looks and how it turns over. Optional like the rest of what is
+        // injected here: without it a card can never be hidden, which is exactly what every
+        // save that is not playing the hidden-card challenge wants.
+        private CardHiddenLook _hiddenLook;
+
+        // Set while the card is lying in the room with its face hidden. Not a visual flag the
+        // shading pass can overrule - it is the stronger of the two, because the floor's grey wash
+        // says "the album already has this one", which is the very thing being withheld.
+        private bool _hidden;
+
+        // Raised by AttachTo when a hidden card enters the hand, and spent by the hand when it
+        // starts the flight. Two steps because the card knows it has been uncovered before anybody
+        // knows how long the flight will take.
+        [System.NonSerialized] private bool _revealPending;
+
+        // Whether the player has had this card in their hands. One way only, and the reason the
+        // hiding pass is safe to re-state for the whole room: a known card refuses to go back
+        // under. NonSerialized like the rest of this - it is rebuilt from the save on load, and a
+        // value surviving an edit-to-play reload would be a lie about a different session.
+        [System.NonSerialized] private bool _known;
+
+        // Waits for the card's own face to finish streaming in before the dissolve starts, so it
+        // never turns over into a blurry card.
+        [System.NonSerialized] private Coroutine _revealWait;
+
+        // The burning cover currently over this card, while there is one. Only a handle for
+        // telling whether the card is still turning over; the effect owns its own lifetime.
+        [System.NonSerialized] private CardCoverBurn _burn;
+
         private Tween _positionTween;
         private Tween _rotationTween;
         // Runs only while a card is falling, and only ever for the handful in flight at once. It
@@ -186,10 +215,12 @@ namespace CardsChaos.Cards
         [Inject]
         private void Inject(
             [InjectOptional] IAudioService audioService,
-            [InjectOptional] CardInspectSettings closeUp)
+            [InjectOptional] CardInspectSettings closeUp,
+            [InjectOptional] CardHiddenLook hiddenLook)
         {
             _audioService = audioService;
             _closeUp = closeUp;
+            _hiddenLook = hiddenLook;
         }
 
         private void Start()
@@ -211,6 +242,12 @@ namespace CardsChaos.Cards
         {
             if (IsInspected == inspected)
                 return;
+
+            // Held up to be read, the card is the whole subject - and the close-up aims its lamps
+            // using the real face's measured brightness, which would be wrong for a cover. So the
+            // turn finishes here rather than playing out under the reading light.
+            if (inspected)
+                FinishReveal();
 
             IsInspected = inspected;
             ApplyMaterialOverrides();
@@ -250,8 +287,79 @@ namespace CardsChaos.Cards
             ApplyFloorMaterial();
         }
 
+        /// <summary>
+        /// Whether this card is lying in the room with its face hidden, in a game being played as
+        /// the hidden-card challenge. A hidden card shows one cover shared by the whole room, the
+        /// same image whichever way up it landed, and gives away nothing about which card it is.
+        /// </summary>
+        public bool IsHidden => _hidden;
+
+        /// <summary>
+        /// Whether the player has had this card in their hands, and so knows what it is. One way
+        /// only: a card that has been turned over stays turned over for the rest of the game, in
+        /// the room, in a box, and across saving and loading.
+        /// </summary>
+        public bool IsKnown => _known;
+
+        /// <summary>
+        /// Records that this card is already known without animating anything - how a save puts
+        /// the room back the way the player left it. Hiding is refused from here on, so the pass
+        /// that hides the room can simply state its rule for every card and let the known ones
+        /// decline.
+        /// </summary>
+        public void MarkKnown()
+        {
+            _known = true;
+            SetHidden(false);
+        }
+
+        /// <summary>
+        /// Whether the card is in the middle of turning over. Brief - a third of a second - but
+        /// worth asking about, because for that moment the card is wearing its real artwork while
+        /// still reading as hidden, and anything that draws the face another way would spoil it.
+        /// </summary>
+        public bool IsRevealing => _burn != null || _revealWait != null || _revealPending;
+
+        /// <summary>
+        /// Hides this card's face, or gives it back. Goes through the same single material writer
+        /// the floor's grey wash uses, so there is exactly one place deciding what a card in the
+        /// room is wearing and the two can never fight over the renderer.
+        /// </summary>
+        public void SetHidden(bool hidden)
+        {
+            // Nothing puts a card the player has already held back under the cover. Refused here
+            // rather than guarded at every call site, so the room-wide pass can state its rule for
+            // every card and the known ones simply decline.
+            if (hidden && _known)
+                return;
+
+            if (_hidden == hidden)
+                return;
+
+            _hidden = hidden;
+            ApplyFloorMaterial();
+        }
+
         public void AttachTo(Transform parent)
         {
+            // Picking a card up is what uncovers it, and this is the one road into the hand -
+            // the ordinary pickup, the magnet, peeling one off the duplicates box, taking one back
+            // out of the album and restoring a saved hand all arrive here. So the card stops being
+            // hidden now, and the turn is left pending for whoever is about to fly it over.
+            //
+            // The swap back to the real artwork and the reveal starting at zero happen inside this
+            // one call, before anything is drawn, so there is no frame in which the face is up and
+            // the dissolve has not begun.
+            _revealPending = _hidden;
+
+            _known = true;
+
+            // Deliberately still covered. Uncovering here is what made the reveal play out
+            // backwards: the card arrived showing its real face, turned into the question mark
+            // when the shell finally appeared, and only then burned. It stays hidden for the
+            // whole flight and is uncovered in the same call that puts the burning shell in
+            // front of it, so the swap is never drawn.
+
             // Off the floor and into the hand, where the in-hand wash decides the colour instead.
             // Cleared here rather than left to the next shading pass so there is no frame in which
             // a grey card is fanned out in front of the camera.
@@ -721,9 +829,21 @@ namespace CardsChaos.Cards
             if (_renderer == null || _authoredMaterial == null)
                 return;
 
-            Material target = IsFloorShaded
-                ? CardGreyMaterials.Grey(_authoredMaterial)
+            // What the card is wearing, before anything is said about the state it is in. One
+            // material for every hidden card in the room, not one per card: the cover is the same
+            // picture whoever is under it, so there is nothing to vary - and two thousand
+            // renderers pointing at a single material is cheaper than the room is today, since
+            // they stop naming two thousand different textures.
+            Material worn = _hidden && _hiddenLook?.Material != null
+                ? _hiddenLook.Material
                 : _authoredMaterial;
+
+            // And the grey wash goes over whichever of the two it is. Hiding a card changes what
+            // it shows, never what the game does with it, so a hidden card the album has no
+            // further use for greys exactly like a visible one - its cover greys. That costs one
+            // more material for the whole room, since the grey twins are cached per original and
+            // every hidden card shares the one cover.
+            Material target = IsFloorShaded ? CardGreyMaterials.Grey(worn) : worn;
 
             if (target != null && _renderer.sharedMaterial != target)
                 _renderer.sharedMaterial = target;
@@ -775,6 +895,11 @@ namespace CardsChaos.Cards
 
                 // Only in hand, and only outside the close-up: a shaded card goes back to full
                 // colour the moment it is held up to be read.
+                //
+                // Unaffected by a turn in progress. It can run during one because the reveal is
+                // read from a field on the card and written by this rebuild, rather than pushed
+                // into the block from outside - so the wash restating itself mid-turn restates
+                // the turn with it instead of wiping it.
                 if (IsShaded)
                     _propertyBlock.SetFloat(GrayscaleId, 1f);
             }
@@ -819,6 +944,142 @@ namespace CardsChaos.Cards
         {
             _heldArtworkMipRequest?.Dispose();
             _heldArtworkMipRequest = null;
+        }
+
+        /// <summary>
+        /// Turns a just-picked-up card over, if it was hidden. A no-op for every other card,
+        /// which is what lets the hand call it on everything it takes without asking first - a
+        /// hand restored from a save animates nothing, because a card you were already holding was
+        /// turned over in the session that picked it up.
+        /// </summary>
+        /// <param name="flightDuration">
+        /// How long the card has in the air. The turn is run slightly inside it so the card lands
+        /// just as it finishes, rather than arriving and then changing in front of the player.
+        /// </param>
+        public void PlayReveal(float flightDuration)
+        {
+            if (!_revealPending)
+                return;
+
+            _revealPending = false;
+
+            // Nothing to turn over into, or nowhere to run it: show the card and move on. The
+            // flourish is never load-bearing - the card is uncovered either way.
+            if (_hiddenLook == null || !isActiveAndEnabled)
+            {
+                FinishReveal();
+                return;
+            }
+
+            StopReveal();
+
+            _revealWait = StartCoroutine(RevealWhenArtworkIsReady(flightDuration));
+        }
+
+        /// <summary>
+        /// Ends any turn in progress at once and leaves the card whole. Called wherever the card
+        /// stops being a thing flying across the room and becomes a thing being looked at - the
+        /// close-up, the album's flat pile - because the dissolve is a flourish on the way to the
+        /// hand, not a state the rest of the game should have to understand.
+        /// </summary>
+        public void FinishReveal()
+        {
+            StopReveal();
+            _revealPending = false;
+        }
+
+        private static void SetLayerRecursively(GameObject root, int layer)
+        {
+            root.layer = layer;
+
+            foreach (Transform child in root.transform)
+                SetLayerRecursively(child.gameObject, layer);
+        }
+
+        private void StopReveal()
+        {
+            if (_revealWait != null)
+            {
+                StopCoroutine(_revealWait);
+                _revealWait = null;
+            }
+
+            // Left to finish rather than destroyed: the effect takes itself away once its
+            // last embers have fallen, and tearing it out mid-burn would cut them off.
+            _burn = null;
+        }
+
+        /// <summary>
+        /// A card's own face streams in at full resolution only once something asks for it, and
+        /// AttachTo has just asked. Turning over before it lands would dissolve to a blurry card
+        /// and then sharpen, which reads as a glitch rather than a reveal - so the turn waits,
+        /// usually for no frames at all, and gives up after a moment rather than withholding it.
+        ///
+        /// The wait has a second effect worth keeping: ten cards arriving together each start when
+        /// their own texture lands, so a magnet reads as a ripple instead of ten cards snapping
+        /// over on one frame.
+        /// </summary>
+        private IEnumerator RevealWhenArtworkIsReady(float flightDuration)
+        {
+            // Just the flight, and not even all of it. The slot tween eases out, so the card
+            // is visually home well before its last fraction of a second; waiting for the clock
+            // rather than for the eye put a pause between the card arriving and anything
+            // happening, which is the one thing this is not allowed to have.
+            //
+            // Nothing else is waited on. An earlier version also held out for the card's own
+            // texture to stream in, which was a second source of that pause and buys nothing:
+            // the burn uncovers the card over seconds, behind a wall of flame.
+            float wait = Mathf.Max(0f, flightDuration) * _hiddenLook.BurnStartsAt;
+
+            for (float waited = 0f; waited < wait; waited += Time.deltaTime)
+                yield return null;
+
+            _revealWait = null;
+
+            // Before the burn, not with it: the house rule is that the sound leads the picture.
+            _audioService?.Play(AudioSFXKey.CardReveal, transform.position);
+
+            SpawnBurn();
+        }
+
+        /// <summary>
+        /// Puts the burning cover over the card and sets it going. The effect is a shell the shape
+        /// of this card, sitting a fraction of a millimetre outside it and wearing the cover art;
+        /// it clips itself away and the ordinary card is behind it the whole time. The card's own
+        /// material is never touched for any of this.
+        ///
+        /// Does nothing when no effect has been authored - the card is uncovered either way.
+        /// </summary>
+        private void SpawnBurn()
+        {
+            if (_hiddenLook?.Burn == null)
+                return;
+
+            _burn = Instantiate(_hiddenLook.Burn, transform, worldPositionStays: false);
+            _burn.transform.localPosition = Vector3.zero;
+            _burn.transform.localRotation = Quaternion.identity;
+
+            // Now, with the shell already in front of it: the card becomes itself underneath,
+            // and the burn uncovers what was there all along. Both happen inside this one call,
+            // so there is no frame in which the real face is showing with nothing over it.
+            SetHidden(false);
+
+            // Onto the card's own layer, which while it is held is the one a second, overlay
+            // camera draws after everything else. Depth never came into it: the held cards are
+            // simply drawn later, by someone else, so anything meant to appear with them has to
+            // be drawn by that camera too.
+            SetLayerRecursively(_burn.gameObject, gameObject.layer);
+
+            // And lit the way the card is. A held card is moved onto the close-up's rendering
+            // layer so the room's lamps stop reaching it; a shell left on the default layer would
+            // be lit by a room the card it covers has already left.
+            if (_renderer != null)
+            {
+                foreach (Renderer part in _burn.GetComponentsInChildren<Renderer>(true))
+                    part.renderingLayerMask = _renderer.renderingLayerMask;
+            }
+
+            _burn.Begin(_hiddenLook);
         }
 
         /// <summary>Cancels the slot tweens so an external driver can own the transform.</summary>
@@ -891,6 +1152,7 @@ namespace CardsChaos.Cards
             CardRegistry.Remove(this);
             ReleaseHeldArtworkMip();
             StopTweens();
+            StopReveal();
         }
     }
 }

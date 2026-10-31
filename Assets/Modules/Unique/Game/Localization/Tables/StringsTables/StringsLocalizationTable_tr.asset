@@ -1660,6 +1660,23 @@ MonoBehaviour:
     m_Localized: "<b>{0}</b> ile tekerlek men\xFCs\xFCn\xFC a\xE7"
     m_Metadata:
       m_Items: []
+  - m_Id: 88166932424380416
+    m_Localized: "Kartlar sen alana kadar ne olduklar\u0131n\u0131 g\xF6stermez"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932466323456
+    m_Localized: Zorlu meydan okuma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056487780352
+    m_Localized: "Yeni kartlarla yeni bir b\xF6l\xFCm \xE7ok yak\u0131nda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056529723392
+    m_Localized: "Mobilya yerle\u015Ftirmeyle ilgili s\u0131cac\u0131k, rahatlat\u0131c\u0131
+      oyunumuza g\xF6z at"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

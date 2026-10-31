@@ -55,7 +55,7 @@ namespace Vesolovsky.Game.Services.Save
         /// call still returns true with the new game loaded and on disk (at worst the next launch
         /// opens the slot played before).
         /// </summary>
-        UniTask<bool> StartNewGameAsync(int slot, GameMode mode);
+        UniTask<bool> StartNewGameAsync(int slot, GameMode mode, bool hiddenCards = false);
 
         /// <summary>
         /// Makes a slot holding a started game the loaded, last-played one. Returns false - with

@@ -22,6 +22,12 @@ namespace CardsChaos.Cards
                  "hands are lit by the close-up rig and ignore this.")]
         [SerializeField, Range(0f, 1f)] private float roomGlossReduction = 0.5f;
 
+        [Tooltip("What a card shows before the player has picked it up, in a game being played " +
+                 "as the hidden-card challenge, and the effect that burns that cover away when " +
+                 "they do. Ignored entirely by every other game - a card is only ever hidden " +
+                 "when that save says so.")]
+        [SerializeField] private CardHiddenLook hiddenLook = new CardHiddenLook();
+
         [Tooltip("The game's one input schema - every rebindable key lives here. Read by the card " +
                  "table, the album, the upgrades screen, the skills and the HUD.")]
         [SerializeField] private InputActionAsset inputActions;
@@ -38,6 +44,12 @@ namespace CardsChaos.Cards
         public override void InstallBindings()
         {
             ApplyRoomGloss();
+
+            // Taken by every card in the room, optionally - a card that misses injection simply
+            // can never be hidden, which is the same answer every card gives in a game that is not
+            // playing the challenge.
+            if (hiddenLook != null)
+                Container.BindInstance(hiddenLook).AsSingle();
 
             // Kept enabled for the whole scene and disposed with it. NonLazy so the enable happens
             // at startup rather than waiting for the first thing to read a key.

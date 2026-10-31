@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using Newtonsoft.Json;
 using UnityEngine;
 
 namespace Vesolovsky.Game.Services.Save
@@ -63,6 +65,28 @@ namespace Vesolovsky.Game.Services.Save
         /// <summary>Exact local pose preserves stack ordering and authored loose test layouts.</summary>
         public SaveVector3 ContainerLocalPosition { get; set; }
         public SaveQuaternion ContainerLocalRotation { get; set; }
+
+        /// <summary>
+        /// Hidden challenge only: whether this card is still lying with its face hidden. False
+        /// means an ordinary, visible card, which is what every row in every save written before
+        /// the challenge existed already means - so a missing field reads correctly without a
+        /// migration step, and a reader that forgot to ask whether the challenge is even on would
+        /// still be right.
+        ///
+        /// It belongs on the row rather than on a card or in a list beside this one because the
+        /// loader re-decides which pooled card serves which row on every load, by scoring distance
+        /// to the saved pose. Anything kept per object would reassign itself to a different
+        /// physical copy each load, and a card the player had turned over would swap faces with
+        /// its still-hidden twin. On the row it travels with the pose it belongs to.
+        ///
+        /// Written only when true, so a Classic or Discovery save stays byte-for-byte what it is
+        /// today and nobody who never touches the challenge pays for it. A hidden save grows by
+        /// roughly sixteen bytes a card as cards are turned over, and shrinks again as they leave
+        /// the floor for the album.
+        /// </summary>
+        [DefaultValue(false)]
+        [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+        public bool Hidden { get; set; }
     }
 
     /// <summary>

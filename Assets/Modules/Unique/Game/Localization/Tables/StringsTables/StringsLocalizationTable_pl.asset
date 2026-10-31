@@ -1666,6 +1666,23 @@ MonoBehaviour:
     m_Localized: "Naci\u015Bnij <b>{0}</b>, aby otworzy\u0107 menu ko\u0142owe"
     m_Metadata:
       m_Items: []
+  - m_Id: 88166932424380416
+    m_Localized: "Karty nie pokazuj\u0105, czym s\u0105, dop\xF3ki ich nie podniesiesz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932466323456
+    m_Localized: Trudne wyzwanie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056487780352
+    m_Localized: "Wkr\xF3tce nowy poziom z nowymi kartami"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056529723392
+    m_Localized: "Zobacz nasz\u0105 przytuln\u0105, relaksuj\u0105c\u0105 gr\u0119
+      o uk\u0142adaniu mebli"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

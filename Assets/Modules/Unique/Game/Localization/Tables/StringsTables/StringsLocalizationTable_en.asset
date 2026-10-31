@@ -1539,6 +1539,22 @@ MonoBehaviour:
     m_Localized: Press <b>{0}</b> to open the wheel menu
     m_Metadata:
       m_Items: []
+  - m_Id: 88166932424380416
+    m_Localized: Cards don't show what they are until you pick them up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932466323456
+    m_Localized: Hard challenge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056487780352
+    m_Localized: A new level with new cards is coming soon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056529723392
+    m_Localized: See our cozy, relaxing game about arranging furniture
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

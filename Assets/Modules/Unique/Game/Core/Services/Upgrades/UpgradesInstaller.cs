@@ -2,6 +2,7 @@ using UnityEngine;
 using Vesolovsky.Core.Services.Settings;
 using Vesolovsky.Game.Services.Achievements;
 using Vesolovsky.Game.Services.Duplicates;
+using Vesolovsky.Game.Services.Hidden;
 using Vesolovsky.Game.Services.Hud;
 using Vesolovsky.Game.Services.Pause;
 using Vesolovsky.Game.Services.Progress;
@@ -109,6 +110,12 @@ namespace Vesolovsky.Game.Services.Upgrades
             // reward. NonLazy for the same reason: nothing resolves it, and it has to be listening
             // for the first card the save drops into the scene.
             Container.BindInterfacesAndSelfTo<FloorDuplicateShading>().AsSingle().NonLazy();
+
+            // The hidden-card challenge: which cards in the room are lying with their faces hidden.
+            // NonLazy for the same reason as the two above - nothing resolves it, and it has to be
+            // listening before the save drops the room in. In any game not playing the challenge
+            // its pass returns on a single bool and never visits a card.
+            Container.BindInterfacesAndSelfTo<HiddenCardMode>().AsSingle().NonLazy();
 
             // Each handler is registered as an ISkillHandler; the service takes them as a list.
             Container.BindInterfacesAndSelfTo<CardMagnetSkill>().AsSingle();

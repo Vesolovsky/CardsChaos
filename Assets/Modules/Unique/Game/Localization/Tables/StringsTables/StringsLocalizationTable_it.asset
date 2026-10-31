@@ -1668,6 +1668,22 @@ MonoBehaviour:
     m_Localized: Premi <b>{0}</b> per aprire il menu circolare
     m_Metadata:
       m_Items: []
+  - m_Id: 88166932424380416
+    m_Localized: "Le carte non mostrano cosa sono finch\xE9 non le raccogli"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932466323456
+    m_Localized: Sfida difficile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056487780352
+    m_Localized: Presto un nuovo livello con carte nuove
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056529723392
+    m_Localized: "Scopri il nostro gioco accogliente e rilassante sull\u2019arredamento"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

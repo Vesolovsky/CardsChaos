@@ -166,6 +166,9 @@ namespace Vesolovsky.Game.Services.Duplicates
             // greying the box's contents would say nothing the box does not already say.
             bool accountedFor = (_album != null && _album.Contains(key)) || _heldFaces.Contains(key);
 
+            // Unchanged by the hidden-card challenge, deliberately: hiding is a matter of what a
+            // card shows, not of what the game does. A hidden card the album has no further use
+            // for greys like any other - the wash goes over its cover instead of over its face.
             bool grey = _ownedThisPass
                         && accountedFor
                         && !card.IsHeld

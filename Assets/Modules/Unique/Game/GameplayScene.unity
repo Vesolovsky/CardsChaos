@@ -149472,8 +149472,17 @@ MonoBehaviour:
     InHand:
       EnvironmentLight: 1
       Fill: {r: 0.8415094, g: 0.773236, b: 0.773236, a: 1}
-  inspectLight: {fileID: 783046577}
+  inspectLight: {fileID: 0}
   roomGlossReduction: 0.5
+  hiddenLook:
+    Material: {fileID: 2100000, guid: d2acf0ad67ba406bbf0214a522fdd38c, type: 2}
+    Burn: {fileID: 1179974857947995869, guid: 1a62d3d6280d93d4fa82e7dab0a7103a, type: 3}
+    Duration: 2
+    Pace: 6
+    BurnStartsAt: 0.5
+    EmberSpeed: 1
+    EmberRate: 6.98
+    EmberLife: 1
   inputActions: {fileID: -944628639613478452, guid: 8cff13d2b1c787347bf206f8968e49ed,
     type: 3}
 --- !u!1001 &1682292654

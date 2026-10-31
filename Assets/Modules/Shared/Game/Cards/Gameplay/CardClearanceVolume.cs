@@ -536,6 +536,9 @@ namespace CardsChaos.Cards
         // Set by set, in number order, so the layout reads the same way every time.
         private static int CompareForLayout(Card a, Card b)
         {
+            // Unchanged by the hidden-card challenge, like the rest of the room's machinery: the
+            // cards dug out from under the box are laid out the way they always were, and the
+            // ones the player has not picked up yet are lying there still covered.
             int bySet = string.CompareOrdinal(a.Identity.SetId, b.Identity.SetId);
             return bySet != 0 ? bySet : a.Identity.Number.CompareTo(b.Identity.Number);
         }

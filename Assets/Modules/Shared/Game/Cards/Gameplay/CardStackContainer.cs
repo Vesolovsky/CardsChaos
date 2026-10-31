@@ -938,7 +938,12 @@ namespace CardsChaos.Cards
         private void LateUpdate()
         {
             if (_ghostFrame != Time.frameCount ||
-                _ghostCard == null || !_ghostCard.IsHeld || _ghostCamera == null)
+                _ghostCard == null || !_ghostCard.IsHeld || _ghostCamera == null ||
+                // The ghost reads the card's textures straight off its material, and reaches past
+                // it to the artwork when it has to - so a card still turning over would be
+                // previewed with the face the dissolve has not finished showing. It is a third of
+                // a second, and the preview comes back the moment the turn lands.
+                _ghostCard.IsRevealing)
             {
                 return;
             }

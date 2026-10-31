@@ -529,7 +529,7 @@ namespace Vesolovsky.Game.Views
             if (!CanAct(Page.Modes) || tile == null || _chosenCard == null || !_chosenCard.HasSummary)
                 return;
 
-            StartNewGame(_chosenCard.Slot, tile.Mode).Forget();
+            StartNewGame(_chosenCard.Slot, tile.Mode, tile.HiddenCards).Forget();
         }
 
         /// <summary>
@@ -600,7 +600,7 @@ namespace Vesolovsky.Game.Views
         /// fails - leaves everything exactly as it was. Only once it has succeeded does the menu
         /// hear about it.
         /// </summary>
-        private async UniTaskVoid StartNewGame(int slot, GameMode mode)
+        private async UniTaskVoid StartNewGame(int slot, GameMode mode, bool hiddenCards)
         {
             _busy = true;
 
@@ -608,7 +608,7 @@ namespace Vesolovsky.Game.Views
 
             try
             {
-                started = await ViewModel.StartNewGameAsync(slot, mode);
+                started = await ViewModel.StartNewGameAsync(slot, mode, hiddenCards);
             }
             catch (Exception exception)
             {

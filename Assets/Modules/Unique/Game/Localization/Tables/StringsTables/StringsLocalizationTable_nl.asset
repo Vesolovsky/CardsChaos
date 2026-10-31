@@ -1716,6 +1716,22 @@ MonoBehaviour:
     m_Localized: Druk op <b>{0}</b> om het wielmenu te openen
     m_Metadata:
       m_Items: []
+  - m_Id: 88166932424380416
+    m_Localized: Kaarten laten niet zien wat ze zijn tot je ze oppakt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932466323456
+    m_Localized: Zware uitdaging
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056487780352
+    m_Localized: Binnenkort een nieuw level met nieuwe kaarten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056529723392
+    m_Localized: Bekijk ons gezellige, ontspannen spel over meubels neerzetten
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

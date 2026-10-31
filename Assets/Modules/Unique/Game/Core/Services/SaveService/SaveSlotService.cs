@@ -135,7 +135,7 @@ namespace Vesolovsky.Game.Services.Save
             return summaries;
         }
 
-        public async UniTask<bool> StartNewGameAsync(int slot, GameMode mode)
+        public async UniTask<bool> StartNewGameAsync(int slot, GameMode mode, bool hiddenCards = false)
         {
             if (!IsSlot(slot) || !Enum.IsDefined(typeof(GameMode), mode))
             {
@@ -168,7 +168,7 @@ namespace Vesolovsky.Game.Services.Save
                     if (!flushed && slot != _store.ActiveSlot && !MayLeaveUnflushed(scope, slot))
                         return false;
 
-                    GameSave fresh = CreateNewGame(mode);
+                    GameSave fresh = CreateNewGame(mode, hiddenCards);
 
                     await KeepCopyIfUnreadable(slot);
 
@@ -339,10 +339,14 @@ namespace Vesolovsky.Game.Services.Save
         /// game can never earn it - and saying so in the save keeps every place that judges the run
         /// honest even if one of them forgets to ask the mode.
         /// </summary>
-        private GameSave CreateNewGame(GameMode mode)
+        private GameSave CreateNewGame(GameMode mode, bool hiddenCards)
         {
             GameSave fresh = _store.CreateFreshSave();
             fresh.Mode = mode;
+
+            // Orthogonal to the mode, and fixed for this game's lifetime the same way. Either mode
+            // can be played with the cards hidden; the choice is made once, here.
+            fresh.HiddenCards = hiddenCards;
 
             if (mode == GameMode.Discovery)
             {

@@ -283,6 +283,10 @@ namespace Vesolovsky.Game.Services.Save
 
         private WorldState CaptureWorld()
         {
+            // Asked once for the whole room rather than per card: it is the same answer
+            // for all of them, and the walk is over a couple of thousand cards.
+            bool hiddenGame = _saveService?.CurrentSave?.HiddenCards == true;
+
             var world = new WorldState
             {
                 // Preserve an unsupported future/alternate revision rather than silently blessing
@@ -326,6 +330,14 @@ namespace Vesolovsky.Game.Services.Save
                     Number = number,
                     Position = new SaveVector3(t.position),
                     Rotation = new SaveQuaternion(t.rotation),
+
+                    // What the player knows, not what the card currently looks like. A card
+                    // that has never been in their hands is saved hidden even if the pass that
+                    // hides the room has not run yet - which takes the whole question of
+                    // ordering between the save and that pass off the table. In an ordinary game
+                    // the gate below is false for every card and the attribute keeps the field
+                    // out of the file entirely.
+                    Hidden = hiddenGame && !card.IsKnown,
                 };
 
                 CardStackContainer container = card.GetComponentInParent<CardStackContainer>();
@@ -368,6 +380,10 @@ namespace Vesolovsky.Game.Services.Save
 
         private WorldApplyResult ApplyWorld(WorldState source, List<AlbumPlacement> album)
         {
+            // Asked once for the whole room rather than per card: it is the same answer
+            // for all of them, and the walk is over a couple of thousand cards.
+            bool hiddenGame = _saveService?.CurrentSave?.HiddenCards == true;
+
             Dictionary<CardRef, List<Card>> byRef = MapSceneCards();
             Dictionary<CardRef, int> authoredCounts = CountAuthoredCards(byRef);
             List<AlbumPlacement> effectiveAlbum = EffectiveAlbumPlacements(album);
@@ -450,6 +466,21 @@ namespace Vesolovsky.Game.Services.Save
 
                     if (card == null)
                         continue;
+
+                    // Before the three ways this row can be placed diverge, so one line covers a
+                    // container row, the legacy container migration and a plain floor card alike.
+                    //
+                    // Only in a game being played with hidden cards. Marking a card known is a
+                    // one-way door - nothing puts it back under the cover - so doing it for every
+                    // row of every save would be writing a decision about a mode that save is not
+                    // playing, and one bad ordering would leave a slot permanently unhideable.
+                    if (hiddenGame)
+                    {
+                        if (saved.Hidden)
+                            card.SetHidden(true);
+                        else
+                            card.MarkKnown();
+                    }
 
                     if (!string.IsNullOrEmpty(saved.ContainerId) &&
                         CardStackContainer.TryFindById(saved.ContainerId, out CardStackContainer container) &&

@@ -1,10 +1,12 @@
 using System;
+using System.Collections;
 using System.Text;
 using PrimeTween;
 using RoboRyanTron.SearchableEnum;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using TMPro;
 using UnityEngine.UI;
 using Vesolovsky.Core.Localization;
 using Vesolovsky.Core.UISystem.UIComponents;
@@ -50,6 +52,11 @@ namespace Vesolovsky.Game.Views
             "Categories are listed alphabetically",
             "Every achievement can be earned",
         };
+
+        // Both always on the tile, not in the hover-only description: a warning the player only
+        // meets by pointing at the thing it warns about has not warned anybody.
+        private const string HiddenCardsText = "Cards don't show what they are until you pick them up";
+        private const string ChallengeText = "Hard challenge";
 
         private static readonly string[] DiscoveryBullets =
         {
@@ -112,16 +119,67 @@ namespace Vesolovsky.Game.Views
 
         [SerializeField, SearchableEnum] private Ease fadeEase = Ease.OutQuad;
 
+        [Header("Cascade")]
+        [Tooltip("The gap between one rule appearing and the next. Small - the list should read " +
+                 "as arriving, not as being waited for.")]
+        [SerializeField, Min(0f)] private float lineStagger = 0.045f;
+
+        [Tooltip("How long one rule takes to settle.")]
+        [SerializeField, Min(0.01f)] private float lineDuration = 0.16f;
+
+        [Tooltip("How much larger a rule starts before it drops to size. This is the whole of " +
+                 "the juice: a line that only fades reads as a fade, a line that settles reads " +
+                 "as landing.")]
+        [SerializeField, Range(1f, 1.8f)] private float linePopScale = 1.16f;
+
+        [Tooltip("How long the hidden-cards row takes once the rules have finished.")]
+        [SerializeField, Min(0.01f)] private float rowDuration = 0.2f;
+
+        [SerializeField, Range(1f, 1.8f)] private float rowPopScale = 1.12f;
+
+        [Header("The hidden-card challenge")]
+        [Tooltip("Ticking this starts the game with every card in the room hidden until it is " +
+                 "picked up. Optional: a tile without one simply cannot offer the challenge. It " +
+                 "is a child of the tile and takes its own clicks, so ticking the box does not " +
+                 "also start the game - which is the one thing that must be true of anything " +
+                 "placed on a tile, since the tile itself is the Start button.")]
+        [SerializeField] private Toggle hiddenCardsToggle;
+
+        [Tooltip("What the box says. Written from code, so no LocalizeStringEvent on it.")]
+        [SerializeField] private VText hiddenCardsLabel;
+
+        [Tooltip("The warning that this is a hard way to play. Always visible, unlike the bullet " +
+                 "list, which only appears on hover - a warning nobody sees until they point at " +
+                 "the tile is not a warning. Written from code.")]
+        [SerializeField] private VText challengeLabel;
+
         /// <summary>The tile was clicked. The popup decides what that means.</summary>
         public event Action<GameModeTile> Clicked;
 
         /// <summary>The pad's focus arrived on the tile. Only ever raised on a pad.</summary>
         public event Action<GameModeTile> Focused;
 
+        /// <summary>
+        /// Whether this tile would start its game with the cards hidden.
+        ///
+        /// Read from the box itself rather than kept in a field beside it. That is what makes a
+        /// box ticked in the prefab count the moment the popup opens: there is no second copy of
+        /// the answer needing to be initialised, and none to go stale. It also keeps the two
+        /// tiles apart - each one describes the game it starts in full, so Discovery's box says
+        /// nothing about Classic's.
+        /// </summary>
+        public bool HiddenCards => hiddenCardsToggle != null && hiddenCardsToggle.isOn;
+
         [NonSerialized] private bool _hovered;
         [NonSerialized] private bool _focused;
         [NonSerialized] private Tween _descriptionTween;
         [NonSerialized] private Tween _darkeningTween;
+
+        // Added at runtime rather than authored, so tiles that have been arranged by hand are
+        // not disturbed by needing a new component on them.
+        [NonSerialized] private CanvasGroup _rowGroup;
+
+        [NonSerialized] private Coroutine _cascade;
 
         public GameMode Mode => mode;
 
@@ -141,6 +199,15 @@ namespace Vesolovsky.Game.Views
             // picture rather than as no picture.
             if (photo != null)
                 photo.enabled = photo.sprite != null;
+
+            // The row has to fade with the description now, and a CanvasGroup is the only way to
+            // fade a Toggle and its labels as one thing. Added here rather than authored, so no
+            // tile has to be rebuilt to gain it.
+            if (hiddenCardsToggle != null)
+            {
+                _rowGroup = hiddenCardsToggle.GetComponent<CanvasGroup>()
+                            ?? hiddenCardsToggle.gameObject.AddComponent<CanvasGroup>();
+            }
 
             SnapOff();
 
@@ -180,6 +247,7 @@ namespace Vesolovsky.Game.Views
         private void OnDestroy()
         {
             LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
+
             StopTweens();
         }
 
@@ -191,6 +259,12 @@ namespace Vesolovsky.Game.Views
 
             if (bulletsLabel != null)
                 bulletsLabel.SetText(BuildBullets(mode));
+
+            if (hiddenCardsLabel != null)
+                hiddenCardsLabel.SetText(LocalizedText.Get(HiddenCardsText));
+
+            if (challengeLabel != null)
+                challengeLabel.SetText(LocalizedText.Get(ChallengeText));
         }
 
         private static string BuildBullets(GameMode gameMode)
@@ -244,12 +318,177 @@ namespace Vesolovsky.Game.Views
             float duration = lit ? fadeInDuration : fadeOutDuration;
 
             StopTweens();
-
-            if (description != null)
-                _descriptionTween = FadeGroup(description, lit ? 1f : 0f, duration);
+            StopCascade();
 
             if (darkening != null)
                 _darkeningTween = FadeGraphic(darkening, lit ? darkenedAlpha : 0f, duration);
+
+            if (!lit)
+            {
+                // Out all together and quickly. A cascade on the way out would mean waiting to
+                // stop looking at something, which nobody asked for.
+                if (description != null)
+                    _descriptionTween = FadeGroup(description, 0f, duration);
+
+                SetRowShown(0f, rowPopScale);
+                return;
+            }
+
+            // The group is opened at once and the lines carry the fade themselves, one after
+            // another. Fading the group as well would be fading a fade.
+            if (description != null)
+                description.alpha = 1f;
+
+            if (isActiveAndEnabled)
+                _cascade = StartCoroutine(CascadeIn());
+            else
+                FinishCascadeInstantly();
+        }
+
+        /// <summary>
+        /// The hidden-cards row arriving first, and then the rules one at a time, each dropping
+        /// to size as it lands.
+        ///
+        /// Driven by moving the label's own vertices rather than by splitting the list into one
+        /// object per line. That matters here: these tiles have been positioned by hand, and a
+        /// layout group stacking separate labels would move what somebody already placed. This
+        /// touches nothing but the mesh the text was going to build anyway.
+        /// </summary>
+        private IEnumerator CascadeIn()
+        {
+            SetRowShown(0f, rowPopScale);
+
+            TMP_Text label = bulletsLabel;
+            TMP_TextInfo info = null;
+            TMP_MeshInfo[] authored = null;
+            int lines = 0;
+
+            if (label != null)
+            {
+                label.ForceMeshUpdate();
+
+                info = label.textInfo;
+                lines = Mathf.Max(1, info.lineCount);
+
+                // The layout as TMP built it, kept aside so each frame scales from the original
+                // rather than from the previous frame, which has already been scaled.
+                authored = info.CopyMeshInfoVertexData();
+
+                // Put the rules out of sight before anything is shown. Without this they would
+                // be left standing from the last time the tile was lit, and the row would arrive
+                // over a list that was already there - which is the opposite of arriving first.
+                ApplyCascade(label, info, authored, lines, 0f);
+            }
+
+            for (float elapsed = 0f; elapsed < rowDuration; elapsed += Time.unscaledDeltaTime)
+            {
+                float settled = Settle(elapsed / rowDuration);
+                SetRowShown(settled, Mathf.Lerp(rowPopScale, 1f, settled));
+                yield return null;
+            }
+
+            SetRowShown(1f, 1f);
+
+            if (label != null)
+            {
+                float total = (lines - 1) * lineStagger + lineDuration;
+
+                for (float elapsed = 0f; elapsed < total; elapsed += Time.unscaledDeltaTime)
+                {
+                    ApplyCascade(label, info, authored, lines, elapsed);
+                    yield return null;
+                }
+
+                ApplyCascade(label, info, authored, lines, total);
+            }
+
+            _cascade = null;
+        }
+
+        private void ApplyCascade(TMP_Text label, TMP_TextInfo info, TMP_MeshInfo[] authored,
+                                  int lines, float time)
+        {
+            for (int line = 0; line < lines; line++)
+            {
+                TMP_LineInfo lineInfo = info.lineInfo[line];
+
+                float settled = Settle(Mathf.Clamp01((time - line * lineStagger) / lineDuration));
+                float scale = Mathf.Lerp(linePopScale, 1f, settled);
+                var alpha = (byte)Mathf.RoundToInt(settled * 255f);
+
+                // Grown from the line own left edge and its middle, so it settles downward and
+                // inward and never leaves the margin the list is aligned to.
+                var pivot = new Vector3(lineInfo.lineExtents.min.x,
+                                        (lineInfo.ascender + lineInfo.descender) * 0.5f, 0f);
+
+                int last = Mathf.Min(lineInfo.lastCharacterIndex, info.characterCount - 1);
+
+                for (int c = lineInfo.firstCharacterIndex; c <= last; c++)
+                {
+                    TMP_CharacterInfo character = info.characterInfo[c];
+                    if (!character.isVisible)
+                        continue;
+
+                    int mesh = character.materialReferenceIndex;
+                    int vertex = character.vertexIndex;
+
+                    Vector3[] moved = info.meshInfo[mesh].vertices;
+                    Vector3[] original = authored[mesh].vertices;
+                    Color32[] colours = info.meshInfo[mesh].colors32;
+
+                    for (int corner = 0; corner < 4; corner++)
+                    {
+                        moved[vertex + corner] = pivot + (original[vertex + corner] - pivot) * scale;
+                        colours[vertex + corner].a = alpha;
+                    }
+                }
+            }
+
+            label.UpdateVertexData(TMP_VertexDataUpdateFlags.Vertices
+                                   | TMP_VertexDataUpdateFlags.Colors32);
+        }
+
+        /// <summary>Quick at first and easing to a stop - the shape of something landing.</summary>
+        private static float Settle(float t)
+        {
+            t = Mathf.Clamp01(t);
+            return 1f - (1f - t) * (1f - t);
+        }
+
+        private void SetRowShown(float alpha, float scale)
+        {
+            if (_rowGroup == null)
+                return;
+
+            _rowGroup.alpha = alpha;
+
+            // It takes its own clicks as soon as it can be seen at all. The tile underneath is
+            // the Start button, so a half-visible row letting a click through would start a game
+            // when the player meant to tick a box.
+            _rowGroup.blocksRaycasts = alpha > 0.01f;
+            _rowGroup.interactable = alpha > 0.01f;
+            _rowGroup.transform.localScale = Vector3.one * scale;
+        }
+
+        private void StopCascade()
+        {
+            if (_cascade == null)
+                return;
+
+            StopCoroutine(_cascade);
+            _cascade = null;
+        }
+
+        /// <summary>
+        /// Everything at once, for when there is nobody to watch it arrive - a tile lit while its
+        /// page is switched off, which is how a pad focus can land.
+        /// </summary>
+        private void FinishCascadeInstantly()
+        {
+            if (bulletsLabel != null)
+                bulletsLabel.ForceMeshUpdate();
+
+            SetRowShown(1f, 1f);
         }
 
         private Tween FadeGroup(CanvasGroup group, float alpha, float duration)
@@ -282,11 +521,15 @@ namespace Vesolovsky.Game.Views
 
             StopTweens();
 
+            StopCascade();
+
             if (description != null)
                 description.alpha = 0f;
 
             if (darkening != null)
                 SetAlpha(darkening, 0f);
+
+            SetRowShown(0f, rowPopScale);
         }
 
         private void StopTweens()

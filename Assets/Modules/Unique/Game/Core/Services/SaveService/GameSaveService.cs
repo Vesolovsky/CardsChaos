@@ -150,6 +150,18 @@ namespace Vesolovsky.Game.Services.Save
         public GameMode Mode { get; set; }
 
         /// <summary>
+        /// Whether this game is being played as the hidden-card challenge: every card in the room
+        /// shows one cover until it is picked up. Chosen alongside the mode when the game is
+        /// started and never changed after, and orthogonal to it - either mode can be played this
+        /// way, which is why it is a flag of its own rather than a third <see cref="GameMode"/>.
+        ///
+        /// False on every save written before the challenge existed, which a missing field reads
+        /// as - the same rule <see cref="GameMode"/> relies on, and the one the polarity of the
+        /// per-card flag is chosen around too.
+        /// </summary>
+        public bool HiddenCards { get; set; }
+
+        /// <summary>
         /// <see cref="GameMode.Discovery"/> only: the ids of the sets the player has discovered, in
         /// the order the player has arranged them - top of the album's category list first. One
         /// list answers both "is it discovered?" and "where does it sit?". Null in a Classic game,
@@ -199,6 +211,7 @@ namespace Vesolovsky.Game.Services.Save
                 AlphabeticalRun = AlphabeticalRun,
                 AlphabeticalRunOrder = AlphabeticalRunOrder,
                 Mode = Mode,
+                HiddenCards = HiddenCards,
                 DiscoveredSets = DiscoveredSets == null
                     ? null
                     : new List<string>(DiscoveredSets),
@@ -289,6 +302,7 @@ namespace Vesolovsky.Game.Services.Save
 
                 // The game as it shipped, until the player starting a game picks otherwise.
                 Mode = GameMode.Classic,
+                HiddenCards = false,
                 DiscoveredSets = null,
             };
         }
@@ -374,6 +388,7 @@ namespace Vesolovsky.Game.Services.Save
             // The mode belonged to the game that has just been thrown away too. Whoever starts the
             // new one sets its own, after this.
             CurrentSave.Mode = GameMode.Classic;
+            CurrentSave.HiddenCards = false;
             CurrentSave.DiscoveredSets = null;
         }
     }

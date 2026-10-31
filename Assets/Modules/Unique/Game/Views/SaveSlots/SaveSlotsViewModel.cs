@@ -62,9 +62,9 @@ namespace Vesolovsky.Game.Views
             return summaries;
         }
 
-        public async UniTask<bool> StartNewGameAsync(int slot, GameMode mode)
+        public async UniTask<bool> StartNewGameAsync(int slot, GameMode mode, bool hiddenCards)
         {
-            bool started = await _slots.StartNewGameAsync(slot, mode);
+            bool started = await _slots.StartNewGameAsync(slot, mode, hiddenCards);
             await UniTask.SwitchToMainThread();
 
             return started;

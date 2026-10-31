@@ -17,6 +17,10 @@ namespace Vesolovsky.Core.Audio
         CardScroll = 486203,
         CardSelectFan = 372918,
 
+        // The moment a hidden card turns over on its way to the hand. Only ever heard in a game
+        // being played as the hidden-card challenge, and at most once per card for the whole game.
+        CardReveal = 395174,
+
         // Player
         Footstep = 319688,
 
@@ -24,6 +28,10 @@ namespace Vesolovsky.Core.Audio
         AlbumOpen = 728394,
         UpgradesOpen = 574210,
         PauseOpen = 668931,
+
+        // A category appearing in the album for the first time, in a Discovery game. One per
+        // category, so a handful found together sound as a run rather than as one event.
+        AlbumCategoryDiscovered = 284961,
 
         // Album filing
         AlbumCardCorrect = 741529,

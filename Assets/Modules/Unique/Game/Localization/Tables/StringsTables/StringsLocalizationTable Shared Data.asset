@@ -1615,6 +1615,22 @@ MonoBehaviour:
     m_Key: ID_GameplayHudView_PressToOpenTheWheelMenu
     m_Metadata:
       m_Items: []
+  - m_Id: 88166932424380416
+    m_Key: ID_GameMode_CardsDontShowWhatThey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932466323456
+    m_Key: ID_GameMode_HardChallenge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056487780352
+    m_Key: ID_MainMenuNews_ANewLevelWithNewCards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056529723392
+    m_Key: ID_MainMenuNews_SeeOurCozyRelaxingGameAbout
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
