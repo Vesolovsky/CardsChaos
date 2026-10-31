@@ -47,5 +47,14 @@ namespace Vesolovsky.Core.Audio
 
         // Progression
         RewardUnlock = 903472,
+
+        // Clickable props in the level 2 wizard's study, one per kind of reaction
+        PropBell = 617394,
+        PropBubbles = 248063,
+        PropClink = 935271,
+        PropPage = 372640,
+        PropWhoosh = 581936,
+        PropFire = 164827,
+        PropMagic = 729158,
     }
 }
