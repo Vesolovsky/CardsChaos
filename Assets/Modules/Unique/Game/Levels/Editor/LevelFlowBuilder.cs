@@ -115,7 +115,7 @@ namespace Vesolovsky.Game.Views.Editor
             main.startSpeed = 0f;
             main.startSize = new ParticleSystem.MinMaxCurve(0.012f, 0.03f);
             ParticleSystem.EmissionModule emission = inward.emission;
-            emission.rateOverTime = 140f;
+            emission.rateOverTime = 35f;
             ParticleSystem.ShapeModule shape = inward.shape;
             shape.shapeType = ParticleSystemShapeType.Circle;
             shape.radius = 0.5f;
@@ -140,7 +140,7 @@ namespace Vesolovsky.Game.Views.Editor
             main.startSize = new ParticleSystem.MinMaxCurve(0.01f, 0.025f);
             main.gravityModifier = -0.03f;
             emission = sparks.emission;
-            emission.rateOverTime = 18f;
+            emission.rateOverTime = 6f;
             shape = sparks.shape;
             shape.shapeType = ParticleSystemShapeType.Box;
             shape.scale = new Vector3(width, height, 0.02f);
@@ -152,7 +152,7 @@ namespace Vesolovsky.Game.Views.Editor
             var light = lightObject.AddComponent<Light>();
             light.type = LightType.Point;
             light.color = new Color(0.45f, 0.5f, 1f);
-            light.intensity = 1.3f;
+            light.intensity = 0.9f;
             light.range = 3.2f;
             light.shadows = LightShadows.None;
             lightObject.AddComponent<LightFlicker>().Configure(0.12f, 2f);
@@ -226,15 +226,21 @@ namespace Vesolovsky.Game.Views.Editor
             mat.SetTexture("_NoiseTex", AssetDatabase.LoadAssetAtPath<Texture2D>($"{ArtDir}/T_PortalNoise.png"));
             mat.SetTexture("_RuneTex", AssetDatabase.LoadAssetAtPath<Texture2D>($"{ArtDir}/T_PortalRunes.png"));
 
-            // Blue-violet, bright only where it should flare - the core, the runes and the rim go
-            // over the bloom threshold, the tunnel stays dark enough to read as depth.
-            mat.SetColor("_CoreColor", new Color(2.2f, 1.8f, 3.4f));
-            mat.SetColor("_ColorA", new Color(0.32f, 0.12f, 0.85f));
-            mat.SetColor("_ColorB", new Color(0.08f, 0.42f, 1.05f));
-            mat.SetColor("_DeepColor", new Color(0.02f, 0.01f, 0.07f));
-            mat.SetColor("_RimColor", new Color(1.8f, 1.1f, 3.4f));
-            mat.SetColor("_RuneColor", new Color(0.9f, 1.5f, 3.2f));
-            mat.SetFloat("_RimWidth", 0.05f);
+            // Quiet on purpose: a slow, dark blue-violet swirl with a soft light at its heart, one
+            // faint ring of runes and a thin glowing edge. Only the edge and the very core reach
+            // the bloom threshold.
+            mat.SetColor("_CoreColor", new Color(1.2f, 1.05f, 1.9f));
+            mat.SetColor("_ColorA", new Color(0.18f, 0.08f, 0.5f));
+            mat.SetColor("_ColorB", new Color(0.05f, 0.22f, 0.6f));
+            mat.SetColor("_DeepColor", new Color(0.02f, 0.01f, 0.06f));
+            mat.SetColor("_RimColor", new Color(1.3f, 0.9f, 2.6f));
+            mat.SetColor("_RuneColor", new Color(0.5f, 0.75f, 1.6f));
+            mat.SetFloat("_RimWidth", 0.025f);
+            mat.SetFloat("_Speed", 0.55f);
+            mat.SetFloat("_Twist", 1.6f);
+            mat.SetFloat("_Filaments", 0.22f);
+            mat.SetVector("_RuneStrength", new Vector4(0.35f, 0f, 0f, 0f));
+            mat.SetFloat("_CoreStrength", 0.7f);
             EditorUtility.SetDirty(mat);
             return mat;
         }

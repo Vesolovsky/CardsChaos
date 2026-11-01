@@ -19,6 +19,9 @@ Shader "CardsChaos/Portal"
         _Twist ("Twist", Float) = 2.2
         _RimWidth ("Rim width", Float) = 0.06
         _RuneRadius ("Rune ring radius", Float) = 0.78
+        _Filaments ("Filaments", Range(0, 2)) = 1
+        _RuneStrength ("Runes (outer, inner)", Vector) = (0.9, 0.6, 0, 0)
+        _CoreStrength ("Core", Range(0, 2)) = 1
     }
 
     SubShader
@@ -41,7 +44,8 @@ Shader "CardsChaos/Portal"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _CoreColor, _ColorA, _ColorB, _DeepColor, _RimColor, _RuneColor;
-                float _Aspect, _Speed, _Twist, _RimWidth, _RuneRadius;
+                float _Aspect, _Speed, _Twist, _RimWidth, _RuneRadius, _Filaments, _CoreStrength;
+                float4 _RuneStrength;
             CBUFFER_END
 
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
@@ -76,14 +80,14 @@ Shader "CardsChaos/Portal"
                 float swirl = saturate(n1 * 0.65 + n2 * 0.55);
 
                 // Bright filaments where the two layers agree.
-                float filaments = pow(saturate(1.0 - abs(n1 - n2) * 4.0), 6.0);
+                float filaments = pow(saturate(1.0 - abs(n1 - n2) * 4.0), 6.0) * _Filaments;
 
                 float3 col = lerp(_DeepColor.rgb, lerp(_ColorA.rgb, _ColorB.rgb, n2), smoothstep(0.35, 0.95, swirl));
                 col += filaments * lerp(_ColorB.rgb, _CoreColor.rgb, 0.35) * 0.9;
 
                 // The core: a hot point the tunnel falls into.
                 float core = exp(-r * 7.0);
-                col += _CoreColor.rgb * core * (0.8 + 0.2 * sin(t * 3.0));
+                col += _CoreColor.rgb * core * _CoreStrength * (0.85 + 0.15 * sin(t * 2.0));
 
                 // Two rings of runes turning against each other.
                 float ringWidth = 0.13;
@@ -93,7 +97,7 @@ Shader "CardsChaos/Portal"
                               * step(0.0, ring1) * step(ring1, 1.0);
                 float rune2 = SAMPLE_TEXTURE2D(_RuneTex, sampler_RuneTex, float2(-a * 2.0 + t * 0.05 + 0.37, ring2)).r
                               * step(0.0, ring2) * step(ring2, 1.0);
-                col += _RuneColor.rgb * (rune1 * 0.9 + rune2 * 0.6) * (0.75 + 0.25 * sin(t * 2.0 + a * 12.0));
+                col += _RuneColor.rgb * (rune1 * _RuneStrength.x + rune2 * _RuneStrength.y) * (0.75 + 0.25 * sin(t * 2.0 + a * 12.0));
 
                 // The rim, measured to the edge of the quad itself so it frames the doorway exactly.
                 float2 e = min(input.uv, 1.0 - input.uv);
