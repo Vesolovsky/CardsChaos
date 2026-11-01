@@ -12,6 +12,9 @@ namespace Vesolovsky.Game.Views
         /// </summary>
         bool HasStartedGame { get; }
 
+        /// <summary>The level the loaded game is on - which room Continue opens.</summary>
+        int CurrentLevel { get; }
+
         /// <summary>
         /// Whether the save carries a usable collection count. Saves written before the collection
         /// snapshot existed do not, and the Album card then simply shows no progress line rather

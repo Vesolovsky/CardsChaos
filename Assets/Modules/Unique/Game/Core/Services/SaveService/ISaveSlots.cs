@@ -64,6 +64,18 @@ namespace Vesolovsky.Game.Services.Save
         UniTask<bool> LoadSlotAsync(int slot);
 
         /// <summary>
+        /// Moves the loaded game on to another level: the level being left is put away as it
+        /// stands and the one arrived at comes back as it was left, or fresh the first time. The
+        /// result is written to the slot before it is loaded, and every cache over the save hears
+        /// about it the way it hears about a slot change.
+        ///
+        /// Call it only with no room alive - the room's save contributors would otherwise capture
+        /// the level being left into the level arrived at. Save the room first, leave it, then
+        /// switch. Returns false, with nothing changed, if the switch could not be written.
+        /// </summary>
+        UniTask<bool> SwitchLevelAsync(int level);
+
+        /// <summary>
         /// The saves in every slot other than the active one that hold a started game, parsed from
         /// disk, for the few checks that have to cover every save the player has (the A-to-Z
         /// warning before a language change). Read once and kept until the active slot changes.

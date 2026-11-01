@@ -998,6 +998,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   catalog: {fileID: 11400000, guid: 94d2f93858400da46afeb4f188f58b52, type: 2}
+  laterLevelCatalogs:
+  - {fileID: 11400000, guid: 691b076b6c409934c979b7f66092b3fc, type: 2}
   inputActions: {fileID: -944628639613478452, guid: 8cff13d2b1c787347bf206f8968e49ed,
     type: 3}
 --- !u!114 &1477183214

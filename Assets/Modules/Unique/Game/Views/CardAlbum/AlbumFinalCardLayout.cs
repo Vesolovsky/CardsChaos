@@ -4,8 +4,6 @@ using System.Threading;
 using CardsChaos.Cards;
 using CardsChaos.Cards.Album;
 using Cysharp.Threading.Tasks;
-using PrimeTween;
-using RoboRyanTron.SceneReference;
 using UnityEngine;
 using UnityEngine.UI;
 using Vesolovsky.Core.Localization;
@@ -20,7 +18,9 @@ namespace Vesolovsky.Game.Views.Album
     /// <summary>
     /// The album's endgame state. It has one fixed slot for the final card and a run of stat lines
     /// that type themselves out one after another once that card is filed. Filing the card seals the
-    /// album - it can no longer be closed - and the last line hands off to whatever ends the game.
+    /// album while the lines play; once the last one is down and the room saved, the album is the
+    /// player's again - they can close it, or go on into the collection - and the level's portal
+    /// opens in the room behind it.
     ///
     /// It reuses the album's shared drag controller and card inspector, so the final card is dragged
     /// out of the hand and filed exactly like any other; only the layout around it differs.
@@ -57,14 +57,9 @@ namespace Vesolovsky.Game.Views.Album
         [SerializeField] private GameObject sealBlocker;
 
         [Header("Ending")]
-        [Tooltip("Full-screen image faded up once the stat lines have all shown; the Credits scene " +
-                 "loads when it is fully opaque. Start it transparent - its alpha is driven from here.")]
+        [Tooltip("The full-screen image the finale used to fade to the credits through. Kept hidden: " +
+                 "the finale now hands the album back instead of leaving the room.")]
         [SerializeField] private Image fader;
-
-        [Tooltip("Seconds the fade to the Credits scene takes.")]
-        [SerializeField] private float fadeDuration = 1.5f;
-
-        [SerializeField] private SceneReference creditsScene;
 
         [Header("Looking back")]
         [Tooltip("Only present when the album is opened from the main menu after the game has " +
@@ -83,6 +78,8 @@ namespace Vesolovsky.Game.Views.Album
         private IEndgameRecord _endgameRecord;
         private ISaveCoordinator _saveCoordinator;
         private AlbumDragController _drag;
+        private IAlbumCardInspector _inspector;
+        private Action _seeCollection;
         private bool _initialized;
         private bool _sealed;
 
@@ -124,14 +121,19 @@ namespace Vesolovsky.Game.Views.Album
         /// </summary>
         public void Initialize(
             AlbumDragController drag, IAlbumCardInspector inspector, CardSetDefinition endgameSet,
-            IPlayerStats stats)
+            IPlayerStats stats, Action seeCollection = null)
         {
             if (_initialized)
                 return;
 
             _initialized = true;
             _drag = drag;
+            _inspector = inspector;
+            _seeCollection = seeCollection;
             _stats = stats;
+
+            if (fader != null)
+                fader.gameObject.SetActive(false);
 
             if (slot != null && endgameSet != null)
                 slot.Initialize(drag, inspector, endgameSet.SetId, 0, endgameSet);
@@ -263,18 +265,15 @@ namespace Vesolovsky.Game.Views.Album
                     return;
             }
 
-            // The gameplay-scene contributors disappear as soon as Credits replaces the room.
-            // Await one final, forced capture while they are still alive. The earlier write made by
-            // LocalEndgameRecord protects a quit during the reveal; this one closes the hand-off.
+            // The finished room, settled on disk before the album is handed back. The earlier
+            // write made by LocalEndgameRecord protects a quit during the reveal; this one closes
+            // the finale. A failed write is reported but does not keep the player sealed in.
             if (_saveCoordinator != null && !await _saveCoordinator.SaveNow(force: true))
             {
                 Debug.LogError(
-                    $"[{nameof(AlbumFinalCardLayout)}] Could not save the completed room; " +
-                    "Credits will not load because doing so could persist a newer album with an " +
-                    "older world.",
+                    $"[{nameof(AlbumFinalCardLayout)}] Could not save the completed room; the " +
+                    "album is handed back anyway and the next save will try again.",
                     this);
-
-                return;
             }
 
             if (token.IsCancellationRequested)
@@ -283,25 +282,29 @@ namespace Vesolovsky.Game.Views.Album
             OnSequenceComplete();
         }
 
+        /// <summary>
+        /// The finale is over and the game is the player's again: the seal comes off, so the album
+        /// closes like any other time, and the spread offers the way on into the collection, as
+        /// the finished album from the main menu does. Closing it is what opens the portal.
+        /// </summary>
         private void OnSequenceComplete()
         {
-            // The finale is over: fade the screen out, then load the Credits scene.
-            if (fader == null)
+            _sealed = false;
+
+            if (sealBlocker != null)
+                sealBlocker.SetActive(false);
+
+            if (finalCardButton != null && _inspector != null)
             {
-                Debug.LogWarning("[AlbumFinalCardLayout] No fader assigned; loading Credits directly.");
-                creditsScene.LoadScene();
-                return;
+                finalCardButton.gameObject.SetActive(true);
+                finalCardButton.Bind(() => _inspector?.Inspect(slot));
             }
 
-            fader.gameObject.SetActive(true);
-
-            // Start clear whatever the authored alpha, so the fade always runs from transparent.
-            Color color = fader.color;
-            color.a = 0f;
-            fader.color = color;
-
-            Tween.Alpha(fader, 1f, fadeDuration)
-                .OnComplete(() => creditsScene.LoadScene());
+            if (seeCollectionButton != null && _seeCollection != null)
+            {
+                seeCollectionButton.gameObject.SetActive(true);
+                seeCollectionButton.Bind(() => _seeCollection?.Invoke());
+            }
         }
 
         /// <summary>

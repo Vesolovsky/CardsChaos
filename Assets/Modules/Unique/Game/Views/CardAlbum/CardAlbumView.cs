@@ -1215,7 +1215,7 @@ namespace Vesolovsky.Game.Views
             }
             else
             {
-                finalLayout.Initialize(drag, inspector, ViewModel.EndgameSet, _playerStats);
+                finalLayout.Initialize(drag, inspector, ViewModel.EndgameSet, _playerStats, ShowCollection);
             }
         }
 

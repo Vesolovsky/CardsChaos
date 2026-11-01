@@ -405,7 +405,7 @@ namespace Vesolovsky.Game.Views.Editor
             AddLight(r, "LabFill", new Vector3(5.6f, 2.7f, 0f), new Color(1f, 0.85f, 0.65f), 0.75f, 7f, false);
 
             // --- observatory, -X: x -7.6..-3, z -2.6..2.6, a low parapet open to the night
-            BuildTelescope(Model("Telescope", r, new Vector3(-6.5f, 0f, 0f), 90f));
+            BuildTelescope(Model("Telescope", r, new Vector3(-6.3f, 0f, 1.85f), 90f));
             GameObject obsTable = Static(Model("SideTable", r, Vector3.zero, 0f));
             PlaceOnFloor(obsTable, new Vector3(-4.3f, 0f, 1.75f));
             BuildOrrery(Model("Orrery", r, OnSurface(Centre(obsTable), Top(obsTable)), 0f));

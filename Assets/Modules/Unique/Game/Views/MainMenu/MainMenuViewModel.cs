@@ -59,6 +59,8 @@ namespace Vesolovsky.Game.Views
         /// </summary>
         public bool HasStartedGame => Save.IsStarted();
 
+        public int CurrentLevel => GameLevels.Of(Save);
+
         // A legacy/corrupt snapshot must never render an impossible fraction before gameplay has
         // had a chance to reconcile its physical cards and rewrite the stats block.
         public int CardsCollected => Math.Clamp(

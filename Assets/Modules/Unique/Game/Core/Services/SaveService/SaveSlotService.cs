@@ -286,6 +286,56 @@ namespace Vesolovsky.Game.Services.Save
             }
         }
 
+        public async UniTask<bool> SwitchLevelAsync(int level)
+        {
+            GameSave current = _store.CurrentSave;
+            if (!GameLevels.IsLevel(level) || current == null)
+            {
+                Debug.LogError($"[{nameof(SaveSlotService)}] Cannot move the game to level {level}.");
+                return false;
+            }
+
+            if (!TryBeginChange())
+                return false;
+
+            bool changed = false;
+
+            try
+            {
+                using (ISaveExclusiveScope scope = await _saveCoordinator.BeginExclusiveAsync())
+                {
+                    // Whatever is still unsaved belongs to the level being left. The room has gone
+                    // by now, so this only settles what it already handed over.
+                    if (!await scope.FlushAsync() && !MayLeaveUnflushed(scope, ActiveSlot))
+                        return false;
+
+                    int slot = _store.ActiveSlot;
+                    GameSave next = _store.CurrentSave.SwitchedTo(level, _store.CreateFreshSave());
+
+                    // On disk before it is loaded, like a new game: a player must never be playing a
+                    // level the slot does not know they went to.
+                    if (!await _store.WriteSlotAsync(slot, next))
+                        return false;
+
+                    scope.ResetForNewSave();
+                    _store.ActivateSlot(slot, next);
+                    changed = true;
+                    OnActivated();
+                }
+
+                return true;
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[{nameof(SaveSlotService)}] Moving to level {level} failed: {e}");
+                return changed;
+            }
+            finally
+            {
+                EndChange(changed);
+            }
+        }
+
         public async UniTask<IReadOnlyList<GameSave>> ReadOtherSlotSavesAsync()
         {
             // Boot has not settled on its slot yet. Until it has, the store reports slot 1 whatever

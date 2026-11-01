@@ -14,6 +14,7 @@ using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.UISystem;
 using Vesolovsky.Core.UISystem.UIComponents;
 using Vesolovsky.Game.Localization;
+using Vesolovsky.Game.Services.Save;
 using Vesolovsky.Game.Views.MainMenu;
 using Zenject;
 
@@ -284,7 +285,7 @@ namespace Vesolovsky.Game.Views
                                  "may open the slot the last-played note still names.", this);
             }
 
-            LoadScene(gameplayScene).Forget();
+            LoadScene(RoomScene()).Forget();
         }
 
         /// <summary>
@@ -325,7 +326,7 @@ namespace Vesolovsky.Game.Views
                     OnReadyToPlay = () =>
                     {
                         popupStartedTheGame = true;
-                        LoadScene(gameplayScene).Forget();
+                        LoadScene(RoomScene()).Forget();
                     },
                     OnClosed = () => FocusCard(openedFrom),
                 }
@@ -395,6 +396,20 @@ namespace Vesolovsky.Game.Views
                 return;
 
             EventSystem.current.SetSelectedGameObject(target);
+        }
+
+        /// <summary>
+        /// The room of the level the loaded game is on: the house for level 1, the scene of a later
+        /// level for a game that has gone through a portal. Asked at the moment of loading, after
+        /// the save-slot popup has switched to the slot being played.
+        /// </summary>
+        private SceneReference RoomScene()
+        {
+            int level = ViewModel.CurrentLevel;
+            if (level == GameLevels.First)
+                return gameplayScene;
+
+            return new SceneReference { SceneName = GameLevels.SceneName(level) };
         }
 
         private async UniTask LoadScene(SceneReference scene)

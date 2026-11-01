@@ -170,6 +170,19 @@ namespace Vesolovsky.Game.Services.Save
         public List<string> DiscoveredSets { get; set; }
 
         /// <summary>
+        /// The level being played (see <see cref="GameLevels"/>). Every per-level field above
+        /// belongs to this level; the others wait in <see cref="Levels"/>. Zero on a save from
+        /// before levels, read as level 1.
+        /// </summary>
+        public int CurrentLevel { get; set; }
+
+        /// <summary>
+        /// Progress of the levels not being played, by level. Null or empty until the player first
+        /// goes through a portal.
+        /// </summary>
+        public Dictionary<int, LevelProgress> Levels { get; set; }
+
+        /// <summary>
         /// Deep copy for the off-thread write. Every collection is a fresh instance so the writer
         /// thread never shares one with gameplay code; the elements are safe to share because none
         /// of them (AlbumPlacement, the saved-card records) is mutated in place after it is created.
@@ -215,7 +228,21 @@ namespace Vesolovsky.Game.Services.Save
                 DiscoveredSets = DiscoveredSets == null
                     ? null
                     : new List<string>(DiscoveredSets),
+                CurrentLevel = CurrentLevel,
+                Levels = CloneLevels(Levels),
             };
+        }
+
+        private static Dictionary<int, LevelProgress> CloneLevels(Dictionary<int, LevelProgress> levels)
+        {
+            if (levels == null)
+                return null;
+
+            var copy = new Dictionary<int, LevelProgress>(levels.Count);
+            foreach (KeyValuePair<int, LevelProgress> pair in levels)
+                copy[pair.Key] = pair.Value?.Clone();
+
+            return copy;
         }
 
         private static WorldState CloneWorld(WorldState world)
@@ -304,6 +331,10 @@ namespace Vesolovsky.Game.Services.Save
                 Mode = GameMode.Classic,
                 HiddenCards = false,
                 DiscoveredSets = null,
+
+                // Every game starts in the house.
+                CurrentLevel = GameLevels.First,
+                Levels = null,
             };
         }
 
@@ -390,6 +421,10 @@ namespace Vesolovsky.Game.Services.Save
             CurrentSave.Mode = GameMode.Classic;
             CurrentSave.HiddenCards = false;
             CurrentSave.DiscoveredSets = null;
+
+            // And back to the first level, with no other level's progress kept anywhere.
+            CurrentSave.CurrentLevel = GameLevels.First;
+            CurrentSave.Levels = null;
         }
     }
 }

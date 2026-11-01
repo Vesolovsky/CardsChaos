@@ -23,7 +23,11 @@ namespace Vesolovsky.Game.Services.Save
             if (save == null)
                 return false;
 
-            return save.World != null
+            // A game that has gone on to another level is started, even before that level's room
+            // has been saved once.
+            return GameLevels.Of(save) != GameLevels.First
+                   || (save.Levels != null && save.Levels.Count > 0)
+                   || save.World != null
                    || (save.Album != null && save.Album.Count > 0)
                    || (save.PlayerStats != null && save.PlayerStats.SessionsPlayed > 0);
         }

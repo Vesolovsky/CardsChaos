@@ -17,6 +17,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Modules/Unique/Game/Credits/Credits.unity
     guid: 0072cfe8ab1bc6347b3d009012e406c1
+  - enabled: 1
+    path: Assets/Modules/Unique/Game/Level2/Level2GameplayScene.unity
+    guid: 17d93d0c2fe27944aa86c59d7015e96d
+  - enabled: 1
+    path: Assets/Modules/Unique/Game/Levels/LevelTransit.unity
+    guid: 317d9b37c316fc54999353e8c746b395
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: b59faefb2ea72994282cd4f67c243acf,
       type: 2}

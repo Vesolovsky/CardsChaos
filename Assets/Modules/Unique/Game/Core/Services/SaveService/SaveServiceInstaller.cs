@@ -19,6 +19,10 @@ namespace Vesolovsky.Core.Services
             // could ask this for one.
             Container.BindInterfacesAndSelfTo<SaveSlotService>().AsSingle();
 
+            // The portals between levels. The room that starts a trip is gone before it ends, so
+            // the trip is carried by something that outlives scenes.
+            Container.BindInterfacesAndSelfTo<LevelTravel>().AsSingle();
+
             // Persistent (ProjectContext) so it catches the quit whatever scene is loaded. Its own
             // GameObject; nothing to wire in the Inspector.
             Container.Bind<ApplicationSaveHandler>()
