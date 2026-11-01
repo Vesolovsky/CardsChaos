@@ -41,7 +41,7 @@ namespace Vesolovsky.Game.Views.Editor
         private const string MainMenuScenePath = "Assets/Modules/Unique/Game/MainMenu/MainMenu.unity";
         private const string Level2EnvironmentPath = "Assets/Modules/Unique/Game/Level2/Level2Environment.prefab";
         private const string Level2CatalogPath = "Assets/Modules/Unique/Game/Level2/Level2CardCatalog.asset";
-        private const string ArchModelPath = "Assets/Modules/Unique/Game/Level2/Art/Models/L2_PortalArch.fbx";
+        private const string ArchModelPath = "Assets/PolygonDungeon/Prefabs/Environments/Walls/SM_Env_Door_Frame_Round_01.prefab";
 
         private const string Level1DoorPath = "Enviro/Assets_Proxy_Door_Proxy_208";
         private const string Level1PortalName = "LevelPortal_ToLevel2";
@@ -49,9 +49,9 @@ namespace Vesolovsky.Game.Views.Editor
         private const string Level2ArchName = "PortalArch";
 
         // Where level 2's way back stands: the far end of the observatory balcony, facing the tower.
-        private static readonly Vector3 Level2PortalPosition = new Vector3(5.68f, -0.68f, 0f);
+        private static readonly Vector3 Level2PortalPosition = new Vector3(8.3f, -0.68f, 0f);
 
-        // The prefab's opening is sized for the house's door (0.70 x 1.56); the arch's is 0.9 x 1.95.
+        // The prefab's opening is sized for the house's door (0.70 x 1.56); the dungeon door frame's is larger.
         private const float Level2PortalScale = 1.25f;
 
         // Level 1 roots that are the house itself - its furniture, its cards, its letters - and so
@@ -326,12 +326,10 @@ namespace Vesolovsky.Game.Views.Editor
             arch.name = Level2ArchName;
             arch.transform.position = Level2PortalPosition;
             arch.transform.rotation = Quaternion.Euler(0f, 90f, 0f) * archModel.transform.rotation;
-            arch.transform.localScale = Vector3.one;
-            foreach (MeshFilter part in arch.GetComponentsInChildren<MeshFilter>())
-                part.gameObject.AddComponent<MeshCollider>();
+            arch.transform.localScale = archModel.transform.localScale * 0.72f;
 
             GameObject portal = Portal(scene, Level2PortalName,
-                Level2PortalPosition + new Vector3(0f, 0.095f, 0f), Quaternion.Euler(0f, 90f, 0f));
+                Level2PortalPosition, Quaternion.Euler(0f, 90f, 0f));
             portal.transform.localScale = Vector3.one * Level2PortalScale;
             Configure(portal, GameLevels.First, true, null, 0f);
 

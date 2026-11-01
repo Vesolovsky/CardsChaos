@@ -64,6 +64,7 @@ namespace Vesolovsky.Game.Views.Editor
         [MenuItem("CardsChaos/Level 2/Build Environment")]
         public static void BuildAll()
         {
+            ConvertVfxMaterials();
             Dictionary<string, Material> materials = BuildMaterials();
             ConfigureModels(materials);
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -197,6 +198,63 @@ namespace Vesolovsky.Game.Views.Editor
             return result;
         }
 
+        /// <summary>
+        /// Polygon Arsenal ships for the built-in pipeline: its particles use the legacy particle
+        /// shaders (magenta under URP) and its own unlit additive one. Every material it has is moved
+        /// onto URP's particle shader, additive where it glowed and alpha blended where it did not,
+        /// keeping its texture and tint. Safe to rerun: a material already on URP is left alone.
+        /// </summary>
+        private static void ConvertVfxMaterials()
+        {
+            Shader urp = Shader.Find("Universal Render Pipeline/Particles/Unlit");
+            foreach (string guid in AssetDatabase.FindAssets("t:Material", new[] { "Assets/Plugins/Polygon Arsenal" }))
+            {
+                var mat = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(guid));
+                if (mat == null || mat.shader == urp)
+                    continue;
+
+                string shaderName = mat.shader != null ? mat.shader.name : string.Empty;
+                if (shaderName.StartsWith("Universal Render Pipeline"))
+                    continue;
+
+                if (shaderName.Contains("LitSurface"))
+                {
+                    // Solid bits of the effects (debris, orbs): plain URP Lit with their colour.
+                    Texture solidTexture = mat.HasProperty("_MainTex") ? mat.GetTexture("_MainTex") : null;
+                    Color solidColour = mat.HasProperty("_Color") ? mat.GetColor("_Color") : Color.white;
+                    mat.shader = Shader.Find("Universal Render Pipeline/Lit");
+                    mat.SetTexture("_BaseMap", solidTexture);
+                    mat.SetColor("_BaseColor", solidColour);
+                    EditorUtility.SetDirty(mat);
+                    continue;
+                }
+
+                Texture texture = mat.HasProperty("_MainTex") ? mat.GetTexture("_MainTex") : null;
+                Color tint = mat.HasProperty("_TintColor") ? mat.GetColor("_TintColor") * 2f
+                    : mat.HasProperty("_Color") ? mat.GetColor("_Color") : Color.white;
+                float glow = mat.HasProperty("_Glow") ? Mathf.Max(1f, mat.GetFloat("_Glow")) : 1f;
+                bool additive = shaderName.Contains("Intense") || shaderName.Contains("Additive") || shaderName.Contains("Add") || shaderName.Contains("Rim");
+
+                mat.shader = urp;
+                mat.SetTexture("_BaseMap", texture);
+                mat.SetColor("_BaseColor", tint * glow);
+                mat.SetFloat("_Surface", 1f);
+                mat.SetFloat("_Blend", additive ? 2f : 0f);
+                mat.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+                mat.SetFloat("_DstBlend", additive ? (float)BlendMode.One : (float)BlendMode.OneMinusSrcAlpha);
+                mat.SetFloat("_SrcBlendAlpha", additive ? 0f : 1f);
+                mat.SetFloat("_DstBlendAlpha", additive ? 1f : (float)BlendMode.OneMinusSrcAlpha);
+                mat.SetFloat("_ZWrite", 0f);
+                mat.SetFloat("_Cull", (float)CullMode.Off);
+                SetKeyword(mat, "_SURFACE_TYPE_TRANSPARENT", true);
+                mat.SetOverrideTag("RenderType", "Transparent");
+                mat.renderQueue = (int)RenderQueue.Transparent;
+                EditorUtility.SetDirty(mat);
+            }
+
+            AssetDatabase.SaveAssets();
+        }
+
         private static void SetTransparent(Material mat, bool transparent)
         {
             mat.SetFloat("_Surface", transparent ? 1f : 0f);
@@ -281,12 +339,29 @@ namespace Vesolovsky.Game.Views.Editor
             var root = new GameObject("Level2Environment");
             Transform r = root.transform;
 
-            // --- architecture: the tower room with a library (+Z), a lab (+X) and an open
-            // observatory balcony (-X) off it, under a night sky all round
-            GameObject arch = Model("Architecture", r, Vector3.zero, 0f);
-            MarkStatic(arch);
-            foreach (MeshFilter part in arch.GetComponentsInChildren<MeshFilter>())
-                part.gameObject.AddComponent<MeshCollider>();
+            // --- architecture: POLYGON Dungeon's modular walls and tiles on a 5 m grid, shrunk so a
+            // module is ModuleSize here. Hub in the middle, library to +Z with the great hall
+            // beyond it, the lab to +X and the open observatory balcony to -X.
+            var furniture = new List<GameObject>();
+            GameObject Static(GameObject go)
+            {
+                furniture.Add(go);
+                return go;
+            }
+
+            var shell = new GameObject("Architecture");
+            shell.transform.SetParent(r, false);
+            const float M = ModuleSize;
+            var rooms = new[]
+            {
+                new Room("Hub", -1.5f, 1.5f, -1.5f, 1.5f),
+                new Room("Library", -1.5f, 1.5f, 1.5f, 3.5f),
+                new Room("Hall", -2.5f, 2.5f, 3.5f, 6.5f),
+                new Room("Lab", 1.5f, 3.5f, -1.5f, 1.5f),
+                new Room("Observatory", -3.5f, -1.5f, -1.5f, 1.5f) { Open = true },
+            };
+            BuildShell(shell.transform, rooms);
+            MarkStatic(shell);
 
             GameObject sky = Model("SkyDome", r, Vector3.zero, 0f);
             foreach (Renderer x in sky.GetComponentsInChildren<Renderer>())
@@ -295,136 +370,120 @@ namespace Vesolovsky.Game.Views.Editor
                 x.receiveShadows = false;
             }
 
-            var furniture = new List<GameObject>();
-            GameObject Static(GameObject go)
-            {
-                furniture.Add(go);
-                return go;
-            }
+            // --- tower room (hub): x, z -4.69..4.69, the fireplace in the middle of the south wall
+            float hubEdge = 1.5f * M;
+            GameObject hearth = Static(Dungeon("SM_Env_Wall_Fireplace_Alcove_01", r, ArchScale));
+            hearth.transform.localRotation = Quaternion.identity;
+            PlaceOnFloor(hearth, new Vector3(0f, 0f, -hubEdge - 0.45f));
+            GameObject mantel = Static(Dungeon("SM_Env_Wall_Fireplace_Entrance_01", r, ArchScale));
+            PlaceOnFloor(mantel, new Vector3(0f, 0f, -hubEdge + 0.25f));
+            var fireAnchor = new GameObject("FireAnchor").transform;
+            fireAnchor.SetParent(r, false);
+            fireAnchor.localPosition = new Vector3(0f, 0.12f, -hubEdge - 0.2f);
+            BuildHearth(hearth, fireAnchor, materials);
 
-            // --- tower room
-            GameObject fireplace = Model("Fireplace", r, new Vector3(0f, 0f, -Apothem + 0.28f), 0f);
+            GameObject rug = Static(Dungeon("SM_Prop_Rug_03", r, PropScale * 1.15f));
+            PlaceOnFloor(rug, new Vector3(0f, 0f, 0.4f));
+            float rugTop = Top(rug);
 
-            // Rugs lie on the floor and things put down on them stand on their top, not in them.
-            GameObject carpet = Static(Pack("SM_Carpet_01", r));
-            FitWidth(carpet, 2.6f);
-            PlaceOnFloor(carpet, new Vector3(0f, 0f, 0.25f));
-            Recolour(carpet, materials["L2_Carpet"]);
-            float carpetTop = Top(carpet);
+            BuildCauldron(Dungeon("SM_Prop_Cauldron_01", r, PropScale), new Vector3(0f, 0f, -2.2f), materials);
+            BuildGlobe(Model("Globe", r, new Vector3(2.4f, 0f, -2.6f), -30f));
+            BuildLectern(Model("Lectern", r, new Vector3(-2.5f, 0f, -2.7f), 43f), materials);
 
-            GameObject shelf = Static(Model("Bookcase", r, Vector3.zero, 0f));
-            AlongWall(shelf, ShelfWall, 0.04f, 180f);
+            foreach (float z in new[] { -1.2f, 1.2f })
+                Against(Static(Dungeon(z < 0 ? "SM_Prop_Bookcase_01" : "SM_Prop_Bookcase_02", r, PropScale)), 270f, hubEdge, z, 0.15f, 180f);
 
-            GameObject sideTable = Static(Model("SideTable", r, Vector3.zero, 0f));
-            PlaceOnFloor(sideTable, new Vector3(1.75f, 0f, 1.45f));
-
-            GameObject plant = Static(Pack("SM_FlowersPlant_01", r));
-            FitHeight(plant, 0.75f);
-            PlaceOnFloor(plant, WallPoint(WindowNE, Apothem - 0.45f));
-
-            GameObject broom = Static(Pack("SM_Broom", r));
-            FitHeight(broom, 1.35f);
-            PlaceOnFloor(broom, new Vector3(1.25f, 0f, -2.55f));
-            broom.transform.localRotation = Quaternion.Euler(0f, 30f, 12f);
+            GameObject sideTable = Static(Dungeon("SM_Prop_Table_Round_01", r, PropScale));
+            PlaceOnFloor(sideTable, new Vector3(3.3f, 0f, 2.8f));
+            BuildGramophone(Model("Gramophone", r, OnSurface(Centre(sideTable), Top(sideTable)), 200f));
+            BuildHat(Model("WizardHat", r, new Vector3(0.7f, rugTop, 0.9f), 25f));
 
             GameObject logs = Static(Synty("SM_Prop_Wood_Stack_01", r, materials));
             FitHeight(logs, 0.45f);
-            logs.transform.localRotation = Quaternion.Euler(0f, 90f, 0f) * logs.transform.localRotation;
-            PlaceOnFloor(logs, new Vector3(-1.35f, 0f, -2.45f));
+            PlaceOnFloor(logs, new Vector3(-2.0f, 0f, -4.0f));
+            Static(Dungeon("SM_Prop_Candle_Stand_01_Preset", r, PropScale)).transform.localPosition = new Vector3(1.6f, 0f, -3.9f);
+            Static(Dungeon("SM_Item_BookPile_01", r, PropScale)).transform.localPosition = new Vector3(-3.7f, 0f, 3.6f);
+            AddLight(r, "HubFill", new Vector3(0f, 3.4f, 0f), new Color(1f, 0.82f, 0.62f), 0.7f, 10f, false);
 
-            Static(Model("BookPile", r, new Vector3(-1.75f, 0f, 1.05f), 30f));
-
-            BuildFireplace(fireplace, materials);
-            BuildCauldron(Model("Cauldron", r, new Vector3(0f, 0f, -1.45f), 0f), materials);
-            BuildGlobe(Model("Globe", r, new Vector3(1.35f, 0f, -1.15f), -30f));
-            BuildLectern(Model("Lectern", r, new Vector3(-1.45f, 0f, -1.55f), 43f), materials);
-            BuildGramophone(Model("Gramophone", r, OnSurface(Centre(sideTable), Top(sideTable)), 200f));
-            BuildHat(Model("WizardHat", r, new Vector3(0.55f, carpetTop, 0.55f), 25f));
-            AddLight(r, "MoonFill", new Vector3(0f, 3.6f, 0f), new Color(0.6f, 0.66f, 1f), 0.65f, 9f, false);
-
-            // --- library, +Z: x -2.25..2.25, z 3..8.2, its far wall an arch into the great hall
-            const float libSide = 2.25f, libEnd = 8.2f;
-            foreach (float z in new[] { 3.95f, 7.25f })
+            // --- library: x -4.69..4.69, z 4.69..10.94
+            const float libZ0 = 4.69f, libZ1 = 10.94f;
+            foreach (float z in new[] { 5.9f, 7.2f, 9.7f })
             {
-                Against(Static(Model("Bookcase", r, Vector3.zero, 0f)), 270f, libSide, z, 0.03f, 180f);
-                Against(Static(Model("Bookcase", r, Vector3.zero, 0f)), 90f, libSide, -z, 0.03f, 180f);
+                Against(Static(Dungeon(z > 9f ? "SM_Prop_Bookcase_03" : "SM_Prop_Bookcase_01", r, PropScale)), 270f, hubEdge, z, 0.15f, 180f);
+                Against(Static(Dungeon(z > 9f ? "SM_Prop_Bookcase_03" : "SM_Prop_Bookcase_02", r, PropScale)), 90f, hubEdge, -z, 0.15f, 180f);
             }
 
-            GameObject libRug = Static(Pack("SM_Carpet_03", r));
-            FitWidth(libRug, 2.6f);
-            PlaceOnFloor(libRug, new Vector3(0f, 0f, 5.5f));
-            Recolour(libRug, materials["L2_Carpet"]);
+            GameObject libRug = Static(Dungeon("SM_Prop_Rug_02", r, PropScale));
+            libRug.transform.localRotation = Quaternion.Euler(0f, 90f, 0f) * libRug.transform.localRotation;
+            PlaceOnFloor(libRug, new Vector3(0f, 0f, (libZ0 + libZ1) / 2f));
 
-            GameObject frameA = Static(Pack("SM_Frames_03", r));
-            FitHeight(frameA, 0.5f);
-            Hang(frameA, 0f, libEnd, -1.65f, 1.75f);
-            GameObject frameB = Static(Pack("SM_Frames_05", r));
-            FitHeight(frameB, 0.45f);
-            Hang(frameB, 0f, libEnd, 1.65f, 1.8f);
+            GameObject readingTable = Static(Dungeon("SM_Prop_Table_01", r, PropScale));
+            PlaceOnFloor(readingTable, new Vector3(-2.2f, 0f, 8.3f));
+            float readTop = Top(readingTable);
+            Vector3 readCentre = Centre(readingTable);
+            Static(Dungeon("SM_Item_BookPile_01", r, PropScale)).transform.localPosition = OnSurface(readCentre + new Vector3(0.4f, 0f, 0f), readTop);
+            Static(Dungeon("SM_Item_Inkwell_01", r, PropScale)).transform.localPosition = OnSurface(readCentre + new Vector3(-0.2f, 0f, 0.1f), readTop);
+            Static(Dungeon("SM_Prop_Candles_02_Preset", r, PropScale)).transform.localPosition = OnSurface(readCentre + new Vector3(-0.6f, 0f, -0.1f), readTop);
+            Static(Dungeon("SM_Prop_Stool_01", r, PropScale)).transform.localPosition = readCentre + new Vector3(0f, -readCentre.y, -0.9f);
+            BuildChest(Dungeon("SM_Prop_Chest_02", r, PropScale), new Vector3(2.9f, 0f, 8.6f), -90f);
+            AddLight(r, "LibraryFill", new Vector3(0f, 2.8f, 7.8f), new Color(1f, 0.82f, 0.6f), 0.8f, 8f, false);
 
-            Static(Model("BookPile", r, new Vector3(1.55f, 0f, 5.6f), -40f));
-            Static(Model("BookPile", r, new Vector3(-1.5f, 0f, 3.6f), 70f));
-            BuildChest(Against(Model("Chest", r, Vector3.zero, 0f), 270f, libSide, 5.6f, 0.08f, 180f));
-            AddLight(r, "LibraryFill", new Vector3(0f, 2.7f, 5.4f), new Color(1f, 0.82f, 0.6f), 0.75f, 7f, false);
-
-            // --- great hall, beyond the library: x -4.5..4.5, z 8.5..16.2, taller than the rest
-            const float hallSide = 4.5f, hallEnd = 16.2f, hallMid = 12.35f;
-            BuildSummoningCircle(Model("SummoningCircle", r, new Vector3(0f, 0.008f, hallMid), 0f), materials);
-            foreach (float x in new[] { -2.7f, 2.7f })
+            // --- great hall: x -7.81..7.81, z 10.94..20.31
+            const float hallZ0 = 10.94f, hallZ1 = 20.31f, hallSide = 7.81f, hallMid = 15.6f;
+            BuildSummoningCircle(Model("SummoningCircle", r, new Vector3(0f, 0.11f, hallMid), 0f), materials);
+            foreach (float x in new[] { -3.6f, 3.6f })
             {
-                foreach (float z in new[] { 10.2f, 14.5f })
-                    Static(Model("Column", r, new Vector3(x, 0f, z), 22.5f));
+                foreach (float z in new[] { 12.6f, 18.6f })
+                    Static(Dungeon("SM_Env_Pillar_Round_01", r, ArchScale)).transform.localPosition = new Vector3(x, 0f, z);
 
-                BuildBrazier(Model("Brazier", r, new Vector3(x * 0.78f, 0f, hallMid), 0f), materials);
+                BuildBrazier(Dungeon("SM_Prop_Brazier_01", r, PropScale), new Vector3(x * 0.62f, 0f, hallMid), materials);
             }
 
-            foreach (float z in new[] { 9.3f, hallMid, 15.4f })
+            foreach (float z in new[] { 13f, 18.2f })
             {
-                Hang(Static(Model("Banner", r, Vector3.zero, 0f)), 270f, hallSide, z, 2.4f, 180f);
-                Hang(Static(Model("Banner", r, Vector3.zero, 0f)), 90f, hallSide, -z, 2.4f, 180f);
+                Hang(Static(Dungeon("SM_Prop_Wall_Banner_03", r, ArchScale)), 270f, hallSide, z, 2.3f);
+                Hang(Static(Dungeon("SM_Prop_Wall_Banner_03", r, ArchScale)), 90f, hallSide, -z, 2.3f);
             }
 
-            // The wizard's writing desk, by the great window.
-            GameObject desk = Static(Pack("SM_Desk", r));
-            FitHeight(desk, 0.8f);
-            Against(desk, 0f, hallEnd, -2.6f, 0.08f);
+            GameObject statue = Static(Dungeon("SM_Env_Statue_02", r, ArchScale));
+            statue.transform.localRotation = Quaternion.Euler(0f, 180f, 0f) * statue.transform.localRotation;
+            PlaceOnFloor(statue, new Vector3(0f, 0f, hallZ1 - 1.0f));
+
+            // The wizard's writing desk in the corner by the windows.
+            GameObject desk = Static(Dungeon("SM_Prop_Table_01", r, PropScale));
+            desk.transform.localRotation = Quaternion.Euler(0f, 90f, 0f) * desk.transform.localRotation;
+            PlaceOnFloor(desk, new Vector3(-hallSide + 1.1f, 0f, hallZ1 - 2.6f));
             float deskTop = Top(desk);
             Vector3 deskCentre = Centre(desk);
-            GameObject stool = Static(Model("Stool", r, Vector3.zero, 0f));
-            PlaceOnFloor(stool, deskCentre + new Vector3(0.1f, 0f, -0.95f));
-            Static(Model("BookPile", r, OnSurface(deskCentre + new Vector3(0.45f, 0f, 0f), deskTop), 15f));
-            foreach (float x in new[] { -0.55f, -0.42f })
+            Static(Dungeon("SM_Prop_Stool_01", r, PropScale)).transform.localPosition = deskCentre + new Vector3(0.95f, -deskCentre.y, 0f);
+            Static(Dungeon("SM_Item_BookPile_01", r, PropScale)).transform.localPosition = OnSurface(deskCentre + new Vector3(0f, 0f, 0.55f), deskTop);
+            Static(Dungeon("SM_Prop_Candles_01_Preset", r, PropScale)).transform.localPosition = OnSurface(deskCentre + new Vector3(0.05f, 0f, -0.6f), deskTop);
+            BuildCrystalBall(Model("CrystalBall", r, OnSurface(deskCentre, deskTop), 0f));
+
+            foreach (float x in new[] { 4.6f, 6.0f })
+                Against(Static(Dungeon("SM_Prop_Bookcase_02", r, PropScale)), 0f, hallZ1, x, 0.15f, 180f);
+
+            // Stores by the way in.
+            foreach ((string name, Vector3 at, float yaw) in new[]
+                     {
+                         ("SM_Prop_Barrel_01", new Vector3(6.6f, 0f, 11.9f), 0f),
+                         ("SM_Prop_Barrel_03", new Vector3(5.8f, 0f, 11.7f), 30f),
+                         ("SM_Prop_Crate_Wood_01", new Vector3(6.7f, 0f, 13.0f), 10f),
+                         ("SM_Prop_Crate_Wood_04", new Vector3(-6.6f, 0f, 11.9f), -15f),
+                     })
             {
-                GameObject candle = Static(Pack("SM_Candle", r));
-                FitHeight(candle, x < -0.5f ? 0.2f : 0.13f);
-                PlaceOnFloor(candle, deskCentre + new Vector3(x, 0f, 0.05f), deskTop);
+                GameObject store = Static(Dungeon(name, r, PropScale));
+                store.transform.localRotation = Quaternion.Euler(0f, yaw, 0f) * store.transform.localRotation;
+                PlaceOnFloor(store, at);
             }
 
-            BuildCrystalBall(Model("CrystalBall", r, OnSurface(deskCentre + new Vector3(-0.05f, 0f, -0.05f), deskTop), 0f));
-            Light deskLight = AddLight(r, "DeskCandle", OnSurface(deskCentre + new Vector3(-0.5f, 0f, 0f), deskTop + 0.35f), new Color(1f, 0.78f, 0.5f), 1.1f, 4.5f, false);
-            deskLight.gameObject.AddComponent<LightFlicker>().Configure(0.15f, 8f);
+            AddLight(r, "HallFill", new Vector3(0f, 3.6f, hallMid), new Color(1f, 0.8f, 0.6f), 0.9f, 12f, false);
+            Vfx("Environment/Fireflies/FireFliesPurple", r, new Vector3(0f, 1.6f, hallMid), 1.2f);
 
-            foreach (float x in new[] { 2.1f, 3.35f })
-                Against(Static(Model("Bookcase", r, Vector3.zero, 0f)), 0f, hallEnd, x, 0.03f, 180f);
-
-            // Stores in the corner by the way in.
-            GameObject hallBarrel = Static(Synty("SM_Prop_Barrel_02", r, materials));
-            FitHeight(hallBarrel, 0.8f);
-            PlaceOnFloor(hallBarrel, new Vector3(3.85f, 0f, 9.15f));
-            GameObject hallCrate = Static(Synty("SM_Prop_Crate_01", r, materials));
-            FitHeight(hallCrate, 0.55f);
-            PlaceOnFloor(hallCrate, new Vector3(3.0f, 0f, 9.05f));
-            GameObject sack = Static(Synty("SM_Prop_GrainBag_01", r, materials));
-            FitWidth(sack, 0.6f);
-            PlaceOnFloor(sack, new Vector3(3.9f, 0f, 9.95f));
-
-            AddLight(r, "HallFill", new Vector3(0f, 3.4f, hallMid), new Color(1f, 0.8f, 0.6f), 0.7f, 9f, false);
-            AddLight(r, "HallMoon", new Vector3(0f, 3.0f, hallEnd - 1.2f), new Color(0.55f, 0.65f, 1f), 0.6f, 6f, false);
-
-            // --- lab, +X: x 3..8.2, z -2.25..2.25
-            const float labSide = 2.25f, labEnd = 8.2f;
+            // --- lab: x 4.69..10.94, z -4.69..4.69
+            const float labX1 = 10.94f;
             GameObject table = Static(Model("Workbench", r, Vector3.zero, 0f));
-            Against(table, 90f, labEnd, 0f, 0.08f);
+            Against(table, 90f, labX1, 0f, 0.2f);
             float tableTop = Top(table);
             Vector3 tableCentre = Centre(table);
             Vector3 alongTable = Vector3.forward;
@@ -437,61 +496,44 @@ namespace Vesolovsky.Game.Views.Editor
             BuildCandelabra(Model("Candelabra", r, OnSurface(onTable - alongTable * 0.6f, tableTop), 0f));
 
             GameObject bench2 = Static(Model("Workbench", r, Vector3.zero, 0f));
-            Against(bench2, 0f, labSide, 4.35f, 0.08f);
+            Against(bench2, 0f, hubEdge, 7.4f, 0.2f);
             Vector3 bench2Centre = Centre(bench2);
             float bench2Top = Top(bench2);
             BuildAlembic(Model("Alembic", r, OnSurface(bench2Centre + new Vector3(-0.2f, 0f, -0.05f), bench2Top), 180f), materials);
-            Static(Model("BookPile", r, OnSurface(bench2Centre + new Vector3(0.6f, 0f, 0f), bench2Top), -10f));
+            Static(Dungeon("SM_Item_Scale_01", r, PropScale)).transform.localPosition = OnSurface(bench2Centre + new Vector3(0.45f, 0f, 0f), bench2Top);
+            foreach ((string name, float dx) in new[] { ("SM_Item_Jar_01", 0.2f), ("SM_Item_Potion_02", 0.68f) })
+                Static(Dungeon(name, r, PropScale * 0.8f)).transform.localPosition = OnSurface(bench2Centre + new Vector3(dx, 0f, 0.1f), bench2Top);
 
-            // Jars and bottles crowding the second bench.
-            string[] jars = { "SM_Bottles_01", "SM_Ceramic_Bottle_B", "SM_Bottles_03" };
-            for (int i = 0; i < jars.Length; i++)
-            {
-                GameObject jar = Static(Pack(jars[i], r));
-                FitHeight(jar, i % 2 == 0 ? 0.24f : 0.2f);
-                PlaceOnFloor(jar, bench2Centre + new Vector3(0.05f + i * 0.13f, 0f, -0.12f + (i % 2) * 0.1f), bench2Top);
-            }
-
-            GameObject labBarrel = Synty("SM_Prop_Barrel_01", r, materials);
-            FitHeight(labBarrel, 0.8f);
-            PlaceOnFloor(labBarrel, new Vector3(7.55f, 0f, -1.6f));
+            GameObject labBarrel = Dungeon("SM_Prop_Barrel_02", r, PropScale);
+            PlaceOnFloor(labBarrel, new Vector3(10.0f, 0f, -3.8f));
             BuildBarrel(labBarrel);
-            GameObject labBarrel2 = Static(Synty("SM_Prop_Barrel_02", r, materials));
-            FitHeight(labBarrel2, 0.8f);
-            labBarrel2.transform.localRotation = Quaternion.Euler(0f, 40f, 0f) * labBarrel2.transform.localRotation;
-            PlaceOnFloor(labBarrel2, new Vector3(6.75f, 0f, -1.75f));
-            GameObject crate = Static(Synty("SM_Prop_Crate_01", r, materials));
-            FitHeight(crate, 0.55f);
-            PlaceOnFloor(crate, new Vector3(3.8f, 0f, -1.7f));
-            GameObject crate2 = Static(Synty("SM_Prop_Crate_01", r, materials));
-            FitHeight(crate2, 0.5f);
-            crate2.transform.localRotation = Quaternion.Euler(0f, -14f, 0f) * crate2.transform.localRotation;
-            PlaceOnFloor(crate2, new Vector3(4.5f, 0f, -1.75f));
-            GameObject bucket = Static(Synty("SM_Prop_Tool_Bucket_01", r, materials));
-            FitHeight(bucket, 0.28f);
-            PlaceOnFloor(bucket, new Vector3(5.3f, 0f, -1.85f));
-            GameObject jug = Static(Pack("SM_Ceramic_Bottle_A", r));
-            FitHeight(jug, 0.3f);
-            PlaceOnFloor(jug, Centre(crate), Top(crate));
-
-            AddLight(r, "LabFill", new Vector3(5.6f, 2.7f, 0f), new Color(1f, 0.85f, 0.65f), 0.75f, 7f, false);
-
-            // --- observatory, -X: x -7.6..-3, z -2.6..2.6, a low parapet open to the night
-            BuildTelescope(Model("Telescope", r, new Vector3(-6.3f, 0f, 1.85f), 90f));
-            GameObject obsTable = Static(Model("SideTable", r, Vector3.zero, 0f));
-            PlaceOnFloor(obsTable, new Vector3(-4.3f, 0f, 1.75f));
-            BuildOrrery(Model("Orrery", r, OnSurface(Centre(obsTable), Top(obsTable)), 0f));
-            GameObject obsTable2 = Static(Model("SideTable", r, Vector3.zero, 0f));
-            PlaceOnFloor(obsTable2, new Vector3(-4.3f, 0f, -1.75f));
-            BuildBell(Model("Bell", r, OnSurface(Centre(obsTable2), Top(obsTable2)), 90f));
-            Static(Model("Stool", r, new Vector3(-5.75f, 0f, 0.85f), 0f));
-            foreach (float z in new[] { 2.05f, -2.05f })
+            foreach ((string name, Vector3 at, float yaw) in new[]
+                     {
+                         ("SM_Prop_Barrel_01", new Vector3(9.1f, 0f, -3.9f), 40f),
+                         ("SM_Prop_Crate_Wood_02", new Vector3(5.6f, 0f, -3.8f), 8f),
+                         ("SM_Prop_Crate_Wood_05", new Vector3(7.0f, 0f, -3.9f), 0f),
+                     })
             {
-                GameObject pot = Static(Pack("SM_FlowersPlant_02", r));
-                FitHeight(pot, 0.7f);
-                PlaceOnFloor(pot, new Vector3(-7.05f, 0f, z));
+                GameObject store = Static(Dungeon(name, r, PropScale));
+                store.transform.localRotation = Quaternion.Euler(0f, yaw, 0f) * store.transform.localRotation;
+                PlaceOnFloor(store, at);
             }
-            AddLight(r, "ObservatoryMoon", new Vector3(-5.3f, 2.6f, 0f), new Color(0.55f, 0.65f, 1f), 0.7f, 7f, false);
+
+            AddLight(r, "LabFill", new Vector3(7.8f, 2.8f, 0f), new Color(1f, 0.85f, 0.65f), 0.8f, 8f, false);
+
+            // --- observatory: x -10.94..-4.69, z -4.69..4.69, a railing open to the night
+            BuildTelescope(Model("Telescope", r, new Vector3(-9.3f, 0f, 3.0f), 90f));
+            GameObject obsTable = Static(Dungeon("SM_Prop_Table_Round_01", r, PropScale));
+            PlaceOnFloor(obsTable, new Vector3(-6.4f, 0f, 3.2f));
+            BuildOrrery(Model("Orrery", r, OnSurface(Centre(obsTable), Top(obsTable)), 0f));
+            GameObject obsTable2 = Static(Dungeon("SM_Prop_Table_Round_01", r, PropScale));
+            PlaceOnFloor(obsTable2, new Vector3(-6.4f, 0f, -3.2f));
+            BuildBell(Model("Bell", r, OnSurface(Centre(obsTable2), Top(obsTable2)), 90f));
+            Static(Dungeon("SM_Prop_Stool_01", r, PropScale)).transform.localPosition = new Vector3(-8.4f, 0f, 2.2f);
+            foreach (float z in new[] { 3.9f, -3.9f })
+                Static(Dungeon("SM_Env_Stone_Lantern_01", r, PropScale)).transform.localPosition = new Vector3(-10.2f, 0f, z);
+            Vfx("Environment/Fireflies/FireFliesBlue", r, new Vector3(-7.8f, 1.2f, 0f), 1f);
+            AddLight(r, "ObservatoryMoon", new Vector3(-7.8f, 2.8f, 0f), new Color(0.55f, 0.65f, 1f), 0.8f, 9f, false);
 
             foreach (GameObject go in furniture)
             {
@@ -516,56 +558,6 @@ namespace Vesolovsky.Game.Views.Editor
         }
 
         // ---------------------------------------------------------------- props
-
-        private static void BuildFireplace(GameObject fireplace, Dictionary<string, Material> materials)
-        {
-            Transform anchor = Child(fireplace, "Fireplace_FireAnchor");
-            Renderer embers = Child(fireplace, "Fireplace_Embers").GetComponent<Renderer>();
-
-            Light fire = AddLight(anchor, "FireLight", new Vector3(0f, 0.35f, 0.35f), new Color(1f, 0.55f, 0.22f), 3f, 6f, true);
-            fire.gameObject.AddComponent<LightFlicker>().Configure(0.3f, 7f);
-
-            ParticleSystem flames = Particles(anchor, "Flames", materials, loop: true);
-            Style(flames, new Vector2(0.5f, 0.85f), new Vector2(0.25f, 0.6f), new Vector2(0.18f, 0.32f),
-                Gradient(new Color(1f, 0.9f, 0.4f), new Color(1f, 0.45f, 0.1f), new Color(0.6f, 0.1f, 0.05f)), -0.15f);
-            ShapeBox(flames, new Vector3(0.6f, 0.02f, 0.2f));
-            Rate(flames, 45f);
-
-            ParticleSystem sparks = Particles(anchor, "Sparks", materials, loop: false);
-            Style(sparks, new Vector2(0.8f, 1.6f), new Vector2(1.2f, 2.6f), new Vector2(0.025f, 0.05f),
-                Gradient(new Color(1f, 0.95f, 0.6f), new Color(1f, 0.6f, 0.15f), new Color(1f, 0.3f, 0.05f)), 0.15f);
-            ShapeBox(sparks, new Vector3(0.5f, 0.05f, 0.15f));
-            Burst(sparks, 40);
-
-            Prop(fireplace, AudioSFXKey.PropFire, 1.2f);
-            fireplace.AddComponent<GlowPulseReaction>().Configure(new[] { fire }, new[] { embers },
-                new Color(4f, 1.3f, 0.25f), new Color(12f, 4f, 0.8f), 2.2f, 0f, 1.6f);
-            fireplace.AddComponent<ParticleBurstReaction>().Configure(sparks);
-        }
-
-        private static void BuildCauldron(GameObject cauldron, Dictionary<string, Material> materials)
-        {
-            Renderer liquid = Child(cauldron, "Cauldron_Liquid").GetComponent<Renderer>();
-            Light glow = AddLight(cauldron.transform, "CauldronLight", new Vector3(0f, 0.85f, 0f), new Color(0.55f, 1f, 0.6f), 0.45f, 2.2f, false);
-            glow.gameObject.AddComponent<LightFlicker>().Configure(0.12f, 2f);
-
-            ParticleSystem simmer = Particles(liquid.transform, "Simmer", materials, loop: true);
-            Style(simmer, new Vector2(0.8f, 1.4f), new Vector2(0.08f, 0.2f), new Vector2(0.03f, 0.07f),
-                Gradient(new Color(0.6f, 1f, 0.6f), new Color(0.3f, 0.9f, 0.4f), new Color(0.2f, 0.6f, 0.3f)), -0.02f);
-            ShapeCircle(simmer, 0.3f);
-            Rate(simmer, 4f);
-
-            ParticleSystem bubbles = Particles(liquid.transform, "Bubbles", materials, loop: false);
-            Style(bubbles, new Vector2(0.9f, 1.6f), new Vector2(0.4f, 1.0f), new Vector2(0.05f, 0.12f),
-                Gradient(new Color(0.7f, 1f, 0.7f), new Color(0.35f, 1f, 0.45f), new Color(0.2f, 0.7f, 0.3f)), -0.05f);
-            ShapeCircle(bubbles, 0.3f);
-            Burst(bubbles, 30);
-
-            Prop(cauldron, AudioSFXKey.PropBubbles, 0.8f);
-            cauldron.AddComponent<ParticleBurstReaction>().Configure(bubbles);
-            cauldron.AddComponent<GlowPulseReaction>().Configure(new[] { glow }, new[] { liquid },
-                new Color(0.10f, 0.45f, 0.12f), new Color(1f, 4f, 1.2f), 4f, 0.13f, 1.8f);
-        }
 
         private static void BuildPotion(GameObject potion, string liquidMaterial, Dictionary<string, Material> materials)
         {
@@ -675,21 +667,6 @@ namespace Vesolovsky.Game.Views.Editor
             gramophone.AddComponent<SwingReaction>().Configure(Child(gramophone, "Gramophone_HornPivot"), Vector3.forward, 5f, 3f, 1f);
         }
 
-        private static void BuildChest(GameObject chest)
-        {
-            // The lid hinges on its back edge; open it whichever way lifts it rather than sinks it.
-            Transform lid = Child(chest, "Chest_Lid");
-            Renderer lidMesh = lid.GetComponentInChildren<Renderer>();
-            float restY = lidMesh.bounds.center.y;
-            Quaternion rest = lid.localRotation;
-            lid.localRotation = rest * Quaternion.AngleAxis(60f, Vector3.right);
-            float degrees = lidMesh.bounds.center.y > restY ? 75f : -75f;
-            lid.localRotation = rest;
-
-            Prop(chest, AudioSFXKey.PropClink, 0.7f);
-            chest.AddComponent<SpinReaction>().Configure(lid, Vector3.right, degrees, 0.6f, Ease.OutBack, true);
-        }
-
         private static void BuildBarrel(GameObject barrel)
         {
             Prop(barrel, AudioSFXKey.PropClink, 0.8f);
@@ -735,27 +712,252 @@ namespace Vesolovsky.Game.Views.Editor
             circle.AddComponent<ParticleBurstReaction>().Configure(motes);
         }
 
-        private static void BuildBrazier(GameObject brazier, Dictionary<string, Material> materials)
-        {
-            Transform anchor = Child(brazier, "Brazier_FireAnchor");
-            Light light = AddLight(anchor, "BrazierLight", new Vector3(0f, 0.35f, 0f), new Color(1f, 0.58f, 0.25f), 1.6f, 5f, false);
-            LightFlicker flicker = light.gameObject.AddComponent<LightFlicker>();
-            flicker.Configure(0.3f, 7f);
-
-            ParticleSystem flames = Particles(anchor, "Flames", materials, loop: true);
-            Style(flames, new Vector2(0.45f, 0.75f), new Vector2(0.25f, 0.55f), new Vector2(0.12f, 0.24f),
-                Gradient(new Color(1f, 0.9f, 0.4f), new Color(1f, 0.45f, 0.1f), new Color(0.6f, 0.1f, 0.05f)), -0.15f);
-            ShapeCircle(flames, 0.16f);
-            Rate(flames, 30f);
-
-            Prop(brazier, AudioSFXKey.PropFire, 0.6f);
-            brazier.AddComponent<ToggleReaction>().Configure(new[] { flames.gameObject }, new Behaviour[] { light, flicker }, true);
-        }
-
         private static void BuildHat(GameObject hat)
         {
             Prop(hat, AudioSFXKey.PropMagic, 1f);
             hat.AddComponent<HopReaction>().Configure(Child(hat, "WizardHat_Mesh"), 0.3f, 360f, 0.9f);
+        }
+
+        // ---------------------------------------------------------------- POLYGON Dungeon shell
+
+        private const string DungeonDir = "Assets/PolygonDungeon/Prefabs";
+
+        // The pack is built on a 5 m grid at life size. Its architecture is shrunk so a module is
+        // ModuleSize here (the room is shrunk by RoomScale again on top), its props a little less
+        // so furniture stays readable from the low camera.
+        private const float ModuleSize = 3.125f;
+        private const float ArchScale = ModuleSize / 5f;
+        private const float PropScale = 0.75f;
+
+        private static Dictionary<string, string> _dungeonPrefabs;
+
+        private sealed class Room
+        {
+            public readonly string Name;
+            public readonly float X0, X1, Z0, Z1;
+            public bool Open;
+
+            public Room(string name, float x0, float x1, float z0, float z1)
+            {
+                Name = name;
+                X0 = x0; X1 = x1; Z0 = z0; Z1 = z1;
+            }
+
+            public bool Contains(float x, float z) => x > X0 && x < X1 && z > Z0 && z < Z1;
+        }
+
+        /// <summary>A POLYGON Dungeon prefab by name, at the given share of its life size.</summary>
+        private static GameObject Dungeon(string name, Transform parent, float scale)
+        {
+            if (_dungeonPrefabs == null)
+            {
+                _dungeonPrefabs = new Dictionary<string, string>();
+                foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { DungeonDir }))
+                {
+                    string path = AssetDatabase.GUIDToAssetPath(guid);
+                    _dungeonPrefabs[Path.GetFileNameWithoutExtension(path)] = path;
+                }
+            }
+
+            if (!_dungeonPrefabs.TryGetValue(name, out string prefabPath))
+                throw new InvalidOperationException($"POLYGON Dungeon has no prefab {name}");
+
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
+            go.transform.localPosition = Vector3.zero;
+            go.transform.localScale = prefab.transform.localScale * scale;
+            return go;
+        }
+
+        /// <summary>
+        /// Floors, walls, windows, arches and railings for every room, one module per grid cell edge.
+        /// An edge two rooms share is built once - an arch where the plan has a way through, a wall
+        /// otherwise. The open room gets a railing instead of outside walls.
+        /// </summary>
+        private static void BuildShell(Transform parent, Room[] rooms)
+        {
+            const float M = ModuleSize;
+            var doors = new HashSet<string> { Key(-0.5f, 1.5f, 0.5f, 1.5f), Key(-0.5f, 3.5f, 0.5f, 3.5f), Key(1.5f, -0.5f, 1.5f, 0.5f), Key(-1.5f, -0.5f, -1.5f, 0.5f) };
+            string fireplace = Key(-0.5f, -1.5f, 0.5f, -1.5f);
+            string[] walls = { "SM_Env_Wall_01", "SM_Env_Wall_03", "SM_Env_Wall_04", "SM_Env_Wall_01_Alt", "SM_Env_Wall_05" };
+            string[] tiles = { "SM_Env_Tiles_01", "SM_Env_Tiles_02", "SM_Env_Tiles_03", "SM_Env_Tiles_04", "SM_Env_Tiles_06", "SM_Env_Tiles_08" };
+            var built = new HashSet<string>();
+            var rng = new System.Random(7);
+
+            foreach (Room room in rooms)
+            {
+                // floor: one 5 m tile per cell, the hall's centre in carved rune tiles
+                for (float x = room.X0; x < room.X1 - 0.01f; x += 1f)
+                {
+                    for (float z = room.Z0; z < room.Z1 - 0.01f; z += 1f)
+                    {
+                        bool centre = room.Name == "Hall" && Mathf.Abs(x + 0.5f) < 0.6f && Mathf.Abs(z + 0.5f - 5f) < 0.6f;
+                        string tile = centre ? "SM_Env_Tiles_Ornate_01" : tiles[rng.Next(tiles.Length)];
+                        GameObject floor = Dungeon(tile, parent, ArchScale);
+                        floor.transform.localRotation = Quaternion.Euler(0f, 90f * rng.Next(4), 0f) * floor.transform.localRotation;
+                        PlaceOnFloor(floor, new Vector3((x + 0.5f) * M, 0f, (z + 0.5f) * M), -0.06f);
+                    }
+                }
+
+                // the four sides, cell by cell
+                var edges = new List<(float ax, float az, float bx, float bz)>();
+                for (float x = room.X0; x < room.X1 - 0.01f; x += 1f)
+                {
+                    edges.Add((x, room.Z0, x + 1f, room.Z0));
+                    edges.Add((x, room.Z1, x + 1f, room.Z1));
+                }
+
+                for (float z = room.Z0; z < room.Z1 - 0.01f; z += 1f)
+                {
+                    edges.Add((room.X0, z, room.X0, z + 1f));
+                    edges.Add((room.X1, z, room.X1, z + 1f));
+                }
+
+                foreach ((float ax, float az, float bx, float bz) in edges)
+                {
+                    string key = Key(ax, az, bx, bz);
+                    if (!built.Add(key))
+                        continue;
+
+                    // Which side is outside: test a point just across the edge.
+                    float mx = (ax + bx) / 2f, mz = (az + bz) / 2f;
+                    float nx = az == bz ? 0f : 0.1f, nz = az == bz ? 0.1f : 0f;
+                    bool otherSide = rooms.Any(o => o != room && (o.Contains(mx + nx, mz + nz) || o.Contains(mx - nx, mz - nz)));
+
+                    string module;
+                    if (doors.Contains(key))
+                        module = "SM_Env_Wall_Archway_01";
+                    else if (key == fireplace)
+                        module = "SM_Env_Wall_Fireplace_Gap_01";
+                    else if (room.Open && !otherSide)
+                        module = "SM_Env_Railing_01";
+                    else if (!otherSide && room.Name != "Hub" && rng.Next(3) == 0)
+                        module = "SM_Env_Wall_Window_01";
+                    else
+                        module = walls[rng.Next(walls.Length)];
+
+                    Vector3 a = new Vector3(ax * M, 0f, az * M), b = new Vector3(bx * M, 0f, bz * M);
+                    Vector3 inside = new Vector3((room.X0 + room.X1) / 2f * M, 0f, (room.Z0 + room.Z1) / 2f * M);
+                    PlaceModule(Dungeon(module, parent, ArchScale), a, b, inside);
+                }
+            }
+
+            foreach (MeshFilter part in parent.GetComponentsInChildren<MeshFilter>())
+            {
+                if (part.GetComponent<Collider>() == null && part.GetComponentInParent<Collider>() == null)
+                    part.gameObject.AddComponent<MeshCollider>();
+            }
+        }
+
+        private static string Key(float ax, float az, float bx, float bz)
+        {
+            if (ax > bx || (Mathf.Approximately(ax, bx) && az > bz))
+                (ax, az, bx, bz) = (bx, bz, ax, az);
+            return string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:F1},{1:F1}-{2:F1},{3:F1}", ax, az, bx, bz);
+        }
+
+        /// <summary>
+        /// Lays a wall-like module (pivot at one end, running 5 m along its -X) from a to b, with
+        /// its +Z face - the decorated side - towards `inside`.
+        /// </summary>
+        private static void PlaceModule(GameObject module, Vector3 a, Vector3 b, Vector3 inside)
+        {
+            Quaternion authored = module.transform.localRotation;
+            for (int attempt = 0; attempt < 2; attempt++)
+            {
+                Vector3 run = a - b;
+                float yaw = Mathf.Atan2(run.z, -run.x) * Mathf.Rad2Deg;
+                Quaternion turn = Quaternion.Euler(0f, yaw, 0f);
+                Vector3 face = turn * Vector3.forward;
+                if (attempt == 0 && Vector3.Dot(face, inside - (a + b) * 0.5f) < 0f)
+                {
+                    (a, b) = (b, a);
+                    continue;
+                }
+
+                module.transform.localRotation = turn * authored;
+                module.transform.localPosition = b;
+                return;
+            }
+        }
+
+        private static void BuildHearth(GameObject hearth, Transform anchor, Dictionary<string, Material> materials)
+        {
+            Light fire = AddLight(anchor, "FireLight", new Vector3(0f, 0.45f, 0.4f), new Color(1f, 0.55f, 0.22f), 3f, 7f, true);
+            fire.gameObject.AddComponent<LightFlicker>().Configure(0.3f, 7f);
+            Vfx("Environment/Fire/Big/FireBigRed", anchor, Vector3.zero, 0.5f);
+
+            ParticleSystem sparks = Particles(anchor, "Sparks", materials, loop: false);
+            Style(sparks, new Vector2(0.8f, 1.6f), new Vector2(1.2f, 2.6f), new Vector2(0.025f, 0.05f),
+                Gradient(new Color(1f, 0.95f, 0.6f), new Color(1f, 0.6f, 0.15f), new Color(1f, 0.3f, 0.05f)), 0.15f);
+            ShapeBox(sparks, new Vector3(0.6f, 0.05f, 0.2f));
+            Burst(sparks, 40);
+
+            Prop(hearth, AudioSFXKey.PropFire, 1.2f);
+            hearth.AddComponent<GlowPulseReaction>().Configure(new[] { fire }, new Renderer[0],
+                Color.black, Color.black, 2.2f, 0f, 1.6f);
+            hearth.AddComponent<ParticleBurstReaction>().Configure(sparks);
+        }
+
+        private static void BuildCauldron(GameObject cauldron, Vector3 at, Dictionary<string, Material> materials)
+        {
+            PlaceOnFloor(cauldron, at);
+            float top = Top(cauldron);
+            var surface = new GameObject("Surface").transform;
+            surface.SetParent(cauldron.transform.parent, false);
+            surface.localPosition = new Vector3(at.x, top - 0.08f, at.z);
+            surface.SetParent(cauldron.transform, true);
+
+            Light glow = AddLight(surface, "CauldronLight", new Vector3(0f, 0.35f, 0f), new Color(0.55f, 1f, 0.6f), 0.6f, 2.6f, false);
+            glow.gameObject.AddComponent<LightFlicker>().Configure(0.12f, 2f);
+            Vfx("Environment/Bubbles/BubblesAcid", surface, Vector3.zero, 0.4f);
+
+            ParticleSystem bubbles = Particles(surface, "Bubbles", materials, loop: false);
+            Style(bubbles, new Vector2(0.9f, 1.6f), new Vector2(0.4f, 1.0f), new Vector2(0.05f, 0.12f),
+                Gradient(new Color(0.7f, 1f, 0.7f), new Color(0.35f, 1f, 0.45f), new Color(0.2f, 0.7f, 0.3f)), -0.05f);
+            ShapeCircle(bubbles, 0.25f);
+            Burst(bubbles, 30);
+
+            Prop(cauldron, AudioSFXKey.PropBubbles, 0.8f);
+            cauldron.AddComponent<ParticleBurstReaction>().Configure(bubbles);
+            cauldron.AddComponent<GlowPulseReaction>().Configure(new[] { glow }, new Renderer[0],
+                Color.black, Color.black, 4f, 0.13f, 1.8f);
+        }
+
+        private static void BuildChest(GameObject chest, Vector3 at, float yaw)
+        {
+            chest.transform.localRotation = Quaternion.Euler(0f, yaw, 0f) * chest.transform.localRotation;
+            PlaceOnFloor(chest, at);
+            Prop(chest, AudioSFXKey.PropClink, 0.8f);
+
+            // The pack's chests are one piece, so this one rattles - locked, and full of something.
+            chest.AddComponent<SwingReaction>().Configure(chest.transform, Vector3.forward, 4f, 6f, 0.7f);
+            GameObject sparkle = Vfx("Interactive/Sparkle/SparkleYellow", chest.transform, new Vector3(0f, 0.5f, 0f), 0.5f);
+            foreach (ParticleSystem ps in sparkle.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                ParticleSystem.MainModule main = ps.main;
+                main.loop = false;
+                main.playOnAwake = false;
+            }
+
+            chest.AddComponent<ParticleBurstReaction>().Configure(sparkle.GetComponentsInChildren<ParticleSystem>(true));
+        }
+
+        private static void BuildBrazier(GameObject brazier, Vector3 at, Dictionary<string, Material> materials)
+        {
+            PlaceOnFloor(brazier, at);
+            var anchor = new GameObject("FireAnchor").transform;
+            anchor.SetParent(brazier.transform.parent, false);
+            anchor.localPosition = new Vector3(at.x, Top(brazier) - 0.05f, at.z);
+            anchor.SetParent(brazier.transform, true);
+
+            Light light = AddLight(anchor, "BrazierLight", new Vector3(0f, 0.35f, 0f), new Color(1f, 0.58f, 0.25f), 1.6f, 5f, false);
+            LightFlicker flicker = light.gameObject.AddComponent<LightFlicker>();
+            flicker.Configure(0.3f, 7f);
+            GameObject flames = Vfx("Environment/Fire/Small/FireSmallRed", anchor, Vector3.zero, 0.45f);
+
+            Prop(brazier, AudioSFXKey.PropFire, 0.6f);
+            brazier.AddComponent<ToggleReaction>().Configure(new[] { flames }, new Behaviour[] { light, flicker }, true);
         }
 
         // ---------------------------------------------------------------- the scene
@@ -863,6 +1065,53 @@ namespace Vesolovsky.Game.Views.Editor
             go.transform.localPosition = Vector3.zero;
             Recolour(go, materials["L2_Synty"]);
             return go;
+        }
+
+        private const string VfxDir = "Assets/Plugins/Polygon Arsenal/Prefabs/";
+
+        /// <summary>
+        /// An effect from Polygon Arsenal, placed at a point in the parent's room axes. Its
+        /// particles follow the hierarchy's scale, so the room's own scale shrinks it to fit.
+        /// </summary>
+        private static GameObject Vfx(string path, Transform parent, Vector3 offset, float scale)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(VfxDir + path + ".prefab");
+            if (prefab == null)
+                throw new InvalidOperationException($"Effect {path} is missing from {VfxDir}");
+
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
+            Quaternion authored = prefab.transform.rotation;
+            go.transform.position = parent.position + offset;
+            go.transform.rotation = authored;
+            go.transform.localScale = prefab.transform.localScale * scale;
+            foreach (ParticleSystem ps in go.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                ParticleSystem.MainModule main = ps.main;
+                main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+            }
+
+            // A few of the systems still point at Unity's built-in particle material, which URP
+            // draws magenta. They get the room's own soft additive dot instead.
+            var fallback = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialsDir}/L2_ParticleAdditive.mat");
+            foreach (ParticleSystemRenderer renderer in go.GetComponentsInChildren<ParticleSystemRenderer>(true))
+            {
+                if (!UsableUnderUrp(renderer.sharedMaterial))
+                    renderer.sharedMaterial = fallback;
+                if (renderer.trailMaterial != null && !UsableUnderUrp(renderer.trailMaterial))
+                    renderer.trailMaterial = fallback;
+            }
+
+            return go;
+        }
+
+        private static bool UsableUnderUrp(Material material)
+        {
+            if (material == null || material.shader == null || !material.shader.isSupported)
+                return false;
+
+            string shader = material.shader.name;
+            return !shader.StartsWith("Legacy Shaders") && !shader.StartsWith("Particles/") && shader != "Standard"
+                   && !shader.Contains("InternalErrorShader");
         }
 
         private static GameObject Pack(string name, Transform parent)
