@@ -47,5 +47,5 @@ Material:
     - _DeepColor: {r: 0.02, g: 0.01, b: 0.06, a: 1}
     - _RimColor: {r: 1.3, g: 0.9, b: 2.6, a: 1}
     - _RuneColor: {r: 0.5, g: 0.75, b: 1.6, a: 1}
-    - _RuneStrength: {r: 0.35, g: 0, b: 0, a: 0}
+    - _RuneStrength: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []

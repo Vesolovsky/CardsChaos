@@ -226,9 +226,8 @@ namespace Vesolovsky.Game.Views.Editor
             mat.SetTexture("_NoiseTex", AssetDatabase.LoadAssetAtPath<Texture2D>($"{ArtDir}/T_PortalNoise.png"));
             mat.SetTexture("_RuneTex", AssetDatabase.LoadAssetAtPath<Texture2D>($"{ArtDir}/T_PortalRunes.png"));
 
-            // Quiet on purpose: a slow, dark blue-violet swirl with a soft light at its heart, one
-            // faint ring of runes and a thin glowing edge. Only the edge and the very core reach
-            // the bloom threshold.
+            // Quiet on purpose: a slow, dark blue-violet swirl with a soft light at its heart and a
+            // thin glowing edge, no runes. Only the edge and the very core reach the bloom threshold.
             mat.SetColor("_CoreColor", new Color(1.2f, 1.05f, 1.9f));
             mat.SetColor("_ColorA", new Color(0.18f, 0.08f, 0.5f));
             mat.SetColor("_ColorB", new Color(0.05f, 0.22f, 0.6f));
@@ -239,7 +238,7 @@ namespace Vesolovsky.Game.Views.Editor
             mat.SetFloat("_Speed", 0.55f);
             mat.SetFloat("_Twist", 1.6f);
             mat.SetFloat("_Filaments", 0.22f);
-            mat.SetVector("_RuneStrength", new Vector4(0.35f, 0f, 0f, 0f));
+            mat.SetVector("_RuneStrength", Vector4.zero);
             mat.SetFloat("_CoreStrength", 0.7f);
             EditorUtility.SetDirty(mat);
             return mat;
