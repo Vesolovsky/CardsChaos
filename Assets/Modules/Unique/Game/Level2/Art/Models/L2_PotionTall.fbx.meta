@@ -17,6 +17,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: L2_Carpet
+    second: {fileID: 2100000, guid: 50e19e5318517664ea354779a36f9319, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: L2_Cloth
     second: {fileID: 2100000, guid: 448a9df9393235845bb4546f6aa96fda, type: 2}
   - first:
@@ -129,6 +134,21 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: L2_StoneDark
     second: {fileID: 2100000, guid: 909c646812fef624ca12924401071e7e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_StoneFloor
+    second: {fileID: 2100000, guid: ad43bbf2a37b90d4091b95474895dcfa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_StoneFloorDark
+    second: {fileID: 2100000, guid: fdbca74e456c75c4d96251e918b9f878, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_WallPlanks
+    second: {fileID: 2100000, guid: 3571274ce035f8149a086cd0a2d15cba, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

@@ -93,6 +93,10 @@ namespace Vesolovsky.Game.Views.Editor
         private static Dictionary<string, MatSpec> Specs() => new Dictionary<string, MatSpec>
         {
             ["L2_WoodFloor"] = new MatSpec { Texture = TexturesDir + "/T_L2_Floor_D.png", Tiling = 0.5f, Smoothness = 0.2f },
+            ["L2_WallPlanks"] = new MatSpec { Texture = TexturesDir + "/T_L2_Floor_D.png", Color = new Color(1f, 0.84f, 0.68f), Tiling = 0.6f },
+            ["L2_StoneFloor"] = new MatSpec { Texture = Stone, Color = new Color(0.70f, 0.60f, 0.50f), Tiling = 0.5f },
+            ["L2_StoneFloorDark"] = new MatSpec { Texture = Stone, Color = new Color(0.52f, 0.53f, 0.62f), Tiling = 0.45f },
+            ["L2_Carpet"] = new MatSpec { Texture = TexturesDir + "/T_L2_Carpet_D.png", Smoothness = 0.05f },
             ["L2_Wood"] = new MatSpec { Texture = Grain, Color = new Color(0.62f, 0.40f, 0.25f), Tiling = 2f },
             ["L2_WoodDark"] = new MatSpec { Texture = Grain, Color = new Color(0.36f, 0.23f, 0.15f), Tiling = 2f },
             ["L2_WoodLight"] = new MatSpec { Texture = Grain, Color = new Color(0.85f, 0.64f, 0.42f), Tiling = 2f },
@@ -160,6 +164,10 @@ namespace Vesolovsky.Game.Views.Editor
                 }
 
                 SetTransparent(mat, spec.Transparent);
+
+                // The sky is a cylinder seen from inside.
+                if (spec.Unlit)
+                    mat.SetFloat("_Cull", (float)CullMode.Off);
                 EditorUtility.SetDirty(mat);
                 result[pair.Key] = mat;
             }
@@ -253,110 +261,172 @@ namespace Vesolovsky.Game.Views.Editor
             var root = new GameObject("Level2Environment");
             Transform r = root.transform;
 
-            // --- architecture
-            GameObject tower = Model("TowerRoom", r, Vector3.zero, 0f);
-            MarkStatic(tower);
-            Child(tower, "TowerRoom_Mesh").gameObject.AddComponent<MeshCollider>();
-            BoxAround(Child(tower, "TowerRoom_Floor").gameObject, new Vector3(0f, -0.05f, 0f));
-            foreach (Renderer sky in tower.GetComponentsInChildren<Renderer>().Where(x => x.name.Contains("Sky")))
-                sky.shadowCastingMode = ShadowCastingMode.Off;
+            // --- architecture: the tower room with a library (+Z), a lab (+X) and an open
+            // observatory balcony (-X) off it, under a night sky all round
+            GameObject arch = Model("Architecture", r, Vector3.zero, 0f);
+            MarkStatic(arch);
+            foreach (MeshFilter part in arch.GetComponentsInChildren<MeshFilter>())
+                part.gameObject.AddComponent<MeshCollider>();
 
-            // Nothing fills the arched doorway, so an invisible wall keeps the camera in the room.
-            var door = new GameObject("DoorBlocker");
-            door.transform.SetParent(r, false);
-            door.transform.localPosition = new Vector3(0f, 1.2f, Apothem + 0.05f);
-            door.AddComponent<BoxCollider>().size = new Vector3(1.8f, 2.4f, 0.3f);
+            GameObject sky = Model("SkyDome", r, Vector3.zero, 0f);
+            foreach (Renderer x in sky.GetComponentsInChildren<Renderer>())
+            {
+                x.shadowCastingMode = ShadowCastingMode.Off;
+                x.receiveShadows = false;
+            }
 
+            var furniture = new List<GameObject>();
+            GameObject Static(GameObject go)
+            {
+                furniture.Add(go);
+                return go;
+            }
+
+            // --- tower room
             GameObject fireplace = Model("Fireplace", r, new Vector3(0f, 0f, -Apothem + 0.28f), 0f);
 
-            // --- reused pack furniture
             GameObject carpet = Pack("SM_Carpet_01", r);
             FitWidth(carpet, 2.6f);
             PlaceOnFloor(carpet, new Vector3(0f, 0f, -0.3f));
+            Recolour(carpet, materials["L2_Carpet"]);
 
-            // New wooden pieces where the pack only has kitchen and diner furniture.
-            GameObject table = Model("Workbench", r, Vector3.zero, 0f);
-            AlongWall(table, TableWall, 0.08f);
-            float tableTop = Top(table);
-
-            GameObject desk = Pack("SM_Desk", r);
-            FitHeight(desk, 0.8f);
-            AlongWall(desk, DeskWall, 0.08f);
-            float deskTop = Top(desk);
-
-            GameObject chair = Model("Stool", r, Vector3.zero, 0f);
-            PlaceOnFloor(chair, WallPoint(DeskWall, Apothem - 1.2f));
-
-            GameObject shelf = Model("Bookcase", r, Vector3.zero, 0f);
+            GameObject shelf = Static(Model("Bookcase", r, Vector3.zero, 0f));
             AlongWall(shelf, ShelfWall, 0.04f, 180f);
 
-            GameObject sideTable = Model("SideTable", r, Vector3.zero, 0f);
-            PlaceOnFloor(sideTable, new Vector3(1.3f, 0f, 2.3f));
-            float sideTop = Top(sideTable);
+            GameObject sideTable = Static(Model("SideTable", r, Vector3.zero, 0f));
+            PlaceOnFloor(sideTable, new Vector3(1.75f, 0f, 1.45f));
 
-            GameObject plant = Pack("SM_FlowersPlant_01", r);
+            GameObject plant = Static(Pack("SM_FlowersPlant_01", r));
             FitHeight(plant, 0.75f);
             PlaceOnFloor(plant, WallPoint(WindowNE, Apothem - 0.45f));
 
-            GameObject broom = Pack("SM_Broom", r);
+            GameObject broom = Static(Pack("SM_Broom", r));
             FitHeight(broom, 1.35f);
             PlaceOnFloor(broom, new Vector3(1.25f, 0f, -2.55f));
             broom.transform.localRotation = Quaternion.Euler(0f, 30f, 12f);
 
-            GameObject clock = Pack("SM_Clock", r);
-            FitHeight(clock, 0.45f);
-            OnWall(clock, DeskWall, 2.0f, 90f);
+            Static(Model("BookPile", r, new Vector3(-1.75f, 0f, 1.05f), 30f));
 
-            GameObject frameA = Pack("SM_Frames_03", r);
-            FitHeight(frameA, 0.6f);
-            OnWall(frameA, TableWall, 1.9f);
-
-            foreach (GameObject furniture in new[] { carpet, table, desk, chair, shelf, sideTable, plant, broom, clock, frameA })
-            {
-                MarkStatic(furniture);
-                if (furniture.GetComponentInChildren<Collider>() == null && furniture != carpet)
-                    BoxAround(furniture, Vector3.zero);
-            }
-
-            // Candles on the desk and the table; light only from the candelabra, the hearth and magic.
-            Vector3 deskCentre = Centre(desk);
-            Vector3 tableCentre = Centre(table);
-            foreach (float along in new[] { 0.6f, 0.68f })
-            {
-                GameObject candle = Pack("SM_Candle", r);
-                FitHeight(candle, along > 0.65f ? 0.13f : 0.2f);
-                PlaceOnFloor(candle, deskCentre + new Vector3(-0.1f, 0f, along - (along > 0.65f ? 0.12f : 0f)), deskTop);
-                MarkStatic(candle);
-            }
-
-            // --- clickable props
             BuildFireplace(fireplace, materials);
-
-            GameObject cauldron = Model("Cauldron", r, new Vector3(0f, 0f, -1.45f), 0f);
-            BuildCauldron(cauldron, materials);
-
-            Vector3 alongTable = Quaternion.Euler(0f, TableWall, 0f) * Vector3.right;
-            Vector3 onTable = tableCentre + Quaternion.Euler(0f, TableWall, 0f) * Vector3.back * 0.05f;
-            BuildPotion(Model("PotionRound", r, OnSurface(onTable + alongTable * 0.62f, tableTop), 10f), "L2_Potion", materials);
-            BuildPotion(Model("PotionTall", r, OnSurface(onTable + alongTable * 0.48f + Vector3.right * 0.1f, tableTop), 0f), "L2_PotionBlue", materials);
-            BuildPotion(Model("PotionCone", r, OnSurface(onTable + alongTable * 0.32f, tableTop), 40f), "L2_PotionPurple", materials);
-            BuildPotion(Model("PotionHeart", r, OnSurface(onTable + alongTable * 0.75f + Vector3.right * 0.12f, tableTop), -20f), "L2_PotionRed", materials);
-            BuildCrystalBall(Model("CrystalBall", r, OnSurface(onTable - alongTable * 0.05f, tableTop), 0f));
-            BuildHourglass(Model("Hourglass", r, OnSurface(onTable - alongTable * 0.45f + Vector3.right * 0.08f, tableTop), 20f));
-            BuildCandelabra(Model("Candelabra", r, OnSurface(onTable - alongTable * 0.7f, tableTop), 0f));
-
-            Vector3 alongDesk = Quaternion.Euler(0f, DeskWall, 0f) * Vector3.right;
-            BuildOrrery(Model("Orrery", r, OnSurface(deskCentre - alongDesk * 0.25f, deskTop), 0f));
-            BuildBell(Model("Bell", r, OnSurface(deskCentre + alongDesk * 0.3f, deskTop), DeskWall + 180f));
-
+            BuildCauldron(Model("Cauldron", r, new Vector3(0f, 0f, -1.45f), 0f), materials);
             BuildGlobe(Model("Globe", r, new Vector3(1.35f, 0f, -1.15f), -30f));
-            BuildTelescope(Model("Telescope", r, WallPoint(WindowSE, Apothem - 1.0f), WindowSE + 180f));
             BuildLectern(Model("Lectern", r, new Vector3(-1.45f, 0f, -1.55f), 43f), materials);
-            BuildGramophone(Model("Gramophone", r, OnSurface(Centre(sideTable), sideTop), 150f));
+            BuildGramophone(Model("Gramophone", r, OnSurface(Centre(sideTable), Top(sideTable)), 200f));
             BuildHat(Model("WizardHat", r, new Vector3(0.55f, 0f, 0.35f), 25f));
+            AddLight(r, "MoonFill", new Vector3(0f, 3.6f, 0f), new Color(0.6f, 0.66f, 1f), 0.65f, 9f, false);
 
-            // --- the room's own light: a cool night through the windows plus a dim warm fill
-            AddLight(r, "MoonFill", new Vector3(0f, 3.6f, 0f), new Color(0.6f, 0.66f, 1f), 0.5f, 9f, false);
+            // --- library, +Z: x -2.25..2.25, z 3..8.2
+            const float libSide = 2.25f, libEnd = 8.2f;
+            foreach (float z in new[] { 3.95f, 7.25f })
+            {
+                Against(Static(Model("Bookcase", r, Vector3.zero, 0f)), 270f, libSide, z, 0.03f, 180f);
+                Against(Static(Model("Bookcase", r, Vector3.zero, 0f)), 90f, libSide, -z, 0.03f, 180f);
+            }
+
+            GameObject desk = Static(Pack("SM_Desk", r));
+            FitHeight(desk, 0.8f);
+            Against(desk, 0f, libEnd, 0f, 0.08f);
+            float deskTop = Top(desk);
+            Vector3 deskCentre = Centre(desk);
+
+            GameObject stool = Static(Model("Stool", r, Vector3.zero, 0f));
+            PlaceOnFloor(stool, new Vector3(0.1f, 0f, libEnd - 1.15f));
+
+            GameObject libRug = Pack("SM_Carpet_03", r);
+            FitWidth(libRug, 2.6f);
+            PlaceOnFloor(libRug, new Vector3(0f, 0f, 5.5f));
+            Recolour(libRug, materials["L2_Carpet"]);
+
+            GameObject clock = Static(Pack("SM_Clock", r));
+            FitHeight(clock, 0.45f);
+            Hang(clock, 0f, libEnd, 0f, 2.05f, 90f);
+            GameObject frameA = Static(Pack("SM_Frames_03", r));
+            FitHeight(frameA, 0.6f);
+            Hang(frameA, 0f, libEnd, -1.45f, 1.75f);
+            GameObject frameB = Static(Pack("SM_Frames_05", r));
+            FitHeight(frameB, 0.5f);
+            Hang(frameB, 0f, libEnd, 1.45f, 1.8f);
+
+            Static(Model("BookPile", r, OnSurface(deskCentre + new Vector3(0.45f, 0f, 0f), deskTop), 15f));
+            Static(Model("BookPile", r, new Vector3(1.55f, 0f, 5.6f), -40f));
+            Static(Model("BookPile", r, new Vector3(-1.5f, 0f, 3.6f), 70f));
+            foreach (float x in new[] { -0.55f, -0.42f })
+            {
+                GameObject candle = Static(Pack("SM_Candle", r));
+                FitHeight(candle, x < -0.5f ? 0.2f : 0.13f);
+                PlaceOnFloor(candle, deskCentre + new Vector3(x, 0f, 0.05f), deskTop);
+            }
+
+            BuildCrystalBall(Model("CrystalBall", r, OnSurface(deskCentre + new Vector3(-0.05f, 0f, -0.05f), deskTop), 0f));
+            BuildChest(Against(Model("Chest", r, Vector3.zero, 0f), 270f, libSide, 5.6f, 0.08f, 180f));
+            Light libLight = AddLight(r, "LibraryCandle", OnSurface(deskCentre + new Vector3(-0.5f, 0f, 0f), deskTop + 0.35f), new Color(1f, 0.78f, 0.5f), 1.1f, 4.5f, false);
+            libLight.gameObject.AddComponent<LightFlicker>().Configure(0.15f, 8f);
+            AddLight(r, "LibraryFill", new Vector3(0f, 2.7f, 5.4f), new Color(1f, 0.82f, 0.6f), 0.75f, 7f, false);
+
+            // --- lab, +X: x 3..8.2, z -2.25..2.25
+            const float labSide = 2.25f, labEnd = 8.2f;
+            GameObject table = Static(Model("Workbench", r, Vector3.zero, 0f));
+            Against(table, 90f, labEnd, 0f, 0.08f);
+            float tableTop = Top(table);
+            Vector3 tableCentre = Centre(table);
+            Vector3 alongTable = Vector3.forward;
+            Vector3 onTable = tableCentre + Vector3.left * 0.05f;
+            BuildPotion(Model("PotionRound", r, OnSurface(onTable + alongTable * 0.62f, tableTop), 10f), "L2_Potion", materials);
+            BuildPotion(Model("PotionTall", r, OnSurface(onTable + alongTable * 0.45f + Vector3.left * 0.1f, tableTop), 0f), "L2_PotionBlue", materials);
+            BuildPotion(Model("PotionCone", r, OnSurface(onTable + alongTable * 0.28f, tableTop), 40f), "L2_PotionPurple", materials);
+            BuildPotion(Model("PotionHeart", r, OnSurface(onTable + alongTable * 0.12f + Vector3.left * 0.12f, tableTop), -20f), "L2_PotionRed", materials);
+            BuildHourglass(Model("Hourglass", r, OnSurface(onTable - alongTable * 0.25f, tableTop), 20f));
+            BuildCandelabra(Model("Candelabra", r, OnSurface(onTable - alongTable * 0.6f, tableTop), 0f));
+
+            GameObject bench2 = Static(Model("Workbench", r, Vector3.zero, 0f));
+            Against(bench2, 0f, labSide, 4.35f, 0.08f);
+            Vector3 bench2Centre = Centre(bench2);
+            float bench2Top = Top(bench2);
+            BuildAlembic(Model("Alembic", r, OnSurface(bench2Centre + new Vector3(-0.2f, 0f, -0.05f), bench2Top), 180f), materials);
+            Static(Model("BookPile", r, OnSurface(bench2Centre + new Vector3(0.6f, 0f, 0f), bench2Top), -10f));
+
+            BuildBarrel(Model("Barrel", r, new Vector3(7.55f, 0f, -1.6f), 0f));
+            Static(Model("Barrel", r, new Vector3(6.85f, 0f, -1.75f), 40f));
+            GameObject crate = Static(Model("Crate", r, new Vector3(3.75f, 0f, -1.7f), 8f));
+            Static(Model("Crate", r, new Vector3(4.45f, 0f, -1.75f), -12f));
+            GameObject jug = Static(Pack("SM_Ceramic_Bottle_A", r));
+            FitHeight(jug, 0.3f);
+            PlaceOnFloor(jug, Centre(crate), Top(crate));
+
+            // Jars and bottles crowding the second bench.
+            string[] jars = { "SM_Bottles_01", "SM_Ceramic_Bottle_B", "SM_Bottles_03" };
+            for (int i = 0; i < jars.Length; i++)
+            {
+                GameObject jar = Static(Pack(jars[i], r));
+                FitHeight(jar, i % 2 == 0 ? 0.24f : 0.2f);
+                PlaceOnFloor(jar, bench2Centre + new Vector3(0.05f + i * 0.13f, 0f, -0.12f + (i % 2) * 0.1f), bench2Top);
+            }
+
+            AddLight(r, "LabFill", new Vector3(5.6f, 2.7f, 0f), new Color(1f, 0.85f, 0.65f), 0.75f, 7f, false);
+
+            // --- observatory, -X: x -7.6..-3, z -2.6..2.6, a low parapet open to the night
+            BuildTelescope(Model("Telescope", r, new Vector3(-6.5f, 0f, 0f), 90f));
+            GameObject obsTable = Static(Model("SideTable", r, Vector3.zero, 0f));
+            PlaceOnFloor(obsTable, new Vector3(-4.3f, 0f, 1.75f));
+            BuildOrrery(Model("Orrery", r, OnSurface(Centre(obsTable), Top(obsTable)), 0f));
+            GameObject obsTable2 = Static(Model("SideTable", r, Vector3.zero, 0f));
+            PlaceOnFloor(obsTable2, new Vector3(-4.3f, 0f, -1.75f));
+            BuildBell(Model("Bell", r, OnSurface(Centre(obsTable2), Top(obsTable2)), 90f));
+            Static(Model("Stool", r, new Vector3(-5.75f, 0f, 0.85f), 0f));
+            foreach (float z in new[] { 2.05f, -2.05f })
+            {
+                GameObject pot = Static(Pack("SM_FlowersPlant_02", r));
+                FitHeight(pot, 0.7f);
+                PlaceOnFloor(pot, new Vector3(-7.05f, 0f, z));
+            }
+            AddLight(r, "ObservatoryMoon", new Vector3(-5.3f, 2.6f, 0f), new Color(0.55f, 0.65f, 1f), 0.7f, 7f, false);
+
+            foreach (GameObject go in furniture)
+            {
+                MarkStatic(go);
+                if (go.GetComponentInChildren<Collider>() == null)
+                    BoxAround(go, Vector3.zero);
+            }
 
             root.transform.localScale = Vector3.one * RoomScale;
             root.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
@@ -533,6 +603,47 @@ namespace Vesolovsky.Game.Views.Editor
             gramophone.AddComponent<SwingReaction>().Configure(Child(gramophone, "Gramophone_HornPivot"), Vector3.forward, 5f, 3f, 1f);
         }
 
+        private static void BuildChest(GameObject chest)
+        {
+            // The lid hinges on its back edge; open it whichever way lifts it rather than sinks it.
+            Transform lid = Child(chest, "Chest_Lid");
+            Renderer lidMesh = lid.GetComponentInChildren<Renderer>();
+            float restY = lidMesh.bounds.center.y;
+            Quaternion rest = lid.localRotation;
+            lid.localRotation = rest * Quaternion.AngleAxis(60f, Vector3.right);
+            float degrees = lidMesh.bounds.center.y > restY ? 75f : -75f;
+            lid.localRotation = rest;
+
+            Prop(chest, AudioSFXKey.PropClink, 0.7f);
+            chest.AddComponent<SpinReaction>().Configure(lid, Vector3.right, degrees, 0.6f, Ease.OutBack, true);
+        }
+
+        private static void BuildBarrel(GameObject barrel)
+        {
+            Prop(barrel, AudioSFXKey.PropClink, 0.8f);
+            barrel.AddComponent<SwingReaction>().Configure(barrel.transform, Vector3.forward, 5f, 2.5f, 1.2f);
+        }
+
+        private static void BuildAlembic(GameObject alembic, Dictionary<string, Material> materials)
+        {
+            Renderer[] liquids = { Child(alembic, "AL_Liquid").GetComponent<Renderer>(), Child(alembic, "AL_RecvLiquid").GetComponent<Renderer>() };
+            Transform flame = Child(alembic, "AL_Flame");
+            flame.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+            Light light = AddLight(flame, "AlembicLight", new Vector3(0f, 0.08f, 0f), new Color(0.8f, 0.45f, 1f), 0.5f, 2f, false);
+            light.gameObject.AddComponent<LightFlicker>().Configure(0.2f, 9f);
+
+            ParticleSystem fumes = Particles(liquids[0].transform, "Fumes", materials, loop: false);
+            Style(fumes, new Vector2(0.8f, 1.5f), new Vector2(0.15f, 0.45f), new Vector2(0.03f, 0.07f),
+                Gradient(new Color(0.9f, 0.6f, 1f), new Color(0.7f, 0.35f, 1f), new Color(0.4f, 0.2f, 0.8f)), -0.04f);
+            ShapeCircle(fumes, 0.03f);
+            Burst(fumes, 22);
+
+            Prop(alembic, AudioSFXKey.PropBubbles, 0.8f);
+            alembic.AddComponent<ParticleBurstReaction>().Configure(fumes);
+            alembic.AddComponent<GlowPulseReaction>().Configure(new[] { light }, liquids,
+                new Color(0.28f, 0.08f, 0.45f), new Color(3f, 1f, 5f), 4f, 0.11f, 1.6f);
+        }
+
         private static void BuildHat(GameObject hat)
         {
             Prop(hat, AudioSFXKey.PropMagic, 1f);
@@ -707,6 +818,48 @@ namespace Vesolovsky.Game.Views.Editor
             go.transform.localRotation = Quaternion.Euler(0f, wallDegrees + 180f + extra, 0f) * upright;
             go.transform.position += new Vector3(0f, -BoundsOf(go).min.y, 0f);
             PushToWall(go, wallDegrees, gap);
+        }
+
+        /// <summary>
+        /// Stands go against any straight wall: the wall faces the direction `wallDegrees` and its
+        /// inner face lies `plane` metres out that way; `along` slides it sideways along the wall.
+        /// </summary>
+        private static GameObject Against(GameObject go, float wallDegrees, float plane, float along,
+            float gap = 0.04f, float turn = 0f)
+        {
+            Quaternion upright = go.transform.localRotation;
+            Vector3 size = BoundsOf(go).size;
+            float extra = (size.x >= size.z ? 0f : 90f) + turn;
+            go.transform.localRotation = Quaternion.Euler(0f, wallDegrees + 180f + extra, 0f) * upright;
+            go.transform.position += new Vector3(0f, -BoundsOf(go).min.y, 0f);
+            Slide(go, wallDegrees, plane - gap, along);
+            return go;
+        }
+
+        /// <summary>Hangs go on any straight wall at a height (see <see cref="Against"/>).</summary>
+        private static void Hang(GameObject go, float wallDegrees, float plane, float along, float height, float turn = 0f)
+        {
+            go.transform.localRotation = Quaternion.Euler(0f, wallDegrees + 180f + turn, 0f) * go.transform.localRotation;
+            go.transform.position += new Vector3(0f, height - BoundsOf(go).center.y, 0f);
+            Slide(go, wallDegrees, plane - 0.02f, along);
+        }
+
+        private static void Slide(GameObject go, float wallDegrees, float plane, float along)
+        {
+            Quaternion wall = Quaternion.Euler(0f, wallDegrees, 0f);
+            Vector3 direction = wall * Vector3.forward;
+            Vector3 tangent = wall * Vector3.right;
+            Bounds b = BoundsOf(go);
+            go.transform.position += new Vector3(-b.center.x, 0f, -b.center.z);
+            b = BoundsOf(go);
+            float reach = Mathf.Abs(direction.x) * b.extents.x + Mathf.Abs(direction.z) * b.extents.z;
+            go.transform.position += direction * (plane - reach) + tangent * along;
+        }
+
+        private static void Recolour(GameObject go, Material material)
+        {
+            foreach (Renderer renderer in go.GetComponentsInChildren<Renderer>())
+                renderer.sharedMaterials = Enumerable.Repeat(material, renderer.sharedMaterials.Length).ToArray();
         }
 
         /// <summary>Hangs go on a wall at a height, facing the room's centre.</summary>
