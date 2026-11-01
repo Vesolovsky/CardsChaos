@@ -1,16 +1,16 @@
 using System;
 using Cysharp.Threading.Tasks;
 using PrimeTween;
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Vesolovsky.Core.Localization;
 using Vesolovsky.Core.Services;
 using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.UISystem.Services;
+using Vesolovsky.Game.Services.Hud;
 using Vesolovsky.Game.Services.Save;
 using Vesolovsky.Game.Services.Stats;
 using Vesolovsky.Game.Utils;
+using Vesolovsky.Game.Views.GameplayHud;
 using Zenject;
 
 namespace Vesolovsky.Game.Levels
@@ -20,8 +20,8 @@ namespace Vesolovsky.Game.Levels
     /// under: once the level is finished and the player has closed the album, the door swings open
     /// on it. In a later level it simply stands open, the way back.
     ///
-    /// Walking up to it puts its line over it ("Go back in time"); Interact while aiming at it
-    /// starts the trip (see <see cref="ILevelTravel"/>), which saves the room, covers the screen
+    /// Looking at it from close by brings up the HUD hint ("Press E to go back in time"); Interact
+    /// while aiming at it starts the trip (see <see cref="ILevelTravel"/>), which saves the room, covers the screen
     /// and opens the other level's room.
     /// </summary>
     [AddComponentMenu("CardsChaos/Level Portal")]
@@ -52,16 +52,13 @@ namespace Vesolovsky.Game.Levels
 
         [SerializeField] private float portalAppearSeconds = 1.2f;
 
-        [Header("Prompt")]
-        [SerializeField] private TMP_Text prompt;
+        [Header("Hint")]
+        [Tooltip("How close (metres, along the floor) the player has to be for the hint to come up " +
+                 "when they look at the portal.")]
+        [SerializeField] private float promptDistance = 1.8f;
 
-        [Tooltip("Looked up in the string table, so it can be translated.")]
-        [SerializeField] private string promptText = "Go back in time";
-
-        [Tooltip("How close (metres, along the floor) the player has to come for the line to show.")]
-        [SerializeField] private float promptDistance = 1.4f;
-
-        [SerializeField] private float promptFadeSeconds = 0.35f;
+        [Tooltip("While the player keeps looking, the hint is raised again this often (seconds).")]
+        [SerializeField] private float hintRepeatSeconds = 3f;
 
         private const float MaxAimDistance = 6f;
 
@@ -70,16 +67,18 @@ namespace Vesolovsky.Game.Levels
         private ICameraService _camera;
         private IWorldInteractionLock _worldLock;
         private ISceneViewsService _views;
+        private IHudHints _hints;
         private InputAction _interact;
 
         private bool _open;
         private bool _openPending;
         private bool _leaving;
-        private float _promptAlpha;
+        private bool _wasAimed;
+        private float _nextHintAt;
         private Quaternion _doorClosed;
 
         public void Configure(int level, bool alwaysOpen, Transform doorToOpen, float openAngle,
-            GameObject portalRoot, Collider aimCollider, TMP_Text line)
+            GameObject portalRoot, Collider aimCollider)
         {
             targetLevel = level;
             openFromStart = alwaysOpen;
@@ -87,7 +86,6 @@ namespace Vesolovsky.Game.Levels
             doorOpenAngle = openAngle;
             portal = portalRoot;
             portalCollider = aimCollider;
-            prompt = line;
         }
 
         [Inject]
@@ -97,8 +95,10 @@ namespace Vesolovsky.Game.Levels
             IWorldInteractionLock worldLock,
             IInputActions input,
             [InjectOptional] IEndgameRecord endgame,
-            [InjectOptional] ISceneViewsService views)
+            [InjectOptional] ISceneViewsService views,
+            [InjectOptional] IHudHints hints)
         {
+            _hints = hints;
             _travel = travel;
             _camera = cameraService;
             _worldLock = worldLock;
@@ -114,8 +114,6 @@ namespace Vesolovsky.Game.Levels
 
             if (portal != null)
                 portal.SetActive(false);
-
-            SetPrompt(0f);
         }
 
         private void Start()
@@ -156,13 +154,21 @@ namespace Vesolovsky.Game.Levels
 
             Vector3 offset = transform.position - camera.transform.position;
             offset.y = 0f;
-            bool near = offset.magnitude <= promptDistance && WorldInteractionLock.RoomIsLive && !_worldLock.IsLocked;
+            bool near = offset.magnitude <= promptDistance * transform.lossyScale.x
+                        && WorldInteractionLock.RoomIsLive && !_worldLock.IsLocked;
+            bool aimed = near && IsAimedAt();
 
-            float step = promptFadeSeconds > 0f ? Time.deltaTime / promptFadeSeconds : 1f;
-            SetPrompt(Mathf.MoveTowards(_promptAlpha, near ? 1f : 0f, step));
-            FacePrompt(camera);
+            // The hint comes up the moment the player looks at the portal, and again every few
+            // seconds while they keep looking, so it is there whenever they are deciding.
+            if (aimed && (!_wasAimed || Time.time >= _nextHintAt))
+            {
+                _hints?.Raise(HintId.EnterPortal);
+                _nextHintAt = Time.time + hintRepeatSeconds;
+            }
 
-            if (near && _interact != null && _interact.WasPressedThisFrame() && IsAimedAt())
+            _wasAimed = aimed;
+
+            if (aimed && _interact != null && _interact.WasPressedThisFrame())
                 Leave().Forget();
         }
 
@@ -212,7 +218,6 @@ namespace Vesolovsky.Game.Levels
                 return;
 
             _leaving = true;
-            SetPrompt(0f);
 
             // Nothing else in the room answers while the trip is getting under way.
             IDisposable hold = _worldLock.Acquire(this);
@@ -238,29 +243,5 @@ namespace Vesolovsky.Game.Levels
         }
 
         private UniTask HideHud() => _views != null ? _views.HideScene() : UniTask.CompletedTask;
-
-        private void SetPrompt(float alpha)
-        {
-            _promptAlpha = alpha;
-            if (prompt == null)
-                return;
-
-            prompt.gameObject.SetActive(alpha > 0.001f);
-            prompt.alpha = alpha;
-
-            if (alpha > 0f)
-                prompt.text = LocalizedText.Get(promptText);
-        }
-
-        private void FacePrompt(Camera camera)
-        {
-            if (prompt == null || _promptAlpha <= 0f)
-                return;
-
-            Vector3 forward = prompt.transform.position - camera.transform.position;
-            forward.y = 0f;
-            if (forward.sqrMagnitude > 1e-4f)
-                prompt.transform.rotation = Quaternion.LookRotation(forward.normalized, Vector3.up);
-        }
     }
 }

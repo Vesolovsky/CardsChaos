@@ -5945,6 +5945,20 @@ MonoBehaviour:
     OneTime: 1
     Disableable: 1
     Important: 0
+  - Id: 18
+    Text: Click to go back in time
+    TextGamepad: Press <b>{0}</b> to go back in time
+    KeyboardNote: 
+    ActionName: Interact
+    SecondActionName: 
+    ThirdActionName: 
+    Icon: {fileID: 0}
+    IconGamepad: {fileID: 0}
+    StartDelay: 0
+    HoldDuration: 2.5
+    OneTime: 0
+    Disableable: 0
+    Important: 1
   keyboardNoteScale: 0.7
   keyboardNoteExtraHold: 2
   fadeInDuration: 0.4

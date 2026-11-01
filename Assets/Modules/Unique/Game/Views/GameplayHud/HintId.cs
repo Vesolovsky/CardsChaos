@@ -93,5 +93,8 @@
         /// hint.
         /// </summary>
         OpenSkillWheel,
+
+        // Looking at an open level portal: the key that goes through it.
+        EnterPortal,
     }
 }

@@ -100,8 +100,28 @@ namespace Vesolovsky.Game.Views.Editor
             ["L2_Wood"] = new MatSpec { Texture = Grain, Color = new Color(0.62f, 0.40f, 0.25f), Tiling = 2f },
             ["L2_WoodDark"] = new MatSpec { Texture = Grain, Color = new Color(0.36f, 0.23f, 0.15f), Tiling = 2f },
             ["L2_WoodLight"] = new MatSpec { Texture = Grain, Color = new Color(0.85f, 0.64f, 0.42f), Tiling = 2f },
-            ["L2_Stone"] = new MatSpec { Texture = Stone, Color = new Color(0.78f, 0.74f, 0.70f), Tiling = 0.4f },
-            ["L2_StoneDark"] = new MatSpec { Texture = Stone, Color = new Color(0.48f, 0.46f, 0.47f), Tiling = 0.6f },
+            // Stone is modelled block by block now, so its materials are flat painted colour rather
+            // than a picture of bricks.
+            ["L2_Stone"] = new MatSpec { Texture = Paint, Color = new Color(0.66f, 0.63f, 0.62f) },
+            ["L2_StoneDark"] = new MatSpec { Texture = Paint, Color = new Color(0.42f, 0.41f, 0.43f) },
+            ["L2_StoneA"] = new MatSpec { Texture = Paint, Color = new Color(0.64f, 0.62f, 0.62f) },
+            ["L2_StoneB"] = new MatSpec { Texture = Paint, Color = new Color(0.55f, 0.54f, 0.57f) },
+            ["L2_StoneC"] = new MatSpec { Texture = Paint, Color = new Color(0.70f, 0.66f, 0.61f) },
+            ["L2_PlankA"] = new MatSpec { Texture = Paint, Color = new Color(0.60f, 0.40f, 0.25f) },
+            ["L2_PlankB"] = new MatSpec { Texture = Paint, Color = new Color(0.52f, 0.33f, 0.20f) },
+            ["L2_PlankC"] = new MatSpec { Texture = Paint, Color = new Color(0.66f, 0.45f, 0.28f) },
+            ["L2_FloorA"] = new MatSpec { Texture = Paint, Color = new Color(0.50f, 0.32f, 0.19f) },
+            ["L2_FloorB"] = new MatSpec { Texture = Paint, Color = new Color(0.44f, 0.27f, 0.16f) },
+            ["L2_FloorC"] = new MatSpec { Texture = Paint, Color = new Color(0.56f, 0.36f, 0.21f) },
+            ["L2_FlagA"] = new MatSpec { Texture = Paint, Color = new Color(0.52f, 0.50f, 0.53f) },
+            ["L2_FlagB"] = new MatSpec { Texture = Paint, Color = new Color(0.45f, 0.44f, 0.48f) },
+            ["L2_FlagC"] = new MatSpec { Texture = Paint, Color = new Color(0.58f, 0.55f, 0.53f) },
+            ["L2_WallCore"] = new MatSpec { Color = new Color(0.10f, 0.07f, 0.06f) },
+            ["L2_Grout"] = new MatSpec { Color = new Color(0.13f, 0.12f, 0.14f) },
+            ["L2_Banner"] = new MatSpec { Texture = Paint, Color = new Color(0.40f, 0.14f, 0.52f) },
+            ["L2_GlobeMap"] = new MatSpec { Texture = TexturesDir + "/T_L2_GlobeMap.png", Smoothness = 0.35f },
+            ["L2_RuneGlow"] = new MatSpec { Color = new Color(0.45f, 0.75f, 1f), Emission = new Color(0.35f, 0.7f, 1.2f) },
+            ["L2_Synty"] = new MatSpec { Texture = "Assets/Modules/Unique/Game/Level2/Art/Synty/PolygonFarm_Texture_01_A.png", Smoothness = 0.1f },
             ["L2_Plaster"] = new MatSpec { Texture = Paint, Color = new Color(0.44f, 0.40f, 0.66f), Tiling = 0.5f },
             ["L2_Iron"] = new MatSpec { Texture = Paint, Color = new Color(0.17f, 0.17f, 0.20f), Metallic = 0.4f, Smoothness = 0.35f },
             ["L2_Brass"] = new MatSpec { Texture = Paint, Color = new Color(0.86f, 0.63f, 0.30f), Metallic = 0.6f, Smoothness = 0.5f, Tiling = 3f },
@@ -285,10 +305,12 @@ namespace Vesolovsky.Game.Views.Editor
             // --- tower room
             GameObject fireplace = Model("Fireplace", r, new Vector3(0f, 0f, -Apothem + 0.28f), 0f);
 
-            GameObject carpet = Pack("SM_Carpet_01", r);
+            // Rugs lie on the floor and things put down on them stand on their top, not in them.
+            GameObject carpet = Static(Pack("SM_Carpet_01", r));
             FitWidth(carpet, 2.6f);
-            PlaceOnFloor(carpet, new Vector3(0f, 0f, -0.3f));
+            PlaceOnFloor(carpet, new Vector3(0f, 0f, 0.25f));
             Recolour(carpet, materials["L2_Carpet"]);
+            float carpetTop = Top(carpet);
 
             GameObject shelf = Static(Model("Bookcase", r, Vector3.zero, 0f));
             AlongWall(shelf, ShelfWall, 0.04f, 180f);
@@ -305,6 +327,11 @@ namespace Vesolovsky.Game.Views.Editor
             PlaceOnFloor(broom, new Vector3(1.25f, 0f, -2.55f));
             broom.transform.localRotation = Quaternion.Euler(0f, 30f, 12f);
 
+            GameObject logs = Static(Synty("SM_Prop_Wood_Stack_01", r, materials));
+            FitHeight(logs, 0.45f);
+            logs.transform.localRotation = Quaternion.Euler(0f, 90f, 0f) * logs.transform.localRotation;
+            PlaceOnFloor(logs, new Vector3(-1.35f, 0f, -2.45f));
+
             Static(Model("BookPile", r, new Vector3(-1.75f, 0f, 1.05f), 30f));
 
             BuildFireplace(fireplace, materials);
@@ -312,10 +339,10 @@ namespace Vesolovsky.Game.Views.Editor
             BuildGlobe(Model("Globe", r, new Vector3(1.35f, 0f, -1.15f), -30f));
             BuildLectern(Model("Lectern", r, new Vector3(-1.45f, 0f, -1.55f), 43f), materials);
             BuildGramophone(Model("Gramophone", r, OnSurface(Centre(sideTable), Top(sideTable)), 200f));
-            BuildHat(Model("WizardHat", r, new Vector3(0.55f, 0f, 0.35f), 25f));
+            BuildHat(Model("WizardHat", r, new Vector3(0.55f, carpetTop, 0.55f), 25f));
             AddLight(r, "MoonFill", new Vector3(0f, 3.6f, 0f), new Color(0.6f, 0.66f, 1f), 0.65f, 9f, false);
 
-            // --- library, +Z: x -2.25..2.25, z 3..8.2
+            // --- library, +Z: x -2.25..2.25, z 3..8.2, its far wall an arch into the great hall
             const float libSide = 2.25f, libEnd = 8.2f;
             foreach (float z in new[] { 3.95f, 7.25f })
             {
@@ -323,33 +350,49 @@ namespace Vesolovsky.Game.Views.Editor
                 Against(Static(Model("Bookcase", r, Vector3.zero, 0f)), 90f, libSide, -z, 0.03f, 180f);
             }
 
-            GameObject desk = Static(Pack("SM_Desk", r));
-            FitHeight(desk, 0.8f);
-            Against(desk, 0f, libEnd, 0f, 0.08f);
-            float deskTop = Top(desk);
-            Vector3 deskCentre = Centre(desk);
-
-            GameObject stool = Static(Model("Stool", r, Vector3.zero, 0f));
-            PlaceOnFloor(stool, new Vector3(0.1f, 0f, libEnd - 1.15f));
-
-            GameObject libRug = Pack("SM_Carpet_03", r);
+            GameObject libRug = Static(Pack("SM_Carpet_03", r));
             FitWidth(libRug, 2.6f);
             PlaceOnFloor(libRug, new Vector3(0f, 0f, 5.5f));
             Recolour(libRug, materials["L2_Carpet"]);
 
-            GameObject clock = Static(Pack("SM_Clock", r));
-            FitHeight(clock, 0.45f);
-            Hang(clock, 0f, libEnd, 0f, 2.05f, 90f);
             GameObject frameA = Static(Pack("SM_Frames_03", r));
-            FitHeight(frameA, 0.6f);
-            Hang(frameA, 0f, libEnd, -1.45f, 1.75f);
+            FitHeight(frameA, 0.5f);
+            Hang(frameA, 0f, libEnd, -1.65f, 1.75f);
             GameObject frameB = Static(Pack("SM_Frames_05", r));
-            FitHeight(frameB, 0.5f);
-            Hang(frameB, 0f, libEnd, 1.45f, 1.8f);
+            FitHeight(frameB, 0.45f);
+            Hang(frameB, 0f, libEnd, 1.65f, 1.8f);
 
-            Static(Model("BookPile", r, OnSurface(deskCentre + new Vector3(0.45f, 0f, 0f), deskTop), 15f));
             Static(Model("BookPile", r, new Vector3(1.55f, 0f, 5.6f), -40f));
             Static(Model("BookPile", r, new Vector3(-1.5f, 0f, 3.6f), 70f));
+            BuildChest(Against(Model("Chest", r, Vector3.zero, 0f), 270f, libSide, 5.6f, 0.08f, 180f));
+            AddLight(r, "LibraryFill", new Vector3(0f, 2.7f, 5.4f), new Color(1f, 0.82f, 0.6f), 0.75f, 7f, false);
+
+            // --- great hall, beyond the library: x -4.5..4.5, z 8.5..16.2, taller than the rest
+            const float hallSide = 4.5f, hallEnd = 16.2f, hallMid = 12.35f;
+            BuildSummoningCircle(Model("SummoningCircle", r, new Vector3(0f, 0.008f, hallMid), 0f), materials);
+            foreach (float x in new[] { -2.7f, 2.7f })
+            {
+                foreach (float z in new[] { 10.2f, 14.5f })
+                    Static(Model("Column", r, new Vector3(x, 0f, z), 22.5f));
+
+                BuildBrazier(Model("Brazier", r, new Vector3(x * 0.78f, 0f, hallMid), 0f), materials);
+            }
+
+            foreach (float z in new[] { 9.3f, hallMid, 15.4f })
+            {
+                Hang(Static(Model("Banner", r, Vector3.zero, 0f)), 270f, hallSide, z, 2.4f, 180f);
+                Hang(Static(Model("Banner", r, Vector3.zero, 0f)), 90f, hallSide, -z, 2.4f, 180f);
+            }
+
+            // The wizard's writing desk, by the great window.
+            GameObject desk = Static(Pack("SM_Desk", r));
+            FitHeight(desk, 0.8f);
+            Against(desk, 0f, hallEnd, -2.6f, 0.08f);
+            float deskTop = Top(desk);
+            Vector3 deskCentre = Centre(desk);
+            GameObject stool = Static(Model("Stool", r, Vector3.zero, 0f));
+            PlaceOnFloor(stool, deskCentre + new Vector3(0.1f, 0f, -0.95f));
+            Static(Model("BookPile", r, OnSurface(deskCentre + new Vector3(0.45f, 0f, 0f), deskTop), 15f));
             foreach (float x in new[] { -0.55f, -0.42f })
             {
                 GameObject candle = Static(Pack("SM_Candle", r));
@@ -358,10 +401,25 @@ namespace Vesolovsky.Game.Views.Editor
             }
 
             BuildCrystalBall(Model("CrystalBall", r, OnSurface(deskCentre + new Vector3(-0.05f, 0f, -0.05f), deskTop), 0f));
-            BuildChest(Against(Model("Chest", r, Vector3.zero, 0f), 270f, libSide, 5.6f, 0.08f, 180f));
-            Light libLight = AddLight(r, "LibraryCandle", OnSurface(deskCentre + new Vector3(-0.5f, 0f, 0f), deskTop + 0.35f), new Color(1f, 0.78f, 0.5f), 1.1f, 4.5f, false);
-            libLight.gameObject.AddComponent<LightFlicker>().Configure(0.15f, 8f);
-            AddLight(r, "LibraryFill", new Vector3(0f, 2.7f, 5.4f), new Color(1f, 0.82f, 0.6f), 0.75f, 7f, false);
+            Light deskLight = AddLight(r, "DeskCandle", OnSurface(deskCentre + new Vector3(-0.5f, 0f, 0f), deskTop + 0.35f), new Color(1f, 0.78f, 0.5f), 1.1f, 4.5f, false);
+            deskLight.gameObject.AddComponent<LightFlicker>().Configure(0.15f, 8f);
+
+            foreach (float x in new[] { 2.1f, 3.35f })
+                Against(Static(Model("Bookcase", r, Vector3.zero, 0f)), 0f, hallEnd, x, 0.03f, 180f);
+
+            // Stores in the corner by the way in.
+            GameObject hallBarrel = Static(Synty("SM_Prop_Barrel_02", r, materials));
+            FitHeight(hallBarrel, 0.8f);
+            PlaceOnFloor(hallBarrel, new Vector3(3.85f, 0f, 9.15f));
+            GameObject hallCrate = Static(Synty("SM_Prop_Crate_01", r, materials));
+            FitHeight(hallCrate, 0.55f);
+            PlaceOnFloor(hallCrate, new Vector3(3.0f, 0f, 9.05f));
+            GameObject sack = Static(Synty("SM_Prop_GrainBag_01", r, materials));
+            FitWidth(sack, 0.6f);
+            PlaceOnFloor(sack, new Vector3(3.9f, 0f, 9.95f));
+
+            AddLight(r, "HallFill", new Vector3(0f, 3.4f, hallMid), new Color(1f, 0.8f, 0.6f), 0.7f, 9f, false);
+            AddLight(r, "HallMoon", new Vector3(0f, 3.0f, hallEnd - 1.2f), new Color(0.55f, 0.65f, 1f), 0.6f, 6f, false);
 
             // --- lab, +X: x 3..8.2, z -2.25..2.25
             const float labSide = 2.25f, labEnd = 8.2f;
@@ -385,14 +443,6 @@ namespace Vesolovsky.Game.Views.Editor
             BuildAlembic(Model("Alembic", r, OnSurface(bench2Centre + new Vector3(-0.2f, 0f, -0.05f), bench2Top), 180f), materials);
             Static(Model("BookPile", r, OnSurface(bench2Centre + new Vector3(0.6f, 0f, 0f), bench2Top), -10f));
 
-            BuildBarrel(Model("Barrel", r, new Vector3(7.55f, 0f, -1.6f), 0f));
-            Static(Model("Barrel", r, new Vector3(6.85f, 0f, -1.75f), 40f));
-            GameObject crate = Static(Model("Crate", r, new Vector3(3.75f, 0f, -1.7f), 8f));
-            Static(Model("Crate", r, new Vector3(4.45f, 0f, -1.75f), -12f));
-            GameObject jug = Static(Pack("SM_Ceramic_Bottle_A", r));
-            FitHeight(jug, 0.3f);
-            PlaceOnFloor(jug, Centre(crate), Top(crate));
-
             // Jars and bottles crowding the second bench.
             string[] jars = { "SM_Bottles_01", "SM_Ceramic_Bottle_B", "SM_Bottles_03" };
             for (int i = 0; i < jars.Length; i++)
@@ -401,6 +451,28 @@ namespace Vesolovsky.Game.Views.Editor
                 FitHeight(jar, i % 2 == 0 ? 0.24f : 0.2f);
                 PlaceOnFloor(jar, bench2Centre + new Vector3(0.05f + i * 0.13f, 0f, -0.12f + (i % 2) * 0.1f), bench2Top);
             }
+
+            GameObject labBarrel = Synty("SM_Prop_Barrel_01", r, materials);
+            FitHeight(labBarrel, 0.8f);
+            PlaceOnFloor(labBarrel, new Vector3(7.55f, 0f, -1.6f));
+            BuildBarrel(labBarrel);
+            GameObject labBarrel2 = Static(Synty("SM_Prop_Barrel_02", r, materials));
+            FitHeight(labBarrel2, 0.8f);
+            labBarrel2.transform.localRotation = Quaternion.Euler(0f, 40f, 0f) * labBarrel2.transform.localRotation;
+            PlaceOnFloor(labBarrel2, new Vector3(6.75f, 0f, -1.75f));
+            GameObject crate = Static(Synty("SM_Prop_Crate_01", r, materials));
+            FitHeight(crate, 0.55f);
+            PlaceOnFloor(crate, new Vector3(3.8f, 0f, -1.7f));
+            GameObject crate2 = Static(Synty("SM_Prop_Crate_01", r, materials));
+            FitHeight(crate2, 0.5f);
+            crate2.transform.localRotation = Quaternion.Euler(0f, -14f, 0f) * crate2.transform.localRotation;
+            PlaceOnFloor(crate2, new Vector3(4.5f, 0f, -1.75f));
+            GameObject bucket = Static(Synty("SM_Prop_Tool_Bucket_01", r, materials));
+            FitHeight(bucket, 0.28f);
+            PlaceOnFloor(bucket, new Vector3(5.3f, 0f, -1.85f));
+            GameObject jug = Static(Pack("SM_Ceramic_Bottle_A", r));
+            FitHeight(jug, 0.3f);
+            PlaceOnFloor(jug, Centre(crate), Top(crate));
 
             AddLight(r, "LabFill", new Vector3(5.6f, 2.7f, 0f), new Color(1f, 0.85f, 0.65f), 0.75f, 7f, false);
 
@@ -644,6 +716,42 @@ namespace Vesolovsky.Game.Views.Editor
                 new Color(0.28f, 0.08f, 0.45f), new Color(3f, 1f, 5f), 4f, 0.11f, 1.6f);
         }
 
+        private static void BuildSummoningCircle(GameObject circle, Dictionary<string, Material> materials)
+        {
+            Transform glow = Child(circle, "SC_Glow");
+            Renderer glowMesh = glow.GetComponentInChildren<Renderer>();
+            glowMesh.shadowCastingMode = ShadowCastingMode.Off;
+            Light light = AddLight(circle.transform, "CircleLight", new Vector3(0f, 0.4f, 0f), new Color(0.45f, 0.7f, 1f), 0.6f, 4f, false);
+
+            ParticleSystem motes = Particles(circle.transform, "Motes", materials, loop: false);
+            Style(motes, new Vector2(1.2f, 2.2f), new Vector2(0.4f, 1.1f), new Vector2(0.03f, 0.07f),
+                Gradient(new Color(0.7f, 0.9f, 1f), new Color(0.45f, 0.7f, 1f), new Color(0.6f, 0.4f, 1f)), -0.05f);
+            ShapeCircle(motes, 1.3f);
+            Burst(motes, 60);
+
+            Prop(circle, AudioSFXKey.PropMagic, 2f);
+            circle.AddComponent<GlowPulseReaction>().Configure(new[] { light }, new[] { glowMesh },
+                new Color(0.35f, 0.7f, 1.2f), new Color(2.5f, 4.5f, 8f), 6f, 0.12f, 2.4f);
+            circle.AddComponent<ParticleBurstReaction>().Configure(motes);
+        }
+
+        private static void BuildBrazier(GameObject brazier, Dictionary<string, Material> materials)
+        {
+            Transform anchor = Child(brazier, "Brazier_FireAnchor");
+            Light light = AddLight(anchor, "BrazierLight", new Vector3(0f, 0.35f, 0f), new Color(1f, 0.58f, 0.25f), 1.6f, 5f, false);
+            LightFlicker flicker = light.gameObject.AddComponent<LightFlicker>();
+            flicker.Configure(0.3f, 7f);
+
+            ParticleSystem flames = Particles(anchor, "Flames", materials, loop: true);
+            Style(flames, new Vector2(0.45f, 0.75f), new Vector2(0.25f, 0.55f), new Vector2(0.12f, 0.24f),
+                Gradient(new Color(1f, 0.9f, 0.4f), new Color(1f, 0.45f, 0.1f), new Color(0.6f, 0.1f, 0.05f)), -0.15f);
+            ShapeCircle(flames, 0.16f);
+            Rate(flames, 30f);
+
+            Prop(brazier, AudioSFXKey.PropFire, 0.6f);
+            brazier.AddComponent<ToggleReaction>().Configure(new[] { flames.gameObject }, new Behaviour[] { light, flicker }, true);
+        }
+
         private static void BuildHat(GameObject hat)
         {
             Prop(hat, AudioSFXKey.PropMagic, 1f);
@@ -739,6 +847,21 @@ namespace Vesolovsky.Game.Views.Editor
             // a pivot's Blender Z is its local forward here, X stays right and Y becomes up.
             go.transform.localRotation = Quaternion.Euler(0f, yaw, 0f) * model.transform.localRotation;
             go.transform.localScale = Vector3.one;
+            return go;
+        }
+
+        private const string SyntyDir = Home + "/Art/Synty";
+
+        /// <summary>A low-poly prop from the PolygonFarm pack, dressed in its one palette texture.</summary>
+        private static GameObject Synty(string name, Transform parent, Dictionary<string, Material> materials)
+        {
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>($"{SyntyDir}/{name}.fbx");
+            if (model == null)
+                throw new InvalidOperationException($"{name}.fbx is missing from {SyntyDir}");
+
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(model, parent);
+            go.transform.localPosition = Vector3.zero;
+            Recolour(go, materials["L2_Synty"]);
             return go;
         }
 

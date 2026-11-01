@@ -1,9 +1,14 @@
 fileFormatVersion: 2
-guid: ba7672549d9a2b440881d82830a0a7d3
+guid: e8bf35c8c1c64404d853a00f6c61fc5f
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
   externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_Banner
+    second: {fileID: 2100000, guid: 02dd36b9d8f455940a45f759c7c87559, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -52,13 +57,53 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: L2_FlagA
+    second: {fileID: 2100000, guid: 0ac90de7182da1e4bb031e36d1bb42d5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_FlagB
+    second: {fileID: 2100000, guid: 79c307bfa64155a4fa630e7328280ead, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_FlagC
+    second: {fileID: 2100000, guid: e131546881225994abcf6254e158f17a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_FloorA
+    second: {fileID: 2100000, guid: c9e71dc294d69db4b8dc9a081fe6ccda, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_FloorB
+    second: {fileID: 2100000, guid: caed63dfe4211ea48843ace91f988622, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_FloorC
+    second: {fileID: 2100000, guid: 72219a505db4bdd469983d779904b91d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: L2_Glass
     second: {fileID: 2100000, guid: e1f0d3fcf831c8e42ab2aa574af020de, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: L2_GlobeMap
+    second: {fileID: 2100000, guid: f31095221e49f434c856b645eaee2fa1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: L2_Gold
     second: {fileID: 2100000, guid: 0aa2d8bbe5e72fe469b056f19e0caf74, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_Grout
+    second: {fileID: 2100000, guid: f4c1e3c0c1143e9478b0337892dbe442, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -84,6 +129,21 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: L2_Paper
     second: {fileID: 2100000, guid: da1b068d330991e43bfec1a1b46124b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_PlankA
+    second: {fileID: 2100000, guid: 751ae955a84ba004685a25a9786ebc37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_PlankB
+    second: {fileID: 2100000, guid: b6efd0a4e473fa04493bebe8cad2ef73, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_PlankC
+    second: {fileID: 2100000, guid: 7adc7349741867d44af2a89b51b3d1a2, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -117,6 +177,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: L2_RuneGlow
+    second: {fileID: 2100000, guid: a9cb8bd64cf30a940902f34933696a13, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: L2_Sand
     second: {fileID: 2100000, guid: 6aa7196796db9304586a762922c41c1a, type: 2}
   - first:
@@ -132,6 +197,21 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: L2_StoneA
+    second: {fileID: 2100000, guid: ff5a5146e29f2354ca68ca1e526f45a6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_StoneB
+    second: {fileID: 2100000, guid: 24837af89b65c8249aa5f88cea74c548, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_StoneC
+    second: {fileID: 2100000, guid: 32f88a252eed67148af68a968bd0605d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: L2_StoneDark
     second: {fileID: 2100000, guid: 909c646812fef624ca12924401071e7e, type: 2}
   - first:
@@ -144,6 +224,16 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: L2_StoneFloorDark
     second: {fileID: 2100000, guid: fdbca74e456c75c4d96251e918b9f878, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_Synty
+    second: {fileID: 2100000, guid: fb29ceb3c34ce914b9c1e8b57d711051, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: L2_WallCore
+    second: {fileID: 2100000, guid: 46d5f48afaa09f44ab2eb0cb2c0aafd8, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

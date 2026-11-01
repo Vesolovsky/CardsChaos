@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using CardsChaos.Cards;
-using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -43,7 +42,6 @@ namespace Vesolovsky.Game.Views.Editor
         private const string Level2EnvironmentPath = "Assets/Modules/Unique/Game/Level2/Level2Environment.prefab";
         private const string Level2CatalogPath = "Assets/Modules/Unique/Game/Level2/Level2CardCatalog.asset";
         private const string ArchModelPath = "Assets/Modules/Unique/Game/Level2/Art/Models/L2_PortalArch.fbx";
-        private const string FontPath = "Assets/Modules/Shared/Game/CommonUI/Fonts/Montserrat/Montserrat-Bold SDF.asset";
 
         private const string Level1DoorPath = "Enviro/Assets_Proxy_Door_Proxy_208";
         private const string Level1PortalName = "LevelPortal_ToLevel2";
@@ -161,21 +159,7 @@ namespace Vesolovsky.Game.Views.Editor
             collider.center = centre;
             collider.size = new Vector3(width, height, 0.12f);
 
-            var promptObject = new GameObject("Prompt");
-            promptObject.transform.SetParent(root.transform, false);
-            promptObject.transform.localPosition = new Vector3(0f, height + 0.28f, 0f);
-            var prompt = promptObject.AddComponent<TextMeshPro>();
-            prompt.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
-            prompt.text = "Go back in time";
-            prompt.fontSize = 1.4f;
-            prompt.alignment = TextAlignmentOptions.Center;
-            prompt.enableWordWrapping = false;
-            prompt.color = new Color(1f, 0.93f, 0.78f);
-            prompt.outlineWidth = 0.2f;
-            prompt.outlineColor = new Color32(30, 15, 50, 255);
-            prompt.rectTransform.sizeDelta = new Vector2(3f, 0.5f);
-
-            component.Configure(GameLevels.Second, false, null, -100f, portal, collider, prompt);
+            component.Configure(GameLevels.Second, false, null, -100f, portal, collider);
 
             PrefabUtility.SaveAsPrefabAsset(root, PortalPrefabPath);
             Object.DestroyImmediate(root);
@@ -510,8 +494,7 @@ namespace Vesolovsky.Game.Views.Editor
             var component = portal.GetComponent<LevelPortal>();
             component.Configure(level, alwaysOpen, door, angle,
                 portal.transform.Find("Portal").gameObject,
-                portal.transform.Find("Portal").GetComponent<Collider>(),
-                portal.GetComponentInChildren<TMP_Text>(true));
+                portal.transform.Find("Portal").GetComponent<Collider>());
             PrefabUtility.RecordPrefabInstancePropertyModifications(component);
         }
 
