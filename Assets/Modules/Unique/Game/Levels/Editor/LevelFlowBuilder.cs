@@ -86,9 +86,11 @@ namespace Vesolovsky.Game.Views.Editor
         private static void BuildPortalPrefab()
         {
             Directory.CreateDirectory(ArtDir);
-            Material swirl = ParticleMaterial("M_PortalSwirl", "T_PortalSwirl.png", additive: true);
-            Material glow = ParticleMaterial("M_PortalGlow", "T_PortalGlow.png", additive: false);
-            Material sparkle = ParticleMaterial("M_PortalSparkle", "../../Level2/Art/Textures/T_L2_SoftDot.png", additive: true);
+            Material surface = PortalSurfaceMaterial();
+            Material streak = ParticleMaterial("M_PortalStreak", "../../Level2/Art/Textures/T_L2_SoftDot.png",
+                additive: true, tint: new Color(2.6f, 1.9f, 4.2f, 1f));
+            Material sparkle = ParticleMaterial("M_PortalSparkle", "../../Level2/Art/Textures/T_L2_SoftDot.png",
+                additive: true, tint: new Color(3f, 2.6f, 4f, 1f));
 
             var root = new GameObject("LevelPortal");
             var component = root.AddComponent<LevelPortal>();
@@ -96,59 +98,62 @@ namespace Vesolovsky.Game.Views.Editor
             var portal = new GameObject("Portal");
             portal.transform.SetParent(root.transform, false);
 
-            // Everything is laid out for an opening 0.70 wide and 1.56 tall, standing on the floor.
-            const float width = 0.66f, height = 1.48f;
-            var centre = new Vector3(0f, height / 2f + 0.03f, 0f);
+            // Laid out for the house's door: an opening 0.70 wide and 1.56 tall, standing on the
+            // floor. A little larger than that, so the surface tucks in under the frame and not a
+            // sliver of the wall behind the door shows round it.
+            const float width = 0.74f, height = 1.6f;
+            var centre = new Vector3(0f, height / 2f, 0f);
 
-            Quad("Glow", portal.transform, centre, new Vector3(width * 1.1f, height * 1.08f, 1f), glow);
+            // The surface faces -Z: the room's side, wherever the portal is put.
+            GameObject face = Quad("Surface", portal.transform, centre, new Vector3(width, height, 1f), surface);
+            face.GetComponent<MeshRenderer>().sharedMaterial.SetFloat("_Aspect", width / height);
 
-            var swirlRoot = new GameObject("Swirl");
-            swirlRoot.transform.SetParent(portal.transform, false);
-            swirlRoot.transform.localPosition = centre + new Vector3(0f, 0f, -0.01f);
-            swirlRoot.transform.localScale = new Vector3(width, height, 1f);
-            Quad("SwirlA", swirlRoot.transform, Vector3.zero, Vector3.one, swirl)
-                .AddComponent<LoopSpin>().Configure(Vector3.forward, 70f);
-            Quad("SwirlB", swirlRoot.transform, new Vector3(0f, 0f, -0.005f), Vector3.one * 0.7f, swirl)
-                .AddComponent<LoopSpin>().Configure(Vector3.forward, -110f);
+            // Streaks of light sucked in from the rim, spiralling as they go.
+            ParticleSystem inward = PortalParticles(portal.transform, "Inflow", centre + new Vector3(0f, 0f, -0.03f), streak);
+            ParticleSystem.MainModule main = inward.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(0.9f, 1.4f);
+            main.startSpeed = 0f;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.012f, 0.03f);
+            ParticleSystem.EmissionModule emission = inward.emission;
+            emission.rateOverTime = 140f;
+            ParticleSystem.ShapeModule shape = inward.shape;
+            shape.shapeType = ParticleSystemShapeType.Circle;
+            shape.radius = 0.5f;
+            shape.radiusThickness = 0.15f;
+            shape.scale = new Vector3(width * 0.95f, height * 0.95f, 1f);
+            ParticleSystem.VelocityOverLifetimeModule velocity = inward.velocityOverLifetime;
+            velocity.enabled = true;
+            velocity.space = ParticleSystemSimulationSpace.Local;
+            velocity.orbitalZ = new ParticleSystem.MinMaxCurve(2.2f, 3.2f);
+            velocity.radial = new ParticleSystem.MinMaxCurve(-0.32f, -0.22f);
+            velocity.x = velocity.y = velocity.z = new ParticleSystem.MinMaxCurve(0f);
+            var inwardRenderer = inward.GetComponent<ParticleSystemRenderer>();
+            inwardRenderer.renderMode = ParticleSystemRenderMode.Stretch;
+            inwardRenderer.velocityScale = 0.12f;
+            inwardRenderer.lengthScale = 2f;
 
-            var sparkles = new GameObject("Sparkles");
-            sparkles.transform.SetParent(portal.transform, false);
-            sparkles.transform.localPosition = centre;
-            var ps = sparkles.AddComponent<ParticleSystem>();
-            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            ParticleSystem.MainModule main = ps.main;
-            main.loop = true;
-            main.playOnAwake = true;
-            main.startLifetime = new ParticleSystem.MinMaxCurve(1.2f, 2.2f);
-            main.startSpeed = new ParticleSystem.MinMaxCurve(0.02f, 0.12f);
-            main.startSize = new ParticleSystem.MinMaxCurve(0.015f, 0.045f);
-            main.simulationSpace = ParticleSystemSimulationSpace.Local;
-            main.scalingMode = ParticleSystemScalingMode.Hierarchy;
-            main.gravityModifier = -0.02f;
-            ParticleSystem.EmissionModule emission = ps.emission;
-            emission.rateOverTime = 28f;
-            ParticleSystem.ShapeModule shape = ps.shape;
+            // And a few sparks drifting off the rim into the room.
+            ParticleSystem sparks = PortalParticles(portal.transform, "Sparks", centre + new Vector3(0f, 0f, -0.05f), sparkle);
+            main = sparks.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(1.2f, 2.4f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.05f, 0.18f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.01f, 0.025f);
+            main.gravityModifier = -0.03f;
+            emission = sparks.emission;
+            emission.rateOverTime = 18f;
+            shape = sparks.shape;
             shape.shapeType = ParticleSystemShapeType.Box;
-            shape.scale = new Vector3(width, height, 0.08f);
-            ParticleSystem.ColorOverLifetimeModule col = ps.colorOverLifetime;
-            col.enabled = true;
-            var gradient = new Gradient();
-            gradient.SetKeys(
-                new[] { new GradientColorKey(new Color(0.8f, 0.7f, 1f), 0f), new GradientColorKey(new Color(0.5f, 0.6f, 1f), 1f) },
-                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.2f), new GradientAlphaKey(0f, 1f) });
-            col.color = gradient;
-            var renderer = sparkles.GetComponent<ParticleSystemRenderer>();
-            renderer.sharedMaterial = sparkle;
-            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            shape.scale = new Vector3(width, height, 0.02f);
+            shape.rotation = new Vector3(0f, 180f, 0f);
 
             var lightObject = new GameObject("PortalLight");
             lightObject.transform.SetParent(portal.transform, false);
             lightObject.transform.localPosition = centre + new Vector3(0f, 0f, -0.3f);
             var light = lightObject.AddComponent<Light>();
             light.type = LightType.Point;
-            light.color = new Color(0.65f, 0.48f, 1f);
-            light.intensity = 1.4f;
-            light.range = 2.6f;
+            light.color = new Color(0.45f, 0.5f, 1f);
+            light.intensity = 1.3f;
+            light.range = 3.2f;
             light.shadows = LightShadows.None;
             lightObject.AddComponent<LightFlicker>().Configure(0.12f, 2f);
 
@@ -176,6 +181,64 @@ namespace Vesolovsky.Game.Views.Editor
             Object.DestroyImmediate(root);
         }
 
+        private static ParticleSystem PortalParticles(Transform parent, string name, Vector3 position, Material material)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = position;
+            var ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+            ParticleSystem.MainModule main = ps.main;
+            main.loop = true;
+            main.playOnAwake = true;
+            main.maxParticles = 400;
+            main.simulationSpace = ParticleSystemSimulationSpace.Local;
+            main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+
+            ParticleSystem.ColorOverLifetimeModule col = ps.colorOverLifetime;
+            col.enabled = true;
+            var gradient = new Gradient();
+            gradient.SetKeys(
+                new[] { new GradientColorKey(new Color(0.75f, 0.85f, 1f), 0f), new GradientColorKey(new Color(0.8f, 0.55f, 1f), 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.15f), new GradientAlphaKey(0.8f, 0.7f), new GradientAlphaKey(0f, 1f) });
+            col.color = gradient;
+
+            var renderer = go.GetComponent<ParticleSystemRenderer>();
+            renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            return ps;
+        }
+
+        private static Material PortalSurfaceMaterial()
+        {
+            string path = $"{ArtDir}/M_PortalSurface.mat";
+            Shader shader = Shader.Find("CardsChaos/Portal");
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null)
+            {
+                mat = new Material(shader);
+                AssetDatabase.CreateAsset(mat, path);
+            }
+
+            mat.shader = shader;
+            mat.SetTexture("_NoiseTex", AssetDatabase.LoadAssetAtPath<Texture2D>($"{ArtDir}/T_PortalNoise.png"));
+            mat.SetTexture("_RuneTex", AssetDatabase.LoadAssetAtPath<Texture2D>($"{ArtDir}/T_PortalRunes.png"));
+
+            // Blue-violet, bright only where it should flare - the core, the runes and the rim go
+            // over the bloom threshold, the tunnel stays dark enough to read as depth.
+            mat.SetColor("_CoreColor", new Color(2.2f, 1.8f, 3.4f));
+            mat.SetColor("_ColorA", new Color(0.32f, 0.12f, 0.85f));
+            mat.SetColor("_ColorB", new Color(0.08f, 0.42f, 1.05f));
+            mat.SetColor("_DeepColor", new Color(0.02f, 0.01f, 0.07f));
+            mat.SetColor("_RimColor", new Color(1.8f, 1.1f, 3.4f));
+            mat.SetColor("_RuneColor", new Color(0.9f, 1.5f, 3.2f));
+            mat.SetFloat("_RimWidth", 0.05f);
+            EditorUtility.SetDirty(mat);
+            return mat;
+        }
+
         private static GameObject Quad(string name, Transform parent, Vector3 position, Vector3 scale, Material material)
         {
             GameObject quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
@@ -191,7 +254,7 @@ namespace Vesolovsky.Game.Views.Editor
             return quad;
         }
 
-        private static Material ParticleMaterial(string name, string texture, bool additive)
+        private static Material ParticleMaterial(string name, string texture, bool additive, Color? tint = null)
         {
             string path = $"{ArtDir}/{name}.mat";
             Shader shader = Shader.Find("Universal Render Pipeline/Particles/Unlit");
@@ -206,7 +269,7 @@ namespace Vesolovsky.Game.Views.Editor
             string texturePath = Path.GetFullPath(Path.Combine(ArtDir, texture)).Replace('\\', '/');
             texturePath = "Assets" + texturePath.Substring(Application.dataPath.Length);
             mat.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath));
-            mat.SetColor("_BaseColor", Color.white);
+            mat.SetColor("_BaseColor", tint ?? Color.white);
             mat.SetFloat("_Surface", 1f);
             mat.SetFloat("_Blend", additive ? 2f : 0f);
             mat.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
