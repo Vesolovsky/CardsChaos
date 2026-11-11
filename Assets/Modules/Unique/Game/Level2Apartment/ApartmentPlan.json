@@ -1,0 +1,1342 @@
+{
+ "scale": 0.6,
+ "rootY": -0.672,
+ "floorY": -0.681,
+ "cubes": [
+  {
+   "name": "Backing_Kitchen_W_0",
+   "cx": -6.034,
+   "cy": 0.345,
+   "cz": -1.17,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 3.66
+  },
+  {
+   "name": "Backing_Kitchen_N_1",
+   "cx": -3.956,
+   "cy": 0.345,
+   "cz": 0.694,
+   "sx": 4.088,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Kitchen_N_2",
+   "cx": -1.2,
+   "cy": 1.256,
+   "cz": 0.694,
+   "sx": 1.424,
+   "sy": 0.388,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Kitchen_N_3",
+   "cx": -0.394,
+   "cy": 0.345,
+   "cz": 0.694,
+   "sx": 0.188,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Kitchen_E_4",
+   "cx": -0.266,
+   "cy": 0.345,
+   "cz": 0.211,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 0.898
+  },
+  {
+   "name": "Backing_Kitchen_E_5",
+   "cx": -0.266,
+   "cy": 1.256,
+   "cz": -0.625,
+   "sx": 0.06,
+   "sy": 0.388,
+   "sz": 0.774
+  },
+  {
+   "name": "Backing_Kitchen_E_6",
+   "cx": -0.266,
+   "cy": 0.345,
+   "cz": -2.006,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 1.988
+  },
+  {
+   "name": "Backing_Kitchen_S_7",
+   "cx": -2.0645,
+   "cy": 0.345,
+   "cz": -3.034,
+   "sx": 3.529,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Kitchen_S_8",
+   "cx": -4.351,
+   "cy": 1.325,
+   "cz": -3.034,
+   "sx": 1.044,
+   "sy": 0.25,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Kitchen_S_9",
+   "cx": -4.351,
+   "cy": -0.122,
+   "cz": -3.034,
+   "sx": 1.044,
+   "sy": 1.276,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Kitchen_S_10",
+   "cx": -5.4365,
+   "cy": 0.345,
+   "cz": -3.034,
+   "sx": 1.127,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Hall_W_11",
+   "cx": -0.194,
+   "cy": 0.345,
+   "cz": -2.006,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 1.988
+  },
+  {
+   "name": "Backing_Hall_W_12",
+   "cx": -0.194,
+   "cy": 1.256,
+   "cz": -0.625,
+   "sx": 0.06,
+   "sy": 0.388,
+   "sz": 0.774
+  },
+  {
+   "name": "Backing_Hall_W_13",
+   "cx": -0.194,
+   "cy": 0.345,
+   "cz": 0.211,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 0.898
+  },
+  {
+   "name": "Backing_Hall_N_14",
+   "cx": 0.014,
+   "cy": 0.345,
+   "cz": 0.694,
+   "sx": 0.348,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Hall_N_15",
+   "cx": 0.575,
+   "cy": 1.256,
+   "cz": 0.694,
+   "sx": 0.774,
+   "sy": 0.388,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Hall_N_16",
+   "cx": 1.146,
+   "cy": 0.345,
+   "cz": 0.694,
+   "sx": 0.368,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Hall_E_17",
+   "cx": 1.364,
+   "cy": 0.345,
+   "cz": 0.436,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 0.448
+  },
+  {
+   "name": "Backing_Hall_E_18",
+   "cx": 1.364,
+   "cy": 1.256,
+   "cz": -0.175,
+   "sx": 0.06,
+   "sy": 0.388,
+   "sz": 0.774
+  },
+  {
+   "name": "Backing_Hall_E_19",
+   "cx": 1.364,
+   "cy": 0.345,
+   "cz": -1.781,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 2.438
+  },
+  {
+   "name": "Backing_Hall_S_20",
+   "cx": 0.585,
+   "cy": 0.345,
+   "cz": -3.034,
+   "sx": 1.49,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Living_W_21",
+   "cx": -6.034,
+   "cy": 0.345,
+   "cz": 2.85,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 4.1
+  },
+  {
+   "name": "Backing_Living_N_22",
+   "cx": -5.2885,
+   "cy": 0.345,
+   "cz": 4.934,
+   "sx": 1.423,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Living_N_23",
+   "cx": -4.1,
+   "cy": 1.235,
+   "cz": 4.934,
+   "sx": 0.954,
+   "sy": 0.43,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Living_N_24",
+   "cx": -4.1,
+   "cy": -0.437,
+   "cz": 4.934,
+   "sx": 0.954,
+   "sy": 0.646,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Living_N_25",
+   "cx": -2.65,
+   "cy": 0.345,
+   "cz": 4.934,
+   "sx": 1.946,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Living_N_26",
+   "cx": -1.2,
+   "cy": 1.235,
+   "cz": 4.934,
+   "sx": 0.954,
+   "sy": 0.43,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Living_N_27",
+   "cx": -1.2,
+   "cy": -0.437,
+   "cz": 4.934,
+   "sx": 0.954,
+   "sy": 0.646,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Living_N_28",
+   "cx": 0.3035,
+   "cy": 0.345,
+   "cz": 4.934,
+   "sx": 2.053,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Living_E_29",
+   "cx": 1.364,
+   "cy": 0.345,
+   "cz": 3.481,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 2.838
+  },
+  {
+   "name": "Backing_Living_E_30",
+   "cx": 1.364,
+   "cy": 1.256,
+   "cz": 1.675,
+   "sx": 0.06,
+   "sy": 0.388,
+   "sz": 0.774
+  },
+  {
+   "name": "Backing_Living_E_31",
+   "cx": 1.364,
+   "cy": 0.345,
+   "cz": 1.044,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 0.488
+  },
+  {
+   "name": "Backing_Living_S_32",
+   "cx": 1.146,
+   "cy": 0.345,
+   "cz": 0.766,
+   "sx": 0.368,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Living_S_33",
+   "cx": 0.575,
+   "cy": 1.256,
+   "cz": 0.766,
+   "sx": 0.774,
+   "sy": 0.388,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Living_S_34",
+   "cx": -0.15,
+   "cy": 0.345,
+   "cz": 0.766,
+   "sx": 0.676,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Living_S_35",
+   "cx": -1.2,
+   "cy": 1.256,
+   "cz": 0.766,
+   "sx": 1.424,
+   "sy": 0.388,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Living_S_36",
+   "cx": -3.956,
+   "cy": 0.345,
+   "cz": 0.766,
+   "sx": 4.088,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Study_W_37",
+   "cx": 1.436,
+   "cy": 0.345,
+   "cz": 1.044,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 0.488
+  },
+  {
+   "name": "Backing_Study_W_38",
+   "cx": 1.436,
+   "cy": 1.256,
+   "cz": 1.675,
+   "sx": 0.06,
+   "sy": 0.388,
+   "sz": 0.774
+  },
+  {
+   "name": "Backing_Study_W_39",
+   "cx": 1.436,
+   "cy": 0.345,
+   "cz": 3.481,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 2.838
+  },
+  {
+   "name": "Backing_Study_N_40",
+   "cx": 3.835,
+   "cy": 0.345,
+   "cz": 4.934,
+   "sx": 4.73,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Study_E_41",
+   "cx": 6.234,
+   "cy": 0.345,
+   "cz": 4.1135,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 1.573
+  },
+  {
+   "name": "Backing_Study_E_42",
+   "cx": 6.234,
+   "cy": 1.235,
+   "cz": 2.85,
+   "sx": 0.06,
+   "sy": 0.43,
+   "sz": 0.954
+  },
+  {
+   "name": "Backing_Study_E_43",
+   "cx": 6.234,
+   "cy": -0.437,
+   "cz": 2.85,
+   "sx": 0.06,
+   "sy": 0.646,
+   "sz": 0.954
+  },
+  {
+   "name": "Backing_Study_E_44",
+   "cx": 6.234,
+   "cy": 0.345,
+   "cz": 1.5865,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 1.573
+  },
+  {
+   "name": "Backing_Study_S_45",
+   "cx": 3.835,
+   "cy": 0.345,
+   "cz": 0.766,
+   "sx": 4.73,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Bath_W_46",
+   "cx": 1.436,
+   "cy": 0.345,
+   "cz": -1.781,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 2.438
+  },
+  {
+   "name": "Backing_Bath_W_47",
+   "cx": 1.436,
+   "cy": 1.256,
+   "cz": -0.175,
+   "sx": 0.06,
+   "sy": 0.388,
+   "sz": 0.774
+  },
+  {
+   "name": "Backing_Bath_W_48",
+   "cx": 1.436,
+   "cy": 0.345,
+   "cz": 0.436,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 0.448
+  },
+  {
+   "name": "Backing_Bath_N_49",
+   "cx": 3.07,
+   "cy": 0.345,
+   "cz": 0.694,
+   "sx": 3.2,
+   "sy": 2.21,
+   "sz": 0.06
+  },
+  {
+   "name": "Backing_Bath_E_50",
+   "cx": 4.704,
+   "cy": 0.345,
+   "cz": -0.489,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 2.298
+  },
+  {
+   "name": "Backing_Bath_E_51",
+   "cx": 4.704,
+   "cy": 1.296,
+   "cz": -1.9,
+   "sx": 0.06,
+   "sy": 0.308,
+   "sz": 0.524
+  },
+  {
+   "name": "Backing_Bath_E_52",
+   "cx": 4.704,
+   "cy": -0.101,
+   "cz": -1.9,
+   "sx": 0.06,
+   "sy": 1.318,
+   "sz": 0.524
+  },
+  {
+   "name": "Backing_Bath_E_53",
+   "cx": 4.704,
+   "cy": 0.345,
+   "cz": -2.581,
+   "sx": 0.06,
+   "sy": 2.21,
+   "sz": 0.838
+  },
+  {
+   "name": "Backing_Bath_S_54",
+   "cx": 3.07,
+   "cy": 0.345,
+   "cz": -3.034,
+   "sx": 3.2,
+   "sy": 2.21,
+   "sz": 0.06
+  }
+ ],
+ "groups": [
+  {
+   "name": "kitchen",
+   "rects": [
+    {
+     "x0": -11.2,
+     "x1": -9.35,
+     "z0": 1.3,
+     "z1": 6.2
+    },
+    {
+     "x0": -11.2,
+     "x1": -6.86,
+     "z0": 3.3,
+     "z1": 6.2
+    }
+   ],
+   "yaw": -90,
+   "dx": -0.545,
+   "dz": 7.554
+  },
+  {
+   "name": "chairstack",
+   "rects": [
+    {
+     "x0": -10.3,
+     "x1": -9.65,
+     "z0": -2.0,
+     "z1": -1.0
+    }
+   ],
+   "yaw": 180,
+   "dx": -4.18,
+   "dz": 3.05
+  },
+  {
+   "name": "shelves",
+   "rects": [
+    {
+     "x0": -5.6,
+     "x1": -2.9,
+     "z0": -2.0,
+     "z1": -1.0
+    }
+   ],
+   "yaw": 0,
+   "dx": 0.2,
+   "dz": 2.521
+  },
+  {
+   "name": "couchA",
+   "rects": [
+    {
+     "x0": -5.6,
+     "x1": -2.7,
+     "z0": -1.0,
+     "z1": 0.95
+    }
+   ],
+   "yaw": 180,
+   "dx": -8.1,
+   "dz": 3.4
+  },
+  {
+   "name": "couchB",
+   "rects": [
+    {
+     "x0": -1.8,
+     "x1": 1.05,
+     "z0": 0.6,
+     "z1": 3.3
+    }
+   ],
+   "yaw": 0,
+   "dx": 0.1,
+   "dz": 1.671
+  },
+  {
+   "name": "frames",
+   "rects": [
+    {
+     "x0": -2.9,
+     "x1": 0.1,
+     "z0": -2.0,
+     "z1": -1.2
+    }
+   ],
+   "yaw": 0,
+   "dx": 5.0,
+   "dz": 2.521
+  },
+  {
+   "name": "radiodesk",
+   "rects": [
+    {
+     "x0": 0.1,
+     "x1": 1.05,
+     "z0": -2.0,
+     "z1": -0.4
+    }
+   ],
+   "yaw": 0,
+   "dx": 4.97,
+   "dz": 2.521
+  },
+  {
+   "name": "desk",
+   "rects": [
+    {
+     "x0": -6.85,
+     "x1": -4.6,
+     "z0": 2.6,
+     "z1": 5.7
+    }
+   ],
+   "yaw": 0,
+   "dx": 8.244,
+   "dz": -0.35
+  },
+  {
+   "name": "entry",
+   "rects": [
+    {
+     "x0": -3.6,
+     "x1": -1.2,
+     "z0": 6.0,
+     "z1": 7.2
+    }
+   ],
+   "yaw": 90,
+   "dx": -5.78,
+   "dz": -4.3
+  },
+  {
+   "name": "planter",
+   "rects": [
+    {
+     "x0": -2.6,
+     "x1": -1.2,
+     "z0": 5.1,
+     "z1": 5.9
+    }
+   ],
+   "yaw": 0,
+   "dx": -3.92,
+   "dz": -0.92
+  },
+  {
+   "name": "entrydoor",
+   "rects": [
+    {
+     "x0": -2.6,
+     "x1": -1.3,
+     "z0": 3.6,
+     "z1": 5.1
+    }
+   ],
+   "yaw": 90,
+   "dx": -4.017,
+   "dz": -4.53
+  }
+ ],
+ "windowRect": {
+  "x0": 1.05,
+  "x1": 1.5,
+  "z0": 0.2,
+  "z1": 1.6
+ },
+ "windowCopies": [
+  {
+   "yaw": -90,
+   "dx": -3.235,
+   "dz": 3.67
+  },
+  {
+   "yaw": -90,
+   "dx": -0.335,
+   "dz": 3.67
+  },
+  {
+   "yaw": 0,
+   "dx": 4.97,
+   "dz": 1.985
+  }
+ ],
+ "frames": [
+  {
+   "x": -0.23,
+   "z": -0.625,
+   "yaw": 270
+  },
+  {
+   "x": 0.575,
+   "z": 0.73,
+   "yaw": 0
+  },
+  {
+   "x": 1.4,
+   "z": -0.175,
+   "yaw": 270
+  },
+  {
+   "x": 1.4,
+   "z": 1.675,
+   "yaw": 270
+  }
+ ],
+ "props": [
+  {
+   "prefab": "SM_Bathtub",
+   "x": 4.09,
+   "y": -0.681,
+   "z": -1.9,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "SM_Shower_Bar",
+   "x": 3.58,
+   "y": 1.07,
+   "z": -1.9,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "SM_Shower_Curtain",
+   "x": 3.58,
+   "y": -0.49,
+   "z": -2.78,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "SM_Shower_Curtain",
+   "x": 3.58,
+   "y": -0.49,
+   "z": -2.56,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "SM_Shower_Curtain",
+   "x": 3.58,
+   "y": -0.49,
+   "z": -2.34,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "SM_Shower_Head",
+   "x": 4.09,
+   "y": 0.95,
+   "z": -2.97,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "SM_BTWindow",
+   "x": 4.67,
+   "y": 0.85,
+   "z": -1.9,
+   "yaw": 180,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "Apt_Toilet",
+   "holder": "bathroom",
+   "x": 1.745,
+   "y": -0.681,
+   "z": -2.25,
+   "yaw": 90,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "prefab": "SM_Bathroom_Sink",
+   "x": 1.77,
+   "y": -0.681,
+   "z": -1.1,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "SM_Soap_01",
+   "x": 1.57,
+   "y": 0.08,
+   "z": -0.88,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "SM_Bathroom_Water_Glass",
+   "x": 1.56,
+   "y": 0.08,
+   "z": -1.32,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "SM_Sponge_01",
+   "x": 1.6,
+   "y": 0.08,
+   "z": -0.78,
+   "yaw": 40,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "SM_Mirror",
+   "x": 1.49,
+   "y": 0.26,
+   "z": -1.25,
+   "yaw": 90,
+   "sx": 0.33,
+   "sy": 0.33,
+   "sz": 0.33,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "SM_Towel_Rack",
+   "x": 3.5,
+   "y": 0.42,
+   "z": 0.59,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "SM_Curtain_Towels_Towel_A",
+   "x": 3.4,
+   "y": 0.33,
+   "z": 0.59,
+   "yaw": 180,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "SM_Curtain_Towels_Towel_B",
+   "x": 3.62,
+   "y": 0.33,
+   "z": 0.59,
+   "yaw": 180,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "SM_Trash_Can",
+   "x": 1.72,
+   "y": -0.681,
+   "z": -2.78,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "SM_Carpet_03",
+   "x": 3.0,
+   "y": -0.675,
+   "z": -1.9,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "bathroom"
+  },
+  {
+   "prefab": "Apt_PH_Drawers",
+   "x": -5.04,
+   "y": -0.681,
+   "z": -2.69,
+   "yaw": 0,
+   "sx": 1.1,
+   "sy": 1,
+   "sz": 1,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "Apt_PH_Cabinet",
+   "x": -4.39,
+   "y": -0.681,
+   "z": -2.69,
+   "yaw": 0,
+   "sx": 1.0,
+   "sy": 1,
+   "sz": 0.73,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "Apt_PH_CabinetClosed",
+   "x": -3.8,
+   "y": -0.681,
+   "z": -2.69,
+   "yaw": 0,
+   "sx": -0.91,
+   "sy": 1,
+   "sz": 1,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "Apt_PH_Cabinet",
+   "x": -3.23,
+   "y": -0.681,
+   "z": -2.69,
+   "yaw": 0,
+   "sx": 0.91,
+   "sy": 1,
+   "sz": 1,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "Apt_PH_Stove",
+   "x": -5.69,
+   "y": -0.681,
+   "z": -1.936,
+   "yaw": 90,
+   "sx": 1.0,
+   "sy": 1.0,
+   "sz": 1.0,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "Apt_PH_Cabinet",
+   "x": -5.69,
+   "y": -0.681,
+   "z": -2.288,
+   "yaw": 90,
+   "sx": 0.297,
+   "sy": 1,
+   "sz": 1,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "Apt_PH_CabinetClosed",
+   "x": -5.69,
+   "y": -0.681,
+   "z": -1.366,
+   "yaw": 90,
+   "sx": 1.0,
+   "sy": 1.0,
+   "sz": 1.0,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "Apt_PH_Drawers",
+   "x": -5.69,
+   "y": -0.681,
+   "z": -0.746,
+   "yaw": 90,
+   "sx": 1.0,
+   "sy": 1.0,
+   "sz": 1.0,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "Apt_PH_Cabinet",
+   "x": -5.69,
+   "y": -0.681,
+   "z": -0.126,
+   "yaw": 90,
+   "sx": -1.0,
+   "sy": 1.0,
+   "sz": 1.0,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "Apt_PH_CabinetClosed",
+   "x": -5.69,
+   "y": -0.681,
+   "z": 0.422,
+   "yaw": 90,
+   "sx": 0.77,
+   "sy": 1,
+   "sz": 1,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "Apt_PH_Hutch",
+   "x": -0.57,
+   "y": -0.681,
+   "z": -2.2,
+   "yaw": -90,
+   "sx": 1.0,
+   "sy": 1.0,
+   "sz": 1.0,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "Apt_PH_Shelves",
+   "x": -4.4,
+   "y": -0.681,
+   "z": 0.48,
+   "yaw": 180,
+   "sx": 1.0,
+   "sy": 1.0,
+   "sz": 1.0,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_Kitchen_Chandelier",
+   "x": -2.9,
+   "y": 1.32,
+   "z": -0.95,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_Microwave",
+   "x": -3.3,
+   "y": -0.05,
+   "z": -2.72,
+   "yaw": 180,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_Pot01",
+   "x": -0.56,
+   "y": 0.15899999999999992,
+   "z": -2.2,
+   "yaw": -90,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_Spoon_Jar",
+   "x": -0.58,
+   "y": 0.45699999999999985,
+   "z": -2.4,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_Glass_Jar_A",
+   "x": -0.58,
+   "y": 0.45699999999999985,
+   "z": -2.03,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_Pot02",
+   "x": -0.56,
+   "y": 0.683,
+   "z": -2.2,
+   "yaw": -90,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_Plate_Mug_Bowl_A",
+   "x": -0.56,
+   "y": 0.895,
+   "z": -2.3,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_Plate_Mug_Bowl_A_1",
+   "x": -0.56,
+   "y": 0.895,
+   "z": -2.08,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_Pot03",
+   "x": -4.6,
+   "y": -0.23300000000000004,
+   "z": 0.48,
+   "yaw": 180,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_Glass_Jar_A",
+   "x": -4.15,
+   "y": -0.23300000000000004,
+   "z": 0.48,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_FoodPot_02",
+   "x": -4.68,
+   "y": 0.121,
+   "z": 0.48,
+   "yaw": 180,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_FoodCan01",
+   "x": -4.5,
+   "y": 0.121,
+   "z": 0.48,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_FoodCan03",
+   "x": -4.38,
+   "y": 0.121,
+   "z": 0.48,
+   "yaw": 40,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_FoodCan05",
+   "x": -4.14,
+   "y": 0.121,
+   "z": 0.48,
+   "yaw": 200,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_Spoon_Jar",
+   "x": -4.6,
+   "y": 0.476,
+   "z": 0.48,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_Plate_Mug_Bowl_A",
+   "x": -4.25,
+   "y": 0.476,
+   "z": 0.48,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_Spoon_Jar",
+   "x": -3.5,
+   "y": 0.63,
+   "z": -2.91,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "SM_Glass_Jar_A",
+   "x": -3.2,
+   "y": 0.63,
+   "z": -2.91,
+   "yaw": 0,
+   "sx": 0.6,
+   "sy": 0.6,
+   "sz": 0.6,
+   "holder": "kitchen"
+  },
+  {
+   "prefab": "Apt_PH_PhoneClock",
+   "x": 5.52,
+   "y": -0.062,
+   "z": 1.34,
+   "yaw": -60,
+   "sx": 1.0,
+   "sy": 1.0,
+   "sz": 1.0,
+   "holder": "study"
+  },
+  {
+   "prefab": "Apt_RugTrellis",
+   "holder": "kitchen",
+   "x": -5.05,
+   "y": -0.68,
+   "z": -0.97,
+   "yaw": 0,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "prefab": "Apt_RugTrellis",
+   "holder": "kitchen",
+   "x": -3.91,
+   "y": -0.68,
+   "z": -2.07,
+   "yaw": 90,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "prefab": "Apt_RugGeo",
+   "holder": "kitchen",
+   "x": -2.9,
+   "y": -0.68,
+   "z": -0.95,
+   "yaw": 0,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "prefab": "Apt_RugGeo",
+   "holder": "hall",
+   "x": 0.57,
+   "y": -0.68,
+   "z": -2.45,
+   "yaw": 90,
+   "sx": 0.55,
+   "sy": 1,
+   "sz": 0.55
+  }
+ ],
+ "solids": [
+  {
+   "x0": -6.0,
+   "x1": -2.95,
+   "y0": -0.76,
+   "y1": -0.05,
+   "z0": -3.0,
+   "z1": -2.34
+  },
+  {
+   "x0": -6.0,
+   "x1": -5.34,
+   "y0": -0.76,
+   "y1": -0.05,
+   "z0": -2.34,
+   "z1": 0.66
+  },
+  {
+   "x0": -2.95,
+   "x1": -2.05,
+   "y0": -0.76,
+   "y1": 0.73,
+   "z0": -3.0,
+   "z1": -2.31
+  }
+ ],
+ "glowCopies": [
+  {
+   "yaw": 0,
+   "dx": 3.44,
+   "dz": -2.765
+  }
+ ],
+ "openDoor": {
+  "x": 1.4,
+  "z": 0.21,
+  "yaw": 175
+ },
+ "boxPos": {
+  "x": -5.35,
+  "y": -0.676,
+  "z": 2.5
+ },
+ "dropPos": {
+  "x": -2.5,
+  "y": -0.38,
+  "z": 2.4
+ }
+}

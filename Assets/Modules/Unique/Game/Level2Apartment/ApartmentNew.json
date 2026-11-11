@@ -1,0 +1,327 @@
+{
+ "models": [
+  {
+   "model": "Apt_PH_Cabinet",
+   "slots": [
+    {
+     "slot": "painted_wooden_cabinet.001",
+     "base": "New/painted_wooden_cabinet_base.jpg",
+     "normal": "New/painted_wooden_cabinet_n.jpg",
+     "smooth": 0.2,
+     "metal": 0.0
+    }
+   ]
+  },
+  {
+   "model": "Apt_PH_Hutch",
+   "slots": [
+    {
+     "slot": "painted_wooden_cabinet_02.001",
+     "base": "New/painted_wooden_cabinet_02_base.jpg",
+     "normal": "New/painted_wooden_cabinet_02_n.jpg",
+     "smooth": 0.2,
+     "metal": 0.0
+    }
+   ]
+  },
+  {
+   "model": "Apt_PH_Stove",
+   "slots": [
+    {
+     "slot": "electric_stove",
+     "base": "New/electric_stove_base.jpg",
+     "normal": "New/electric_stove_n.jpg",
+     "smooth": 0.5,
+     "metal": 0.0
+    },
+    {
+     "slot": "electric_stove_glass",
+     "base": "New/electric_stove_glass_base.jpg",
+     "normal": "New/electric_stove_glass_n.jpg",
+     "smooth": 0.8,
+     "metal": 0.0
+    }
+   ]
+  },
+  {
+   "model": "Apt_PH_Shelves",
+   "slots": [
+    {
+     "slot": "steel_frame_shelves_01",
+     "base": "New/steel_frame_shelves_01_base.jpg",
+     "normal": "New/steel_frame_shelves_01_n.jpg",
+     "smooth": 0.25,
+     "metal": 0.0
+    }
+   ]
+  },
+  {
+   "model": "Apt_PH_PhoneClock",
+   "slots": [
+    {
+     "slot": "vintage_telephone_wall_clock_glass",
+     "base": "New/vintage_telephone_wall_clock_glass_base.jpg",
+     "normal": "New/vintage_telephone_wall_clock_glass_n.jpg",
+     "smooth": 0.3,
+     "metal": 0.0
+    },
+    {
+     "slot": "vintage_telephone_wall_clock",
+     "base": "New/vintage_telephone_wall_clock_base.jpg",
+     "normal": "New/vintage_telephone_wall_clock_n.jpg",
+     "smooth": 0.4,
+     "metal": 0.0
+    }
+   ]
+  },
+  {
+   "model": "Apt_Armchair",
+   "slots": [
+    {
+     "slot": "modern_arm_chair_01_legs",
+     "base": "New/modern_arm_chair_01_legs_base.jpg",
+     "normal": "New/modern_arm_chair_01_legs_n.jpg",
+     "smooth": 0.25,
+     "metal": 0.0
+    },
+    {
+     "slot": "modern_arm_chair_01_pillow",
+     "base": "New/modern_arm_chair_01_pillow_base.jpg",
+     "normal": "New/modern_arm_chair_01_pillow_n.jpg",
+     "smooth": 0.45,
+     "metal": 0.0
+    }
+   ]
+  },
+  {
+   "model": "Apt_KitchenFit",
+   "slots": [
+    {
+     "slot": "L2_CounterWood",
+     "base": "FILE:Assets/Modules/Shared/Game/Environment/textures/wood_table_diff_4k.jpg",
+     "normal": "",
+     "smooth": 0.35,
+     "metal": 0.0,
+     "color": [
+      0.72,
+      0.6,
+      0.5
+     ]
+    },
+    {
+     "slot": "L2_Paint",
+     "base": "",
+     "normal": "",
+     "smooth": 0.2,
+     "metal": 0.0,
+     "color": [
+      0.86,
+      0.83,
+      0.74
+     ]
+    },
+    {
+     "slot": "L2_FridgeEnamel",
+     "base": "New/T_Fridge_Enamel.jpg",
+     "normal": "",
+     "smooth": 0.6,
+     "metal": 0.0,
+     "color": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "slot": "L2_Chrome",
+     "base": "",
+     "normal": "",
+     "smooth": 0.8,
+     "metal": 0.9,
+     "color": [
+      0.8,
+      0.8,
+      0.78
+     ]
+    },
+    {
+     "slot": "L2_DarkIron",
+     "base": "",
+     "normal": "",
+     "smooth": 0.3,
+     "metal": 0.4,
+     "color": [
+      0.09,
+      0.09,
+      0.1
+     ]
+    }
+   ]
+  },
+  {
+   "model": "Apt_PH_CabinetClosed",
+   "slots": [
+    {
+     "slot": "painted_wooden_cabinet.001",
+     "base": "New/painted_wooden_cabinet_base.jpg",
+     "normal": "New/painted_wooden_cabinet_n.jpg",
+     "smooth": 0.2,
+     "metal": 0.0
+    }
+   ]
+  },
+  {
+   "model": "Apt_PH_Drawers",
+   "slots": [
+    {
+     "slot": "painted_wooden_cabinet.001",
+     "base": "New/painted_wooden_cabinet_base.jpg",
+     "normal": "New/painted_wooden_cabinet_n.jpg",
+     "smooth": 0.2,
+     "metal": 0.0
+    }
+   ]
+  },
+  {
+   "model": "Apt_Toilet",
+   "slots": [
+    {
+     "slot": "L2_Ceramic",
+     "base": "",
+     "normal": "",
+     "smooth": 0.88,
+     "metal": 0.0,
+     "color": [
+      0.88,
+      0.87,
+      0.84
+     ]
+    },
+    {
+     "slot": "L2_ToiletSeat",
+     "base": "",
+     "normal": "",
+     "smooth": 0.62,
+     "metal": 0.0,
+     "color": [
+      0.93,
+      0.92,
+      0.89
+     ]
+    },
+    {
+     "slot": "L2_Chrome",
+     "base": "",
+     "normal": "",
+     "smooth": 0.8,
+     "metal": 0.9,
+     "color": [
+      0.8,
+      0.8,
+      0.78
+     ]
+    }
+   ]
+  },
+  {
+   "model": "Apt_RugTrellis",
+   "slots": [
+    {
+     "slot": "Apt_RugTrellis",
+     "base": "Rugs/T_RugTrellis_D.jpg",
+     "normal": "Rugs/T_RugTrellis_N.jpg",
+     "smooth": 0.06,
+     "metal": 0.0
+    }
+   ]
+  },
+  {
+   "model": "Apt_RugGeo",
+   "slots": [
+    {
+     "slot": "Apt_RugGeo",
+     "base": "Rugs/T_RugGeo_D.jpg",
+     "normal": "Rugs/T_RugGeo_N.jpg",
+     "smooth": 0.06,
+     "metal": 0.0
+    }
+   ]
+  }
+ ],
+ "lit": [
+  {
+   "name": "M_Floor_L2",
+   "replaces": "M_Wood_Floor",
+   "base": "Floor/T_Parquet_D.jpg",
+   "normal": "Floor/T_Parquet_N.jpg",
+   "smooth": 1,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "normalScale": 1,
+   "mask": "Floor/T_Parquet_M.png",
+   "tiling": 1
+  },
+  {
+   "name": "M_KitchenTile_L2",
+   "replaces": "M_Backsplash",
+   "base": "New/T_Kitchen_Tile.jpg",
+   "normal": "New/T_Kitchen_Tile_n.jpg",
+   "smooth": 0.5,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "normalScale": 1.0
+  },
+  {
+   "name": "M_RugNavy_L2",
+   "replaces": "",
+   "base": "New/T_Rug_Navy.jpg",
+   "normal": "",
+   "smooth": 0.08,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "normalScale": 1.0
+  },
+  {
+   "name": "M_RugGreen_L2",
+   "replaces": "",
+   "base": "New/T_Rug_Green.jpg",
+   "normal": "",
+   "smooth": 0.08,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "normalScale": 1.0
+  },
+  {
+   "name": "M_BathFloor_L2",
+   "replaces": "M_Bathroom_Floor_Tiles",
+   "base": "T_Tile_Floor.png",
+   "normal": "FILE:Assets/StylArts/StylizedHouseInterior/HDRP/Art/Textures/T_Bathroom_Floor_Tile_N.TGA",
+   "mask": "",
+   "smooth": 0.93,
+   "metal": 0,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "normalScale": 1.0,
+   "tiling": 1.0
+  }
+ ]
+}

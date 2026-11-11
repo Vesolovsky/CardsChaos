@@ -1,0 +1,505 @@
+{
+ "materials": [
+  {
+   "source": "M_Wallpaper_A",
+   "variant": "M_Wallpaper_Living",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Wallpaper_A_D",
+     "target": "T_Wallpaper_A_Living"
+    },
+    {
+     "source": "T_Wallpaper_B_D",
+     "target": "T_Wallpaper_B_Living"
+    },
+    {
+     "source": "T_Wallpaper_C_D",
+     "target": "T_Wallpaper_C_Living"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Wallpaper_A",
+   "variant": "M_Wallpaper_Hall",
+   "room": "Hall",
+   "textures": [
+    {
+     "source": "T_Wallpaper_A_D",
+     "target": "T_Wallpaper_A_Hall"
+    },
+    {
+     "source": "T_Wallpaper_B_D",
+     "target": "T_Wallpaper_B_Hall"
+    },
+    {
+     "source": "T_Wallpaper_C_D",
+     "target": "T_Wallpaper_C_Hall"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Wallpaper_A",
+   "variant": "M_Wallpaper_Study",
+   "room": "Study",
+   "textures": [
+    {
+     "source": "T_Wallpaper_A_D",
+     "target": "T_Wallpaper_A_Study"
+    },
+    {
+     "source": "T_Wallpaper_B_D",
+     "target": "T_Wallpaper_B_Study"
+    },
+    {
+     "source": "T_Wallpaper_C_D",
+     "target": "T_Wallpaper_C_Study"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Kitchen_Wall",
+   "variant": "M_Kitchen_Wall_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Plaster_Wall_01_D",
+     "target": "T_Kitchen_Plaster"
+    },
+    {
+     "source": "T_Stucco_Wall_01_D",
+     "target": "T_Kitchen_Stucco"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Backsplash02",
+   "variant": "M_Backsplash02_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Backsplash_D",
+     "target": "T_Backsplash"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Walls_Tile",
+   "variant": "M_Walls_Tile_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Bathroom_Walls_Tile_D",
+     "target": "T_Tile_Walls"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Bathroom_Floor_Tiles",
+   "variant": "M_Bathroom_Floor_Tiles_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Bathroom_Floor_Tile_D",
+     "target": "T_Tile_Floor"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Molding_Trim",
+   "variant": "M_Molding_Trim_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Molding_Trim_D",
+     "target": "T_Molding"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Popcorn_Ceiling",
+   "variant": "M_Popcorn_Ceiling_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Popcorn_Ceiling_D",
+     "target": "T_Ceiling"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Kitchen_Shelf_A",
+   "variant": "M_Kitchen_Shelf_A_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Cabinets_D",
+     "target": "T_Cabinets"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_CounterTop_A",
+   "variant": "M_CounterTop_A_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_CounterTop_A_D",
+     "target": "T_CounterTop_A"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_CounterTop_B",
+   "variant": "M_CounterTop_B_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_CounterTop_B_D",
+     "target": "T_CounterTop_B"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Stove_A",
+   "variant": "M_Stove_A_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Stove_A_D",
+     "target": "T_Stove"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Fridge",
+   "variant": "M_Fridge_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Fridge_SM_D",
+     "target": "T_Fridge"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Kitchen_Window",
+   "variant": "M_Kitchen_Window_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Kitchen_Window_D",
+     "target": "T_Kitchen_Window"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Kitchen",
+   "variant": "M_Kitchen_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Kitchen_Mat_D",
+     "target": "T_Kitchen_Mat"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_LeatherCouch",
+   "variant": "M_LeatherCouch_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_LeatherCouch_BC",
+     "target": "T_Leather"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Carpet",
+   "variant": "M_Carpet_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Carpet_BC",
+     "target": "T_Carpet"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Vintage_Dining_Chair",
+   "variant": "M_Vintage_Dining_Chair_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Vintage_Dining_Chair_D",
+     "target": "T_Chair"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Kitchen_Curtains",
+   "variant": "M_Kitchen_Curtains_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Kitchen_Curtain_D",
+     "target": "T_Curtain"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Furniture",
+   "variant": "M_Furniture_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Furniture_B",
+     "target": "T_Furniture"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_BookShelf",
+   "variant": "M_BookShelf_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_BookShelf_B",
+     "target": "T_BookShelf"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_SmallTable",
+   "variant": "M_SmallTable_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_SmallTable_01_BC",
+     "target": "T_SmallTable"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_TableBase",
+   "variant": "M_TableBase_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_TableBasse_01_BC",
+     "target": "T_TableBasse"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Door",
+   "variant": "M_Door_L2",
+   "room": "",
+   "textures": [
+    {
+     "source": "T_Doors_B",
+     "target": "T_Doors"
+    }
+   ],
+   "hasColor": false,
+   "color": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+   }
+  },
+  {
+   "source": "M_Base_Mat_2",
+   "variant": "M_Base_Mat_2_L2",
+   "room": "",
+   "textures": [],
+   "hasColor": true,
+   "color": {
+    "r": 0.93,
+    "g": 0.84,
+    "b": 0.82
+   }
+  },
+  {
+   "source": "M_Base_Mat_3",
+   "variant": "M_Base_Mat_3_L2",
+   "room": "",
+   "textures": [],
+   "hasColor": true,
+   "color": {
+    "r": 0.86,
+    "g": 0.8,
+    "b": 0.74
+   }
+  },
+  {
+   "source": "M_Table_Top",
+   "variant": "M_Table_Top_L2",
+   "room": "",
+   "textures": [],
+   "hasColor": true,
+   "color": {
+    "r": 0.85,
+    "g": 0.78,
+    "b": 0.6
+   }
+  },
+  {
+   "source": "M_Metal_02",
+   "variant": "M_Metal_02_L2",
+   "room": "",
+   "textures": [],
+   "hasColor": true,
+   "color": {
+    "r": 0.2,
+    "g": 0.14,
+    "b": 0.09
+   }
+  }
+ ]
+}
