@@ -906,47 +906,47 @@
    "holder": "bathroom"
   },
   {
-   "prefab": "Apt_PH_Drawers",
+   "prefab": "Apt_Kit_S1",
    "x": -5.04,
    "y": -0.681,
    "z": -2.69,
    "yaw": 0,
-   "sx": 1.1,
-   "sy": 1,
-   "sz": 1,
+   "sx": 1.0,
+   "sy": 1.0,
+   "sz": 1.0,
    "holder": "kitchen"
   },
   {
-   "prefab": "Apt_PH_Cabinet",
+   "prefab": "Apt_Kit_S2",
    "x": -4.39,
    "y": -0.681,
    "z": -2.69,
    "yaw": 0,
    "sx": 1.0,
-   "sy": 1,
-   "sz": 0.73,
+   "sy": 1.0,
+   "sz": 1.0,
    "holder": "kitchen"
   },
   {
-   "prefab": "Apt_PH_CabinetClosed",
+   "prefab": "Apt_Kit_S3",
    "x": -3.8,
    "y": -0.681,
    "z": -2.69,
    "yaw": 0,
-   "sx": -0.91,
-   "sy": 1,
-   "sz": 1,
+   "sx": 1.0,
+   "sy": 1.0,
+   "sz": 1.0,
    "holder": "kitchen"
   },
   {
-   "prefab": "Apt_PH_Cabinet",
+   "prefab": "Apt_Kit_S4",
    "x": -3.23,
    "y": -0.681,
    "z": -2.69,
    "yaw": 0,
-   "sx": 0.91,
-   "sy": 1,
-   "sz": 1,
+   "sx": 1.0,
+   "sy": 1.0,
+   "sz": 1.0,
    "holder": "kitchen"
   },
   {
@@ -961,18 +961,18 @@
    "holder": "kitchen"
   },
   {
-   "prefab": "Apt_PH_Cabinet",
+   "prefab": "Apt_Kit_W0",
    "x": -5.69,
    "y": -0.681,
    "z": -2.288,
    "yaw": 90,
-   "sx": 0.297,
-   "sy": 1,
-   "sz": 1,
+   "sx": 1.0,
+   "sy": 1.0,
+   "sz": 1.0,
    "holder": "kitchen"
   },
   {
-   "prefab": "Apt_PH_CabinetClosed",
+   "prefab": "Apt_Kit_W1",
    "x": -5.69,
    "y": -0.681,
    "z": -1.366,
@@ -983,7 +983,7 @@
    "holder": "kitchen"
   },
   {
-   "prefab": "Apt_PH_Drawers",
+   "prefab": "Apt_Kit_W2",
    "x": -5.69,
    "y": -0.681,
    "z": -0.746,
@@ -994,29 +994,29 @@
    "holder": "kitchen"
   },
   {
-   "prefab": "Apt_PH_Cabinet",
+   "prefab": "Apt_Kit_W3",
    "x": -5.69,
    "y": -0.681,
    "z": -0.126,
    "yaw": 90,
-   "sx": -1.0,
+   "sx": 1.0,
    "sy": 1.0,
    "sz": 1.0,
    "holder": "kitchen"
   },
   {
-   "prefab": "Apt_PH_CabinetClosed",
+   "prefab": "Apt_Kit_W4",
    "x": -5.69,
    "y": -0.681,
    "z": 0.422,
    "yaw": 90,
-   "sx": 0.77,
-   "sy": 1,
-   "sz": 1,
+   "sx": 1.0,
+   "sy": 1.0,
+   "sz": 1.0,
    "holder": "kitchen"
   },
   {
-   "prefab": "Apt_PH_Hutch",
+   "prefab": "Apt_Kit_Dresser",
    "x": -0.57,
    "y": -0.681,
    "z": -2.2,
@@ -1289,6 +1289,72 @@
    "sx": 0.55,
    "sy": 1,
    "sz": 0.55
+  },
+  {
+   "prefab": "Apt_DiningTable",
+   "holder": "dining",
+   "x": -2.9,
+   "y": -0.681,
+   "z": -0.95,
+   "yaw": 0,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "prefab": "Apt_TableSet",
+   "holder": "dining",
+   "x": -2.9,
+   "y": -0.08100000000000007,
+   "z": -0.95,
+   "yaw": 0,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "prefab": "Apt_DiningChair",
+   "holder": "dining",
+   "x": -3.6,
+   "y": -0.681,
+   "z": -0.95,
+   "yaw": 94,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "prefab": "Apt_DiningChair",
+   "holder": "dining",
+   "x": -2.2,
+   "y": -0.681,
+   "z": -0.93,
+   "yaw": -93,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "prefab": "Apt_DiningChair",
+   "holder": "dining",
+   "x": -2.86,
+   "y": -0.681,
+   "z": -0.4,
+   "yaw": 185,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
+  },
+  {
+   "prefab": "Apt_DiningChair",
+   "holder": "dining",
+   "x": -2.95,
+   "y": -0.681,
+   "z": -1.5,
+   "yaw": -4,
+   "sx": 1,
+   "sy": 1,
+   "sz": 1
   }
  ],
  "solids": [

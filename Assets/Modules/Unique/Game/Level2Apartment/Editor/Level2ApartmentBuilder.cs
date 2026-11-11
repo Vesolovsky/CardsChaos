@@ -435,7 +435,7 @@ namespace Vesolovsky.Game.Views.Editor
             foreach (LitMaterial entry in file.lit)
             {
                 Material material = CreateLit(entry.name, entry.@base, entry.normal, entry.smooth, entry.metal, entry.color, entry.normalScale,
-                    entry.mask, entry.tiling);
+                    entry.mask, entry.tiling, entry.specular);
                 result.Lit[entry.name] = material;
                 if (!string.IsNullOrEmpty(entry.replaces))
                     look[entry.replaces] = new Dictionary<string, Material> { [""] = material };
@@ -480,6 +480,7 @@ namespace Vesolovsky.Game.Views.Editor
             switch (model.model)
             {
                 case "Apt_Armchair":
+                case "Apt_DiningTable":
                     root.AddComponent<MeshCollider>().sharedMesh = mesh;
                     break;
                 case "Apt_PH_Hutch":
@@ -488,6 +489,8 @@ namespace Vesolovsky.Game.Views.Editor
                 case "Apt_Toilet":
                 case "Apt_RugTrellis":
                 case "Apt_RugGeo":
+                case "Apt_Kit_Dresser":
+                case "Apt_DiningChair":
                     var box = root.AddComponent<BoxCollider>();
                     box.center = mesh.bounds.center;
                     box.size = mesh.bounds.size;
@@ -500,7 +503,7 @@ namespace Vesolovsky.Game.Views.Editor
         }
 
         private static Material CreateLit(string name, string basePath, string normalPath, float smoothness, float metallic, float[] color, float normalScale,
-            string maskPath = null, float tiling = 0f)
+            string maskPath = null, float tiling = 0f, float specular = 0f)
         {
             Directory.CreateDirectory(MaterialsDir);
             var material = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = name };
@@ -537,6 +540,12 @@ namespace Vesolovsky.Game.Views.Editor
 
             material.SetFloat("_Smoothness", smoothness);
             material.SetFloat("_Metallic", metallic);
+            if (specular > 0f)
+            {
+                material.SetFloat("_WorkflowMode", 0f);
+                material.EnableKeyword("_SPECULAR_SETUP");
+                material.SetColor("_SpecColor", new Color(specular, specular, specular, 1f));
+            }
 
             string path = $"{MaterialsDir}/{name}.mat";
             var existing = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -803,7 +812,12 @@ namespace Vesolovsky.Game.Views.Editor
             ("SM_Rack", "Apt_Rack", true),
             ("SM_Carpet_03", "Apt_CarpetStripes", true),
             ("SM_Kitchen_Countertop_B", "Apt_Sink", false),
+            // The bathroom's washbasin, its legs taken off (Piotr, 2026-11-11): it hangs on the wall.
+            ("SM_Bathroom_Sink", "Apt_BathSink", false),
         };
+
+        // Pack models the bathroom swaps anyway; it keeps the rest exactly as they are.
+        private static readonly string[] BathroomSwaps = { "SM_Bathroom_Sink" };
 
         // Level 1's objects with no place here: the old kitchen, the TV and the radio. The armchairs are
         // replaced by a different model altogether, standing where they stood.
@@ -837,7 +851,7 @@ namespace Vesolovsky.Game.Views.Editor
             {
                 // The bathroom keeps the pack's models exactly as they are, its bath mat included.
                 Transform[] instances = apartment.GetComponentsInChildren<Transform>(true)
-                    .Where(t => SourceName(t.gameObject) == pack && t.parent.name != "bathroom").ToArray();
+                    .Where(t => SourceName(t.gameObject) == pack && (t.parent.name != "bathroom" || BathroomSwaps.Contains(pack))).ToArray();
 
                 if (instances.Length == 0)
                 {
@@ -1161,6 +1175,9 @@ namespace Vesolovsky.Game.Views.Editor
                 probe.mode = UnityEngine.Rendering.ReflectionProbeMode.Custom;
                 probe.renderDynamicObjects = true;
                 probe.nearClipPlane = 0.05f;
+                // The baked rooms come out darker than they play (the pack's shader lights them by hand), so the
+                // reflections are lifted; the bathroom's polished floor the most, for the soft mirror look.
+                probe.intensity = name == "Bath" ? 2.4f : 1.4f;
 
                 string path = $"{ReflectionsDir}/Probe_{name}.exr";
                 if (Lightmapping.BakeReflectionProbe(probe, path))
@@ -1216,7 +1233,9 @@ namespace Vesolovsky.Game.Views.Editor
         [Serializable] private class NewModel { public string model; public NewSlot[] slots; }
         [Serializable] private class NewSlot { public string slot, @base, normal; public float smooth, metal; public float[] color; }
         // mask: R metallic, G occlusion, A smoothness (URP Lit reads one texture for both slots); tiling 0 means 1.
-        [Serializable] private class LitMaterial { public string name, replaces, @base, normal, mask; public float smooth, metal, normalScale, tiling; public float[] color; }
+        // specular > 0 switches to the specular workflow with that grey: a polished floor reflects more than
+        // the 4% a plain dielectric does.
+        [Serializable] private class LitMaterial { public string name, replaces, @base, normal, mask; public float smooth, metal, normalScale, tiling, specular; public float[] color; }
         [Serializable] private class Look { public LookMaterial[] materials; }
 
         [Serializable] private class LookMaterial

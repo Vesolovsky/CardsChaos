@@ -246,6 +246,515 @@
      "metal": 0.0
     }
    ]
+  },
+  {
+   "model": "Apt_Kit_S1",
+   "slots": [
+    {
+     "slot": "L2_KitPaint",
+     "base": "",
+     "normal": "",
+     "smooth": 0.45,
+     "metal": 0.0,
+     "color": [
+      0.45,
+      0.53,
+      0.47
+     ]
+    },
+    {
+     "slot": "L2_Brass",
+     "base": "",
+     "normal": "",
+     "smooth": 0.72,
+     "metal": 1.0,
+     "color": [
+      0.86,
+      0.68,
+      0.4
+     ]
+    },
+    {
+     "slot": "L2_KitWood",
+     "base": "",
+     "normal": "",
+     "smooth": 0.42,
+     "metal": 0.0,
+     "color": [
+      0.56,
+      0.39,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "model": "Apt_Kit_S2",
+   "slots": [
+    {
+     "slot": "L2_KitPaint",
+     "base": "",
+     "normal": "",
+     "smooth": 0.45,
+     "metal": 0.0,
+     "color": [
+      0.45,
+      0.53,
+      0.47
+     ]
+    },
+    {
+     "slot": "L2_Brass",
+     "base": "",
+     "normal": "",
+     "smooth": 0.72,
+     "metal": 1.0,
+     "color": [
+      0.86,
+      0.68,
+      0.4
+     ]
+    },
+    {
+     "slot": "L2_KitWood",
+     "base": "",
+     "normal": "",
+     "smooth": 0.42,
+     "metal": 0.0,
+     "color": [
+      0.56,
+      0.39,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "model": "Apt_Kit_S3",
+   "slots": [
+    {
+     "slot": "L2_KitPaint",
+     "base": "",
+     "normal": "",
+     "smooth": 0.45,
+     "metal": 0.0,
+     "color": [
+      0.45,
+      0.53,
+      0.47
+     ]
+    },
+    {
+     "slot": "L2_Brass",
+     "base": "",
+     "normal": "",
+     "smooth": 0.72,
+     "metal": 1.0,
+     "color": [
+      0.86,
+      0.68,
+      0.4
+     ]
+    },
+    {
+     "slot": "L2_KitWood",
+     "base": "",
+     "normal": "",
+     "smooth": 0.42,
+     "metal": 0.0,
+     "color": [
+      0.56,
+      0.39,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "model": "Apt_Kit_S4",
+   "slots": [
+    {
+     "slot": "L2_KitPaint",
+     "base": "",
+     "normal": "",
+     "smooth": 0.45,
+     "metal": 0.0,
+     "color": [
+      0.45,
+      0.53,
+      0.47
+     ]
+    },
+    {
+     "slot": "L2_Brass",
+     "base": "",
+     "normal": "",
+     "smooth": 0.72,
+     "metal": 1.0,
+     "color": [
+      0.86,
+      0.68,
+      0.4
+     ]
+    },
+    {
+     "slot": "L2_KitWood",
+     "base": "",
+     "normal": "",
+     "smooth": 0.42,
+     "metal": 0.0,
+     "color": [
+      0.56,
+      0.39,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "model": "Apt_Kit_W0",
+   "slots": [
+    {
+     "slot": "L2_KitPaint",
+     "base": "",
+     "normal": "",
+     "smooth": 0.45,
+     "metal": 0.0,
+     "color": [
+      0.45,
+      0.53,
+      0.47
+     ]
+    },
+    {
+     "slot": "L2_Brass",
+     "base": "",
+     "normal": "",
+     "smooth": 0.72,
+     "metal": 1.0,
+     "color": [
+      0.86,
+      0.68,
+      0.4
+     ]
+    },
+    {
+     "slot": "L2_KitWood",
+     "base": "",
+     "normal": "",
+     "smooth": 0.42,
+     "metal": 0.0,
+     "color": [
+      0.56,
+      0.39,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "model": "Apt_Kit_W1",
+   "slots": [
+    {
+     "slot": "L2_KitPaint",
+     "base": "",
+     "normal": "",
+     "smooth": 0.45,
+     "metal": 0.0,
+     "color": [
+      0.45,
+      0.53,
+      0.47
+     ]
+    },
+    {
+     "slot": "L2_Brass",
+     "base": "",
+     "normal": "",
+     "smooth": 0.72,
+     "metal": 1.0,
+     "color": [
+      0.86,
+      0.68,
+      0.4
+     ]
+    },
+    {
+     "slot": "L2_KitWood",
+     "base": "",
+     "normal": "",
+     "smooth": 0.42,
+     "metal": 0.0,
+     "color": [
+      0.56,
+      0.39,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "model": "Apt_Kit_W2",
+   "slots": [
+    {
+     "slot": "L2_KitPaint",
+     "base": "",
+     "normal": "",
+     "smooth": 0.45,
+     "metal": 0.0,
+     "color": [
+      0.45,
+      0.53,
+      0.47
+     ]
+    },
+    {
+     "slot": "L2_Brass",
+     "base": "",
+     "normal": "",
+     "smooth": 0.72,
+     "metal": 1.0,
+     "color": [
+      0.86,
+      0.68,
+      0.4
+     ]
+    },
+    {
+     "slot": "L2_KitWood",
+     "base": "",
+     "normal": "",
+     "smooth": 0.42,
+     "metal": 0.0,
+     "color": [
+      0.56,
+      0.39,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "model": "Apt_Kit_W3",
+   "slots": [
+    {
+     "slot": "L2_KitPaint",
+     "base": "",
+     "normal": "",
+     "smooth": 0.45,
+     "metal": 0.0,
+     "color": [
+      0.45,
+      0.53,
+      0.47
+     ]
+    },
+    {
+     "slot": "L2_Brass",
+     "base": "",
+     "normal": "",
+     "smooth": 0.72,
+     "metal": 1.0,
+     "color": [
+      0.86,
+      0.68,
+      0.4
+     ]
+    },
+    {
+     "slot": "L2_KitWood",
+     "base": "",
+     "normal": "",
+     "smooth": 0.42,
+     "metal": 0.0,
+     "color": [
+      0.56,
+      0.39,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "model": "Apt_Kit_W4",
+   "slots": [
+    {
+     "slot": "L2_KitPaint",
+     "base": "",
+     "normal": "",
+     "smooth": 0.45,
+     "metal": 0.0,
+     "color": [
+      0.45,
+      0.53,
+      0.47
+     ]
+    },
+    {
+     "slot": "L2_Brass",
+     "base": "",
+     "normal": "",
+     "smooth": 0.72,
+     "metal": 1.0,
+     "color": [
+      0.86,
+      0.68,
+      0.4
+     ]
+    },
+    {
+     "slot": "L2_KitWood",
+     "base": "",
+     "normal": "",
+     "smooth": 0.42,
+     "metal": 0.0,
+     "color": [
+      0.56,
+      0.39,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "model": "Apt_Kit_Dresser",
+   "slots": [
+    {
+     "slot": "L2_KitPaint",
+     "base": "",
+     "normal": "",
+     "smooth": 0.45,
+     "metal": 0.0,
+     "color": [
+      0.45,
+      0.53,
+      0.47
+     ]
+    },
+    {
+     "slot": "L2_Brass",
+     "base": "",
+     "normal": "",
+     "smooth": 0.72,
+     "metal": 1.0,
+     "color": [
+      0.86,
+      0.68,
+      0.4
+     ]
+    },
+    {
+     "slot": "L2_KitWood",
+     "base": "",
+     "normal": "",
+     "smooth": 0.42,
+     "metal": 0.0,
+     "color": [
+      0.56,
+      0.39,
+      0.25
+     ]
+    }
+   ]
+  },
+  {
+   "model": "Apt_DiningTable",
+   "slots": [
+    {
+     "slot": "L2_TableOak",
+     "base": "FILE:Assets/Modules/Shared/Game/Environment/textures/wood_table_diff_4k.jpg",
+     "normal": "",
+     "smooth": 0.45,
+     "metal": 0.0,
+     "color": [
+      0.95,
+      0.8,
+      0.66
+     ]
+    }
+   ]
+  },
+  {
+   "model": "Apt_DiningChair",
+   "slots": [
+    {
+     "slot": "L2_TableOak",
+     "base": "FILE:Assets/Modules/Shared/Game/Environment/textures/wood_table_diff_4k.jpg",
+     "normal": "",
+     "smooth": 0.45,
+     "metal": 0.0,
+     "color": [
+      0.95,
+      0.8,
+      0.66
+     ]
+    },
+    {
+     "slot": "L2_ChairFabric",
+     "base": "",
+     "normal": "",
+     "smooth": 0.08,
+     "metal": 0.0,
+     "color": [
+      0.25,
+      0.55,
+      0.53
+     ]
+    }
+   ]
+  },
+  {
+   "model": "Apt_TableSet",
+   "slots": [
+    {
+     "slot": "L2_Ceramic",
+     "base": "",
+     "normal": "",
+     "smooth": 0.88,
+     "metal": 0.0,
+     "color": [
+      0.88,
+      0.87,
+      0.84
+     ]
+    },
+    {
+     "slot": "L2_Glaze",
+     "base": "",
+     "normal": "",
+     "smooth": 0.85,
+     "metal": 0.0,
+     "color": [
+      0.33,
+      0.47,
+      0.7
+     ]
+    },
+    {
+     "slot": "L2_Linen",
+     "base": "",
+     "normal": "",
+     "smooth": 0.1,
+     "metal": 0.0,
+     "color": [
+      0.88,
+      0.85,
+      0.78
+     ]
+    },
+    {
+     "slot": "L2_Apple",
+     "base": "",
+     "normal": "",
+     "smooth": 0.6,
+     "metal": 0.0,
+     "color": [
+      0.78,
+      0.16,
+      0.1
+     ]
+    }
+   ]
   }
  ],
  "lit": [
@@ -313,7 +822,7 @@
    "base": "T_Tile_Floor.png",
    "normal": "FILE:Assets/StylArts/StylizedHouseInterior/HDRP/Art/Textures/T_Bathroom_Floor_Tile_N.TGA",
    "mask": "",
-   "smooth": 0.93,
+   "smooth": 0.86,
    "metal": 0,
    "color": [
     1,
@@ -321,7 +830,8 @@
     1
    ],
    "normalScale": 1.0,
-   "tiling": 1.0
+   "tiling": 1.0,
+   "specular": 0.2
   }
  ]
 }
