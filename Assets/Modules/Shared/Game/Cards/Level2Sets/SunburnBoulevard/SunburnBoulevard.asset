@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: SunburnBoulevard
+  m_EditorClassIdentifier: 
+  setId: SunburnBoulevard
+  setName: Sunburn boulevard
+  icon: {fileID: 21300000, guid: f7541132a90a6534eb507857b6bab7d0, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: c620f3104b9019646b46fdaee9e75ada, type: 3}
+  backArtwork: {fileID: 2800000, guid: b98e17b6b0caff740b339ca959da67c1, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 1699823232715085632, guid: d769e677abb139c478fafa641939fe6a, type: 3}
+  - {fileID: 2325872712234561824, guid: 62af4fe06053f32418d742d24eb606be, type: 3}
+  - {fileID: 9029216203209829799, guid: 0dfd646ef79bcfc44930f2f1c1d40b9e, type: 3}
+  - {fileID: 3894879126051355137, guid: bf827f706de8f8b468a6b6e949830c61, type: 3}
+  - {fileID: 4572251855008568993, guid: e9d3f262b652d9f43a132a47f78c47d8, type: 3}
+  - {fileID: 4197154623023702534, guid: c66ddd9ad4e221442bd5c7b4618625cc, type: 3}
+  - {fileID: 17161129773980670, guid: d012b106164b78743b9efec7ee704709, type: 3}
+  - {fileID: 3986547083025788058, guid: 2a5d9fcfa7cfc3e40b285b22b23bc771, type: 3}
+  - {fileID: 5931329798684626087, guid: 5fbc9ba25cf4c2e488eb83ea53cbd04a, type: 3}
+  - {fileID: 4880731950814582574, guid: 9cf2ded87ee52a848882ba1ca248da54, type: 3}
+  - {fileID: 41143771228667320, guid: e96e6c608b37b70478c6f796a1583021, type: 3}
+  - {fileID: 7801368636320874982, guid: 73f88e7091bb0b6468f64e6298c8f13e, type: 3}
+  - {fileID: 5597506956618607755, guid: 9319f33162fe3b34587e107dea4123a8, type: 3}
+  - {fileID: 2452006507592792224, guid: 7817e92457139d1438c84fca74fdb926, type: 3}
+  - {fileID: 6493959542660305680, guid: 24aaaca504ee8014c8c6965561e070bb, type: 3}
+  - {fileID: 4428053228644437574, guid: d7ad5192d22eac04dbe473bcdee57639, type: 3}
+  - {fileID: 9064701095905098657, guid: 2755db5420c42694caabe2bc73cf4143, type: 3}
+  - {fileID: 8026068768422065290, guid: 96c773bd2a03bdf4bac1c685dd0abb59, type: 3}
+  - {fileID: 7995803391127737070, guid: 114a90c3cf38abf4a9da4b1c753165af, type: 3}
+  - {fileID: 8666815779462843730, guid: 43d46cbbd6675c64f9cd164a97ce883a, type: 3}
+  - {fileID: 5592591380733026047, guid: 0aa8906661329de498f4cb09cc7a2e94, type: 3}
+  - {fileID: 8218012116151099338, guid: a992f3720d687d74fb3c7fffcd16e8ea, type: 3}
+  - {fileID: 1788594390712705748, guid: ed8f29664fe00b24a9815aafd4f2dd80, type: 3}
+  - {fileID: 4850692558854825038, guid: cdcc92e86c85dac46a909bac0fa48b44, type: 3}
+  - {fileID: 2905566857412432765, guid: f77eb732fb44cd14b8c2c66618708b49, type: 3}
+  - {fileID: 8423600291915540318, guid: 9cf207b6228734743b23bfc37966cf17, type: 3}
+  - {fileID: 514389151715830450, guid: a69ade7ec21f93747bae9998b93d2f8c, type: 3}
+  - {fileID: 61126875469679680, guid: 1c0e2379fe5cb7847b6557097a509d61, type: 3}
+  - {fileID: 669270556006422296, guid: 5786126f4062f864aa9f6626cb4a8db8, type: 3}
+  - {fileID: 1918630054759825530, guid: 6d42f627c3097064aa6283acaf2bae5b, type: 3}

@@ -12,4 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74100fe9692024e49b0d1ba0bcf24cd2, type: 3}
   m_Name: Level2CardCatalog
   m_EditorClassIdentifier: 
-  sets: []
+  sets:
+  - {fileID: 11400000, guid: 25b2d943d748b904e9ef93764eb98cd0, type: 2}
+  - {fileID: 11400000, guid: 55dcfc67e8589ff4295e072940e33c3e, type: 2}
+  - {fileID: 11400000, guid: b9ba920f2bd16ac42bcd6e2415a59730, type: 2}
+  - {fileID: 11400000, guid: 9ed16d19c0429dc48a43cfe1c518712a, type: 2}
+  - {fileID: 11400000, guid: 7e003db2208735d4981f6367042fd518, type: 2}

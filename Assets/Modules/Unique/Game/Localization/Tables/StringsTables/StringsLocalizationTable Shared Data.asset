@@ -1631,6 +1631,26 @@ MonoBehaviour:
     m_Key: ID_MainMenuNews_SeeOurCozyRelaxingGameAbout
     m_Metadata:
       m_Items: []
+  - m_Id: 101266240526831616
+    m_Key: ID_Set_BeneathTheIce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580352
+    m_Key: ID_Set_HeirloomsOfTheElderwood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580353
+    m_Key: ID_Set_Nightmares
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580354
+    m_Key: ID_Set_SunburnBoulevard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580355
+    m_Key: ID_Set_TheFurnaceBelow
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
