@@ -1677,6 +1677,26 @@ MonoBehaviour:
       oyunumuza g\xF6z at"
     m_Metadata:
       m_Items: []
+  - m_Id: 101266240526831616
+    m_Localized: "Buzun alt\u0131nda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580352
+    m_Localized: "Kadim Orman'\u0131n yadig\xE2rlar\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580353
+    m_Localized: "K\xE2buslar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580354
+    m_Localized: "G\xFCne\u015F Yan\u0131\u011F\u0131 Bulvar\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580355
+    m_Localized: "Derinlerdeki f\u0131r\u0131n"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

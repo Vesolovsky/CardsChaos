@@ -1684,6 +1684,26 @@ MonoBehaviour:
     m_Localized: "Scopri il nostro gioco accogliente e rilassante sull\u2019arredamento"
     m_Metadata:
       m_Items: []
+  - m_Id: 101266240526831616
+    m_Localized: Sotto il ghiaccio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580352
+    m_Localized: Cimeli del Bosco Antico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580353
+    m_Localized: Incubi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580354
+    m_Localized: Viale del solleone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580355
+    m_Localized: La fornace degli abissi
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

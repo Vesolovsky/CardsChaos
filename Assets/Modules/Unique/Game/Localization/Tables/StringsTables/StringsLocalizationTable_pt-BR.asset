@@ -1670,6 +1670,26 @@ MonoBehaviour:
     m_Localized: "Veja o nosso jogo aconchegante e relaxante sobre organizar m\xF3veis"
     m_Metadata:
       m_Items: []
+  - m_Id: 101266240526831616
+    m_Localized: Sob o gelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580352
+    m_Localized: "Rel\xEDquias da Floresta Ancestral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580353
+    m_Localized: Pesadelos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580354
+    m_Localized: Bulevar do Sol Escaldante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580355
+    m_Localized: A fornalha das profundezas
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
