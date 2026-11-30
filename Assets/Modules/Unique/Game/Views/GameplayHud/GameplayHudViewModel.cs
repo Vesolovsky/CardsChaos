@@ -123,8 +123,36 @@ namespace Vesolovsky.Game.Views
             if (action == null)
                 return "?";
 
+            // On a Steam Deck: the Deck button the official controller config maps onto the key.
+            string controllerGlyph = ControllerGlyphForKeyboardMouseBinding(action);
+            if (controllerGlyph != null)
+                return controllerGlyph;
+
             string display = action.GetBindingDisplayString().ToUpperInvariant();
             return string.IsNullOrWhiteSpace(display) ? "-" : display;
+        }
+
+        private static string ControllerGlyphForKeyboardMouseBinding(InputAction action)
+        {
+            if (!ControllerPrompts.UsesControllerGlyphs)
+                return null;
+
+            for (int i = 0; i < action.bindings.Count; i++)
+            {
+                InputBinding binding = action.bindings[i];
+                if (binding.isComposite || binding.isPartOfComposite)
+                    continue;
+
+                if (!string.IsNullOrEmpty(binding.groups) &&
+                    binding.groups.IndexOf("Keyboard&Mouse", System.StringComparison.Ordinal) < 0)
+                    continue;
+
+                string glyph = ControllerPrompts.ControllerGlyphForBinding(binding.effectivePath);
+                if (glyph != null)
+                    return glyph;
+            }
+
+            return null;
         }
 
         public string GetActionKeyDisplay(string actionName) =>

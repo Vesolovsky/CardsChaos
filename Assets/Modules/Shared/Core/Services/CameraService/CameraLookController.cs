@@ -14,10 +14,15 @@ namespace Vesolovsky.Core.Services
         public float Sensitivity = 0.15f;
 
         public bool Invert = false;
+
+        [Tooltip("Degrees per second the gamepad's right stick turns the camera at full tilt.")]
+        public float StickTurnSpeed = 110f;
     }
 
     /// <summary>
-    /// Turns the camera left and right while the right mouse button is held.
+    /// Turns the camera left and right while the right mouse button is held, or with the gamepad's
+    /// right stick (the Steam Deck's right stick in its official configuration). The two add up, so
+    /// a trackpad drag and the stick can be used together without either locking the other out.
     ///
     /// Yaw only. The tilt the camera was posed with in the scene is captured once and reapplied
     /// every frame, and roll is pinned at zero - the room is read at a glance off a floor covered
@@ -98,36 +103,51 @@ namespace Vesolovsky.Core.Services
             Mouse mouse = Mouse.current;
             Camera camera = _cameraService.MainCamera;
 
-            if (mouse == null || camera == null)
+            if (camera == null)
                 return;
 
             if (_worldLock.IsLocked)
             {
-                EndDrag(mouse);
+                if (mouse != null)
+                    EndDrag(mouse);
+
                 return;
             }
-
-            // Only a fresh press starts a drag. Right button also leaves the close-up, and
-            // without this the button still being down afterwards would swing the camera round
-            // as a parting gift.
-            if (mouse.rightButton.wasPressedThisFrame)
-                BeginDrag(mouse);
-            else if (_dragging && !mouse.rightButton.isPressed)
-                EndDrag(mouse);
-
-            if (!_dragging)
-                return;
-
-            float delta = mouse.delta.ReadValue().x;
-            if (delta == 0f)
-                return;
 
             // Slowed in proportion to how far the view is zoomed in: a narrowed view covers less
             // room per degree, so at full sensitivity the same flick of the hand would swing it
             // right past whatever the player leaned in to look at.
-            float sensitivity = _settings.Sensitivity * (_zoom?.LookScale ?? 1f);
-            _yaw += (_settings.Invert ? -delta : delta) * sensitivity;
+            float zoomScale = _zoom?.LookScale ?? 1f;
+            float turn = 0f;
 
+            if (mouse != null)
+            {
+                // Only a fresh press starts a drag. Right button also leaves the close-up, and
+                // without this the button still being down afterwards would swing the camera
+                // round as a parting gift.
+                if (mouse.rightButton.wasPressedThisFrame)
+                    BeginDrag(mouse);
+                else if (_dragging && !mouse.rightButton.isPressed)
+                    EndDrag(mouse);
+
+                if (_dragging)
+                {
+                    float delta = mouse.delta.ReadValue().x;
+                    turn += (_settings.Invert ? -delta : delta) * _settings.Sensitivity * zoomScale;
+                }
+            }
+
+            // Added on top of the mouse, never instead of it. The stick needs no button held and
+            // leaves the pointer where it is, so it does not go through the drag above. Squared
+            // response keeps small tilts fine enough to line up a card.
+            float stick = GamepadSticks.Right.x;
+            if (stick != 0f)
+                turn += stick * Mathf.Abs(stick) * _settings.StickTurnSpeed * zoomScale * Time.deltaTime;
+
+            if (turn == 0f)
+                return;
+
+            _yaw += turn;
             Apply(camera);
         }
 

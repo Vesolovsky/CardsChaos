@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using Vesolovsky.Core.UISystem.UIComponents;
+using Vesolovsky.Core.Services.Input;
 
 namespace Vesolovsky.Game.Views.GameplayHud
 {
@@ -41,7 +42,7 @@ namespace Vesolovsky.Game.Views.GameplayHud
             _keyDisplay = keyDisplay;
 
             if (label != null)
-                label.SetText(string.Format(labelFormat, _keyDisplay));
+                label.SetText(ControllerPrompts.FormatLabel(labelFormat, _keyDisplay));
         }
 
         public void OnPointerEnter(PointerEventData eventData)

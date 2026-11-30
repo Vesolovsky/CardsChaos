@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Vesolovsky.Core.UISystem.UIComponents;
+using Vesolovsky.Core.Services.Input;
 
 namespace Vesolovsky.Game.Views.GameplayHud
 {
@@ -114,7 +115,7 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
             // Piled now, so the offer is the hand; fanned now, so the offer is the pile.
             string format = _shownLayout == CardHandLayout.Pile ? toHandFormat : toPileFormat;
-            label.SetText(string.Format(format, _keyDisplay));
+            label.SetText(ControllerPrompts.FormatLabel(format, _keyDisplay));
         }
 
         private void ApplyIconImmediate(CardHandLayout layout)

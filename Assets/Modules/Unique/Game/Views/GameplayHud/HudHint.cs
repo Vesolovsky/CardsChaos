@@ -7,6 +7,7 @@ using RoboRyanTron.SearchableEnum;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Vesolovsky.Core.Services.Input;
 
 namespace Vesolovsky.Game.Views.GameplayHud
 {
@@ -45,6 +46,17 @@ namespace Vesolovsky.Game.Views.GameplayHud
             [Tooltip("Optional. Shown in the icon slot beside the text; the slot is hidden for " +
                      "hints with none. An inline <sprite> in Text is the other way to carry an icon.")]
             public Sprite Icon;
+
+            [Tooltip("Optional. Used instead of Text while Steam Deck button prompts are showing, " +
+                     "for a hint whose words name the mouse itself rather than a key. {0} still " +
+                     "takes Action Name's button; {RotateCamera}, {CycleCards} and {Move} take the " +
+                     "Deck control for that motion. Leave empty to use Text everywhere.")]
+            [TextArea]
+            public string ControllerText;
+
+            [Tooltip("Optional. The icon shown with Controller Text. Leave empty for none - a mouse " +
+                     "picture would contradict the button the text now names.")]
+            public Sprite ControllerIcon;
 
             [Tooltip("Seconds to wait once this hint reaches the front of the queue before it fades " +
                      "in. Let the scene settle before the very first nudge; leave 0 for the rest.")]
@@ -320,20 +332,66 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
         private void Apply(HintDefinition definition)
         {
-            if (text != null)
-                text.SetText(Compose(definition));
+            bool controller = UsesControllerText(definition);
+            string composed = controller ? Compose(definition, true) : null;
 
-            SetIcon(definition.Icon);
+            // A controller text whose glyph could not be drawn falls back to the regular hint
+            // rather than showing a sentence with a hole in it.
+            if (composed == null)
+            {
+                controller = false;
+                composed = Compose(definition, false);
+            }
+
+            if (text != null)
+            {
+                // Deck glyphs are inline sprites; the hint text already carries <b>, so rich text
+                // is normally on - this only guards against a text authored with it off.
+                if (ControllerPrompts.IsGlyph(composed))
+                    text.richText = true;
+
+                text.SetText(composed);
+            }
+
+            SetIcon(controller ? definition.ControllerIcon : definition.Icon);
         }
 
-        private string Compose(HintDefinition definition)
+        private static bool UsesControllerText(HintDefinition definition) =>
+            ControllerPrompts.UsesControllerGlyphs && !string.IsNullOrEmpty(definition.ControllerText);
+
+        private string Compose(HintDefinition definition, bool controller)
         {
-            string body = definition.Text ?? string.Empty;
+            string body = (controller ? definition.ControllerText : definition.Text) ?? string.Empty;
+
+            if (controller)
+            {
+                body = FillGestures(body);
+                if (body == null)
+                    return null;
+            }
 
             if (string.IsNullOrEmpty(definition.ActionName) || _keyDisplayResolver == null)
                 return body;
 
-            return string.Format(body, _keyDisplayResolver(definition.ActionName));
+            return ControllerPrompts.FormatLabel(body, _keyDisplayResolver(definition.ActionName));
+        }
+
+        private static string FillGestures(string body)
+        {
+            foreach (InputGesture gesture in (InputGesture[])Enum.GetValues(typeof(InputGesture)))
+            {
+                string token = "{" + gesture + "}";
+                if (body.IndexOf(token, StringComparison.Ordinal) < 0)
+                    continue;
+
+                string glyph = ControllerPrompts.ControllerGlyphForGesture(gesture);
+                if (glyph == null)
+                    return null;
+
+                body = body.Replace(token, glyph);
+            }
+
+            return body;
         }
 
         private void SetIcon(Sprite sprite)
