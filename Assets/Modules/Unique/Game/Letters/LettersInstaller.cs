@@ -32,6 +32,10 @@ namespace Vesolovsky.Game.Letters
             // without anything resolving it.
             Container.BindInterfacesTo<LetterAppearanceService>().AsSingle().NonLazy();
 
+            // Groups of letters that arrive as time passes in the story (LetterChapter parents in
+            // the scene). NonLazy for the same reason; a scene with no chapters leaves it idle.
+            Container.BindInterfacesTo<LetterChapters>().AsSingle().NonLazy();
+
             Container.BindInterfacesTo<LetterInspector>().AsSingle();
             Container.BindInterfacesTo<LetterInteractionController>().AsSingle();
 

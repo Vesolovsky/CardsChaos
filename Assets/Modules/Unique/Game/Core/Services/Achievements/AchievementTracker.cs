@@ -256,13 +256,17 @@ namespace Vesolovsky.Game.Services.Achievements
                 Award(AchievementId.AllDuplicates, boxed, allDuplicates);
         }
 
-        /// <summary>Every letter in the game read.</summary>
+        /// <summary>
+        /// Every letter of the house read - the achievement as it shipped. Level 2's letters are
+        /// kept out of it: they live in another level's read list, so counting them would make the
+        /// achievement impossible to earn in either level.
+        /// </summary>
         private void EvaluateLetters()
         {
             if (_letters == null)
                 return;
 
-            foreach (LetterId id in (LetterId[])Enum.GetValues(typeof(LetterId)))
+            foreach (LetterId id in LetterShelf.Level1)
             {
                 if (!_letters.IsCollected(id))
                     return;

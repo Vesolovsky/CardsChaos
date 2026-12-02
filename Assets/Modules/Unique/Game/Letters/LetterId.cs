@@ -25,5 +25,23 @@ namespace Vesolovsky.Game.Letters
         Mira_FinishTheCollection = 720174,
         Mira_UniqueWands = 732591,
         CertificateLetter = 206692,
+
+        // Level 2, the apartment - in story order (see LetterShelf.Level2).
+        Level2_DuplicatesSetAside = 318406,
+        Level2_OldTimes = 642093,
+        Level2_ShowThemTheAlbum = 275814,
+        Level2_ThatOneCard = 830562,
+        Level2_FromTheo = 469217,
+        Level2_ComingBack = 157390,
+        Level2_TheTableCanWait = 708345,
+        Level2_TheFirstPages = 391628,
+        Level2_OneMoreQuestion = 584071,
+        Level2_IHaveToTellYou = 236954,
+        Level2_HeKnewAllAlong = 873149,
+        Level2_IRemember = 512786,
+        Level2_TheReply = 694230,
+        Level2_TheLastMessage = 128567,
+        Level2_AllInPlace = 957304,
+        Level2_GrandCollector = 340918,
     }
 }

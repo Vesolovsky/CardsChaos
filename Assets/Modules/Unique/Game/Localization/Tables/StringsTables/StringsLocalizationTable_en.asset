@@ -1555,6 +1555,158 @@ MonoBehaviour:
     m_Localized: See our cozy, relaxing game about arranging furniture
     m_Metadata:
       m_Items: []
+  - m_Id: 101266240564580400
+    m_Localized: "Duplicates Set Aside"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580401
+    m_Localized: "Old Times"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580402
+    m_Localized: "Show Them the Album"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580403
+    m_Localized: "That One Card"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580404
+    m_Localized: "From Theo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580405
+    m_Localized: "Coming Back"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580406
+    m_Localized: "It Can Wait"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580407
+    m_Localized: "The First Pages"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580408
+    m_Localized: "One More Question"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580409
+    m_Localized: "I Have to Tell You"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580410
+    m_Localized: "He Knew All Along"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580411
+    m_Localized: "I Remember"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580412
+    m_Localized: "The Reply"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580413
+    m_Localized: "The Last Letter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580414
+    m_Localized: "All in Place"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580415
+    m_Localized: "Grand Collector"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580416
+    m_Localized: "Theo,\n\nI went through your list and set aside three of the cards you're missing. I'll bring them to the next meeting.\n\nMira's getting her envelope too. Lately I think I spend more time completing your sets than my own.\n\nRemember our first trade? You spent half the evening convincing me your bent duplicate was rarer, because nobody else had one bent quite like that.\n\nI still have it. It looks rather proud in the album."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580417
+    m_Localized: "Thanks for the duplicates. You remembered what I was missing again.\n\nThe other day I dug out our first list of cards. Back then we had almost the same number. Now at every meeting everyone asks about your collection, and they ask me to pass things on to you.\n\nI kind of miss those evenings when we both had half-empty albums.\n\nI'll bring something for you to the next meeting. I should remember things for once, too."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580418
+    m_Localized: "At the last meeting, your name came up for the title of Grand Collector.\n\nYes, yours. Bring that new album at last and show us what you've been working on. A few people still remember finishing their sets thanks to you. Now they want to see yours.\n\nI know you're about to write back with every card you're still missing. I know that list. I also know a man who can talk for an hour about a single illustration.\n\nCome. We'd love to listen to him again."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580419
+    m_Localized: "Theo,\n\nI know how much you'd like that unique card, but I want to keep it. I waited years for it. Now every time I open the new album, I open it on that very page.\n\nI hope you understand.\n\nI've already packed your duplicates. I've also added the set you're looking for to my list. I'll ask around for it at the meeting on Saturday.\n\nI hope you can finally fill that last empty row."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580420
+    m_Localized: "I'm so sorry. I can't believe someone broke into your place and scattered your cards all over the apartment.\n\nI remember you showing me that new album just last week. If anything's missing, let me know. I'll go through my duplicates.\n\nI know how much time you've put into that collection. Write when you feel up to it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580421
+    m_Localized: "Mira,\n\nWhen I got back from the meeting, there were cards everywhere. Someone had emptied the album and gone through the boxes in every room.\n\nI recognise them from across the room. That one I got from you. That one I hunted for two years. For now it's hard to look at them.\n\nPlease let the others know I'm withdrawing from the showing of my collection.\n\nTheo has already written. I'm glad I have you both. On my own, I think I would simply shut the door and leave it all as it is."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580422
+    m_Localized: "I read your letter about the break-in. I'm so sorry.\n\nI've told the others you need time. The title and the showing of your collection can wait.\n\nI remember how long you were happy about your first finished set. For a whole week I kept getting new descriptions of the same album page from you.\n\nIf you decide to start collecting again, write and tell me which card you find first. I'd gladly read its story once more."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580423
+    m_Localized: "Theo,\n\nI already have a few full pages. Today I even found that bent duplicate of yours. It still fits in the same spot.\n\nThe cards I'd set aside for you turned up too. I'll leave them in an envelope, as usual.\n\nI'm trying to stop thinking about whoever did this. With every message it gets easier to go back to the album.\n\nThank you for writing. I can tell you about a single card I picked up and know you'll understand."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580424
+    m_Localized: "I'm glad you're collecting again.\n\nHave you found that unique card yet? I know how much it means to you. I keep thinking about it.\n\nMaybe it's still lying somewhere among the others. I'd like you to know for sure that nothing was taken from you.\n\nI've started answering your last message several times. You thank me for my support, and I sit here over a blank page.\n\nI'll write again."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580425
+    m_Localized: "It was me who broke into your apartment.\n\nI knew you'd be at the meeting on Saturday. I wanted to steal that unique card. I emptied the album, then searched box after box, room after room. I didn't find it.\n\nI envied you your collection, the recognition, even the way everyone asks you for advice. I told myself that with so many cards, you'd hardly notice one was gone.\n\nThen I wrote to tell you how sorry I was.\n\nAfter your last letter, where you set aside duplicates for me yet again, I can't pretend any longer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580426
+    m_Localized: "Mira,\n\nTheo has confessed to the break-in. He wanted to take that one card from me.\n\nI read his first message and I can't understand how he could have written it. I told him what I'd come home to. I thanked him for writing. He knew all along.\n\nYesterday I found more duplicates and, without thinking, decided one of them would be for him.\n\nI put the card back. The album lies closed.\n\nI no longer know how many of my friends came to me just for the cards."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580427
+    m_Localized: "I read that it was Theo who broke into your apartment. I've known him for years, and I find it hard to believe too.\n\nYou wrote that maybe we only came to you for the cards.\n\nI remember the evening you spent two hours telling me about a set neither of us had even seen. I also remember your letters from the days when you had more empty slots than duplicates.\n\nI liked getting them then. I like getting them now.\n\nWrite when you feel like it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580428
+    m_Localized: "Theo,\n\nI've started this letter several times.\n\nSince you confessed to the break-in, I keep going back over our conversations. I'd like to remember them the way I used to. Now I wonder when you started counting how many more I had than you.\n\nI'm trying to finish the collection. For now, please stop writing and stop coming round.\n\nI've put away the envelope with your duplicates. I don't know yet what I'll do with it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580429
+    m_Localized: "I'll respect your wish. This is my last letter.\n\nWhen you set cards aside for me, I began to feel like someone who was always falling behind. I was ashamed of it, so I turned everything into a joke. And you kept remembering the sets I was missing.\n\nI broke something I don't know how to mend.\n\nI hope you finish the album. I remember how much you wanted to show it to everyone.\n\nYou don't have to write back."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580430
+    m_Localized: "Mira,\n\nEvery card is back in its place. The unique one too. It was lying among the others, like so many times before when I couldn't find something.\n\nI'll come to the next meeting. I want to show the collection before I find another reason to hide it away.\n\nI've put your duplicate in a separate envelope. I remembered.\n\nJust one thing: please warn the others that this time I'll turn the album's pages myself. For now, that will be easier for me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580431
+    m_Localized: "Grand Collector,\n\nGet used to it. At yesterday's meeting we awarded you the title unanimously.\n\nYour finished album surpassed every expectation. And when you started talking about the cards, a few people took out their own sets and remembered how many of them they had completed thanks to you.\n\nI remember your letter after the break-in. That makes me all the happier that yesterday I could listen to the story of your collection again.\n\nI'm proud of you.\n\nPS Thank you for the duplicate. It's already in my album."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580432
+    m_Localized: "Look around \u2013 there are more letters in the apartment."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580433
+    m_Localized: "A week went by\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580434
+    m_Localized: "Another week went by\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580435
+    m_Localized: "A few days went by\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580436
+    m_Localized: "A few weeks went by\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580437
+    m_Localized: "New letters have turned up in the apartment."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

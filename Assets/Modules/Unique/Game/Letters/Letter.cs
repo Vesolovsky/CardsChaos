@@ -37,6 +37,10 @@ namespace Vesolovsky.Game.Letters
                  "Body above are ignored - the certificate's message is fixed in the view.")]
         [SerializeField] private bool certificate;
 
+        [Tooltip("Shown without a signature. For a kept draft of a letter the author sent - the " +
+                 "author still picks the handwriting and names the row on the letters shelf.")]
+        [SerializeField] private bool unsigned;
+
         // One renderer for a plain prop, or one per LOD level. An LOD Group leaves only the current
         // level's renderer enabled, so the outline has to trace whichever that is.
         private MeshRenderer[] _renderers;
@@ -50,6 +54,9 @@ namespace Vesolovsky.Game.Letters
 
         /// <summary>Whether this is the endgame certificate letter (opens the view in certificate mode).</summary>
         public bool IsCertificate => certificate;
+
+        /// <summary>Whether the note is shown with no signature (a kept draft).</summary>
+        public bool IsUnsigned => unsigned;
 
         /// <summary>The renderer currently drawing the letter - the enabled LOD, or the only one.</summary>
         public MeshRenderer OutlineRenderer

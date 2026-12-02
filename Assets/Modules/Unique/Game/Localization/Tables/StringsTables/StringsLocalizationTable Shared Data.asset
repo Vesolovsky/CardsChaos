@@ -1651,6 +1651,158 @@ MonoBehaviour:
     m_Key: ID_Set_TheFurnaceBelow
     m_Metadata:
       m_Items: []
+  - m_Id: 101266240564580400
+    m_Key: ID_LetterTitle_DuplicatesSetAside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580401
+    m_Key: ID_LetterTitle_OldTimes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580402
+    m_Key: ID_LetterTitle_ShowThemTheAlbum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580403
+    m_Key: ID_LetterTitle_ThatOneCard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580404
+    m_Key: ID_LetterTitle_FromTheo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580405
+    m_Key: ID_LetterTitle_ComingBack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580406
+    m_Key: ID_LetterTitle_ItCanWait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580407
+    m_Key: ID_LetterTitle_TheFirstPages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580408
+    m_Key: ID_LetterTitle_OneMoreQuestion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580409
+    m_Key: ID_LetterTitle_IHaveToTellYou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580410
+    m_Key: ID_LetterTitle_HeKnewAllAlong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580411
+    m_Key: ID_LetterTitle_IRemember
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580412
+    m_Key: ID_LetterTitle_TheReply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580413
+    m_Key: ID_LetterTitle_TheLastLetter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580414
+    m_Key: ID_LetterTitle_AllInPlace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580415
+    m_Key: ID_LetterTitle_GrandCollector
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580416
+    m_Key: ID_Level2Letter_DuplicatesSetAside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580417
+    m_Key: ID_Level2Letter_OldTimes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580418
+    m_Key: ID_Level2Letter_ShowThemTheAlbum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580419
+    m_Key: ID_Level2Letter_ThatOneCard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580420
+    m_Key: ID_Level2Letter_FromTheo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580421
+    m_Key: ID_Level2Letter_ComingBack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580422
+    m_Key: ID_Level2Letter_TheTableCanWait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580423
+    m_Key: ID_Level2Letter_TheFirstPages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580424
+    m_Key: ID_Level2Letter_OneMoreQuestion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580425
+    m_Key: ID_Level2Letter_IHaveToTellYou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580426
+    m_Key: ID_Level2Letter_HeKnewAllAlong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580427
+    m_Key: ID_Level2Letter_IRemember
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580428
+    m_Key: ID_Level2Letter_TheReply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580429
+    m_Key: ID_Level2Letter_TheLastMessage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580430
+    m_Key: ID_Level2Letter_AllInPlace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580431
+    m_Key: ID_Level2Letter_GrandCollector
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580432
+    m_Key: ID_TimeSkip_OlderLettersAround
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580433
+    m_Key: ID_TimeSkip_AWeekWentBy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580434
+    m_Key: ID_TimeSkip_AnotherWeekWentBy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580435
+    m_Key: ID_TimeSkip_AFewDaysWentBy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580436
+    m_Key: ID_TimeSkip_AFewWeeksWentBy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580437
+    m_Key: ID_TimeSkip_NewLettersTurnedUp
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

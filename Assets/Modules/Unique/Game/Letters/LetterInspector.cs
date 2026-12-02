@@ -104,7 +104,7 @@ namespace Vesolovsky.Game.Letters
             else
             {
                 LetterAuthorInfo authorInfo = _settings?.GetAuthor(letter.Author);
-                string signature = authorInfo != null ? authorInfo.DisplayName : string.Empty;
+                string signature = authorInfo != null && !letter.IsUnsigned ? authorInfo.DisplayName : string.Empty;
                 TMP_FontAsset font = authorInfo != null ? authorInfo.Font : null;
 
                 // The author's hand is the letter's character, so English keeps it. Another script

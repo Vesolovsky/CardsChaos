@@ -73,33 +73,8 @@ namespace Vesolovsky.Game.Letters
     /// </summary>
     public class LetterArchive : ITickable, ILetterArchive, IDisposable
     {
-        /// <summary>
-        /// The order the shelf stands in: the order <see cref="LetterId"/> declares them, which
-        /// keeps each correspondent's notes together and ends on the certificate.
-        ///
-        /// Written out rather than read off the enum because <see cref="Enum.GetValues"/> hands back
-        /// ids sorted by their number, and the numbers are arbitrary - sorted, the endgame
-        /// certificate comes second and the opening letter fourth. Anything the enum has and this
-        /// list does not is appended rather than dropped, so a letter added later still appears; put
-        /// it in its place here to have it read in order.
-        /// </summary>
-        private static readonly LetterId[] ShelfOrder =
-        {
-            LetterId.TheGranCollector_WelcomeLetter,
-            LetterId.TheGranCollector_UnderBigPileLetter,
-            LetterId.TheGranCollector_TheRightPage,
-            LetterId.TheGranCollector_GotCarriedAway,
-            LetterId.TheGranCollector_LoveLetterHesitate,
-            LetterId.TheGranCollector_LoveLetter,
-            LetterId.TheGranCollector_WasThatMagic,
-            LetterId.TheGranCollector_IrritatedProgress,
-            LetterId.TheGranCollector_Admire,
-            LetterId.Mira_WelcomeLetter,
-            LetterId.Mira_IgnoreGrandCollector,
-            LetterId.Mira_FinishTheCollection,
-            LetterId.Mira_UniqueWands,
-            LetterId.CertificateLetter,
-        };
+        // The order the shelf stands in, and which letters are on it at all, is per level: see
+        // LetterShelf. Each level keeps its own read-letter list in the save.
 
         // What the certificate's row is named. It is the one letter in the game authored with no
         // author, so without this its row would be the only blank one on the shelf - and it would
@@ -137,6 +112,24 @@ namespace Vesolovsky.Game.Letters
                 { LetterId.Mira_FinishTheCollection, "The Thousandth Card" },
                 { LetterId.Mira_UniqueWands, "My Old Wands" },
                 { LetterId.CertificateLetter, "The Collection, Restored" },
+
+                // Level 2, the apartment.
+                { LetterId.Level2_DuplicatesSetAside, "Duplicates Set Aside" },
+                { LetterId.Level2_OldTimes, "Old Times" },
+                { LetterId.Level2_ShowThemTheAlbum, "Show Them the Album" },
+                { LetterId.Level2_ThatOneCard, "That One Card" },
+                { LetterId.Level2_FromTheo, "From Theo" },
+                { LetterId.Level2_ComingBack, "Coming Back" },
+                { LetterId.Level2_TheTableCanWait, "It Can Wait" },
+                { LetterId.Level2_TheFirstPages, "The First Pages" },
+                { LetterId.Level2_OneMoreQuestion, "One More Question" },
+                { LetterId.Level2_IHaveToTellYou, "I Have to Tell You" },
+                { LetterId.Level2_HeKnewAllAlong, "He Knew All Along" },
+                { LetterId.Level2_IRemember, "I Remember" },
+                { LetterId.Level2_TheReply, "The Reply" },
+                { LetterId.Level2_TheLastMessage, "The Last Letter" },
+                { LetterId.Level2_AllInPlace, "All in Place" },
+                { LetterId.Level2_GrandCollector, "Grand Collector" },
             };
 
         private readonly IWorldInteractionLock _worldLock;
@@ -349,30 +342,11 @@ namespace Vesolovsky.Game.Letters
 
         // --- The shelf ---
 
-        private static IReadOnlyList<LetterId> Order => OrderCache.Value;
-
         /// <summary>
-        /// The shelf order, with any id the enum has and <see cref="ShelfOrder"/> forgot appended, so
-        /// a letter added later shows up somewhere rather than nowhere. Built once.
+        /// The shelf of the level being played. Read off the save each time rather than cached:
+        /// the save object is swapped on a new game or a level change, and the answer moves with it.
         /// </summary>
-        private static class OrderCache
-        {
-            internal static readonly IReadOnlyList<LetterId> Value = Build();
-
-            private static IReadOnlyList<LetterId> Build()
-            {
-                var order = new List<LetterId>(ShelfOrder);
-                var known = new HashSet<LetterId>(ShelfOrder);
-
-                foreach (LetterId id in (LetterId[])Enum.GetValues(typeof(LetterId)))
-                {
-                    if (known.Add(id))
-                        order.Add(id);
-                }
-
-                return order;
-            }
-        }
+        private IReadOnlyList<LetterId> Order => LetterShelf.For(_saveService?.CurrentSave);
 
         private LetterArchiveEntry[] BuildEntries()
         {
@@ -540,7 +514,7 @@ namespace Vesolovsky.Game.Letters
             }
 
             LetterAuthorInfo authorInfo = _settings?.GetAuthor(letter.Author);
-            string signature = authorInfo != null ? authorInfo.DisplayName : string.Empty;
+            string signature = authorInfo != null && !letter.IsUnsigned ? authorInfo.DisplayName : string.Empty;
             TMP_FontAsset font = authorInfo != null ? authorInfo.Font : null;
 
             // The author's hand, unless the language cannot be written in it - the same swap the
