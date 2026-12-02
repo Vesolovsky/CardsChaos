@@ -27,6 +27,18 @@ namespace Vesolovsky.Game.Services.Save
         public const string Level2SceneName = "Level2ApartmentScene";
 
         public static string SceneName(int level) => level == Second ? Level2SceneName : "GameplayScene";
+
+        /// <summary>The level a scene is played as, or 0 for a scene that is not a level's room.</summary>
+        public static int OfScene(string sceneName)
+        {
+            for (int level = First; level <= Last; level++)
+            {
+                if (SceneName(level) == sceneName)
+                    return level;
+            }
+
+            return 0;
+        }
     }
 
     /// <summary>
