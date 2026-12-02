@@ -126,6 +126,11 @@ namespace Vesolovsky.Game.Services.Save
                 TryApplyPlayerPose(worldResult.World);
             }
 
+            // Arriving through a portal beats both the saved pose and the authored one: the player
+            // steps out of the portal, not into wherever they last stood here. Outside the block
+            // above because the first visit to a level has no saved room yet.
+            TryApplyArrival();
+
             // Outside the block above on purpose: a new game has no saved room, but its authored
             // cards can still lie where a piece of furniture now stands.
             int cleared = TryClearCardsFromVolumes();
@@ -1009,6 +1014,34 @@ namespace Vesolovsky.Game.Services.Save
                 // Keep the current authored pose. Card state is already complete and safe to save.
                 Debug.LogError(
                     $"[{nameof(WorldSaveService)}] The saved player pose could not be restored.");
+                Debug.LogException(exception);
+            }
+        }
+
+        /// <summary>
+        /// Stands the player at the level's <see cref="Vesolovsky.Game.Levels.LevelArrivalPoint"/>
+        /// when this room was reached through a portal. The arrival is taken either way, so a later
+        /// load from the menu never mistakes itself for one. Guarded like the pose restore: a failure
+        /// keeps whatever pose the camera already has.
+        /// </summary>
+        private void TryApplyArrival()
+        {
+            try
+            {
+                if (!LevelArrival.Consume())
+                    return;
+
+                var point = UnityEngine.Object.FindFirstObjectByType<Vesolovsky.Game.Levels.LevelArrivalPoint>();
+                Camera camera = _cameraService?.MainCamera;
+                if (point == null || camera == null)
+                    return;
+
+                camera.transform.position = point.Position;
+                _cameraHeading?.SetAim(point.Yaw, point.Pitch);
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError($"[{nameof(WorldSaveService)}] The arrival pose could not be applied.");
                 Debug.LogException(exception);
             }
         }

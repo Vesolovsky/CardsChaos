@@ -7,6 +7,27 @@ using Zenject;
 
 namespace Vesolovsky.Game.Services.Save
 {
+    /// <summary>
+    /// Whether the room now opening was reached through a portal rather than loaded from the menu.
+    /// Set by <see cref="LevelTravel"/> just before it opens the level it switched to, and taken -
+    /// once - by the room's restore, which then stands the player at the level's arrival point
+    /// (see <c>LevelArrivalPoint</c>) instead of where they last stood in it.
+    /// </summary>
+    public static class LevelArrival
+    {
+        private static bool _pending;
+
+        internal static void MarkPending() => _pending = true;
+
+        /// <summary>True once after a portal trip; false on every other load.</summary>
+        public static bool Consume()
+        {
+            bool pending = _pending;
+            _pending = false;
+            return pending;
+        }
+    }
+
     /// <summary>Takes the player from the level they are in to another one, through a portal.</summary>
     public interface ILevelTravel
     {
@@ -83,6 +104,12 @@ namespace Vesolovsky.Game.Services.Save
                 if (!switched)
                     Debug.LogError($"[{nameof(LevelTravel)}] Could not move the save to level {level}; " +
                                    $"going back to level {from}.");
+
+                // Only a trip that arrived somewhere new stands the player at that level's arrival
+                // point; falling back to the room just left keeps them where they were in it.
+                LevelArrival.Consume();
+                if (switched)
+                    LevelArrival.MarkPending();
 
                 await Load(GameLevels.SceneName(switched ? level : from));
 

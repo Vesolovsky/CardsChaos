@@ -12,7 +12,6 @@ using Vesolovsky.Game.Interactables;
 using Vesolovsky.Game.Levels;
 using Vesolovsky.Game.MainMenu;
 using Vesolovsky.Game.Services.Save;
-using Zenject;
 using Object = UnityEngine.Object;
 
 // The namespace the project's other builders use - see MainMenuNewsBuilder for why it is not
@@ -21,13 +20,12 @@ namespace Vesolovsky.Game.Views.Editor
 {
     /// <summary>
     /// Wires the way between the levels: the portal prefab, the door in the house that opens on it
-    /// once level 1 is finished, level 2's own gameplay scene with the portal back, the empty scene
-    /// a trip passes through, the menu's level 2 album and the build list.
+    /// once level 1 is finished, the empty scene a trip passes through, the menu's level 2 album and
+    /// the build list.
     ///
-    /// Rerunnable. Level 2's gameplay scene is copied from level 1's only the first time - after
-    /// that it is the level's own, and a rerun only replaces the parts it put there (the room, the
-    /// portal back) and leaves everything else as it was found. In level 1 it touches the door and
-    /// its own portal, nothing else.
+    /// Level 2 is the apartment (Level2ApartmentScene), finished by hand; this never opens or
+    /// rebuilds it, it only keeps it in the build list. Rerunnable. In level 1 it touches the door
+    /// and its own portal, nothing else.
     /// </summary>
     public static class LevelFlowBuilder
     {
@@ -37,40 +35,24 @@ namespace Vesolovsky.Game.Views.Editor
         private const string TransitScenePath = Home + "/" + GameLevels.TransitSceneName + ".unity";
 
         private const string Level1ScenePath = "Assets/Modules/Unique/Game/GameplayScene.unity";
-        private const string Level2ScenePath = "Assets/Modules/Unique/Game/Level2/Level2GameplayScene.unity";
+        private const string Level2ScenePath =
+            "Assets/Modules/Unique/Game/Level2Apartment/" + GameLevels.Level2SceneName + ".unity";
+
+        // Level 2's earlier scene (the tower, then the dungeon), dropped from the build list wherever
+        // it is still listed.
+        private const string RetiredLevel2ScenePath = "Assets/Modules/Unique/Game/Level2/Level2GameplayScene.unity";
         private const string MainMenuScenePath = "Assets/Modules/Unique/Game/MainMenu/MainMenu.unity";
-        private const string Level2EnvironmentPath = "Assets/Modules/Unique/Game/Level2/Level2Environment.prefab";
         private const string Level2CatalogPath = "Assets/Modules/Unique/Game/Level2/Level2CardCatalog.asset";
-        private const string ArchModelPath = "Assets/PolygonDungeon/Prefabs/Environments/Walls/SM_Env_Door_Frame_Round_01.prefab";
 
         private const string Level1DoorPath = "Enviro/Assets_Proxy_Door_Proxy_208";
         private const string Level1PortalName = "LevelPortal_ToLevel2";
-        private const string Level2PortalName = "LevelPortal_ToLevel1";
-        private const string Level2ArchName = "PortalArch";
-
-        // Where level 2's way back stands: the far end of the observatory balcony, facing the tower.
-        private static readonly Vector3 Level2PortalPosition = new Vector3(8.3f, -0.68f, 0f);
-
-        // The prefab's opening is sized for the house's door (0.70 x 1.56); the dungeon door frame's is larger.
-        private const float Level2PortalScale = 1.25f;
-
-        // Level 1 roots that are the house itself - its furniture, its cards, its letters - and so
-        // have no place in the copy that becomes level 2.
-        private static readonly string[] Level1OnlyRoots =
-        {
-            "Enviro", "EnviroCards", "Letters", "TrailerThingies", "EnviroAmbient", "Plane", "Floors",
-            "FogOfWar", Level1PortalName,
-        };
 
         [MenuItem("CardsChaos/Levels/Build Level Flow")]
         public static void BuildAll()
         {
-            Level2Builder.BuildAll();
-
             BuildPortalPrefab();
             EnsureTransitScene();
             CardCatalog catalog = EnsureLevel2Catalog();
-            BuildLevel2Scene(catalog);
             BuildLevel1Portal();
             WireMainMenu(catalog);
             EnsureBuildSettings();
@@ -303,91 +285,6 @@ namespace Vesolovsky.Game.Views.Editor
             return catalog;
         }
 
-        private static void BuildLevel2Scene(CardCatalog catalog)
-        {
-            if (!File.Exists(Level2ScenePath))
-                AssetDatabase.CopyAsset(Level1ScenePath, Level2ScenePath);
-
-            Scene scene = EditorSceneManager.OpenScene(Level2ScenePath, OpenSceneMode.Single);
-
-            foreach (GameObject root in scene.GetRootGameObjects())
-            {
-                if (Level1OnlyRoots.Contains(root.name) || root.name == "Level2Environment"
-                    || root.name == Level2PortalName || root.name == Level2ArchName)
-                    Object.DestroyImmediate(root);
-            }
-
-            var environment = AssetDatabase.LoadAssetAtPath<GameObject>(Level2EnvironmentPath);
-            PrefabUtility.InstantiatePrefab(environment, scene);
-
-            // The arch on the balcony and the portal home inside it.
-            var archModel = AssetDatabase.LoadAssetAtPath<GameObject>(ArchModelPath);
-            var arch = (GameObject)PrefabUtility.InstantiatePrefab(archModel, scene);
-            arch.name = Level2ArchName;
-            arch.transform.position = Level2PortalPosition;
-            arch.transform.rotation = Quaternion.Euler(0f, 90f, 0f) * archModel.transform.rotation;
-            arch.transform.localScale = archModel.transform.localScale * 0.72f;
-
-            GameObject portal = Portal(scene, Level2PortalName,
-                Level2PortalPosition, Quaternion.Euler(0f, 90f, 0f));
-            portal.transform.localScale = Vector3.one * Level2PortalScale;
-            Configure(portal, GameLevels.First, true, null, 0f);
-
-            // Night, as in the tower's own preview scene.
-            GameObject Root(string name) => scene.GetRootGameObjects().FirstOrDefault(x => x.name == name);
-            GameObject sun = Root("Directional Light");
-            if (sun != null)
-            {
-                var light = sun.GetComponent<Light>();
-                light.color = new Color(0.55f, 0.65f, 1f);
-                light.intensity = 0.35f;
-                sun.transform.rotation = Quaternion.Euler(38f, 225f, 0f);
-            }
-
-            GameObject secondSun = Root("Directional Light_01");
-            if (secondSun != null)
-                secondSun.SetActive(false);
-
-            GameObject cameraRig = Root("Main Camera");
-            if (cameraRig != null && cameraRig.TryGetComponent(out Camera camera))
-            {
-                camera.clearFlags = CameraClearFlags.SolidColor;
-                camera.backgroundColor = new Color(0.03f, 0.035f, 0.09f);
-            }
-
-            RenderSettings.skybox = null;
-            RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.30f, 0.32f, 0.52f);
-            RenderSettings.ambientEquatorColor = new Color(0.26f, 0.22f, 0.32f);
-            RenderSettings.ambientGroundColor = new Color(0.13f, 0.10f, 0.09f);
-            RenderSettings.fog = false;
-
-            // The two room fixtures of the card game, moved off the house's floor plan into the tower.
-            Move(Root("DuplicatesBox"), new Vector3(0.95f, -0.68f, -1.95f));
-            Move(Root("MissingCardDropSpot"), new Vector3(-0.9f, -0.38f, -0.4f));
-
-            GameObject context = Root("SceneContext");
-            if (context != null)
-            {
-                var cards = context.GetComponentInChildren<CardsInstaller>(true);
-                if (cards != null)
-                {
-                    var so = new SerializedObject(cards);
-                    so.FindProperty("catalog").objectReferenceValue = catalog;
-                    so.ApplyModifiedPropertiesWithoutUndo();
-                }
-
-                AddInstaller<InteractablesInstaller>(context);
-            }
-            else
-            {
-                Debug.LogError("[LevelFlowBuilder] Level 2's scene has no SceneContext.");
-            }
-
-            EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
-        }
-
         private static void BuildLevel1Portal()
         {
             Scene scene = EditorSceneManager.OpenScene(Level1ScenePath, OpenSceneMode.Single);
@@ -405,14 +302,27 @@ namespace Vesolovsky.Game.Views.Editor
                 return;
             }
 
+            // The room's side is where the letters land after sliding in under the door.
+            Vector3 roomPoint = RoomSideOfDoor(scene, door.transform.position);
+            PortalInDoorway(scene, Level1PortalName, door, roomPoint, GameLevels.Second, false,
+                door.transform.rotation, out _);
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        /// <summary>
+        /// A portal filling the doorway <paramref name="door"/> hangs in, on the room's side, with the
+        /// door set to swing open into the room - never through the wall behind it - when the portal
+        /// opens. Replaces nothing; the callers clear their own old portal first.
+        /// </summary>
+        private static GameObject PortalInDoorway(Scene scene, string name, GameObject door, Vector3 roomPoint,
+            int level, bool alwaysOpen, Quaternion rotation, out Vector3 doorway)
+        {
             // The door has to move now, so it can no longer be batched into the static house.
             foreach (Transform part in door.GetComponentsInChildren<Transform>(true))
                 GameObjectUtility.SetStaticEditorFlags(part.gameObject, 0);
 
-            // The door is set in a solid wall, so it swings into the room, like any door opening
-            // towards the one who opened it - never through the wall behind. The room's side is where
-            // the letters land after sliding in under it.
-            Vector3 roomPoint = RoomSideOfDoor(scene, door.transform.position);
             Bounds closed = BoundsOf(door);
             Quaternion rest = door.transform.localRotation;
             float best = 95f, bestDistance = float.MaxValue;
@@ -430,16 +340,21 @@ namespace Vesolovsky.Game.Views.Editor
             door.transform.localRotation = rest;
 
             // The portal fills the doorway, just proud of the wall the door was hung on.
-            Vector3 away = Flat(closed.center) - Flat(roomPoint);
-            Vector3 normal = Mathf.Abs(away.x) > Mathf.Abs(away.z) ? new Vector3(Mathf.Sign(away.x), 0f, 0f)
+            Vector3 normal = AwayFromRoom(closed, roomPoint);
+            doorway = new Vector3(closed.center.x, door.transform.position.y, closed.center.z);
+            Vector3 position = doorway - normal * 0.04f;
+
+            GameObject portal = Portal(scene, name, position, rotation);
+            Configure(portal, level, alwaysOpen, door.transform, best);
+            return portal;
+        }
+
+        // The wall's outward normal, snapped to the nearer world axis: the walls run along X and Z.
+        private static Vector3 AwayFromRoom(Bounds door, Vector3 roomPoint)
+        {
+            Vector3 away = Flat(door.center) - Flat(roomPoint);
+            return Mathf.Abs(away.x) > Mathf.Abs(away.z) ? new Vector3(Mathf.Sign(away.x), 0f, 0f)
                 : new Vector3(0f, 0f, Mathf.Sign(away.z));
-            Vector3 position = new Vector3(closed.center.x, door.transform.position.y, closed.center.z) - normal * 0.04f;
-
-            GameObject portal = Portal(scene, Level1PortalName, position, door.transform.rotation);
-            Configure(portal, GameLevels.Second, false, door.transform, best);
-
-            EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
         }
 
         private static void WireMainMenu(CardCatalog catalog)
@@ -464,16 +379,41 @@ namespace Vesolovsky.Game.Views.Editor
             EditorSceneManager.SaveScene(scene);
         }
 
+        /// <summary>
+        /// Level 2's scene and the transit scene in the build list, and the retired level 2 scene
+        /// out of it - in its place, so the order the list was arranged in is kept. Also runs on every
+        /// script reload: the game loads level 2 by name, and a list still naming the retired scene
+        /// would leave the portal leading nowhere.
+        /// </summary>
+        [InitializeOnLoadMethod]
         private static void EnsureBuildSettings()
         {
-            List<EditorBuildSettingsScene> scenes = EditorBuildSettings.scenes.ToList();
+            EditorBuildSettingsScene[] current = EditorBuildSettings.scenes;
+            List<EditorBuildSettingsScene> scenes = current.ToList();
+
+            int retired = scenes.FindIndex(x => x.path == RetiredLevel2ScenePath);
+            if (retired >= 0)
+            {
+                scenes.RemoveAt(retired);
+                if (scenes.All(x => x.path != Level2ScenePath))
+                    scenes.Insert(retired, new EditorBuildSettingsScene(Level2ScenePath, true));
+            }
+
             foreach (string path in new[] { Level2ScenePath, TransitScenePath })
             {
-                if (scenes.All(x => x.path != path))
+                if (scenes.All(x => x.path != path) && File.Exists(path))
                     scenes.Add(new EditorBuildSettingsScene(path, true));
             }
 
-            EditorBuildSettings.scenes = scenes.ToArray();
+            bool changed = scenes.Count != current.Length;
+            for (int i = 0; !changed && i < scenes.Count; i++)
+                changed = scenes[i].path != current[i].path;
+
+            if (changed)
+            {
+                EditorBuildSettings.scenes = scenes.ToArray();
+                Debug.Log("[LevelFlowBuilder] Build list updated: level 2 is " + Level2ScenePath + ".");
+            }
         }
 
         // ---------------------------------------------------------------- helpers
@@ -494,32 +434,6 @@ namespace Vesolovsky.Game.Views.Editor
                 portal.transform.Find("Portal").gameObject,
                 portal.transform.Find("Portal").GetComponent<Collider>());
             PrefabUtility.RecordPrefabInstancePropertyModifications(component);
-        }
-
-        private static void AddInstaller<T>(GameObject context) where T : MonoInstaller
-        {
-            var sceneContext = context.GetComponent<SceneContext>();
-            T installer = context.GetComponentInChildren<T>(true);
-            if (installer == null)
-                installer = context.AddComponent<T>();
-
-            var so = new SerializedObject(sceneContext);
-            SerializedProperty list = so.FindProperty("_monoInstallers");
-            for (int i = 0; i < list.arraySize; i++)
-            {
-                if (list.GetArrayElementAtIndex(i).objectReferenceValue == installer)
-                    return;
-            }
-
-            list.arraySize++;
-            list.GetArrayElementAtIndex(list.arraySize - 1).objectReferenceValue = installer;
-            so.ApplyModifiedPropertiesWithoutUndo();
-        }
-
-        private static void Move(GameObject go, Vector3 position)
-        {
-            if (go != null)
-                go.transform.position = position;
         }
 
         private static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);

@@ -7,7 +7,7 @@ namespace Vesolovsky.Game.Services.Save
 {
     /// <summary>
     /// The game's levels and the scenes they are played in. Level 1 is the house; level 2 the
-    /// wizard's tower, reached through the portal that opens once level 1 is finished.
+    /// apartment, reached through the portal that opens once level 1 is finished.
     /// </summary>
     public static class GameLevels
     {
@@ -23,7 +23,10 @@ namespace Vesolovsky.Game.Services.Save
         /// <summary>The level a save is on. Zero - a save from before levels - is level 1.</summary>
         public static int Of(GameSave save) => save == null || !IsLevel(save.CurrentLevel) ? First : save.CurrentLevel;
 
-        public static string SceneName(int level) => level == Second ? "Level2GameplayScene" : "GameplayScene";
+        /// <summary>Level 2's scene. It has to be in the build list - LevelFlowBuilder keeps it there.</summary>
+        public const string Level2SceneName = "Level2ApartmentScene";
+
+        public static string SceneName(int level) => level == Second ? Level2SceneName : "GameplayScene";
     }
 
     /// <summary>
