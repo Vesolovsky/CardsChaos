@@ -42,7 +42,8 @@ namespace Vesolovsky.Core.Services
     }
 
     /// <summary>
-    /// Walks the main camera around the room on WASD / arrow keys.
+    /// Walks the main camera around the room on WASD / arrow keys, or the left stick of a gamepad
+    /// (the Steam Deck's left stick in its official configuration) - both at once if need be.
     ///
     /// Movement is flattened onto the horizontal plane and follows the camera's own yaw,
     /// so "forward" is whichever way the camera faces rather than a fixed world axis -
@@ -142,7 +143,7 @@ namespace Vesolovsky.Core.Services
             Keyboard keyboard = Keyboard.current;
             Camera camera = _cameraService.MainCamera;
 
-            if (keyboard == null || camera == null)
+            if ((keyboard == null && Gamepad.current == null) || camera == null)
             {
                 _footstepDistance = 0f;
                 return;
@@ -268,17 +269,26 @@ namespace Vesolovsky.Core.Services
             float x = 0f;
             float z = 0f;
 
-            if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed)
-                x -= 1f;
+            if (keyboard != null)
+            {
+                if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed)
+                    x -= 1f;
 
-            if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed)
-                x += 1f;
+                if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed)
+                    x += 1f;
 
-            if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed)
-                z -= 1f;
+                if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed)
+                    z -= 1f;
 
-            if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed)
-                z += 1f;
+                if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed)
+                    z += 1f;
+            }
+
+            // Added to the keys rather than chosen over them; the clamp below keeps the two
+            // together from going faster than either alone. A part tilt walks at part speed.
+            Vector2 stick = GamepadSticks.Left;
+            x += stick.x;
+            z += stick.y;
 
             if (x == 0f && z == 0f)
                 return Vector3.zero;

@@ -127,6 +127,8 @@ namespace Vesolovsky.Core.Services.Input
             LoadSavedBindingOverrides();
             RefreshBindingInfo();
             _asset.Enable();
+
+            ControllerPrompts.StyleChanged += OnPromptStyleChanged;
         }
 
         public InputAction Find(string actionName)
@@ -163,6 +165,12 @@ namespace Vesolovsky.Core.Services.Input
         {
             if (!TryGetBindingInfo(actionName, out GameInputBindingInfo bindingInfo))
                 return "?";
+
+            // On a Steam Deck the prompt names the Deck button the official controller config maps
+            // onto this key. Null for keys that config does not map, which keep their key name.
+            string controllerGlyph = ControllerPrompts.ControllerGlyphForBinding(bindingInfo.EffectivePath);
+            if (controllerGlyph != null)
+                return controllerGlyph;
 
             // Gameplay hints have historically used keycap-like upper-case labels. Settings drafts
             // use InputRebindDraft.GetDisplay(), which keeps Unity's friendly title casing.
@@ -231,9 +239,15 @@ namespace Vesolovsky.Core.Services.Input
 
         public void Dispose()
         {
+            ControllerPrompts.StyleChanged -= OnPromptStyleChanged;
+
             if (_asset != null)
                 _asset.Disable();
         }
+
+        // Prompts read Display(), so a change between key names and Deck glyphs redraws them the
+        // same way a rebind does.
+        private void OnPromptStyleChanged() => BindingsChanged?.Invoke();
 
         private void LoadSavedBindingOverrides()
         {

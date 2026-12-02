@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.UISystem.UIComponents;
 
 namespace Vesolovsky.Game.Views
@@ -33,8 +34,24 @@ namespace Vesolovsky.Game.Views
 
         public void SetBindingText(string value)
         {
-            if (currentBindingText != null)
-                currentBindingText.SetText(string.IsNullOrWhiteSpace(value) ? "-" : value);
+            if (currentBindingText == null)
+                return;
+
+            // A Steam Deck button glyph is an inline sprite and needs rich text.
+            if (ControllerPrompts.IsGlyph(value))
+                currentBindingText.richText = true;
+
+            currentBindingText.SetText(string.IsNullOrWhiteSpace(value) ? "-" : value);
+        }
+
+        /// <summary>Turns the row's rebind and reset buttons on or off (off on a Steam Deck).</summary>
+        public void SetRebindable(bool rebindable)
+        {
+            if (rebindButton != null)
+                rebindButton.interactable = rebindable;
+
+            if (resetButton != null)
+                resetButton.interactable = rebindable;
         }
     }
 }

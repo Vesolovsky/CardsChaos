@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Vesolovsky.Core.UISystem.UIComponents;
 using Vesolovsky.Game.Upgrades;
+using Vesolovsky.Core.Services.Input;
 
 namespace Vesolovsky.Game.Views.GameplayHud
 {
@@ -285,7 +286,7 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
             if (_viewModel.IsSkillReady(skillId))
             {
-                label.SetText(string.Format(labelFormat, _viewModel.GetSkillKeyDisplay(skillId)));
+                label.SetText(ControllerPrompts.FormatLabel(labelFormat, _viewModel.GetSkillKeyDisplay(skillId)));
                 _shownSeconds = -1;
             }
             else

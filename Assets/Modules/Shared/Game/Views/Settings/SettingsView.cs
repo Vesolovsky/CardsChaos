@@ -494,7 +494,18 @@ namespace Vesolovsky.Game.Views
         {
             KeyBindEntry entry = FindInputEntry(actionName);
             if (entry != null)
-                entry.SetBindingText(ViewModel.InputDraft.GetDisplay(actionName));
+                entry.SetBindingText(BindingTextFor(actionName));
+        }
+
+        /// <summary>
+        /// What a row shows for its binding: the key, or on a Steam Deck the Deck button that the
+        /// official controller config maps onto that key (falling back to the key for one it does
+        /// not map).
+        /// </summary>
+        private string BindingTextFor(string actionName)
+        {
+            string glyph = ControllerPrompts.ControllerGlyphForBinding(ViewModel.InputDraft.GetPath(actionName));
+            return glyph ?? ViewModel.InputDraft.GetDisplay(actionName);
         }
 
         private void RefreshInputControls()
@@ -502,14 +513,23 @@ namespace Vesolovsky.Game.Views
             if (keyBindEntries == null || ViewModel.InputDraft == null)
                 return;
 
+            // On a Steam Deck the buttons are remapped in Steam Input, not here: a key rebound in
+            // this list would only make the prompts name the wrong Deck button. The rows still
+            // show which button does what; they just cannot be changed.
+            bool rebindable = !ControllerPrompts.UsesControllerGlyphs;
+            if (inputResetButton != null)
+                inputResetButton.interactable = rebindable;
+
             foreach (KeyBindEntry entry in keyBindEntries)
             {
                 if (entry == null || string.IsNullOrWhiteSpace(entry.ActionName))
                     continue;
 
+                entry.SetRebindable(rebindable);
+
                 try
                 {
-                    entry.SetBindingText(ViewModel.InputDraft.GetDisplay(entry.ActionName));
+                    entry.SetBindingText(BindingTextFor(entry.ActionName));
                 }
                 catch (ArgumentException exception)
                 {
