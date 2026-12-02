@@ -44834,7 +44834,7 @@ MonoBehaviour:
     - Author: 962438
       DisplayName: 'Mira Finch
 
-        <i><size=20>~The Wandering Collector</size></i>'
+        <i><size=28>~The Wandering Collector</size></i>'
       Font: {fileID: 11400000, guid: 1ad357919b4169644847efda15d73880, type: 2}
     Triggers:
     - Kind: 0
