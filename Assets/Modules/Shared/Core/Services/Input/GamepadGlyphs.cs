@@ -107,6 +107,15 @@ namespace Vesolovsky.Core.Services.Input
             if (string.IsNullOrWhiteSpace(bindingPath))
                 return "-";
 
+            // On a Steam Deck every prompt names the Deck's own control, drawn from the Deck sheet -
+            // for a pad binding (Steam handing the game the Deck as a gamepad) and for a key or
+            // mouse button the official Steam Input configuration puts on a Deck control alike, so
+            // touching the trackpad never turns the prompts back into keys. Anything the Deck has
+            // no control for keeps its ordinary prompt below.
+            string deck = SteamDeckGlyph(bindingPath);
+            if (deck != null)
+                return deck;
+
             bool pad = bindingPath.TrimStart().StartsWith("<Gamepad>", System.StringComparison.OrdinalIgnoreCase);
 
             // Only a pad has two possible answers for one path, so only a pad needs the family in
@@ -121,6 +130,15 @@ namespace Vesolovsky.Core.Services.Input
             Resolved[key] = resolved;
 
             return resolved;
+        }
+
+        private static string SteamDeckGlyph(string bindingPath)
+        {
+            if (!Vesolovsky.Core.Services.Settings.SteamDeckDetector.IsSteamDeck)
+                return null;
+
+            string name = SteamDeckLayout.GlyphForAnyBinding(bindingPath);
+            return name != null ? ControllerGlyphSprites.Tag(name) : null;
         }
 
         /// <summary>

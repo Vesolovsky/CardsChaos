@@ -48,6 +48,14 @@ namespace Vesolovsky.Core.Services.Save
         /// boot to the last-played slot, and changed only together with the save itself.
         /// </summary>
         int ActiveSlot { get; }
+
+        /// <summary>
+        /// Raised after <see cref="ISaveService{T}.ReloadFromDisk"/> has replaced the in-memory save
+        /// with the active slot's copy on disk, on the main thread. Same reason to listen as
+        /// <see cref="Cleared"/> and <see cref="SlotChanged"/>: anything holding its own index of
+        /// the save has to throw it away and rebuild from the new one.
+        /// </summary>
+        event Action Reloaded;
     }
 
     public interface ISaveService<out T> : ISaveLifecycle where T : IGameSave
@@ -73,6 +81,13 @@ namespace Vesolovsky.Core.Services.Save
         public void ClearSave();
 
         /// <summary>
+        /// Throws away every in-memory change since the last write and goes back to what is on
+        /// disk (or to a fresh save, if nothing has been written yet). For the player saying
+        /// "don't save" on the way out with auto-save off - without this the unsaved progress
+        /// would still be in memory, and the next Continue or write would bring it back.
+        /// <see cref="CurrentSave"/> is a new object afterwards; read it again rather than keeping it.
+        /// </summary>
+        public UniTask ReloadFromDisk();
         /// The active slot's save. Never null once the save service has initialized - a file that
         /// is missing or cannot be read is answered with a new game rather than with nothing.
         /// </summary>

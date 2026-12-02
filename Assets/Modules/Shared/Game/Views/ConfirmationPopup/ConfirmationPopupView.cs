@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -40,9 +41,16 @@ namespace Vesolovsky.Game.Views
         // the screen that asked would be told both yes and no.
         [NonSerialized] private bool _answered;
 
+        // The third answer, built from the Confirm button when the question asks for one.
+        [NonSerialized] private VButton _alternateButton;
+
+        private DiContainer _container;
+
         [Inject]
-        private void InjectPopupInput([InjectOptional] IInputActions input)
+        private void InjectPopupInput(DiContainer container, [InjectOptional] IInputActions input)
         {
+            _container = container;
+
             if (input == null)
                 return;
 
@@ -78,6 +86,12 @@ namespace Vesolovsky.Game.Views
                 declineButton.Bind(OnDeclineButton);
             }
 
+            SetLabel(confirmButton, ViewModel.ConfirmLabel);
+            SetLabel(declineButton, ViewModel.DeclineLabel);
+
+            if ((ViewModel.Buttons & ConfirmationPopupButtons.Alternate) != 0)
+                CreateAlternateButton();
+
             LockNavigationToPopup();
 
             base.InitialViewSetup(viewInitData);
@@ -101,17 +115,31 @@ namespace Vesolovsky.Game.Views
         /// </summary>
         private void LockNavigationToPopup()
         {
-            VButton confirm = ActiveOrNull(confirmButton);
-            VButton decline = ActiveOrNull(declineButton);
+            // The row in the order it stands on screen: Confirm, the alternate answer when there
+            // is one, Decline. Each button points at its neighbours and the ends wrap round, so
+            // no direction leads off the popup - with two buttons that is the same toggle as ever.
+            var row = new System.Collections.Generic.List<VButton>(3);
+            foreach (VButton button in new[] { confirmButton, _alternateButton, declineButton })
+            {
+                VButton active = ActiveOrNull(button);
+                if (active != null)
+                    row.Add(active);
+            }
 
-            ApplyNavigation(confirm, decline);
-            ApplyNavigation(decline, confirm);
+            row.Sort((a, b) => a.transform.GetSiblingIndex().CompareTo(b.transform.GetSiblingIndex()));
+
+            for (int i = 0; i < row.Count; i++)
+            {
+                VButton left = row.Count > 1 ? row[(i + row.Count - 1) % row.Count] : null;
+                VButton right = row.Count > 1 ? row[(i + 1) % row.Count] : null;
+                ApplyNavigation(row[i], left, right);
+            }
         }
 
         private static VButton ActiveOrNull(VButton button) =>
             button != null && button.gameObject.activeSelf ? button : null;
 
-        private static void ApplyNavigation(Selectable target, Selectable neighbour)
+        private static void ApplyNavigation(Selectable target, Selectable left, Selectable right)
         {
             if (target == null)
                 return;
@@ -119,8 +147,8 @@ namespace Vesolovsky.Game.Views
             target.navigation = new Navigation
             {
                 mode = Navigation.Mode.Explicit,
-                selectOnLeft = neighbour,
-                selectOnRight = neighbour,
+                selectOnLeft = left,
+                selectOnRight = right,
                 selectOnUp = null,
                 selectOnDown = null,
             };
@@ -236,6 +264,49 @@ namespace Vesolovsky.Game.Views
                 return;
 
             ViewModel.Confirm();
+            Unload().Forget();
+        }
+
+        /// <summary>
+        /// The prefab carries two buttons. A third answer is a copy of the Confirm button dropped
+        /// in after it - same look, same layout group, its own label and action. Built through the
+        /// container so the copy gets its audio service like the original.
+        /// </summary>
+        private void CreateAlternateButton()
+        {
+            if (confirmButton == null)
+                return;
+
+            Transform row = confirmButton.transform.parent;
+            GameObject copy = _container != null
+                ? _container.InstantiatePrefab(confirmButton.gameObject, row)
+                : Instantiate(confirmButton.gameObject, row);
+
+            copy.name = "AlternateButton";
+            copy.SetActive(true);
+            copy.transform.SetSiblingIndex(confirmButton.transform.GetSiblingIndex() + 1);
+
+            _alternateButton = copy.GetComponent<VButton>();
+            _alternateButton.Bind(OnAlternateButton);
+            SetLabel(_alternateButton, ViewModel.AlternateLabel);
+        }
+
+        private static void SetLabel(VButton button, string label)
+        {
+            if (button == null || string.IsNullOrEmpty(label))
+                return;
+
+            TMP_Text text = button.GetComponentInChildren<TMP_Text>(true);
+            if (text != null)
+                text.SetText(label);
+        }
+
+        private void OnAlternateButton()
+        {
+            if (!TryAnswer())
+                return;
+
+            ViewModel.Alternate();
             Unload().Forget();
         }
 

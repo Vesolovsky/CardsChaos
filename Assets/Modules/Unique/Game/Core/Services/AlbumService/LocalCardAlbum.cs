@@ -46,12 +46,14 @@ namespace Vesolovsky.Game.Services.Album
 
             _saveService.Cleared += DropIndex;
             _saveService.SlotChanged += DropIndex;
+            _saveService.Reloaded += DropIndex;
         }
 
         public void Dispose()
         {
             _saveService.Cleared -= DropIndex;
             _saveService.SlotChanged -= DropIndex;
+            _saveService.Reloaded -= DropIndex;
         }
 
         /// <summary>

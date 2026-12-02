@@ -51,6 +51,9 @@ namespace CardsChaos.Cards
 
         private static bool _storedCardCountsDirty = true;
 
+        /// <summary>Every enabled duplicate container in the loaded scenes.</summary>
+        public static IReadOnlyList<CardStackContainer> All => Instances;
+
         /// <summary>Raised when a physical card enters or leaves any duplicate container.</summary>
         public static event Action ContentsChanged;
 

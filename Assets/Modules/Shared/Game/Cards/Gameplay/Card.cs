@@ -147,6 +147,10 @@ namespace CardsChaos.Cards
         // single flight only ever produces one impact sound however many contacts it bounces through.
         private bool _landSoundPlayed;
 
+        // Height the current fall began at - the reference CardFallRecovery measures "fell out of
+        // the level" against. Reset every time the card enters flight.
+        private Vector3 _flightStart;
+
         public bool IsHeld { get; private set; }
 
         public bool IsInspected { get; private set; }
@@ -549,6 +553,7 @@ namespace CardsChaos.Cards
 
             // A fresh flight is allowed one landing sound again.
             _landSoundPlayed = false;
+            _flightStart = transform.position;
 
             body.detectCollisions = true;
             body.useGravity = true;
@@ -570,6 +575,19 @@ namespace CardsChaos.Cards
         public void FreezeInPlace()
         {
             StopSettleWatch();
+
+            // The save lays cards back where they were. One an older build lost below the floor
+            // would be laid back there too, out of reach for good - so it is returned instead.
+            // Left where it is when the level offers nowhere to put it - dropping it again from
+            // the same spot would only lose it again.
+            if (House == null && CardFallRecovery.IsLostAtRest(this) &&
+                CardFallRecovery.TryGetReturnPoint(this, out Vector3 returnPoint))
+            {
+                ReturnToLevel(returnPoint, transform.position);
+                BeginFlight();
+                return;
+            }
+
             EnterResting();
         }
 
@@ -743,6 +761,51 @@ namespace CardsChaos.Cards
             return _body;
         }
 
+        private void RecoverFromFall()
+        {
+            Vector3 lostAt = transform.position;
+
+            // Last resort when the level offers no box to return to: the spot the fall began - the
+            // player's hand for a thrown card - which was in the room by definition.
+            if (!CardFallRecovery.TryGetReturnPoint(this, out Vector3 target))
+                target = _flightStart;
+
+            ReturnToLevel(target, lostAt);
+
+            if (_body != null)
+            {
+                _body.velocity = Vector3.zero;
+                _body.angularVelocity = Vector3.zero;
+                _body.WakeUp();
+            }
+
+            _flightStart = target;
+            _landSoundPlayed = false;
+        }
+
+        /// <summary>
+        /// Moves a card that left the level back to <paramref name="target"/>, lying flat at a
+        /// random turn, face up, so it drops and settles like a card that was just put down.
+        /// </summary>
+        private void ReturnToLevel(Vector3 target, Vector3 lostAt)
+        {
+            StopTweens();
+
+            // The face points along +Z, so pitch -90 lays the card face up (as CardSpawner does).
+            Quaternion flat = Quaternion.Euler(-90f, Random.Range(0f, 360f), 0f);
+            transform.SetParent(null, worldPositionStays: true);
+            transform.SetPositionAndRotation(target, flat);
+
+            if (_body != null)
+            {
+                _body.position = target;
+                _body.rotation = flat;
+            }
+
+            Debug.LogWarning($"[{nameof(Card)}] '{name}' fell out of the level at {lostAt}; " +
+                             $"returned to {target}.", this);
+        }
+
         private void BeginSettleWatch()
         {
             StopSettleWatch();
@@ -767,7 +830,14 @@ namespace CardsChaos.Cards
             // PhysX reports a body asleep only after it has held still for a stretch, so this
             // fires when the card has genuinely come to rest rather than between two bounces.
             while (_body != null && !_body.IsSleeping())
+            {
+                // A card that slipped through the floor never falls asleep - it just keeps
+                // falling. Put it back in the room and let this same watch see it settle there.
+                if (CardFallRecovery.IsLostInFlight(this, _flightStart.y))
+                    RecoverFromFall();
+
                 yield return step;
+            }
 
             if (_body != null)
                 EnterResting();

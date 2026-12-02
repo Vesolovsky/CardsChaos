@@ -26,6 +26,8 @@ namespace Vesolovsky.Core.Services.Save
 
         public event Action Cleared;
 
+        public event Action Reloaded;
+
         public event Action SlotChanged;
 
         /// <summary>
@@ -183,6 +185,36 @@ namespace Vesolovsky.Core.Services.Save
         /// cloud copy too. Every format change from here on is a step inside this method.
         /// </summary>
         protected abstract void Migrate(T save);
+
+        public async UniTask ReloadFromDisk()
+        {
+            // The active slot's own file, read the way the slot list reads one. A slot whose file
+            // could not be read at boot is holding a stand-in game, and going back to "what is on
+            // disk" means a fresh stand-in again - never the unreadable file itself.
+            int slot = _activeSlot;
+            SaveSlotRead<T> read = _isActiveSlotDamaged
+                ? default
+                : await ReadSlotAsync(slot, preserveCorrupt: false);
+
+            T loaded = read.IsReadable ? read.Save : default;
+            if (loaded == null)
+                loaded = CreateInitialSave();
+            else
+                PrepareLoadedSave(loaded);
+
+            // Swapped rather than copied into the old object: every reader goes through
+            // CurrentSave, and a whole new object means no field of the discarded progress can
+            // survive by being absent from an older file.
+            await UniTask.SwitchToMainThread();
+
+            // Another slot was taken up while the file was being read: what was read is not the
+            // loaded game's any more.
+            if (slot != _activeSlot)
+                return;
+
+            _currentSave = loaded;
+            Reloaded?.Invoke();
+        }
 
         protected abstract T CreateInitialSave();
 
