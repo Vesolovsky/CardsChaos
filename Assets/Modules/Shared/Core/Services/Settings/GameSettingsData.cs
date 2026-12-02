@@ -15,6 +15,15 @@ namespace Vesolovsky.Core.Services.Settings
         public const float DEFAULT_MOUSE_SENSITIVITY = 0.15f;
         public const float DEFAULT_AUTO_SAVE_INTERVAL_SECONDS = 300f;
 
+        /// <summary>
+        /// Quality level used as the default on Steam Deck. High Fidelity (the desktop default)
+        /// runs 8x MSAA, 4096 shadow maps with 4 cascades and full-resolution SSAO, which the Deck
+        /// cannot hold at a stable frame rate. Balanced keeps the same look (soft shadows, SSAO,
+        /// HDR, 4x MSAA) at a fraction of the cost, and on a 7" 1280x800 screen the difference is
+        /// hard to see.
+        /// </summary>
+        public const string STEAM_DECK_QUALITY_LEVEL_NAME = "Balanced";
+
         public float MouseSensitivity;
         public bool InvertMouseX;
         public bool AutoSave;
@@ -49,7 +58,7 @@ namespace Vesolovsky.Core.Services.Settings
                 AutoSaveIntervalSeconds = DEFAULT_AUTO_SAVE_INTERVAL_SECONDS,
                 ShowHints = true,
 
-                QualityLevel = Mathf.Max(0, QualitySettings.names.Length - 1),
+                QualityLevel = GetDefaultQualityLevel(),
                 FullScreenMode = UnityEngine.FullScreenMode.FullScreenWindow,
                 ResolutionWidth = width,
                 ResolutionHeight = height,
@@ -62,6 +71,22 @@ namespace Vesolovsky.Core.Services.Settings
                 SfxVolume = 1f,
                 AmbientVolume = 1f
             };
+        }
+
+        /// <summary>
+        /// The highest quality level on desktop; the Steam Deck level when running on a Deck.
+        /// Only defaults are affected: a player who saved their own choice keeps it.
+        /// </summary>
+        private static int GetDefaultQualityLevel()
+        {
+            string[] names = QualitySettings.names;
+            int highest = Mathf.Max(0, names.Length - 1);
+
+            if (!SteamDeckDetector.IsSteamDeck)
+                return highest;
+
+            int deckLevel = Array.IndexOf(names, STEAM_DECK_QUALITY_LEVEL_NAME);
+            return deckLevel >= 0 ? deckLevel : highest;
         }
 
         /// <summary>
