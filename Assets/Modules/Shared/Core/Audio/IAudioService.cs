@@ -33,5 +33,28 @@ namespace Vesolovsky.Core.Audio
 
         /// <summary>Whether the mix is currently muffled (the pause menu is up).</summary>
         bool IsMuffled { get; }
+
+        /// <summary>
+        /// Rides the music volume to a level over a given time - 0 to take it away, 1 to bring it
+        /// back. Used by the scene change: the wipe closing over the outgoing scene takes the music
+        /// with it, and the wipe opening onto the new one brings whatever is playing there up.
+        ///
+        /// Separate from the pause menu's muffle, which is a filter rather than a level, so the two
+        /// can happen at once without arguing. Separate from the volume settings too: this is a
+        /// factor on top of them, so a fade never overwrites what the player chose.
+        /// </summary>
+        void FadeMusic(float target, float seconds);
+
+        /// <summary>
+        /// Moves the playlist on, so the scene being entered opens on a different piece than the
+        /// one the player was just listening to. Dealing the set again when the last track of a
+        /// round is passed, exactly as reaching the end of a track does.
+        ///
+        /// Does nothing when the music has only just started on this state - a scene that brings
+        /// its own music has already given the player something new, and skipping again would mean
+        /// the first track of that playlist was never heard. Does nothing for a single-track
+        /// playlist either, there being nowhere to move to.
+        /// </summary>
+        void NextMusicTrack();
     }
 }

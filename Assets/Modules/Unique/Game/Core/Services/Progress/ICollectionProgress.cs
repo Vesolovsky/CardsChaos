@@ -10,6 +10,11 @@ namespace Vesolovsky.Game.Services.Progress
     /// filed and keeps counting for good, even if the player later lifts a card back out. That is
     /// what stops a page from paying its skill point twice, and it is what lets a one-time
     /// upgrade's unlock condition stay satisfied once it has been met.
+    ///
+    /// A set is permanent in the same way, but it has to be earned whole: every card of it in its
+    /// own slot at one moment. Being permanent, a page can be right now and empty later, so a set
+    /// counted a page at a time would let one card finish a whole collection by being moved from
+    /// page to page.
     /// </summary>
     public interface ICollectionProgress
     {
@@ -20,8 +25,8 @@ namespace Vesolovsky.Game.Services.Progress
         event Action<string, int> PageCompleted;
 
         /// <summary>
-        /// Raised the first time every page of a set has been completed, with the set id. Fires
-        /// once per set, ever.
+        /// Raised the first time a set stands complete - every one of its cards in its own slot at
+        /// the same moment - with the set id. Fires once per set, ever.
         /// </summary>
         event Action<string> SetCompleted;
 
@@ -41,7 +46,7 @@ namespace Vesolovsky.Game.Services.Progress
         /// </summary>
         int StoredDuplicateCount { get; }
 
-        /// <summary>Whether every page of the given set has been completed.</summary>
+        /// <summary>Whether the given set has ever stood complete, every card of it at once.</summary>
         bool IsSetCompleted(string setId);
     }
 }

@@ -32,8 +32,24 @@ namespace Vesolovsky.Game.Letters
             // without anything resolving it.
             Container.BindInterfacesTo<LetterAppearanceService>().AsSingle().NonLazy();
 
+            // Groups of letters that arrive as time passes in the story (LetterChapter parents in
+            // the scene). NonLazy for the same reason; a scene with no chapters leaves it idle.
+            Container.BindInterfacesTo<LetterChapters>().AsSingle().NonLazy();
+
             Container.BindInterfacesTo<LetterInspector>().AsSingle();
             Container.BindInterfacesTo<LetterInteractionController>().AsSingle();
+
+            // Ahead of anything that hands the room back mid-frame. The skill wheel's pick releases
+            // the room and the wheel ticks at the default order, so a controller reading Interact
+            // after it would see the room free with that same press still reported - and open the
+            // letter under the crosshair instead, marking it read and swallowing the pick. The card
+            // controller sits at this order for the same reason.
+            Container.BindExecutionOrder<LetterInteractionController>(-10);
+
+            // NonLazy because it reads the key that opens the shelf. Nothing else has to resolve it
+            // for that key to work - and the HUD, which does ask it for the count, only exists while
+            // the HUD is loaded.
+            Container.BindInterfacesTo<LetterArchive>().AsSingle().NonLazy();
         }
     }
 }

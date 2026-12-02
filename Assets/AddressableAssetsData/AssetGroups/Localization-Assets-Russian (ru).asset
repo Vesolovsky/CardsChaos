@@ -15,11 +15,47 @@ MonoBehaviour:
   m_GroupName: Localization-Assets-Russian (ru)
   m_Data:
     m_SerializedData: []
-  m_GUID: a751b28e6a9806a4a987aa83870ab1c8
-  m_SerializeEntries: []
+  m_GUID: 4806c4856117242478ed4487dfe7f1f4
+  m_SerializeEntries:
+  - m_GUID: 0aff6303289bfb243999c30ee12fce94
+    m_Address: ru_Display
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ru
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 19db9e59f1e772e4dbf6328f1d115030
+    m_Address: ru_BodyItalic
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ru
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 22b24f1c32804584986c0ffc8c3aa140
+    m_Address: ru_BodyBold
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ru
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4757eb90b2c7dac428298b6977d71f9b
+    m_Address: ru_Handwriting
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ru
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7cd1b83de2da7ec40a06c353af53d9cb
+    m_Address: ru_BodySemiBold
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ru
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 83864eb50b074fc45a79e55c8a2c8052
+    m_Address: ru_Body
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ru
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 2d61bd0d62eb649488d0c9a1e4721ae2, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: 07fd7cffd440ce041bdd3ccbaf0b486b, type: 2}
-    - {fileID: 11400000, guid: 14b8fba6a8659c34c8efbc9f8db7ec1e, type: 2}
+    - {fileID: 11400000, guid: 6ee1580d63818974e8d7916f8eb885bf, type: 2}
+    - {fileID: 11400000, guid: dcef36e9464fef64295bf705cbc863f4, type: 2}

@@ -70,6 +70,17 @@ namespace Vesolovsky.Game.Services.Skills
         bool IsReady(SkillId id);
 
         /// <summary>
+        /// Whether the skill would accept a cast at this moment - what is in the player's hand,
+        /// whether the room is theirs. Says nothing about owning it or the cooldown;
+        /// <see cref="IsReady"/> answers those.
+        ///
+        /// For a caller that has to tell "cannot fire" from "fired" before it commits, which
+        /// <see cref="TryActivate"/> cannot: it answers the same false to both. The skill wheel asks
+        /// so it can say why a sector will not take, instead of taking the press and doing nothing.
+        /// </summary>
+        bool CanActivate(SkillId id);
+
+        /// <summary>
         /// Whether a timed skill is switched on at this moment - the window between a cast and the
         /// start of its cooldown. Always false for skills that do their work in one go.
         /// </summary>

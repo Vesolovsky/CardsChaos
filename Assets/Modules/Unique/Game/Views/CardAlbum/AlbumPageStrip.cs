@@ -144,10 +144,59 @@ namespace Vesolovsky.Game.Views.Album
         }
 
         /// <summary>
+        /// Takes the strip off every set: no pages, no slots, nothing to page through. For a
+        /// Discovery album whose list was first built before the save had loaded - as a full Classic
+        /// list, because nothing yet said otherwise - and turns out not to include the set it had
+        /// opened. Leaving that set's pages up would show the player a category they have not found.
+        ///
+        /// The pages and slots are only switched off, not destroyed; the next <see cref="Show"/>
+        /// switches them back on, the same reuse every set switch relies on.
+        /// </summary>
+        public void ShowNothing()
+        {
+            SetFullResolutionPages(-1);
+
+            if (_slideTween.isAlive)
+                _slideTween.Stop();
+
+            _set = null;
+            PageCount = 0;
+            PageIndex = 0;
+
+            for (int i = 0; i < _pages.Count; i++)
+                _pages[i].gameObject.SetActive(false);
+
+            PageChanged?.Invoke();
+        }
+
+        /// <summary>
         /// Re-reads every slot of the open set from the album, leaving the page position alone.
         /// Used when the album opens, so cards filed in a previous session (which only land in the
         /// save after the async load) show up even though the strip was first built empty.
         /// </summary>
+        /// <summary>
+        /// The usable slots of the spread currently on screen, in reading order. For the pad, which
+        /// walks a focus across them one at a time; a mouse simply points at the one it wants and
+        /// never needs the list.
+        /// </summary>
+        public void CollectVisibleSlots(System.Collections.Generic.List<AlbumCardSlot> into)
+        {
+            if (into == null)
+                return;
+
+            into.Clear();
+
+            int start = PageIndex * SlotsPerPage;
+            int end = Mathf.Min(start + SlotsPerPage, _slots.Count);
+
+            for (int i = start; i < end; i++)
+            {
+                AlbumCardSlot slot = _slots[i];
+                if (slot != null && slot.IsUsable && slot.gameObject.activeInHierarchy)
+                    into.Add(slot);
+            }
+        }
+
         public void RefreshAllSlots()
         {
             for (int i = 0; i < _slots.Count; i++)
@@ -172,6 +221,14 @@ namespace Vesolovsky.Game.Views.Album
                 slot.Clear();
         }
 
+        [Zenject.Inject]
+        private void InjectRumble([Zenject.InjectOptional] Vesolovsky.Core.Services.Input.IRumble rumble)
+        {
+            _rumble = rumble;
+        }
+
+        private Vesolovsky.Core.Services.Input.IRumble _rumble;
+
         /// <summary>
         /// Called when a card lands in its own slot. When that placement was the one that
         /// completed its page - every usable slot now holding its own card - the page celebrates.
@@ -180,6 +237,11 @@ namespace Vesolovsky.Game.Views.Album
         {
             if (slot == null)
                 return;
+
+            // The thunk of a card landing where it belongs. Played first so that the page's own
+            // buzz below replaces it on the card that closes a page: one pair of motors can only
+            // say one thing at a time, and what that card should say is "the page is done".
+            _rumble?.Play(Vesolovsky.Core.Services.Input.RumbleId.CardFiled);
 
             int page = slot.SlotIndex / SlotsPerPage;
             if (IsPageComplete(page))
@@ -225,6 +287,9 @@ namespace Vesolovsky.Game.Views.Album
         /// </summary>
         private void PlayCompletion(int page)
         {
+            // The rarest thing that happens in this screen, and the strongest buzz in the game.
+            _rumble?.Play(Vesolovsky.Core.Services.Input.RumbleId.PageComplete);
+
             _audioService?.Play(AudioSFXKey.AlbumPageComplete);
 
             int start = page * SlotsPerPage;

@@ -58,9 +58,12 @@ namespace Vesolovsky.Game.Services.Stats
 
         public int PeakCorrectPlacementStreak => Stats?.PeakCorrectPlacementStreak ?? 0;
 
-        public int TotalCards => Stats?.TotalCards ?? 0;
+        public int TotalCards => Math.Max(0, Stats?.TotalCards ?? 0);
 
-        public int CorrectlyPlacedCards => Stats?.CorrectlyPlacedCards ?? 0;
+        public int CorrectlyPlacedCards => Math.Clamp(
+            Stats?.CorrectlyPlacedCards ?? 0,
+            0,
+            TotalCards);
 
         public int CardsRemainingToPlace => Math.Max(0, TotalCards - CorrectlyPlacedCards);
     }

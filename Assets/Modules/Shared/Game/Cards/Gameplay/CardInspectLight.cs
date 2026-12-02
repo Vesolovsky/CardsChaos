@@ -1,5 +1,6 @@
 using PrimeTween;
 using RoboRyanTron.SearchableEnum;
+using UnityEngine.Rendering.Universal;
 using UnityEngine;
 
 namespace CardsChaos.Cards
@@ -87,6 +88,44 @@ namespace CardsChaos.Cards
         private Tween _fade;
 
         private void Awake() => Apply(0f);
+
+        /// <summary>
+        /// Adds the close-up's rendering layer to both lamps, so they still reach a card that has
+        /// stepped off the room's lights - see <see cref="Card"/>'s light layer. Called by the
+        /// installer that owns the close-up settings rather than set on the lamps by hand: the
+        /// layer is one decision, and two places to write it down is one place to get it wrong.
+        ///
+        /// Whatever the lamps were authored with is kept, so they go on lighting anything else
+        /// they already lit. Layer 0 leaves them exactly as they are, which is also what turns the
+        /// whole arrangement off.
+        ///
+        /// The mask has to go on the URP light data rather than on <see cref="Light"/> itself:
+        /// URP reads a light's layers from <see cref="UniversalAdditionalLightData.renderingLayers"/>
+        /// and never looks at Light.renderingLayerMask, which its own setter writes for it.
+        /// </summary>
+        public void FollowRenderingLayer(int layer)
+        {
+            if (layer <= 0)
+                return;
+
+            uint mask = 1u << layer;
+
+            AddRenderingLayer(warmLamp, mask);
+            AddRenderingLayer(coolLamp, mask);
+        }
+
+        private static void AddRenderingLayer(Light lamp, uint mask)
+        {
+            if (lamp == null)
+                return;
+
+            UniversalAdditionalLightData data = lamp.GetComponent<UniversalAdditionalLightData>();
+
+            if (data != null)
+                data.renderingLayers |= mask;
+            else
+                lamp.renderingLayerMask |= (int)mask;
+        }
 
         private void OnDestroy()
         {

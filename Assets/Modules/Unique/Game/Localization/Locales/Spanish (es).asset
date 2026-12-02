@@ -16,10 +16,10 @@ MonoBehaviour:
     m_Code: es
   m_Metadata:
     m_Items: []
-  m_LocaleName: Spanish
+  m_LocaleName: Spanish (es)
   m_CustomFormatCultureCode: 
   m_UseCustomFormatter: 0
-  m_SortOrder: 11
+  m_SortOrder: 10000
   references:
     version: 2
     RefIds: []

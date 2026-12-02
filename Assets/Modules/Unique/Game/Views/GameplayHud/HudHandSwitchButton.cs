@@ -1,3 +1,5 @@
+using Vesolovsky.Core.Localization;
+using Vesolovsky.Game.Localization;
 using System;
 using CardsChaos.Cards;
 using PrimeTween;
@@ -6,7 +8,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Vesolovsky.Core.UISystem.UIComponents;
-using Vesolovsky.Core.Services.Input;
 
 namespace Vesolovsky.Game.Views.GameplayHud
 {
@@ -25,6 +26,8 @@ namespace Vesolovsky.Game.Views.GameplayHud
         [SerializeField] private VButton button;
         [SerializeField] private HudSlideLabel label;
 
+        private bool _revealed;
+
         [Tooltip("The icon that shows the current layout.")]
         [SerializeField] private Image icon;
 
@@ -33,10 +36,10 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
         [Header("Hints")]
         [Tooltip("Shown while piled - the swap it offers is to the hand. {0} is the trigger key.")]
-        [SerializeField] private string toHandFormat = "Switch to hand [{0}]";
+        [SerializeField] private string toHandFormat = "Switch to hand {0}";
 
         [Tooltip("Shown while fanned - the swap it offers is to the pile. {0} is the trigger key.")]
-        [SerializeField] private string toPileFormat = "Switch to pile [{0}]";
+        [SerializeField] private string toPileFormat = "Switch to pile {0}";
 
         [Header("Icon swap")]
         [SerializeField] private float shrinkDuration = 0.12f;
@@ -92,16 +95,37 @@ namespace Vesolovsky.Game.Views.GameplayHud
         {
             _hovered = true;
             RefreshLabel();
-
-            if (label != null)
-                label.Show();
+            RefreshLabelVisibility();
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
             _hovered = false;
+            RefreshLabelVisibility();
+        }
 
-            if (label != null)
+        /// <summary>See <see cref="HudPanelButton.SetLabelRevealed"/>.</summary>
+        public void SetLabelRevealed(bool revealed)
+        {
+            if (_revealed == revealed)
+                return;
+
+            _revealed = revealed;
+
+            if (_revealed)
+                RefreshLabel();
+
+            RefreshLabelVisibility();
+        }
+
+        private void RefreshLabelVisibility()
+        {
+            if (label == null)
+                return;
+
+            if (_hovered || _revealed)
+                label.Show();
+            else
                 label.Hide();
         }
 
@@ -115,7 +139,7 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
             // Piled now, so the offer is the hand; fanned now, so the offer is the pile.
             string format = _shownLayout == CardHandLayout.Pile ? toHandFormat : toPileFormat;
-            label.SetText(ControllerPrompts.FormatLabel(format, _keyDisplay));
+            label.SetText(LocalizedText.Format(format, _keyDisplay));
         }
 
         private void ApplyIconImmediate(CardHandLayout layout)

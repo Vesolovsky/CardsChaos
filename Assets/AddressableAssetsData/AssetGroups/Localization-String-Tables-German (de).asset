@@ -15,11 +15,17 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-German (de)
   m_Data:
     m_SerializedData: []
-  m_GUID: 4fddb6423c95c854a9f820b40643023f
-  m_SerializeEntries: []
+  m_GUID: 28f1f1f94f49abc4ab0edfe7a7ff3541
+  m_SerializeEntries:
+  - m_GUID: 45d457e7f30eba542a069fa735abdab7
+    m_Address: StringsLocalizationTable_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 2d61bd0d62eb649488d0c9a1e4721ae2, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: 449c05060a5925c499c93717b8529dd0, type: 2}
-    - {fileID: 11400000, guid: 14cbe055222cb034287754ed059340c6, type: 2}
+    - {fileID: 11400000, guid: bf55a19f4e56ca44fa7ef727f1cbc96d, type: 2}
+    - {fileID: 11400000, guid: c2789922892a8ff4892ade00ecf9fbd3, type: 2}

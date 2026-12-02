@@ -4,10 +4,10 @@ using System.Threading;
 using CardsChaos.Cards;
 using CardsChaos.Cards.Album;
 using Cysharp.Threading.Tasks;
-using PrimeTween;
-using RoboRyanTron.SceneReference;
 using UnityEngine;
 using UnityEngine.UI;
+using Vesolovsky.Core.Localization;
+using Vesolovsky.Core.Services.Save;
 using Vesolovsky.Core.UISystem.UIComponents;
 using Vesolovsky.Game.Services.Save;
 using Vesolovsky.Game.Services.Stats;
@@ -18,7 +18,9 @@ namespace Vesolovsky.Game.Views.Album
     /// <summary>
     /// The album's endgame state. It has one fixed slot for the final card and a run of stat lines
     /// that type themselves out one after another once that card is filed. Filing the card seals the
-    /// album - it can no longer be closed - and the last line hands off to whatever ends the game.
+    /// album while the lines play; once the last one is down and the room saved, the album is the
+    /// player's again - they can close it, or go on into the collection - and the level's portal
+    /// opens in the room behind it.
     ///
     /// It reuses the album's shared drag controller and card inspector, so the final card is dragged
     /// out of the hand and filed exactly like any other; only the layout around it differs.
@@ -55,14 +57,9 @@ namespace Vesolovsky.Game.Views.Album
         [SerializeField] private GameObject sealBlocker;
 
         [Header("Ending")]
-        [Tooltip("Full-screen image faded up once the stat lines have all shown; the Credits scene " +
-                 "loads when it is fully opaque. Start it transparent - its alpha is driven from here.")]
+        [Tooltip("The full-screen image the finale used to fade to the credits through. Kept hidden: " +
+                 "the finale now hands the album back instead of leaving the room.")]
         [SerializeField] private Image fader;
-
-        [Tooltip("Seconds the fade to the Credits scene takes.")]
-        [SerializeField] private float fadeDuration = 1.5f;
-
-        [SerializeField] private SceneReference creditsScene;
 
         [Header("Looking back")]
         [Tooltip("Only present when the album is opened from the main menu after the game has " +
@@ -71,22 +68,51 @@ namespace Vesolovsky.Game.Views.Album
                  "happened yet.")]
         [SerializeField] private VButton seeCollectionButton;
 
+        [Tooltip("Optional, and only used on that same finished spread: a button over the final " +
+                 "card, so a pad can select the card and open its close-up. Put it on a " +
+                 "transparent child of the slot rather than on the slot itself, so a mouse click " +
+                 "reaches one handler rather than two. Left empty, the card is mouse-only.")]
+        [SerializeField] private VButton finalCardButton;
+
         private IPlayerStats _stats;
         private IEndgameRecord _endgameRecord;
+        private ISaveCoordinator _saveCoordinator;
         private AlbumDragController _drag;
+        private IAlbumCardInspector _inspector;
+        private Action _seeCollection;
         private bool _initialized;
         private bool _sealed;
 
         // Optional so the album still builds in an isolated UI test scene with no save behind it;
         // the lines then simply come from the live stats, as they used to.
         [Inject]
-        private void Inject([InjectOptional] IEndgameRecord endgameRecord)
+        private void Inject(
+            [InjectOptional] IEndgameRecord endgameRecord,
+            [InjectOptional] ISaveCoordinator saveCoordinator)
         {
             _endgameRecord = endgameRecord;
+            _saveCoordinator = saveCoordinator;
         }
 
         /// <summary>True from the moment the final card is filed - the album may no longer be closed.</summary>
         public bool IsSealed => _sealed;
+
+        /// <summary>
+        /// This spread's one slot, but only while it is actually waiting for the final card: the
+        /// spread is up, the card has not been filed yet, and this is the finale rather than the
+        /// menu's memento of it. Null otherwise.
+        ///
+        /// It exists for the pad, whose pointer moves between fixed places rather than freely (see
+        /// <see cref="AlbumGamepadCursor"/>). This slot sits outside the page strip and the strip
+        /// is hidden while this spread is up, so without somewhere to aim, the final card could be
+        /// picked up and never put down. The memento is deliberately left out: nothing can be filed
+        /// there, and anchoring the pointer on it would stand the button navigator down over the
+        /// one screen whose only control is a button.
+        /// </summary>
+        public AlbumCardSlot AwaitingSlot =>
+            slot != null && slot.IsEmpty && !_sealed && _drag != null && isActiveAndEnabled
+                ? slot
+                : null;
 
         /// <summary>
         /// Wires the fixed slot to the album's shared drag and inspector and clears the lines. Safe
@@ -95,14 +121,19 @@ namespace Vesolovsky.Game.Views.Album
         /// </summary>
         public void Initialize(
             AlbumDragController drag, IAlbumCardInspector inspector, CardSetDefinition endgameSet,
-            IPlayerStats stats)
+            IPlayerStats stats, Action seeCollection = null)
         {
             if (_initialized)
                 return;
 
             _initialized = true;
             _drag = drag;
+            _inspector = inspector;
+            _seeCollection = seeCollection;
             _stats = stats;
+
+            if (fader != null)
+                fader.gameObject.SetActive(false);
 
             if (slot != null && endgameSet != null)
                 slot.Initialize(drag, inspector, endgameSet.SetId, 0, endgameSet);
@@ -115,6 +146,12 @@ namespace Vesolovsky.Game.Views.Album
             // The ending has not happened yet; there is nothing to look back on.
             if (seeCollectionButton != null)
                 seeCollectionButton.gameObject.SetActive(false);
+
+            // Nor anything to select. During the finale the card is in the player's hand and the
+            // pad drives this screen with the album's own pointer, which reaches the slot itself;
+            // a button over it would only take the drop away from the slot underneath.
+            if (finalCardButton != null)
+                finalCardButton.gameObject.SetActive(false);
 
             if (_drag != null)
                 _drag.CardFiledCorrectly += OnCardFiledCorrectly;
@@ -160,6 +197,17 @@ namespace Vesolovsky.Game.Views.Album
 
             if (sealBlocker != null)
                 sealBlocker.SetActive(false);
+
+            // The card is worth a closer look on the spread that keeps it, and this is the only
+            // screen in the album where a pad cannot simply point at it: there is nothing to file
+            // here, so the album's pointer stands down and the button navigator has the screen. A
+            // button over the card gives it a place in that navigation, opening the same close-up
+            // a click on the card does.
+            if (finalCardButton != null)
+            {
+                finalCardButton.gameObject.SetActive(true);
+                finalCardButton.Bind(() => inspector?.Inspect(slot));
+            }
 
             // The fader is the last step of the finale. Left on it would sit over the album as an
             // opaque sheet the moment this spread is closed.
@@ -217,28 +265,46 @@ namespace Vesolovsky.Game.Views.Album
                     return;
             }
 
+            // The finished room, settled on disk before the album is handed back. The earlier
+            // write made by LocalEndgameRecord protects a quit during the reveal; this one closes
+            // the finale. A failed write is reported but does not keep the player sealed in.
+            if (_saveCoordinator != null && !await _saveCoordinator.SaveNow(force: true))
+            {
+                Debug.LogError(
+                    $"[{nameof(AlbumFinalCardLayout)}] Could not save the completed room; the " +
+                    "album is handed back anyway and the next save will try again.",
+                    this);
+            }
+
+            if (token.IsCancellationRequested)
+                return;
+
             OnSequenceComplete();
         }
 
+        /// <summary>
+        /// The finale is over and the game is the player's again: the seal comes off, so the album
+        /// closes like any other time, and the spread offers the way on into the collection, as
+        /// the finished album from the main menu does. Closing it is what opens the portal.
+        /// </summary>
         private void OnSequenceComplete()
         {
-            // The finale is over: fade the screen out, then load the Credits scene.
-            if (fader == null)
+            _sealed = false;
+
+            if (sealBlocker != null)
+                sealBlocker.SetActive(false);
+
+            if (finalCardButton != null && _inspector != null)
             {
-                Debug.LogWarning("[AlbumFinalCardLayout] No fader assigned; loading Credits directly.");
-                creditsScene.LoadScene();
-                return;
+                finalCardButton.gameObject.SetActive(true);
+                finalCardButton.Bind(() => _inspector?.Inspect(slot));
             }
 
-            fader.gameObject.SetActive(true);
-
-            // Start clear whatever the authored alpha, so the fade always runs from transparent.
-            Color color = fader.color;
-            color.a = 0f;
-            fader.color = color;
-
-            Tween.Alpha(fader, 1f, fadeDuration)
-                .OnComplete(() => creditsScene.LoadScene());
+            if (seeCollectionButton != null && _seeCollection != null)
+            {
+                seeCollectionButton.gameObject.SetActive(true);
+                seeCollectionButton.Bind(() => _seeCollection?.Invoke());
+            }
         }
 
         /// <summary>
@@ -260,19 +326,28 @@ namespace Vesolovsky.Game.Views.Album
 
             return new (TypewriterText Text, string Value)[]
             {
-                (collectedCardsText, $"Collected cards: {s?.CorrectlyPlacedCards ?? 0}/{s?.TotalCards ?? 0}"),
-                (cardsPickedUpText, $"Cards picked up: {s?.CardsPickedUp ?? 0L}"),
-                (thrownCardsText, $"Cards thrown: {s?.CardsThrown ?? 0L}"),
-                (skillsUsedText, $"Skills used: {s?.SkillsUsed ?? 0L}"),
-                (timePlayedText, $"Playtime: {StatsFormat.Playtime(s?.PlaytimeSeconds ?? 0d)}"),
-                (sessionsPlayedText, $"Sessions played: {s?.SessionsPlayed ?? 0L}"),
-                (distanceTraveledText, $"Distance traveled: {FormatDistance(s?.DistanceTraveled ?? 0d)}"),
-                (peakCorrectlyPlacedText, $"Correctly placed streak: {s?.PeakCorrectPlacementStreak ?? 0}"),
-                // Invariant, so the colons stay colons: ':' in a date format is the culture's time
-                // separator, and on a machine whose locale uses '.' the line would come out in a
-                // shape nobody authored.
-                (completionDateText,
-                    $"Completion date: {completedAt.ToString("dd:MM:yyyy", CultureInfo.InvariantCulture)}"),
+                // Each line is looked up whole and then filled in, so a language can put the number
+                // wherever its own grammar wants it rather than always after a colon. The units
+                // themselves - km, m, h, min - are left as symbols in every language.
+                (collectedCardsText, LocalizedText.Format(
+                    "Collected cards: {0}/{1}", s?.CorrectlyPlacedCards ?? 0, s?.TotalCards ?? 0)),
+                (cardsPickedUpText, LocalizedText.Format(
+                    "Cards picked up: {0}", s?.CardsPickedUp ?? 0L)),
+                (thrownCardsText, LocalizedText.Format("Cards thrown: {0}", s?.CardsThrown ?? 0L)),
+                (skillsUsedText, LocalizedText.Format("Skills used: {0}", s?.SkillsUsed ?? 0L)),
+                (timePlayedText, LocalizedText.Format(
+                    "Playtime: {0}", StatsFormat.Playtime(s?.PlaytimeSeconds ?? 0d))),
+                (sessionsPlayedText, LocalizedText.Format(
+                    "Sessions played: {0}", s?.SessionsPlayed ?? 0L)),
+                (distanceTraveledText, LocalizedText.Format(
+                    "Distance traveled: {0}", FormatDistance(s?.DistanceTraveled ?? 0d))),
+                (peakCorrectlyPlacedText, LocalizedText.Format(
+                    "Longest correctly placed streak: {0}", s?.PeakCorrectPlacementStreak ?? 0)),
+                // Keep the stored completion date culture-independent. Each localized label can
+                // still place and punctuate this already-formatted value naturally.
+                (completionDateText, LocalizedText.Format(
+                    "Completion date: {0}",
+                    completedAt.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture))),
             };
         }
 

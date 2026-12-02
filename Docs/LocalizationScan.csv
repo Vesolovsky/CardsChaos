@@ -1,0 +1,828 @@
+﻿Disposition,Key,Text,Source,Object,Component,Field
+Localize,ID_AnalyticsConsentView_BePartOfGameTitle,Be part of Game Title!,Assets/Modules/Unique/Game/Views/AnalyticsConsent/AnalyticsConsentView.prefab,AnalyticsConsentView/Root/Visual/PopupContent/Frame/Base/Header/Text (TMP),TMP_Text,m_text
+Localize,ID_AnalyticsConsentView_Decline,Decline,Assets/Modules/Unique/Game/Views/AnalyticsConsent/AnalyticsConsentView.prefab,AnalyticsConsentView/Root/Visual/PopupContent/Frame/Base/Footer/ButtonDecline/VText,TMP_Text,m_text
+Localize,ID_AnalyticsConsentView_HiThankYouForTryingGame,"Hi! 
+<b>Thank you for trying Game Title!</b>
+
+To help us improve the game, we collect <b>anonymous</b> gameplay data - things like level progress, scores, and which mechanics you use.
+
+We only use this data to improve balance, stability, and overall game quality. <b>We do not collect personal details like your name or email.</b>
+
+You can disable analytics anytime in Settings, and you can request deletion of your analytics data at any time.
+Please read our Privacy Policy. for details.",Assets/Modules/Unique/Game/Views/AnalyticsConsent/AnalyticsConsentView.prefab,AnalyticsConsentView/Root/Visual/PopupContent/Frame/Base/Content/InfoText,TMP_Text,m_text
+Localize,ID_AnalyticsConsentView_OK,OK,Assets/Modules/Unique/Game/Views/AnalyticsConsent/AnalyticsConsentView.prefab,AnalyticsConsentView/Root/Visual/PopupContent/Frame/Base/Footer/ButtonAccept/VText,TMP_Text,m_text
+Localize,ID_AnalyticsConsentView_PrivacyPolicy,Privacy Policy,Assets/Modules/Unique/Game/Views/AnalyticsConsent/AnalyticsConsentView.prefab,AnalyticsConsentView/Root/Visual/PopupContent/Frame/Base/Content/PrivacyPolicyButton/Visual/ButtonFrame/ButtonBase/VText,TMP_Text,m_text
+Localize,ID_CardAlbumView_18WheelsOfFutureSteel,18 Wheels of Future Steel,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/TopPanel/SetName,TMP_Text,m_text
+Localize,ID_CardAlbumView_18WheelsOfFutureSteel,18 Wheels of Future Steel,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/TopPanel/SetName,TMP_Text,m_text
+Localize,ID_CardAlbumView_1SkillPoint,+1 skill point!,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/Cards/SkillPointLabel,TMP_Text,m_text
+Localize,ID_CardAlbumView_1SkillPoint,+1 skill point!,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/Cards/SkillPointLabel,TMP_Text,m_text
+Localize,ID_CardAlbumView_BACK,BACK,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/BackButton/VText,TMP_Text,m_text
+Localize,ID_CardAlbumView_BACK,BACK,Assets/Modules/Unique/Game/Views/Upgrades/UpgradesView.prefab,UpgradesView/Root/Visual/BG/BottomPanel/BackButton/VText,TMP_Text,m_text
+Localize,ID_CardAlbumView_BACK,BACK,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/UpgradesView/Root/Visual/BG/BottomPanel/BackButton/VText,TMP_Text,m_text
+Localize,ID_CardAlbumView_BACK,BACK,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/BackButton/VText,TMP_Text,m_text
+Localize,ID_CardAlbumView_CardsPickedUp9999,Cards picked up: 9999,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/LeftLabelsPanel/LayoutGroup/CardsPickedUp,TMP_Text,m_text
+Localize,ID_CardAlbumView_CardsPickedUp9999,Cards picked up: 9999,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/LeftLabelsPanel/LayoutGroup/CardsPickedUp,TMP_Text,m_text
+Localize,ID_CardAlbumView_CardsThrown9999,Cards thrown: 9999,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/LeftLabelsPanel/LayoutGroup/ThrownCardsText,TMP_Text,m_text
+Localize,ID_CardAlbumView_CardsThrown9999,Cards thrown: 9999,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/LeftLabelsPanel/LayoutGroup/ThrownCardsText,TMP_Text,m_text
+Localize,ID_CardAlbumView_CATEGORIES,CATEGORIES,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CategoriesPanel/CategoriesLabel,TMP_Text,m_text
+Localize,ID_CardAlbumView_CATEGORIES,CATEGORIES,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CategoriesPanel/CategoriesLabel,TMP_Text,m_text
+Localize,ID_CardAlbumView_CollectedCards99999999,"Collected cards: 9999/9999
+",Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/LeftLabelsPanel/LayoutGroup/CollectedCardsText,TMP_Text,m_text
+Localize,ID_CardAlbumView_CollectedCards99999999,"Collected cards: 9999/9999
+",Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/LeftLabelsPanel/LayoutGroup/CollectedCardsText,TMP_Text,m_text
+Localize,ID_CardAlbumView_CollectionProgress,collection progress,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/TopPanel/CollectionProgressLabel,TMP_Text,m_text
+Localize,ID_CardAlbumView_CollectionProgress,collection progress,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/TopPanel/CollectionProgressLabel,TMP_Text,m_text
+Localize,ID_CardAlbumView_CompletionDate31319999,Completion date: 31.31.9999,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/CompletionDateText,TMP_Text,m_text
+Localize,ID_CardAlbumView_CompletionDate31319999,Completion date: 31.31.9999,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/CompletionDateText,TMP_Text,m_text
+Localize,ID_CardAlbumView_CorrectlyPlacedStreak9999,Correctly placed streak: 9999,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/RightLabelsPanel/LayoutGroup/PeakCorrectlyPlaced,TMP_Text,m_text
+Localize,ID_CardAlbumView_CorrectlyPlacedStreak9999,Correctly placed streak: 9999,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/RightLabelsPanel/LayoutGroup/PeakCorrectlyPlaced,TMP_Text,m_text
+Localize,ID_CardAlbumView_DistanceTraveled9999m,Distance traveled: 9999m,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/RightLabelsPanel/LayoutGroup/DistanceTraveledText,TMP_Text,m_text
+Localize,ID_CardAlbumView_DistanceTraveled9999m,Distance traveled: 9999m,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/RightLabelsPanel/LayoutGroup/DistanceTraveledText,TMP_Text,m_text
+Localize,ID_CardAlbumView_NextPage,next page,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/BottomPanel/NextPageText,TMP_Text,m_text
+Localize,ID_CardAlbumView_NextPage,next page,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/BottomPanel/NextPageText,TMP_Text,m_text
+Localize,ID_CardAlbumView_OpenCollection,Open collection,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/ToCollectionButton/VText,TMP_Text,m_text
+Localize,ID_CardAlbumView_OpenCollection,Open collection,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/ToCollectionButton/VText,TMP_Text,m_text
+Localize,ID_CardAlbumView_Playtime999999,Playtime: 99:99:99,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/RightLabelsPanel/LayoutGroup/TimePlayedText,TMP_Text,m_text
+Localize,ID_CardAlbumView_Playtime999999,Playtime: 99:99:99,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/RightLabelsPanel/LayoutGroup/TimePlayedText,TMP_Text,m_text
+Localize,ID_CardAlbumView_PressOnCardOrUseTo,Press on card or use <b>{0}</b> to flip,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/CardInspectPanel,AlbumCardInspector,flipHintFormat
+Localize,ID_CardAlbumView_PressOnCardOrUseTo,Press on card or use <b>{0}</b> to flip,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/CardInspectPanel/Card/FlipHint,TMP_Text,m_text
+Localize,ID_CardAlbumView_PressOnCardOrUseTo,Press on card or use <b>{0}</b> to flip,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/CardInspectPanel,AlbumCardInspector,flipHintFormat
+Localize,ID_CardAlbumView_PressOnCardOrUseTo,Press on card or use <b>{0}</b> to flip,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/CardInspectPanel/Card/FlipHint,TMP_Text,m_text
+Localize,ID_CardAlbumView_PressToFlip,Press <b>{0}</b> to flip,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/CardInspectPanel,AlbumCardInspector,flipHintFormatGamepad
+Localize,ID_CardAlbumView_PressToFlip,Press <b>{0}</b> to flip,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/CardInspectPanel,AlbumCardInspector,flipHintFormatGamepad
+Localize,ID_CardAlbumView_PreviousPage,Previous page,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/BottomPanel/PreviousPageText,TMP_Text,m_text
+Localize,ID_CardAlbumView_PreviousPage,Previous page,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/BottomPanel/PreviousPageText,TMP_Text,m_text
+Localize,ID_CardAlbumView_SessionsPlayed9999,Sessions played: 9999,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/RightLabelsPanel/LayoutGroup/SessionsPlayedText,TMP_Text,m_text
+Localize,ID_CardAlbumView_SessionsPlayed9999,Sessions played: 9999,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/RightLabelsPanel/LayoutGroup/SessionsPlayedText,TMP_Text,m_text
+Localize,ID_CardAlbumView_SET,SET,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/TopPanel/SetLabel,TMP_Text,m_text
+Localize,ID_CardAlbumView_SET,SET,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/TopPanel/SetLabel,TMP_Text,m_text
+Localize,ID_CardAlbumView_SkillPoint,+{0} Skill point!,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/Cards/SkillPointLabel,AlbumSkillPointLabel,singularFormat
+Localize,ID_CardAlbumView_SkillPoint,+{0} Skill point!,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/Cards/SkillPointLabel,AlbumSkillPointLabel,singularFormat
+Localize,ID_CardAlbumView_SkillPoints,+{0} Skill points!,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/Cards/SkillPointLabel,AlbumSkillPointLabel,pluralFormat
+Localize,ID_CardAlbumView_SkillPoints,+{0} Skill points!,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/Cards/SkillPointLabel,AlbumSkillPointLabel,pluralFormat
+Localize,ID_CardAlbumView_SkillsUsed9999,Skills used: 9999,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/LeftLabelsPanel/LayoutGroup/SkillsUsedText,TMP_Text,m_text
+Localize,ID_CardAlbumView_SkillsUsed9999,Skills used: 9999,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/FinalAlbumLayout/LeftLabelsPanel/LayoutGroup/SkillsUsedText,TMP_Text,m_text
+Localize,ID_CardButton_Settings,Settings,Assets/Modules/Unique/Game/Views/MainMenu/CardButton.prefab,CardButton/Label,TMP_Text,m_text
+Localize,ID_CardButton_Settings,Settings,Assets/Modules/Unique/Game/Views/MainMenu/MainMenuView.prefab,MainMenuView/Root/Visual/Cards/SettingsButton/Label,TMP_Text,m_text
+Localize,ID_CardButton_Settings,Settings,Assets/Modules/Unique/Game/Views/Pause/PauseView.prefab,PauseView/Root/Visual/Panel/ButtonsContent/ButtonsLayout/SettingsButton/VText,TMP_Text,m_text
+Localize,ID_CardButton_Settings,Settings,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/PauseView/Root/Visual/Panel/ButtonsContent/ButtonsLayout/SettingsButton/VText,TMP_Text,m_text
+Localize,ID_CardButton_Settings,Settings,Assets/Modules/Unique/Game/MainMenu/MainMenu.unity,SceneContext/Canvas/MainMenuView/Root/Visual/Cards/SettingsButton/Label,TMP_Text,m_text
+Localize,ID_CardMagnet_PullUpToMatchingCardsToward,Pull up to {0} matching cards toward you,Assets/Modules/Unique/Game/Upgrades/Upgrades/CardMagnet/CardMagnet.asset,CardMagnet,SkillDefinition,description
+Localize,ID_CarePackage_CarePackage,Care Package,Assets/Modules/Unique/Game/Upgrades/Upgrades/CarePackage/CarePackage.asset,CarePackage,OneTimeUpgradeDefinition,displayName
+Localize,ID_CarePackage_Grants5SkillPoints,Grants 5 skill points,Assets/Modules/Unique/Game/Upgrades/Upgrades/CarePackage/CarePackage.asset,CarePackage,OneTimeUpgradeDefinition,description
+Localize,ID_ConfirmationPopupView_Cancel,Cancel,Assets/Modules/Shared/Game/Views/ConfirmationPopup/ConfirmationPopupView.prefab,ConfirmationPopupView/Root/Visual/Darkening/Frame/Content/ActionSection/Buttons/CancelButton/VText,TMP_Text,m_text
+Localize,ID_ConfirmationPopupView_Confirm,Confirm,Assets/Modules/Shared/Game/Views/ConfirmationPopup/ConfirmationPopupView.prefab,ConfirmationPopupView/Root/Visual/Darkening/Frame/Content/ActionSection/Buttons/ConfirmButton/VText,TMP_Text,m_text
+Localize,ID_ConfirmationPopupView_MessageDescriptionMessageDescriptionMess,Message description Message descriptionMessage descriptionMessage descriptionMessage descriptionMessage description,Assets/Modules/Shared/Game/Views/ConfirmationPopup/ConfirmationPopupView.prefab,ConfirmationPopupView/Root/Visual/Darkening/Frame/Content/MessageText,TMP_Text,m_text
+Localize,ID_Credits_Attributions,Attributions:,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/Attributions,TMP_Text,m_text
+Localize,ID_Credits_EverythingElsePiotrWesolowski,Everything else: Piotr Wesolowski,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/EverythingElse,TMP_Text,m_text
+Localize,ID_Credits_GameCreatedBy,Game created by,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/GameCreatedBy,TMP_Text,m_text
+Localize,ID_Credits_GameMusicDonatBaracsi,Game Music: Donat Baracsi,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/DonatBaracsi,TMP_Text,m_text
+Localize,ID_Credits_InputIconsKenney,Input icons: Kenney,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/Kenney,TMP_Text,m_text
+Localize,ID_Credits_PressAnyButtonToSkip,Press any button to skip,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/PressAnyButtonToSkip,TMP_Text,m_text
+Localize,ID_Credits_ScrollModelFlukierJupiterHttpsSkfbLy,Scroll model: FlukierJupiter https://skfb.ly/6pIAU,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/Kenney_01,TMP_Text,m_text
+Localize,ID_Credits_SpecialThanksTo,Special thanks to:,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/SpecialThanksTo,TMP_Text,m_text
+Localize,ID_Credits_SteamArtZofiaUlman,Steam art: Zofia Ulman,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/SteamArt,TMP_Text,m_text
+Localize,ID_Credits_SteamAudioSFXsWladyslawMyslinski,Steam Audio & SFXs: Wladyslaw Myslinski,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/Audio,TMP_Text,m_text
+Localize,ID_Credits_Testers,Testers,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/Testers,TMP_Text,m_text
+Localize,ID_DejaVu_CardsInYourHandThatAre,Cards in your hand that are duplicates become gray,Assets/Modules/Unique/Game/Upgrades/Upgrades/DejaVu/DejaVu.asset,DejaVu,PermanentUpgradeDefinition,description
+Localize,ID_DejaVu_CardsInYourHandThatAre,Cards in your hand that are duplicates become gray,Assets/Modules/Unique/Game/Upgrades/Upgrades/DejaVuTask/DejaVuTask.asset,DejaVuTask,OneTimeUpgradeDefinition,description
+Localize,ID_DejaVu_DejaVu,Deja vu,Assets/Modules/Unique/Game/Upgrades/Upgrades/DejaVu/DejaVu.asset,DejaVu,PermanentUpgradeDefinition,displayName
+Localize,ID_DejaVu_DejaVu,Deja vu,Assets/Modules/Unique/Game/Upgrades/Upgrades/DejaVuTask/DejaVuTask.asset,DejaVuTask,OneTimeUpgradeDefinition,displayName
+Localize,ID_ExtraCardSlot_HoldUpToCardsAtOnce,Hold up to {0} cards at once,Assets/Modules/Unique/Game/Upgrades/Upgrades/ExtraCardSlot/ExtraCardSlot.asset,ExtraCardSlot,PermanentUpgradeDefinition,description
+Localize,ID_GameplayHudView_Active,Active - {0},Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/MagnetSkill,HudSkillButton,activeLabelFormat
+Localize,ID_GameplayHudView_Active,Active - {0},Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/SortSkill,HudSkillButton,activeLabelFormat
+Localize,ID_GameplayHudView_Active,Active - {0},Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/SmartAlbumOpenSkill,HudSkillButton,activeLabelFormat
+Localize,ID_GameplayHudView_Active,Active - {0},Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/LevitateSkill,HudSkillButton,activeLabelFormat
+Localize,ID_GameplayHudView_Active,Active - {0},Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/MuscleMemory,HudSkillButton,activeLabelFormat
+Localize,ID_GameplayHudView_Active,Active - {0},Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/MagnetSkill,HudSkillButton,activeLabelFormat
+Localize,ID_GameplayHudView_Active,Active - {0},Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/SortSkill,HudSkillButton,activeLabelFormat
+Localize,ID_GameplayHudView_Active,Active - {0},Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/SmartAlbumOpenSkill,HudSkillButton,activeLabelFormat
+Localize,ID_GameplayHudView_Active,Active - {0},Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/LevitateSkill,HudSkillButton,activeLabelFormat
+Localize,ID_GameplayHudView_Active,Active - {0},Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/MuscleMemory,HudSkillButton,activeLabelFormat
+Localize,ID_GameplayHudView_Album,Album {0},Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/ClickableControlsPanel/AlbumPanel,HudPanelButton,labelFormat
+Localize,ID_GameplayHudView_Album,Album {0},Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/ClickableControlsPanel/AlbumPanel,HudPanelButton,labelFormat
+Localize,ID_GameplayHudView_AlbumB,Album [B],Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/ClickableControlsPanel/AlbumPanel/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_AlbumB,Album [B],Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/ClickableControlsPanel/AlbumPanel/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_CardMagnet,Card magnet {0},Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/MagnetSkill,HudSkillButton,labelFormat
+Localize,ID_GameplayHudView_CardMagnet,Card magnet {0},Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/MagnetSkill,HudSkillButton,labelFormat
+Localize,ID_GameplayHudView_CardMagnet1,Card magnet [1],Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/MagnetSkill/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_CardMagnet1,Card magnet [1],Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/MagnetSkill/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_CardMagnetIsReady,Card Magnet is ready <b>{0}</b>,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/MagnetSkill,HudSkillButton,readyAnnouncementFormat
+Localize,ID_GameplayHudView_CardMagnetIsReady,Card Magnet is ready <b>{0}</b>,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/MagnetSkill,HudSkillButton,readyAnnouncementFormat
+Localize,ID_GameplayHudView_FinalCardArrivedNearOneOf,Final card arrived near one of the doors,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[4].Text
+Localize,ID_GameplayHudView_FinalCardArrivedNearOneOf,Final card arrived near one of the doors,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[4].Text
+Localize,ID_GameplayHudView_HandSort,Hand sort {0},Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/SortSkill,HudSkillButton,labelFormat
+Localize,ID_GameplayHudView_HandSort,Hand sort {0},Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/SortSkill,HudSkillButton,labelFormat
+Localize,ID_GameplayHudView_HandSort2,Hand sort [2],Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/SortSkill/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_HandSort2,Hand sort [2],Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/SortSkill/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_HandSortIsReady,Hand Sort is ready <b>{0}</b>,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/SortSkill,HudSkillButton,readyAnnouncementFormat
+Localize,ID_GameplayHudView_HandSortIsReady,Hand Sort is ready <b>{0}</b>,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/SortSkill,HudSkillButton,readyAnnouncementFormat
+Localize,ID_GameplayHudView_Levitate,Levitate {0},Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/LevitateSkill,HudSkillButton,labelFormat
+Localize,ID_GameplayHudView_Levitate,Levitate {0},Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/LevitateSkill,HudSkillButton,labelFormat
+Localize,ID_GameplayHudView_LevitateIsReady,Levitate is ready <b>{0}</b>,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/LevitateSkill,HudSkillButton,readyAnnouncementFormat
+Localize,ID_GameplayHudView_LevitateIsReady,Levitate is ready <b>{0}</b>,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/LevitateSkill,HudSkillButton,readyAnnouncementFormat
+Localize,ID_GameplayHudView_MuscleMemory,Muscle memory {0},Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/MuscleMemory,HudSkillButton,labelFormat
+Localize,ID_GameplayHudView_MuscleMemory,Muscle memory {0},Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/MuscleMemory,HudSkillButton,labelFormat
+Localize,ID_GameplayHudView_MuscleMemoryIsReady,Muscle Memory is ready <b>{0}</b>,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/MuscleMemory,HudSkillButton,readyAnnouncementFormat
+Localize,ID_GameplayHudView_MuscleMemoryIsReady,Muscle Memory is ready <b>{0}</b>,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/MuscleMemory,HudSkillButton,readyAnnouncementFormat
+Localize,ID_GameplayHudView_NewLetterArrivedNearOneOf,New letter arrived near one of the doors,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[3].Text
+Localize,ID_GameplayHudView_NewLetterArrivedNearOneOf,New letter arrived near one of the doors,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[3].Text
+Localize,ID_GameplayHudView_NoCardsFromThisSetWere,No cards from this set were nearby,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[7].Text
+Localize,ID_GameplayHudView_NoCardsFromThisSetWere,No cards from this set were nearby,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[7].Text
+Localize,ID_GameplayHudView_PressOrToCycleThroughYour,Press <b>{0}</b> or <b>{1}</b> to cycle through your cards,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[2].TextGamepad
+Localize,ID_GameplayHudView_PressOrToCycleThroughYour,Press <b>{0}</b> or <b>{1}</b> to cycle through your cards,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[2].TextGamepad
+Localize,ID_GameplayHudView_PressToOpenTheAlbum,Press <b>{0}</b> to open the album,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[8].Text
+Localize,ID_GameplayHudView_PressToOpenTheAlbum,Press <b>{0}</b> to open the album,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[8].Text
+Localize,ID_GameplayHudView_PressToPutTheDuplicateIn,Press <b>{0}</b> to put the duplicate in the box,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[11].Text
+Localize,ID_GameplayHudView_PressToPutTheDuplicateIn,Press <b>{0}</b> to put the duplicate in the box,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[11].Text
+Localize,ID_GameplayHudView_RMBDragToRotateCamera,<b>[RMB]</b> + Drag to rotate camera,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HudHint/HudHint,TMP_Text,m_text
+Localize,ID_GameplayHudView_RMBDragToRotateCamera,<b>[RMB]</b> + Drag to rotate camera,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HudHint/HudHint,TMP_Text,m_text
+Localize,ID_GameplayHudView_ScrollTheMouseWheelToCycle,Scroll the <b>mouse wheel</b> to cycle through your cards,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[2].Text
+Localize,ID_GameplayHudView_ScrollTheMouseWheelToCycle,Scroll the <b>mouse wheel</b> to cycle through your cards,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[2].Text
+Localize,ID_GameplayHudView_SmartAlbumOpen,Smart album open {0},Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/SmartAlbumOpenSkill,HudSkillButton,labelFormat
+Localize,ID_GameplayHudView_SmartAlbumOpen,Smart album open {0},Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/SmartAlbumOpenSkill,HudSkillButton,labelFormat
+Localize,ID_GameplayHudView_SmartAlbumOpen3,Smart album open [3],Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/SmartAlbumOpenSkill/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_SmartAlbumOpen3,Smart album open [3],Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/LevitateSkill/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_SmartAlbumOpen3,Smart album open [3],Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/MuscleMemory/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_SmartAlbumOpen3,Smart album open [3],Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/SmartAlbumOpenSkill/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_SmartAlbumOpen3,Smart album open [3],Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/LevitateSkill/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_SmartAlbumOpen3,Smart album open [3],Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/MuscleMemory/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_SmartAlbumOpenIsReady,Smart Album Open is ready <b>{0}</b>,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/SkillsPanel/SmartAlbumOpenSkill,HudSkillButton,readyAnnouncementFormat
+Localize,ID_GameplayHudView_SmartAlbumOpenIsReady,Smart Album Open is ready <b>{0}</b>,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/SkillsPanel/SmartAlbumOpenSkill,HudSkillButton,readyAnnouncementFormat
+Localize,ID_GameplayHudView_SwitchToHand,Switch to hand {0},Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/ClickableControlsPanel/CardHandSwitchPanel,HudHandSwitchButton,toHandFormat
+Localize,ID_GameplayHudView_SwitchToHand,Switch to hand {0},Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/ClickableControlsPanel/CardHandSwitchPanel,HudHandSwitchButton,toHandFormat
+Localize,ID_GameplayHudView_SwitchToHandTAB,Switch to hand [TAB],Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/ClickableControlsPanel/CardHandSwitchPanel/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_SwitchToHandTAB,Switch to hand [TAB],Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/ClickableControlsPanel/CardHandSwitchPanel/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_SwitchToPile,Switch to pile {0},Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/ClickableControlsPanel/CardHandSwitchPanel,HudHandSwitchButton,toPileFormat
+Localize,ID_GameplayHudView_SwitchToPile,Switch to pile {0},Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/ClickableControlsPanel/CardHandSwitchPanel,HudHandSwitchButton,toPileFormat
+Localize,ID_GameplayHudView_TaskFinishedGetYourRewardIn,Task finished! Get your reward in upgrades panel.,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[9].Text
+Localize,ID_GameplayHudView_TaskFinishedGetYourRewardIn,Task finished! Get your reward in upgrades panel.,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[9].Text
+Localize,ID_GameplayHudView_ThisCardIsAlreadyInThe,This card is already in the duplicates box,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[5].Text
+Localize,ID_GameplayHudView_ThisCardIsAlreadyInThe,This card is already in the duplicates box,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[5].Text
+Localize,ID_GameplayHudView_ThisCardIsNotADuplicate,This card is not a duplicate!,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[6].Text
+Localize,ID_GameplayHudView_ThisCardIsNotADuplicate,This card is not a duplicate!,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[6].Text
+Localize,ID_GameplayHudView_ToLookAround,{0} to look around,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[1].TextGamepad
+Localize,ID_GameplayHudView_ToLookAround,{0} to look around,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[1].TextGamepad
+Localize,ID_GameplayHudView_ToRotateCamera,{2} to rotate camera,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[1].Text
+Localize,ID_GameplayHudView_ToRotateCamera,{2} to rotate camera,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[1].Text
+Localize,ID_GameplayHudView_Upgrades,Upgrades {0},Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/ClickableControlsPanel/UpgradesPanel,HudPanelButton,labelFormat
+Localize,ID_GameplayHudView_Upgrades,Upgrades {0},Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/ClickableControlsPanel/UpgradesPanel,HudPanelButton,labelFormat
+Localize,ID_GameplayHudView_UpgradesU,Upgrades [U],Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/ClickableControlsPanel/UpgradesPanel/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_UpgradesU,Upgrades [U],Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/ClickableControlsPanel/UpgradesPanel/Mask/VText,TMP_Text,m_text
+Localize,ID_GameplayHudView_YouJustFoundADuplicatePut,You just found a duplicate - put it in the box near the TV,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[10].Text
+Localize,ID_GameplayHudView_YouJustFoundADuplicatePut,You just found a duplicate - put it in the box near the TV,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[10].Text
+Localize,ID_GameplayHudView_YourHandIsFullPressTo,Your hand is full. Press <b>{0}</b> to throw a card,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[0].Text
+Localize,ID_GameplayHudView_YourHandIsFullPressTo,Your hand is full. Press <b>{0}</b> to throw a card,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HudHint,HudHint,hints.Array.data[0].Text
+Localize,ID_GameplayScene_AllRightIWillAdmitOne,"All right.
+I will admit one thing.
+Most people would have given up by now.
+You haven’t.
+Do not mistake this for praise.
+The title of Grand Collector is still taken.",Assets/Modules/Unique/Game/GameplayScene.unity,Letters/SM_Letter_13,Letter,body
+Localize,ID_GameplayScene_AProperCollectorNeverSearchesFor,"A proper Collector never searches for the right page.
+The right page simply… presents itself.
+But please.
+Keep flipping through them manually.
+It’s adorable.",Assets/Modules/Unique/Game/GameplayScene.unity,Letters/SM_Letter_04,Letter,body
+Localize,ID_GameplayScene_ASmallConfessionIMayHave,"A small confession:
+I may have gotten a little carried away here.
+Even I didn’t realize you owned this many cards.
+You have a problem.
+I respect it.",Assets/Modules/Unique/Game/GameplayScene.unity,Letters/SM_Letter_05,Letter,body
+Localize,ID_GameplayScene_DuplicateContainer01,duplicate-container-01,Assets/Modules/Unique/Game/GameplayScene.unity,DuplicatesBox,CardStackContainer,containerId
+Localize,ID_GameplayScene_HeyIHeardWhatHappenedLet,"Hey. 
+I heard what happened.
+
+Let me guess. 
+Dramatic entrance?
+Magic everywhere?
+Ridiculous handwritten notes?
+
+Yeah. That sounds like him.
+Don’t let The ""Grand"" Collector get to you.
+
+He thinks magic makes someone a great Collector.
+It doesn’t. Patience does.
+
+Well… patience and a very good album.
+You’ve got this.",Assets/Modules/Unique/Game/GameplayScene.unity,Letters/SM_Letter_02,Letter,body
+Localize,ID_GameplayScene_IDistinctlyRememberLeavingSeveralHundred,"I distinctly remember leaving several hundred cards here.
+
+There were cards here.
+
+A lot of cards.
+
+Where are the cards?!...
+
+P.S. Stop doing that.",Assets/Modules/Unique/Game/GameplayScene.unity,Letters/SM_Letter_03,Letter,body
+Localize,ID_GameplayScene_IStoppedByTheRoomLooks,"I stopped by.
+The room looks different.
+You know what’s funny?
+He scattered the cards because he wanted to prove you weren’t a real Collector.
+But a real Collector isn’t the person who can scatter a thousand cards with magic.
+It’s the person willing to pick up the thousandth one.
+Finish the collection.
+Then make sure he sees it.",Assets/Modules/Unique/Game/GameplayScene.unity,Letters/SM_Letter_11,Letter,body
+Localize,ID_GameplayScene_IVeBeenCheckingOnYour,"I’ve been checking on your progress.
+Purely for entertainment, obviously.
+And yet…
+There seem to be considerably fewer cards on the floor.
+How irritating.",Assets/Modules/Unique/Game/GameplayScene.unity,Letters/SM_Letter_09,Letter,body
+Localize,ID_GameplayScene_MiraIWantedToAskWhether,"Mira,
+I wanted to ask whether you might consider joining me on my next expedition.
+Not because I require assistance.
+Naturally.
+I simply find that these journeys are… better when you are there.
+You make the quiet parts less quiet.
+
+And I suppose I..
+No. It doesn't make any sense.
+Forget this.",Assets/Modules/Unique/Game/GameplayScene.unity,Letters/SM_Letter_06,Letter,body
+Localize,ID_GameplayScene_MiraThereIsSomethingIVe,"Mira,
+There is something I’ve been meaning to tell you.
+Your company is… pleasant.
+More pleasant than most.
+Considerably more, actually.
+
+I sometimes notice when you’re not around.
+Which is inconvenient.
+So, if you ever wished to join me for another expedition…
+I suppose I could make room for you.
+
+Do not read too much into that.
+P.S. Please don’t mention this letter.",Assets/Modules/Unique/Game/GameplayScene.unity,Letters/SM_Letter_07,Letter,body
+Localize,ID_GameplayScene_SoYouReallyThoughtYouCould,"So… you really thought you could challenge The Grand Collector?
+
+I may have left your little collection in a bit of a mess.
+Putting all of this back together should keep you busy for a while.
+A very, very long while.
+
+Of course, it would be much easier if you had my talents.
+You don’t have any magical collecting abilities, do you?
+…Do you?
+
+Good luck.",Assets/Modules/Unique/Game/GameplayScene.unity,Letters/SM_Letter_2,Letter,body
+Localize,ID_GameplayScene_StillGoingGoodALittleSecret,"Still going?
+Good.
+A little secret about our dear Grand Collector:
+He hates being ignored.
+So whatever you do…
+don’t imagine his face every time you neatly put another card back where it belongs.
+That would be terribly immature.",Assets/Modules/Unique/Game/GameplayScene.unity,Letters/SM_Letter_10,Letter,body
+Localize,ID_GameplayScene_TheCollector,TheCollector,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Installers/LetterInstaller,LettersInstaller,settings.EpilogueSetId
+Localize,ID_GameplayScene_TheGrandCollector,The Grand Collector,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Installers/LetterInstaller,LettersInstaller,settings.Authors.Array.data[0].DisplayName
+Localize,ID_GameplayScene_UniqueWands,UniqueWands,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Cheats,Cheats,uniqueWandsSetId
+Localize,ID_GameplayScene_WaitWasThatMagicNoSurely,"Wait.
+Was that magic?
+No.
+Surely not.
+You probably just got lucky.
+Do it again.",Assets/Modules/Unique/Game/GameplayScene.unity,Letters/SM_Letter_08,Letter,body
+Localize,ID_GameplayScene_YouFoundAllUniqueWandsNicely,"You found all Unique Wands!
+Nicely done.
+
+A little secret: a few of those used to be part of my own collection.
+The Featherquill Wand was always my favorite.
+
+Actually… it still is.
+
+I use it to this day.",Assets/Modules/Unique/Game/GameplayScene.unity,Letters/SM_Letter_12,Letter,body
+Localize,ID_HandSort_SortTheCardsCurrentlyHeldIn,Sort the cards currently held in your hand,Assets/Modules/Unique/Game/Upgrades/Upgrades/HandSort/HandSort.asset,HandSort,SkillDefinition,description
+Localize,ID_HelpingHands_CardMagnetAttractsOneAdditionalCard,Card Magnet attracts one additional card,Assets/Modules/Unique/Game/Upgrades/Upgrades/HelpingHands/HelpingHands.asset,HelpingHands,OneTimeUpgradeDefinition,description
+Localize,ID_HelpingHands_HelpingHands,Helping Hands,Assets/Modules/Unique/Game/Upgrades/Upgrades/HelpingHands/HelpingHands.asset,HelpingHands,OneTimeUpgradeDefinition,displayName
+Localize,ID_IsThisMagic_IsThisMagic,Is this magic?...,Assets/Modules/Unique/Game/Upgrades/Upgrades/IsThisMagic/IsThisMagic.asset,IsThisMagic,OneTimeUpgradeDefinition,displayName
+Localize,ID_IsThisMagic_UnlocksLevitateRaiseTheSelectedCard,Unlocks Levitate - raise the selected card's set-mates off the ground,Assets/Modules/Unique/Game/Upgrades/Upgrades/IsThisMagic/IsThisMagic.asset,IsThisMagic,OneTimeUpgradeDefinition,description
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/KeyBind.prefab,KeyBind/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_Interact/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_ThrowCard/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_AlbumOpen/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_AlbumPreviousPage/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_AlbumNextPage/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_UpgradesOpen/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_CardsSwap/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_Sprint/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_Zoom/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_Info/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_CardMagnet/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_HandSort/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_SmartAlbumOpen/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_Levitate/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_MuscleMemory/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_FlipInspectedCard/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_Interact/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_ThrowCard/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_HandStepUp/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_HandStepDown/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_InspectCard/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_FlipInspectedCard/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_CardsSwap/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_AlbumOpen/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_AlbumPreviousPage/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_AlbumNextPage/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_UpgradesOpen/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_Sprint/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_Zoom/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_CardMagnet/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_HandSort/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_SmartAlbumOpen/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_Levitate/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_Reset,Reset,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_MuscleMemory/Buttons/ResetButton/VText,TMP_Text,m_text
+Localize,ID_KeyBind_ThrowCard,Throw card,Assets/Modules/Shared/Game/Views/Settings/KeyBind.prefab,KeyBind/Label,TMP_Text,m_text
+Localize,ID_KeyBind_ThrowCard,Throw card,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_ThrowCard/Label,TMP_Text,m_text
+Localize,ID_KeyBind_ThrowCard,Throw card,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_ThrowCard/Label,TMP_Text,m_text
+Localize,ID_LetterView_ClickHereToSeeHandwrittenText,"Click here to see
+handwritten text",Assets/Modules/Unique/Game/Views/Letter/LetterView.prefab,LetterView,LetterView,handwritingLabel
+Localize,ID_LetterView_ClickHereToSeePlainText,"Click here to see
+plain text",Assets/Modules/Unique/Game/Views/Letter/LetterView.prefab,LetterView,LetterView,plainFontLabel
+Localize,ID_LetterView_ClickHereToSeePlainText,"Click here to see
+plain text",Assets/Modules/Unique/Game/Views/Letter/LetterView.prefab,LetterView/Root/Visual/LetterBG/Content/Button/Text (TMP),TMP_Text,m_text
+Localize,ID_LetterView_LetItBeKnownThatThe,"Let it be known that the bearer of this certificate has demonstrated the patience, dedication, and curiosity worthy of a true Collector.
+
+Having restored a collection once thought impossible to complete,
+they are hereby officially recognized as
+<b>The Collector</b>
+
+By recommendation of
+<b>Mira Finch</b>, The Wandering Collector
+and
+<b>Lucien Vale</b>, The Grand Collector
+
+May no card remain lost,
+and no collection remain unfinished.",Assets/Modules/Unique/Game/Views/Letter/LetterView.prefab,LetterView/Root/Visual/CertificateBG/Content/Content,TMP_Text,m_text
+Localize,ID_LetterView_MiraFinchTheWanderingCollector,"Mira Finch
+<i><size=20>~The Wandering Collector</size></i>",Assets/Modules/Unique/Game/Views/Letter/LetterView.prefab,LetterView/Root/Visual/LetterBG/Content/Signature,TMP_Text,m_text
+Localize,ID_LetterView_MiraFinchTheWanderingCollector,"Mira Finch
+<i><size=20>~The Wandering Collector</size></i>",Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Installers/LetterInstaller,LettersInstaller,settings.Authors.Array.data[1].DisplayName
+Localize,ID_LetterView_SoYouReallyThoughtYouCould,"So… you really thought you could challenge the one true Collector?
+
+I may have left your little collection in a bit of a mess.
+Putting all of this back together should keep you busy for a while.
+A very, very long while.
+
+Of course, it would be much easier if you had my talents.
+You don’t have any magical collecting abilities, do you?
+…Do you?
+
+Good luck.",Assets/Modules/Unique/Game/Views/Letter/LetterView.prefab,LetterView/Root/Visual/LetterBG/Content/Content,TMP_Text,m_text
+Localize,ID_Levitate_RaiseTheSelectedCardSSet,Raise the selected card's set-mates off the ground,Assets/Modules/Unique/Game/Upgrades/Upgrades/Levitate/Levitate.asset,Levitate,SkillDefinition,description
+Localize,ID_MainMenu_FeedbackForm,"Feedback
+Form",Assets/Modules/Unique/Game/MainMenu/MainMenu.unity,SceneContext/Canvas/MainMenuView/Root/Visual/Cards/FeedbackFormButton/Label,TMP_Text,m_text
+Localize,ID_MainMenuView_Album,Album,Assets/Modules/Unique/Game/Views/MainMenu/MainMenuView.prefab,MainMenuView/Root/Visual/Cards/AlbumButton/Label,TMP_Text,m_text
+Localize,ID_MainMenuView_Album,Album,Assets/Modules/Unique/Game/MainMenu/MainMenu.unity,SceneContext/Canvas/MainMenuView/Root/Visual/Cards/AlbumButton/Label,TMP_Text,m_text
+Localize,ID_MainMenuView_CardsCollected,Cards collected {0}/{1},Assets/Modules/Unique/Game/Views/MainMenu/MainMenuView.prefab,MainMenuView,MainMenuView,albumProgressFormat
+Localize,ID_MainMenuView_CardsCollected,Cards collected {0}/{1},Assets/Modules/Unique/Game/MainMenu/MainMenu.unity,SceneContext/Canvas/MainMenuView,MainMenuView,albumProgressFormat
+Localize,ID_MainMenuView_CardsCollected02000,Cards collected 0/2000,Assets/Modules/Unique/Game/Views/MainMenu/MainMenuView.prefab,MainMenuView/Root/Visual/Cards/AlbumButton/CardsCollectedLabel,TMP_Text,m_text
+Localize,ID_MainMenuView_CardsCollected02000,Cards collected 0/2000,Assets/Modules/Unique/Game/MainMenu/MainMenu.unity,SceneContext/Canvas/MainMenuView/Root/Visual/Cards/AlbumButton/CardsCollectedLabel,TMP_Text,m_text
+Localize,ID_MainMenuView_Continue,Continue,Assets/Modules/Unique/Game/Views/MainMenu/MainMenuView.prefab,MainMenuView/Root/Visual/Cards/ContinueButton/Label,TMP_Text,m_text
+Localize,ID_MainMenuView_Continue,Continue,Assets/Modules/Unique/Game/MainMenu/MainMenu.unity,SceneContext/Canvas/MainMenuView/Root/Visual/Cards/ContinueButton/Label,TMP_Text,m_text
+Localize,ID_MainMenuView_Credits,Credits,Assets/Modules/Unique/Game/Views/MainMenu/MainMenuView.prefab,MainMenuView/Root/Visual/Cards/CreditsButton/Label,TMP_Text,m_text
+Localize,ID_MainMenuView_Credits,Credits,Assets/Modules/Unique/Game/MainMenu/MainMenu.unity,SceneContext/Canvas/MainMenuView/Root/Visual/Cards/CreditsButton/Label,TMP_Text,m_text
+Localize,ID_MainMenuView_Discord,Discord,Assets/Modules/Unique/Game/Views/MainMenu/MainMenuView.prefab,MainMenuView/Root/Visual/Cards/DiscordButton/Label,TMP_Text,m_text
+Localize,ID_MainMenuView_Discord,Discord,Assets/Modules/Unique/Game/MainMenu/MainMenu.unity,SceneContext/Canvas/MainMenuView/Root/Visual/Cards/DiscordButton/Label,TMP_Text,m_text
+Localize,ID_MainMenuView_Exit,Exit,Assets/Modules/Unique/Game/Views/MainMenu/MainMenuView.prefab,MainMenuView/Root/Visual/Cards/QuitButton/Label,TMP_Text,m_text
+Localize,ID_MainMenuView_Exit,Exit,Assets/Modules/Unique/Game/MainMenu/MainMenu.unity,SceneContext/Canvas/MainMenuView/Root/Visual/Cards/QuitButton/Label,TMP_Text,m_text
+Localize,ID_MainMenuView_HttpsDiscordGgYkndSxKCEQ,https://discord.gg/ykndSxKCEQ,Assets/Modules/Unique/Game/Views/MainMenu/MainMenuView.prefab,MainMenuView,MainMenuView,discordUrl
+Localize,ID_MainMenuView_HttpsDiscordGgYkndSxKCEQ,https://discord.gg/ykndSxKCEQ,Assets/Modules/Unique/Game/MainMenu/MainMenu.unity,SceneContext/Canvas/MainMenuView,MainMenuView,discordUrl
+Localize,ID_MainMenuView_HttpsFormsGleRGMr3Z3yW263bL8U9,https://forms.gle/rGMr3Z3yW263bL8U9,Assets/Modules/Unique/Game/Views/MainMenu/MainMenuView.prefab,MainMenuView,MainMenuView,feedbackUrl
+Localize,ID_MainMenuView_HttpsFormsGleRGMr3Z3yW263bL8U9,https://forms.gle/rGMr3Z3yW263bL8U9,Assets/Modules/Unique/Game/MainMenu/MainMenu.unity,SceneContext/Canvas/MainMenuView,MainMenuView,feedbackUrl
+Localize,ID_MainMenuView_LastPlayed,Last played: {0:dd.MM.yyyy. HH:mm},Assets/Modules/Unique/Game/Views/MainMenu/MainMenuView.prefab,MainMenuView,MainMenuView,lastPlayedFormat
+Localize,ID_MainMenuView_LastPlayed,Last played: {0:dd.MM.yyyy. HH:mm},Assets/Modules/Unique/Game/MainMenu/MainMenu.unity,SceneContext/Canvas/MainMenuView,MainMenuView,lastPlayedFormat
+Localize,ID_MainMenuView_NewGame,New Game,Assets/Modules/Unique/Game/Views/MainMenu/MainMenuView.prefab,MainMenuView/Root/Visual/Cards/NewGameButton/Label,TMP_Text,m_text
+Localize,ID_MainMenuView_NewGame,New Game,Assets/Modules/Unique/Game/MainMenu/MainMenu.unity,SceneContext/Canvas/MainMenuView/Root/Visual/Cards/NewGameButton/Label,TMP_Text,m_text
+Localize,ID_MainMenuView_StartANewGame,Start a new game?,Assets/Modules/Unique/Game/Views/MainMenu/MainMenuView.prefab,MainMenuView,MainMenuView,newGameTitle
+Localize,ID_MainMenuView_StartANewGame,Start a new game?,Assets/Modules/Unique/Game/MainMenu/MainMenu.unity,SceneContext/Canvas/MainMenuView,MainMenuView,newGameTitle
+Localize,ID_MainMenuView_ThisWillEraseYourCurrentProgress,This will erase your current progress and start a new save. This cannot be undone.,Assets/Modules/Unique/Game/Views/MainMenu/MainMenuView.prefab,MainMenuView,MainMenuView,newGameDescription
+Localize,ID_MainMenuView_ThisWillEraseYourCurrentProgress,This will erase your current progress and start a new save. This cannot be undone.,Assets/Modules/Unique/Game/MainMenu/MainMenu.unity,SceneContext/Canvas/MainMenuView,MainMenuView,newGameDescription
+Localize,ID_MoveSpeed_MoveSpeed,Move speed,Assets/Modules/Unique/Game/Upgrades/Upgrades/MoveSpeed/MoveSpeed.asset,MoveSpeed,PermanentUpgradeDefinition,displayName
+Localize,ID_MoveSpeed_WalkAroundTheRoomFaster,Walk around the room faster,Assets/Modules/Unique/Game/Upgrades/Upgrades/MoveSpeed/MoveSpeed.asset,MoveSpeed,PermanentUpgradeDefinition,description
+Localize,ID_MuscleMemory_MuscleMemory,Muscle memory,Assets/Modules/Unique/Game/Upgrades/Upgrades/MuscleMemory/MuscleMemory.asset,MuscleMemory,SkillDefinition,displayName
+Localize,ID_MuscleMemory_UseItThenThrowDuplicatesWithin,"Use it, then throw duplicates within {0}s - they fly to the box automatically",Assets/Modules/Unique/Game/Upgrades/Upgrades/MuscleMemory/MuscleMemory.asset,MuscleMemory,SkillDefinition,description
+Localize,ID_PauseView_CollectionProgress20002000,Collection progress: 2000/2000,Assets/Modules/Unique/Game/Views/Pause/PauseView.prefab,PauseView/Root/Visual/Panel/CollectionProgressLabel,TMP_Text,m_text
+Localize,ID_PauseView_CollectionProgress20002000,Collection progress: 2000/2000,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/PauseView/Root/Visual/Panel/CollectionProgressLabel,TMP_Text,m_text
+Localize,ID_PauseView_GamePaused,Game paused,Assets/Modules/Unique/Game/Views/Pause/PauseView.prefab,PauseView/Root/Visual/Panel/GamePausedLabel,TMP_Text,m_text
+Localize,ID_PauseView_GamePaused,Game paused,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/PauseView/Root/Visual/Panel/GamePausedLabel,TMP_Text,m_text
+Localize,ID_PauseView_MainMenu,Main Menu,Assets/Modules/Unique/Game/Views/Pause/PauseView.prefab,PauseView/Root/Visual/Panel/ButtonsContent/ButtonsLayout/MainMenuButton/VText,TMP_Text,m_text
+Localize,ID_PauseView_MainMenu,Main Menu,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/PauseView/Root/Visual/Panel/ButtonsContent/ButtonsLayout/MainMenuButton/VText,TMP_Text,m_text
+Localize,ID_PauseView_Playtime99h99min,Playtime: 99h 99min,Assets/Modules/Unique/Game/Views/Pause/PauseView.prefab,PauseView/Root/Visual/Panel/PlaytimeLabel,TMP_Text,m_text
+Localize,ID_PauseView_Playtime99h99min,Playtime: 99h 99min,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/PauseView/Root/Visual/Panel/PlaytimeLabel,TMP_Text,m_text
+Localize,ID_PauseView_Quit,Quit,Assets/Modules/Unique/Game/Views/Pause/PauseView.prefab,PauseView/Root/Visual/Panel/ButtonsContent/ButtonsLayout/QuitButton/VText,TMP_Text,m_text
+Localize,ID_PauseView_Quit,Quit,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/PauseView/Root/Visual/Panel/ButtonsContent/ButtonsLayout/QuitButton/VText,TMP_Text,m_text
+Localize,ID_PauseView_Resume,Resume,Assets/Modules/Unique/Game/Views/Pause/PauseView.prefab,PauseView/Root/Visual/Panel/ButtonsContent/ButtonsLayout/ResumeButton/VText,TMP_Text,m_text
+Localize,ID_PauseView_Resume,Resume,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/PauseView/Root/Visual/Panel/ButtonsContent/ButtonsLayout/ResumeButton/VText,TMP_Text,m_text
+Localize,ID_PauseView_Save,Save,Assets/Modules/Unique/Game/Views/Pause/PauseView.prefab,PauseView/Root/Visual/Panel/ButtonsContent/ButtonsLayout/SaveButton/VText,TMP_Text,m_text
+Localize,ID_PauseView_Save,Save,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/PauseView/Root/Visual/Panel/ButtonsContent/ButtonsLayout/SaveButton/VText,TMP_Text,m_text
+Localize,ID_PauseView_YourProgressIsSavedAutomatically,Your progress is saved automatically.,Assets/Modules/Unique/Game/Views/Pause/PauseView.prefab,PauseView/Root/Visual/Panel/AutoSaveText,TMP_Text,m_text
+Localize,ID_PauseView_YourProgressIsSavedAutomatically,Your progress is saved automatically.,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/PauseView/Root/Visual/Panel/AutoSaveText,TMP_Text,m_text
+Localize,ID_Playmaker_HandSortSCooldownIs20,Hand Sort's cooldown is 20% shorter,Assets/Modules/Unique/Game/Upgrades/Upgrades/Playmaker/Playmaker.asset,Playmaker,OneTimeUpgradeDefinition,description
+Localize,ID_Playmaker_Playmaker,Playmaker,Assets/Modules/Unique/Game/Upgrades/Upgrades/Playmaker/Playmaker.asset,Playmaker,OneTimeUpgradeDefinition,displayName
+Localize,ID_SetSense_InTheAlbumTheIconOf,"In the album, the icon of every set you are holding a new card from gently pulses",Assets/Modules/Unique/Game/Upgrades/Upgrades/SetSense/SetSense.asset,SetSense,PermanentUpgradeDefinition,description
+Localize,ID_SetSense_SetSense,Set sense,Assets/Modules/Unique/Game/Upgrades/Upgrades/SetSense/SetSense.asset,SetSense,PermanentUpgradeDefinition,displayName
+Localize,ID_SettingsView_AlbumOpenClose,Album open/close,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_AlbumOpen/Label,TMP_Text,m_text
+Localize,ID_SettingsView_AlbumOpenClose,Album open/close,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_AlbumOpen/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Apply,Apply,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/BottomPanel/ButtonsLayout/Apply/VText,TMP_Text,m_text
+Localize,ID_SettingsView_Audio,Audio,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/TopPanel/Tab_Audio/VText,TMP_Text,m_text
+Localize,ID_SettingsView_Autosave,Autosave,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GeneralTabGroup/Setting_AutoSave/Label,TMP_Text,m_text
+Localize,ID_SettingsView_CameraFieldOfView,Camera Field of View,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_FOV/Label,TMP_Text,m_text
+Localize,ID_SettingsView_CardDown,Card down,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_HandStepDown/Label,TMP_Text,m_text
+Localize,ID_SettingsView_CardMagnet,Card magnet,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_CardMagnet/Label,TMP_Text,m_text
+Localize,ID_SettingsView_CardMagnet,Card magnet,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_CardMagnet/Label,TMP_Text,m_text
+Localize,ID_SettingsView_CardMagnet,Card magnet,Assets/Modules/Unique/Game/Upgrades/Upgrades/CardMagnet/CardMagnet.asset,CardMagnet,SkillDefinition,displayName
+Localize,ID_SettingsView_CardsStackHandSwap,Cards stack/hand swap,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_CardsSwap/Label,TMP_Text,m_text
+Localize,ID_SettingsView_CardsStackHandSwap,Cards stack/hand swap,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_CardsSwap/Label,TMP_Text,m_text
+Localize,ID_SettingsView_CardUp,Card up,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_HandStepUp/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Close,Close,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/BottomPanel/ButtonsLayout/Close/VText,TMP_Text,m_text
+Localize,ID_SettingsView_Deadzone,Deadzone,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/Setting_Deadzone/Label,TMP_Text,m_text
+Localize,ID_SettingsView_DisplayMode,Display mode,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_DisplayMode/Label,TMP_Text,m_text
+Localize,ID_SettingsView_EnvironmentVolume,Environment volume,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/AudioTabGroup/Setting_EnvironmentVolume/Label,TMP_Text,m_text
+Localize,ID_SettingsView_FlipInspectedCard,Flip inspected card,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_FlipInspectedCard/Label,TMP_Text,m_text
+Localize,ID_SettingsView_FlipInspectedCard,Flip inspected card,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_FlipInspectedCard/Label,TMP_Text,m_text
+Localize,ID_SettingsView_FPSLimit,FPS limit,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_FpsTarget/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Gamepad,Gamepad,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/TopPanel/Tab_Gamepad/VText,TMP_Text,m_text
+Localize,ID_SettingsView_General,General,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/TopPanel/Tab_General/VText,TMP_Text,m_text
+Localize,ID_SettingsView_General,General,Assets/Modules/Shared/Game/Views/Settings/TabButton.prefab,TabButton/VText,TMP_Text,m_text
+Localize,ID_SettingsView_HandSort,Hand sort,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_HandSort/Label,TMP_Text,m_text
+Localize,ID_SettingsView_HandSort,Hand sort,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_HandSort/Label,TMP_Text,m_text
+Localize,ID_SettingsView_HandSort,Hand sort,Assets/Modules/Unique/Game/Upgrades/Upgrades/HandSort/HandSort.asset,HandSort,SkillDefinition,displayName
+Localize,ID_SettingsView_Info,Info,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_Info/Label,TMP_Text,m_text
+Localize,ID_SettingsView_InspectCard,Inspect card,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_InspectCard/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Interact,Interact,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_Interact/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Interact,Interact,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_Interact/Label,TMP_Text,m_text
+Localize,ID_SettingsView_InvertMouseXAxis,Invert mouse X axis,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/Setting_InvertMouseX/Label,TMP_Text,m_text
+Localize,ID_SettingsView_InvertMouseYAxis,Invert mouse Y axis,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/Setting_InvertMouseY/Label,TMP_Text,m_text
+Localize,ID_SettingsView_InvertXAxis,Invert X axis,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/Setting_InvertX/Label,TMP_Text,m_text
+Localize,ID_SettingsView_InvertYAxis,Invert Y axis,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/Setting_InvertY/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Keyboard,Keyboard,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/TopPanel/Tab_Keyboard/VText,TMP_Text,m_text
+Localize,ID_SettingsView_Levitate,Levitate,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_Levitate/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Levitate,Levitate,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_Levitate/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Levitate,Levitate,Assets/Modules/Unique/Game/Upgrades/Upgrades/Levitate/Levitate.asset,Levitate,SkillDefinition,displayName
+Localize,ID_SettingsView_LMB,LMB,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_Interact/Buttons/CurrentBindText,TMP_Text,m_text
+Localize,ID_SettingsView_LMB,LMB,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_Interact/Buttons/CurrentBindText,TMP_Text,m_text
+Localize,ID_SettingsView_MasterVolume,Master volume,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/AudioTabGroup/Setting_MasterVolume/Label,TMP_Text,m_text
+Localize,ID_SettingsView_MouseSensitivity,Mouse sensitivity,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/Setting_MouseSensitivity/Label,TMP_Text,m_text
+Localize,ID_SettingsView_MouseWheelSensitivity,Mouse wheel sensitivity,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/Setting_WheelSensitivity/Label,TMP_Text,m_text
+Localize,ID_SettingsView_MuscleMemory,Muscle Memory,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_MuscleMemory/Label,TMP_Text,m_text
+Localize,ID_SettingsView_MuscleMemory,Muscle Memory,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_MuscleMemory/Label,TMP_Text,m_text
+Localize,ID_SettingsView_MusicVolume,Music volume,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/AudioTabGroup/Setting_MusicVolume/Label,TMP_Text,m_text
+Localize,ID_SettingsView_NextPageAlbum,Next page (Album),Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_AlbumNextPage/Label,TMP_Text,m_text
+Localize,ID_SettingsView_NextPageAlbum,Next page (Album),Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_AlbumNextPage/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Off,Off,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/Setting_MouseLook/ToggleSection/MouseLook/MouseLookText,TMP_Text,m_text
+Localize,ID_SettingsView_Off,Off,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/Setting_InvertMouseX/ToggleSection/InvertMouseX/InvertMouseXText,TMP_Text,m_text
+Localize,ID_SettingsView_Off,Off,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/Setting_InvertMouseY/ToggleSection/InvertMouseY/InvertMouseXText,TMP_Text,m_text
+Localize,ID_SettingsView_Off,Off,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/Setting_InvertX/ToggleSection/InvertX/InvertXText,TMP_Text,m_text
+Localize,ID_SettingsView_Off,Off,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/Setting_InvertY/ToggleSection/InvertMouseY/InvertYText,TMP_Text,m_text
+Localize,ID_SettingsView_On,On,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GeneralTabGroup/Setting_ShowHints/ToggleSection/Toggle/ShowHintsText,TMP_Text,m_text
+Localize,ID_SettingsView_On,On,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GeneralTabGroup/Setting_AutoSave/ToggleSection/Toggle/AutoSaveText,TMP_Text,m_text
+Localize,ID_SettingsView_On,On,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/Setting_Vibrations/ToggleSection/Vibrations/VibrationsText,TMP_Text,m_text
+Localize,ID_SettingsView_On,On,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_VSync/ToggleSection/Toggle/Label,TMP_Text,m_text
+Localize,ID_SettingsView_PreviousPageAlbum,Previous page (Album),Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_AlbumPreviousPage/Label,TMP_Text,m_text
+Localize,ID_SettingsView_PreviousPageAlbum,Previous page (Album),Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_AlbumPreviousPage/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Quality,Quality,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_GraphicPreset/Label,TMP_Text,m_text
+Localize,ID_SettingsView_ResetAllToDefaults,Reset all to defaults,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GeneralTabGroup/ResetToDefaults/Label,TMP_Text,m_text
+Localize,ID_SettingsView_ResetAllToDefaults,Reset all to defaults,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ResetToDefaults/Label,TMP_Text,m_text
+Localize,ID_SettingsView_ResetAllToDefaults,Reset all to defaults,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ResetToDefaults/Label,TMP_Text,m_text
+Localize,ID_SettingsView_ResetAllToDefaults,Reset all to defaults,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/ResetToDefaults/Label,TMP_Text,m_text
+Localize,ID_SettingsView_ResetAllToDefaults,Reset all to defaults,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/AudioTabGroup/ResetToDefaults/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Resolution,Resolution,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_Resolution/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Sensitivity,Sensitivity,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/Setting_Sensitivity/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Shift,Shift,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_Sprint/Buttons/CurrentBindText,TMP_Text,m_text
+Localize,ID_SettingsView_Shift,Shift,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_Sprint/Buttons/CurrentBindText,TMP_Text,m_text
+Localize,ID_SettingsView_ShowHints,Show hints,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GeneralTabGroup/Setting_ShowHints/Label,TMP_Text,m_text
+Localize,ID_SettingsView_SmartAlbumOpen,Smart album open,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_SmartAlbumOpen/Label,TMP_Text,m_text
+Localize,ID_SettingsView_SmartAlbumOpen,Smart album open,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_SmartAlbumOpen/Label,TMP_Text,m_text
+Localize,ID_SettingsView_SmartAlbumOpen,Smart album open,Assets/Modules/Unique/Game/Upgrades/Upgrades/SmartAlbumOpen/SmartAlbumOpen.asset,SmartAlbumOpen,SkillDefinition,displayName
+Localize,ID_SettingsView_SoundEffectsVolume,Sound effects volume,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/AudioTabGroup/Setting_SfxVolume/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Space,Space,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_FlipInspectedCard/Buttons/CurrentBindText,TMP_Text,m_text
+Localize,ID_SettingsView_Space,Space,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_FlipInspectedCard/Buttons/CurrentBindText,TMP_Text,m_text
+Localize,ID_SettingsView_Sprint,Sprint,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_Sprint/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Sprint,Sprint,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_Sprint/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Tab,Tab,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_CardsSwap/Buttons/CurrentBindText,TMP_Text,m_text
+Localize,ID_SettingsView_Tab,Tab,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_CardsSwap/Buttons/CurrentBindText,TMP_Text,m_text
+Localize,ID_SettingsView_TurnCameraWithoutHoldingRMB,Turn camera without holding RMB,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/Setting_MouseLook/Label,TMP_Text,m_text
+Localize,ID_SettingsView_UpgradesOpenClose,Upgrades open/close,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_UpgradesOpen/Label,TMP_Text,m_text
+Localize,ID_SettingsView_UpgradesOpenClose,Upgrades open/close,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_UpgradesOpen/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Vibrations,Vibrations,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/Setting_Vibrations/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Video,Video,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/TopPanel/Tab_Video/VText,TMP_Text,m_text
+Localize,ID_SettingsView_VSync,VSync,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_VSync/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Zoom,Zoom,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_Zoom/Label,TMP_Text,m_text
+Localize,ID_SettingsView_Zoom,Zoom,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_Zoom/Label,TMP_Text,m_text
+Localize,ID_SkillItem_Cost9SkillPoint,Cost: 9 Skill Point,Assets/Modules/Unique/Game/Views/Upgrades/SkillItem.prefab,SkillItem/CostText,TMP_Text,m_text
+Localize,ID_SkillItem_ExtraCardSlot,Extra card slot,Assets/Modules/Unique/Game/Views/Upgrades/SkillItem.prefab,SkillItem/NameText,TMP_Text,m_text
+Localize,ID_SkillItem_ExtraCardSlot,Extra card slot,Assets/Modules/Unique/Game/Views/Upgrades/TaskItem.prefab,TaskItem/SkillItems/NameText,TMP_Text,m_text
+Localize,ID_SkillItem_ExtraCardSlot,Extra card slot,Assets/Modules/Unique/Game/Upgrades/Upgrades/ExtraCardSlot/ExtraCardSlot.asset,ExtraCardSlot,PermanentUpgradeDefinition,displayName
+Localize,ID_SkillItem_IncreaseHowManyCardsYouCan,Increase how many cards you can hold at once,Assets/Modules/Unique/Game/Views/Upgrades/SkillItem.prefab,SkillItem/DescriptionText,TMP_Text,m_text
+Localize,ID_SkillItem_IncreaseHowManyCardsYouCan,Increase how many cards you can hold at once,Assets/Modules/Unique/Game/Views/Upgrades/TaskItem.prefab,TaskItem/SkillItems/DescriptionText,TMP_Text,m_text
+Localize,ID_SkillItem_LVL05,LVL 0/5,Assets/Modules/Unique/Game/Views/Upgrades/SkillItem.prefab,SkillItem/LevelText,TMP_Text,m_text
+Localize,ID_SkillItem_PERMAMENT,PERMAMENT,Assets/Modules/Unique/Game/Views/Upgrades/SkillItem.prefab,SkillItem/TypeLabel,TMP_Text,m_text
+Localize,ID_SkillItem_PERMAMENT,PERMAMENT,Assets/Modules/Unique/Game/Views/Upgrades/TaskItem.prefab,TaskItem/SkillItems/TypeLabel,TMP_Text,m_text
+Localize,ID_SkillItem_UPGRADE,UPGRADE,Assets/Modules/Unique/Game/Views/Upgrades/SkillItem.prefab,SkillItem/UpgradeButton/VText,TMP_Text,m_text
+Localize,ID_SmartAlbumOpen_OpensAlbumOnCorrectSetAnd,Opens album on correct set and page for current card,Assets/Modules/Unique/Game/Upgrades/Upgrades/SmartAlbumOpen/SmartAlbumOpen.asset,SmartAlbumOpen,SkillDefinition,description
+Localize,ID_Sprint_BornToRun,Born to run,Assets/Modules/Unique/Game/Upgrades/Upgrades/Sprint/Sprint.asset,Sprint,OneTimeUpgradeDefinition,displayName
+Localize,ID_Sprint_GrantsYouSprintAbility,Grants you sprint ability,Assets/Modules/Unique/Game/Upgrades/Upgrades/Sprint/Sprint.asset,Sprint,OneTimeUpgradeDefinition,description
+Localize,ID_TaskItem_1SetRemaining,1 set remaining,Assets/Modules/Unique/Game/Views/Upgrades/TaskItem.prefab,TaskItem/TaskItems/RemainingText,TMP_Text,m_text
+Localize,ID_TaskItem_Completed,completed,Assets/Modules/Unique/Game/Views/Upgrades/TaskItem.prefab,TaskItem/SkillItems/CompletedLabel,TMP_Text,m_text
+Localize,ID_TaskItem_FullyComplete2077Beasts2077Phantoms,"Fully complete 2077 Beasts, 2077 Phantoms sets to unlock this ability",Assets/Modules/Unique/Game/Views/Upgrades/TaskItem.prefab,TaskItem/TaskItems/UnlockTaskDescription,TMP_Text,m_text
+Localize,ID_TaskItem_HowToUnlock,How to unlock,Assets/Modules/Unique/Game/Views/Upgrades/TaskItem.prefab,TaskItem/TaskItems/HowToUnlockLabel,TMP_Text,m_text
+Localize,ID_TaskItem_Progress,Progress,Assets/Modules/Unique/Game/Views/Upgrades/TaskItem.prefab,TaskItem/TaskItems/ProgressText,TMP_Text,m_text
+Localize,ID_TaskItem_UNLOCK,UNLOCK,Assets/Modules/Unique/Game/Views/Upgrades/TaskItem.prefab,TaskItem/TaskItems/UnlockButton/VText,TMP_Text,m_text
+Localize,ID_TaskItem_UpgradeAlreadyInUse,Upgrade already in use,Assets/Modules/Unique/Game/Views/Upgrades/TaskItem.prefab,TaskItem/SkillItems/UpgradeInUseLabel,TMP_Text,m_text
+Localize,ID_TheySenseMore_DuplicatesOnTheFloorTurnGray,Duplicates on the floor turn gray,Assets/Modules/Unique/Game/Upgrades/Upgrades/TheySenseMore/TheySenseMore.asset,TheySenseMore,OneTimeUpgradeDefinition,description
+Localize,ID_TheySenseMore_TheySenseMore,They sense more...,Assets/Modules/Unique/Game/Upgrades/Upgrades/TheySenseMore/TheySenseMore.asset,TheySenseMore,OneTimeUpgradeDefinition,displayName
+Localize,ID_TrailerShotBook_Shot1,Shot 1,Assets/Modules/Unique/Game/Trailer/TrailerShotBook.asset,TrailerShotBook,TrailerShotBook,shots.Array.data[0].Name
+Localize,ID_Traveler_EverySkillSCooldownIs20,Every skill's cooldown is 20% shorter,Assets/Modules/Unique/Game/Upgrades/Upgrades/Traveler/Traveler.asset,Traveler,OneTimeUpgradeDefinition,description
+Localize,ID_Traveler_Traveler,Traveler,Assets/Modules/Unique/Game/Upgrades/Upgrades/Traveler/Traveler.asset,Traveler,OneTimeUpgradeDefinition,displayName
+Localize,ID_UpgradesView_AvailableSkillPoints,available skill points,Assets/Modules/Unique/Game/Views/Upgrades/UpgradesView.prefab,UpgradesView/Root/Visual/BG/TopPanel/AvailableSkillPointsLabel,TMP_Text,m_text
+Localize,ID_UpgradesView_AvailableSkillPoints,available skill points,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/UpgradesView/Root/Visual/BG/TopPanel/AvailableSkillPointsLabel,TMP_Text,m_text
+Localize,ID_UpgradesView_CompleteAWholeSetToGet,Complete a whole set to get 2 skill points,Assets/Modules/Unique/Game/Views/Upgrades/UpgradesView.prefab,UpgradesView/Root/Visual/BG/BottomPanel/GetSkillPointLabel,TypewriterTextCycler,lines.Array.data[1]
+Localize,ID_UpgradesView_CompleteAWholeSetToGet,Complete a whole set to get 2 skill points,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/UpgradesView/Root/Visual/BG/BottomPanel/GetSkillPointLabel,TypewriterTextCycler,lines.Array.data[1]
+Localize,ID_UpgradesView_Earn1SkillPointForEach,Earn 1 skill point for each completed page,Assets/Modules/Unique/Game/Views/Upgrades/UpgradesView.prefab,UpgradesView/Root/Visual/BG/BottomPanel/GetSkillPointLabel,TMP_Text,m_text
+Localize,ID_UpgradesView_Earn1SkillPointForEach,Earn 1 skill point for each completed page,Assets/Modules/Unique/Game/Views/Upgrades/UpgradesView.prefab,UpgradesView/Root/Visual/BG/BottomPanel/GetSkillPointLabel,TypewriterTextCycler,lines.Array.data[0]
+Localize,ID_UpgradesView_Earn1SkillPointForEach,Earn 1 skill point for each completed page,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/UpgradesView/Root/Visual/BG/BottomPanel/GetSkillPointLabel,TMP_Text,m_text
+Localize,ID_UpgradesView_Earn1SkillPointForEach,Earn 1 skill point for each completed page,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/UpgradesView/Root/Visual/BG/BottomPanel/GetSkillPointLabel,TypewriterTextCycler,lines.Array.data[0]
+Localize,ID_UpgradesView_SKILLUPGRADES,SKILL UPGRADES,Assets/Modules/Unique/Game/Views/Upgrades/UpgradesView.prefab,UpgradesView/Root/Visual/BG/TopPanel/SkillUpgradesLabel,TMP_Text,m_text
+Localize,ID_UpgradesView_SKILLUPGRADES,SKILL UPGRADES,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/UpgradesView/Root/Visual/BG/TopPanel/SkillUpgradesLabel,TMP_Text,m_text
+Localize,ID_UpgradesView_UPGRADES,UPGRADES,Assets/Modules/Unique/Game/Views/Upgrades/UpgradesView.prefab,UpgradesView/Root/Visual/BG/TopPanel/UpgradesLabel,TMP_Text,m_text
+Localize,ID_UpgradesView_UPGRADES,UPGRADES,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/UpgradesView/Root/Visual/BG/TopPanel/UpgradesLabel,TMP_Text,m_text
+Localize,ID_WiderVision_ReduceTheGrayFogAndReveal,Reduce the gray fog and reveal more of the area,Assets/Modules/Unique/Game/Upgrades/Upgrades/WiderVision/WiderVision.asset,WiderVision,PermanentUpgradeDefinition,description
+Localize,ID_WiderVision_WiderVision,Wider vision,Assets/Modules/Unique/Game/Upgrades/Upgrades/WiderVision/WiderVision.asset,WiderVision,PermanentUpgradeDefinition,displayName
+Numeric,,',Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[88].Text
+Numeric,,-,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[81].Text
+Numeric,, {0},Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/BottomPanel/PreviousPageText,AlbumPageKeyHint,keyFormat
+Numeric,, {0},Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/BottomPanel/PreviousPageText,AlbumPageKeyHint,keyFormat
+Numeric,,",",Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[89].Text
+Numeric,,.,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[90].Text
+Numeric,,/,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[86].Text
+Numeric,,;,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[87].Text
+Numeric,,[,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[83].Text
+Numeric,,\,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[85].Text
+Numeric,,],Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[84].Text
+Numeric,,`,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[80].Text
+Numeric,,{0} ,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/BottomPanel/NextPageText,AlbumPageKeyHint,keyFormat
+Numeric,,{0} ,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/BottomPanel/NextPageText,AlbumPageKeyHint,keyFormat
+Numeric,,=,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[82].Text
+Numeric,,0,Assets/Modules/Unique/Game/Views/Upgrades/UpgradesView.prefab,UpgradesView/Root/Visual/BG/TopPanel/SkillPointsText,TMP_Text,m_text
+Numeric,,0,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[47].Text
+Numeric,,0,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/UpgradesView/Root/Visual/BG/TopPanel/SkillPointsText,TMP_Text,m_text
+Numeric,,1,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_CardMagnet/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,1,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_CardMagnet/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,1,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[7].Text
+Numeric,,10/10,Assets/Modules/Unique/Game/Views/GameplayHud/GameplayHudView.prefab,GameplayHudView/Root/Visual/HandCardsAmountPanel/HandCardsAmountText,TMP_Text,m_text
+Numeric,,10/10,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/GameplayHudView/Root/Visual/HandCardsAmountPanel/HandCardsAmountText,TMP_Text,m_text
+Numeric,,10/50,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/TopPanel/CardProgressText,TMP_Text,m_text
+Numeric,,10/50,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/TopPanel/CardProgressText,TMP_Text,m_text
+Numeric,,100%,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/AudioTabGroup/Setting_MasterVolume/SliderSection/VText,TMP_Text,m_text
+Numeric,,100%,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/AudioTabGroup/Setting_MusicVolume/SliderSection/VText,TMP_Text,m_text
+Numeric,,100%,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/AudioTabGroup/Setting_EnvironmentVolume/SliderSection/VText,TMP_Text,m_text
+Numeric,,100%,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/AudioTabGroup/Setting_SfxVolume/SliderSection/VText,TMP_Text,m_text
+Numeric,,2,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_HandSort/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,2,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_HandSort/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,2,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[8].Text
+Numeric,,3,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_SmartAlbumOpen/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,3,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_SmartAlbumOpen/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,3,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[9].Text
+Numeric,,4,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_Levitate/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,4,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_Levitate/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,4,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[10].Text
+Numeric,,5,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_MuscleMemory/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,5,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_MuscleMemory/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,5,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[11].Text
+Numeric,,5/5,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/BottomPanel/PageText,TMP_Text,m_text
+Numeric,,5/5,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CardsPanel/BottomPanel/PageText,TMP_Text,m_text
+Numeric,,6,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[48].Text
+Numeric,,7,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[49].Text
+Numeric,,8,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[50].Text
+Numeric,,9,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[51].Text
+Numeric,,99 / 99,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CategoriesPanel/Content/Buttons/CategoryButton/ProgressText,TMP_Text,m_text
+Numeric,,99 / 99,Assets/Modules/Unique/Game/Views/CardAlbum/CategoryButton.prefab,CategoryButton/ProgressText,TMP_Text,m_text
+Numeric,,99 / 99,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CategoriesPanel/Content/Buttons/CategoryButton/ProgressText,TMP_Text,m_text
+Numeric,,99.99,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/Setting_MouseSensitivity/SliderSection/MouseSensitivityText,TMP_Text,m_text
+Numeric,,99.99,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/Setting_WheelSensitivity/SliderSection/MouseWheelSensitivityText,TMP_Text,m_text
+Numeric,,99.99,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/Setting_Sensitivity/SliderSection/SensitivityText,TMP_Text,m_text
+Numeric,,99.99,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/Setting_Deadzone/SliderSection/DeadzoneText,TMP_Text,m_text
+Numeric,,99.99,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_FOV/SliderSection/FOVText,TMP_Text,m_text
+Numeric,,A,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_InspectCard/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,A,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[0].Text
+Numeric,,A,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[27].Text
+Numeric,,B,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_AlbumOpen/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,B,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_AlbumOpen/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,B,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[1].Text
+Numeric,,B,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[3].Text
+Numeric,,C,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[28].Text
+Numeric,,D,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[29].Text
+Numeric,,E,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_AlbumNextPage/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,E,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_AlbumNextPage/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,E,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[14].Text
+Numeric,,F,Assets/Modules/Shared/Game/Views/Settings/KeyBind.prefab,KeyBind/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,F,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_ThrowCard/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,F,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_ThrowCard/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,F,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_HandStepUp/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,F,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_HandStepDown/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,F,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[1].Text
+Numeric,,F1,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[52].Text
+Numeric,,F10,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[61].Text
+Numeric,,F11,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[62].Text
+Numeric,,F12,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[63].Text
+Numeric,,F2,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[53].Text
+Numeric,,F3,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[54].Text
+Numeric,,F4,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[55].Text
+Numeric,,F5,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[56].Text
+Numeric,,F6,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[57].Text
+Numeric,,F7,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[58].Text
+Numeric,,F8,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[59].Text
+Numeric,,F9,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[60].Text
+Numeric,,G,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[30].Text
+Numeric,,H,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[31].Text
+Numeric,,I,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_Info/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,I,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[32].Text
+Numeric,,J,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[33].Text
+Numeric,,K,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[34].Text
+Numeric,,L,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[35].Text
+Numeric,,L1,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[4].Text
+Numeric,,L2,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[6].Text
+Numeric,,L3,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[10].Text
+Numeric,,L3,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[10].Text
+Numeric,,M,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[36].Text
+Numeric,,N,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[37].Text
+Numeric,,O,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[38].Text
+Numeric,,P,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[39].Text
+Numeric,,Q,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_AlbumPreviousPage/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,Q,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_AlbumPreviousPage/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,Q,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[13].Text
+Numeric,,R,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[40].Text
+Numeric,,R1,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[5].Text
+Numeric,,R2,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[7].Text
+Numeric,,R3,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[11].Text
+Numeric,,R3,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[11].Text
+Numeric,,S,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[41].Text
+Numeric,,T,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[42].Text
+Numeric,,U,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_UpgradesOpen/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,U,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_UpgradesOpen/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,U,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[4].Text
+Numeric,,V,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[43].Text
+Numeric,,W,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[44].Text
+Numeric,,X,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[2].Text
+Numeric,,X,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[45].Text
+Numeric,,Y,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[3].Text
+Numeric,,Y,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[46].Text
+Numeric,,Z,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/KeyboardTabGroup/ActionKeyBind_Zoom/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,Z,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/GamepadTabGroup/ActionKeyBind_Zoom/Buttons/CurrentBindText,TMP_Text,m_text
+Numeric,,Z,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[12].Text
+Placeholder,,Option A,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_GraphicPreset/DropdownSection/Dropdown/Label,TMP_Text,m_text
+Placeholder,,Option A,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_GraphicPreset/DropdownSection/Dropdown/Template/Viewport/Content/Item/Item Label,TMP_Text,m_text
+Placeholder,,Option A,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_DisplayMode/DropdownSection/Dropdown/Label,TMP_Text,m_text
+Placeholder,,Option A,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_DisplayMode/DropdownSection/Dropdown/Template/Viewport/Content/Item/Item Label,TMP_Text,m_text
+Placeholder,,Option A,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_Resolution/DropdownSection/Dropdown/Label,TMP_Text,m_text
+Placeholder,,Option A,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_Resolution/DropdownSection/Dropdown/Template/Viewport/Content/Item/Item Label,TMP_Text,m_text
+Placeholder,,Option A,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_FpsTarget/DropdownSection/Dropdown/Label,TMP_Text,m_text
+Placeholder,,Option A,Assets/Modules/Shared/Game/Views/Settings/SettingsView.prefab,SettingsView/Root/Visual/BG/SettingsPanel/BG/Content/VideoTabGroup/Setting_FpsTarget/DropdownSection/Dropdown/Template/Viewport/Content/Item/Item Label,TMP_Text,m_text
+Placeholder,,Popup title,Assets/Modules/Shared/Game/Views/ConfirmationPopup/ConfirmationPopupView.prefab,ConfirmationPopupView/Root/Visual/Darkening/Frame/Content/Header,TMP_Text,m_text
+Placeholder,,Set name,Assets/Modules/Unique/Game/Views/CardAlbum/CardAlbumView.prefab,CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CategoriesPanel/Content/Buttons/CategoryButton/SetName,TMP_Text,m_text
+Placeholder,,Set name,Assets/Modules/Unique/Game/Views/CardAlbum/CategoryButton.prefab,CategoryButton/SetName,TMP_Text,m_text
+Placeholder,,Set name,Assets/Modules/Unique/Game/GameplayScene.unity,SceneContext/Canvas/CardAlbumView/Root/Visual/Frame/DefaultAlbumLayout/CategoriesPanel/Content/Buttons/CategoryButton/SetName,TMP_Text,m_text
+Placeholder,,Text,Assets/Modules/Shared/Core/UISystem/Prototypes/VButton.prefab,VButton/VText,TMP_Text,m_text
+Placeholder,,Text,Assets/Modules/Shared/Core/UISystem/Prototypes/ViewPrototype.prefab,ViewPrototype/Root/Visual/VButton/VText,TMP_Text,m_text
+Placeholder,,Text,Assets/Modules/Shared/Core/UISystem/Prototypes/VText.prefab,VText,TMP_Text,m_text
+ProperName,,Aleksandra Durska,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/AleksandraDurska,TMP_Text,m_text
+ProperName,,Bartosz Sek,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/BartoszSek,TMP_Text,m_text
+ProperName,,Bloobees,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/Bloobees,TMP_Text,m_text
+ProperName,,Damian Sek,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/DamianSek,TMP_Text,m_text
+ProperName,,Joao Pedro Ferreira ,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/Joao,TMP_Text,m_text
+ProperName,,Marta Wesolowska,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/MartaWesolowska,TMP_Text,m_text
+ProperName,,Marta Wesolowska,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/MartaWesolowska_01,TMP_Text,m_text
+ProperName,,Michal Wesolowski,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/MichalWesolowski_01,TMP_Text,m_text
+ProperName,,Michal Wesolowski,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/MichalWesolowski,TMP_Text,m_text
+ProperName,,Olaf Biedrawa,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/OlafBiedrawa,TMP_Text,m_text
+ProperName,,Prosie,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/Prosie_01,TMP_Text,m_text
+ProperName,,Prosie,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/Prosie,TMP_Text,m_text
+ProperName,,Sara,Assets/Modules/Unique/Game/Credits/Credits.unity,SceneContext/Canvas/Content/LayoutGroup/JoaoSara,TMP_Text,m_text
+SetName,,18 Wheels of future steel,Assets/Modules/Shared/Game/Cards/Sets/18WheelsOfFutureSteel/18WheelsOfFutureSteel.asset,18WheelsOfFutureSteel,CardSetDefinition,setName
+SetName,,2077 Beasts,Assets/Modules/Shared/Game/Cards/Sets/2077Beasts/2077Beasts.asset,2077Beasts,CardSetDefinition,setName
+SetName,,2077 Phantoms,Assets/Modules/Shared/Game/Cards/Sets/2077Phantoms/2077Phantoms.asset,2077Phantoms,CardSetDefinition,setName
+SetName,,Animals in the kitchen,Assets/Modules/Shared/Game/Cards/Sets/AnimalsInTheKitchen/AnimalsInTheKitchen.asset,AnimalsInTheKitchen,CardSetDefinition,setName
+SetName,,Animals in the rain,Assets/Modules/Shared/Game/Cards/Sets/AnimalsInTheRain/AnimalsInTheRain.asset,AnimalsInTheRain,CardSetDefinition,setName
+SetName,,Ballon'd ors,Assets/Modules/Shared/Game/Cards/Sets/Ballon'dOrs/Ballon'dOrs.asset,Ballon'dOrs,CardSetDefinition,setName
+SetName,,Birds of the sun,Assets/Modules/Shared/Game/Cards/Sets/BirdsOfTheSun/BirdsOfTheSun.asset,BirdsOfTheSun,CardSetDefinition,setName
+SetName,,Ceramics,Assets/Modules/Shared/Game/Cards/Sets/Ceramics/Ceramics.asset,Ceramics,CardSetDefinition,setName
+SetName,,Charming cottages,Assets/Modules/Shared/Game/Cards/Sets/CharmingCottages/CharmingCottages.asset,CharmingCottages,CardSetDefinition,setName
+SetName,,Chinese cuisine,Assets/Modules/Shared/Game/Cards/Sets/ChineseCuisine/ChineseCuisine.asset,ChineseCuisine,CardSetDefinition,setName
+SetName,,Circus,Assets/Modules/Shared/Game/Cards/Sets/Circus/Circus.asset,Circus,CardSetDefinition,setName
+SetName,,Clothes for baby boy,Assets/Modules/Shared/Game/Cards/Sets/ClothesForBabyBoy/ClothesForBabyBoy.asset,ClothesForBabyBoy,CardSetDefinition,setName
+SetName,,Clothes for baby girl,Assets/Modules/Shared/Game/Cards/Sets/ClothesForBabyGirl/ClothesForBabyGirl.asset,ClothesForBabyGirl,CardSetDefinition,setName
+SetName,,Creatures of the depth,Assets/Modules/Shared/Game/Cards/Sets/CreaturesOfTheDepth/CreaturesOfTheDepth.asset,CreaturesOfTheDepth,CardSetDefinition,setName
+SetName,,Cute spiders,Assets/Modules/Shared/Game/Cards/Sets/CuteSpiders/CuteSpiders.asset,CuteSpiders,CardSetDefinition,setName
+SetName,,Dresses,Assets/Modules/Shared/Game/Cards/Sets/Dresses/Dresses.asset,Dresses,CardSetDefinition,setName
+SetName,,Dunk kings,Assets/Modules/Shared/Game/Cards/Sets/DunkKings/DunkKings.asset,DunkKings,CardSetDefinition,setName
+SetName,,Electrical vintage items,Assets/Modules/Shared/Game/Cards/Sets/ElectricalVintageItems/ElectricalVintageItems.asset,ElectricalVintageItems,CardSetDefinition,setName
+SetName,,Elves,Assets/Modules/Shared/Game/Cards/Sets/Elves/Elves.asset,Elves,CardSetDefinition,setName
+SetName,,Famous fairies,Assets/Modules/Shared/Game/Cards/Sets/FamousFairies/FamousFairies.asset,FamousFairies,CardSetDefinition,setName
+SetName,,Fantastic beasts,Assets/Modules/Shared/Game/Cards/Sets/FantasticBeasts/FantasticBeasts.asset,FantasticBeasts,CardSetDefinition,setName
+SetName,,Flowers,Assets/Modules/Shared/Game/Cards/Sets/Flowers/Flowers.asset,Flowers,CardSetDefinition,setName
+SetName,,French cuisine,Assets/Modules/Shared/Game/Cards/Sets/FrenchCuisine/FrenchCuisine.asset,FrenchCuisine,CardSetDefinition,setName
+SetName,,Fur-Ever&Always,Assets/Modules/Shared/Game/Cards/Sets/Fur-Ever&Always/Fur-Ever&Always.asset,Fur-Ever&Always,CardSetDefinition,setName
+SetName,,Greece,Assets/Modules/Shared/Game/Cards/Sets/Greece/Greece.asset,Greece,CardSetDefinition,setName
+SetName,,Halloween,Assets/Modules/Shared/Game/Cards/Sets/Halloween/Halloween.asset,Halloween,CardSetDefinition,setName
+SetName,,Handbags,Assets/Modules/Shared/Game/Cards/Sets/Handbags/Handbags.asset,Handbags,CardSetDefinition,setName
+SetName,,Iceland,Assets/Modules/Shared/Game/Cards/Sets/Iceland/Iceland.asset,Iceland,CardSetDefinition,setName
+SetName,,Italian cuisine,Assets/Modules/Shared/Game/Cards/Sets/ItalianCuisine/ItalianCuisine.asset,ItalianCuisine,CardSetDefinition,setName
+SetName,,Italy,Assets/Modules/Shared/Game/Cards/Sets/Italy/Italy.asset,Italy,CardSetDefinition,setName
+SetName,,It's just a bench,Assets/Modules/Shared/Game/Cards/Sets/It'sJustABench/It'sJustABench.asset,It'sJustABench,CardSetDefinition,setName
+SetName,,Lapland,Assets/Modules/Shared/Game/Cards/Sets/Lapland/Lapland.asset,Lapland,CardSetDefinition,setName
+SetName,,Moon birds,Assets/Modules/Shared/Game/Cards/Sets/MoonBirds/MoonBirds.asset,MoonBirds,CardSetDefinition,setName
+SetName,,Musical instruments,Assets/Modules/Shared/Game/Cards/Sets/MusicalInstruments/MusicalInstruments.asset,MusicalInstruments,CardSetDefinition,setName
+SetName,,My first painting!,Assets/Modules/Shared/Game/Cards/Sets/MyFirstPainting!/MyFirstPainting!.asset,MyFirstPainting!,CardSetDefinition,setName
+SetName,,Origami,Assets/Modules/Shared/Game/Cards/Sets/Origami/Origami.asset,Origami,CardSetDefinition,setName
+SetName,,Pharmacy,Assets/Modules/Shared/Game/Cards/Sets/Pharmacy/Pharmacy.asset,Pharmacy,CardSetDefinition,setName
+SetName,,Plants of Africa,Assets/Modules/Shared/Game/Cards/Sets/PlantsOfAfrica/PlantsOfAfrica.asset,PlantsOfAfrica,CardSetDefinition,setName
+SetName,,Pocket heroes,Assets/Modules/Shared/Game/Cards/Sets/PocketHeroes/PocketHeroes.asset,PocketHeroes,CardSetDefinition,setName
+SetName,,Poland,Assets/Modules/Shared/Game/Cards/Sets/Poland/Poland.asset,Poland,CardSetDefinition,setName
+SetName,,Polish cuisine,Assets/Modules/Shared/Game/Cards/Sets/PolishCuisine/PolishCuisine.asset,PolishCuisine,CardSetDefinition,setName
+SetName,,Road legends,Assets/Modules/Shared/Game/Cards/Sets/RoadLegends/RoadLegends.asset,RoadLegends,CardSetDefinition,setName
+SetName,,Sleeping animals,Assets/Modules/Shared/Game/Cards/Sets/SleepingAnimals/SleepingAnimals.asset,SleepingAnimals,CardSetDefinition,setName
+SetName,,Spain,Assets/Modules/Shared/Game/Cards/Sets/Spain/Spain.asset,Spain,CardSetDefinition,setName
+SetName,,The collector,Assets/Modules/Shared/Game/Cards/Sets/TheCollector/TheCollector.asset,TheCollector,CardSetDefinition,setName
+SetName,,Tokyo,Assets/Modules/Shared/Game/Cards/Sets/Tokyo/Tokyo.asset,Tokyo,CardSetDefinition,setName
+SetName,,Underwater world,Assets/Modules/Shared/Game/Cards/Sets/UnderwaterWorld/UnderwaterWorld.asset,UnderwaterWorld,CardSetDefinition,setName
+SetName,,Unique wands,Assets/Modules/Shared/Game/Cards/Sets/UniqueWands/UniqueWands.asset,UniqueWands,CardSetDefinition,setName
+SetName,,Universe,Assets/Modules/Shared/Game/Cards/Sets/Universe/Universe.asset,Universe,CardSetDefinition,setName
+SetName,,Vegetables,Assets/Modules/Shared/Game/Cards/Sets/Vegetables/Vegetables.asset,Vegetables,CardSetDefinition,setName
+SetName,,Winterland,Assets/Modules/Shared/Game/Cards/Sets/Winterland/Winterland.asset,Winterland,CardSetDefinition,setName
+Convention,,Alt,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[26].Text
+Convention,,Back,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[13].Text
+Convention,,Backspace,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[24].Text
+Convention,,Caps Lock,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[64].Text
+Convention,,Circle,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[1].Text
+Convention,,Create,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[13].Text
+Convention,,Cross,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[0].Text
+Convention,,Ctrl,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[25].Text
+Convention,,Delete,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[66].Text
+Convention,,Down,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[20].Text
+Convention,,D-Pad Down,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[15].Text
+Convention,,D-Pad Down,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[15].Text
+Convention,,D-Pad Left,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[16].Text
+Convention,,D-Pad Left,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[16].Text
+Convention,,D-Pad Right,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[17].Text
+Convention,,D-Pad Right,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[17].Text
+Convention,,D-Pad Up,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[14].Text
+Convention,,D-Pad Up,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[14].Text
+Convention,,End,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[68].Text
+Convention,,Enter,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[23].Text
+Convention,,Esc,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[15].Text
+Convention,,Home,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[67].Text
+Convention,,Insert,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[65].Text
+Convention,,LB,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[4].Text
+Convention,,Left,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[21].Text
+Convention,,Left Alt,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[75].Text
+Convention,,Left Ctrl,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[73].Text
+Convention,,Left Shift,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[71].Text
+Convention,,Left Stick,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[8].Text
+Convention,,Left Stick,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[8].Text
+Convention,,LMB,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[0].Text
+Convention,,LT,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[6].Text
+Convention,,Menu,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[79].Text
+Convention,,MMB,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[17].Text
+Convention,,Mouse 4,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[113].Text
+Convention,,Mouse 5,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[112].Text
+Convention,,Mouse Wheel,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[115].Text
+Convention,,Num -,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[107].Text
+Convention,,Num *,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[108].Text
+Convention,,Num .,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[110].Text
+Convention,,Num /,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[109].Text
+Convention,,Num +,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[106].Text
+Convention,,Num =,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[111].Text
+Convention,,Num 0,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[95].Text
+Convention,,Num 1,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[96].Text
+Convention,,Num 2,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[97].Text
+Convention,,Num 3,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[98].Text
+Convention,,Num 4,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[99].Text
+Convention,,Num 5,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[100].Text
+Convention,,Num 6,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[101].Text
+Convention,,Num 7,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[102].Text
+Convention,,Num 8,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[103].Text
+Convention,,Num 9,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[104].Text
+Convention,,Num Enter,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[105].Text
+Convention,,Num Lock,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[91].Text
+Convention,,Options,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[12].Text
+Convention,,Page Down,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[70].Text
+Convention,,Page Up,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[69].Text
+Convention,,Pause,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[94].Text
+Convention,,Print Screen,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[92].Text
+Convention,,RB,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[5].Text
+Convention,,Right,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[22].Text
+Convention,,Right Alt,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[76].Text
+Convention,,Right Ctrl,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[74].Text
+Convention,,Right Shift,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[72].Text
+Convention,,Right Stick,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[9].Text
+Convention,,Right Stick,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[9].Text
+Convention,,RMB,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[16].Text
+Convention,,RMB + Drag,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[114].Text
+Convention,,RT,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[7].Text
+Convention,,Scroll Lock,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[93].Text
+Convention,,Shift,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[5].Text
+Convention,,Space,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[6].Text
+Convention,,Square,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[2].Text
+Convention,,Start,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,Xbox.Bindings.Array.data[12].Text
+Convention,,Tab,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[2].Text
+Convention,,Triangle,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,PlayStation.Bindings.Array.data[3].Text
+Convention,,Up,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[19].Text
+Convention,,Wheel,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[18].Text
+Convention,,Win,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[77].Text
+Convention,,Win,Assets/Modules/Shared/Game/CommonUI/Glyphs/Resources/InputGlyphSettings.asset,InputGlyphSettings,InputGlyphSettings,KeyboardMouse.Bindings.Array.data[78].Text

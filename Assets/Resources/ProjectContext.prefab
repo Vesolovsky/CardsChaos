@@ -249,6 +249,8 @@ MonoBehaviour:
   cursorTexture: {fileID: 2800000, guid: 399a5eb64f193af49a412d145e4208cc, type: 3}
   height: 32
   hotspot: {x: 4, y: 3}
+  crosshairTexture: {fileID: 2800000, guid: 9bdb42b19c3794e18b3b72422b3b4624, type: 3}
+  crosshairHeight: 10
   logWarpSettling: 0
 --- !u!1 &4800076008279667550
 GameObject:
@@ -466,6 +468,9 @@ MonoBehaviour:
   openingShapes:
   - {fileID: 21300000, guid: 95fd0643860c144458379ce4a8d5750a, type: 3}
   fadeDuration: 1
+  fadeMusic: 1
+  musicFadeShare: 0.8
+  changeTrackOnSceneChange: 1
 --- !u!1001 &6916066557610379830
 PrefabInstance:
   m_ObjectHideFlags: 0

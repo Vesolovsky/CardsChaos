@@ -15,11 +15,17 @@ MonoBehaviour:
   m_GroupName: Localization-Asset-Tables-Italian (it)
   m_Data:
     m_SerializedData: []
-  m_GUID: 47a70608b1f184148a4c62afeb201c49
-  m_SerializeEntries: []
+  m_GUID: cbde7c6f0b76d284a8be519ecafe649f
+  m_SerializeEntries:
+  - m_GUID: 4fea8d5503a7f4548bb24b823d71dcdb
+    m_Address: FontsTable_it
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-it
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 2d61bd0d62eb649488d0c9a1e4721ae2, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: 8da32dc4f3151474ba88a403f7e98347, type: 2}
-    - {fileID: 11400000, guid: 9780ea610c0df9b4d96438c3d9eabbba, type: 2}
+    - {fileID: 11400000, guid: 248b213a88508f643bb3fb2e50bd7e5e, type: 2}
+    - {fileID: 11400000, guid: 229c944309b3dcb47a4bab6bf220b375, type: 2}

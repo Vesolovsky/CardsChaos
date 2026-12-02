@@ -24,3 +24,7 @@ MonoBehaviour:
     value: 1
   - cost: 5
     value: 1.15
+  - cost: 7
+    value: 1.3
+  - cost: 10
+    value: 1.45

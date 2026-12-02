@@ -1,3 +1,4 @@
+using Vesolovsky.Core.Localization;
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -76,7 +77,9 @@ namespace Vesolovsky.Core.UISystem.UIComponents
 
             while (!ct.IsCancellationRequested)
             {
-                string line = lines[index];
+                // Translated as it is played rather than once up front, so a language changed while
+                // the cycler is running takes effect on the next line instead of at the next scene.
+                string line = LocalizedText.Get(lines[index]);
                 index = (index + 1) % lines.Count;
 
                 Typewriter.Play(line);

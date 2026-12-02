@@ -169,7 +169,19 @@ namespace CardsChaos.Cards
             // Already broken earlier this session, or loaded already collapsed - the cards are no
             // longer in their authored arrangement, so this is just an ordinary floor pickup.
             if (IsWhole())
+            {
                 Collapse(taken, cause);
+                return;
+            }
+
+            // A house that has come down clears House on its members, so reaching this point
+            // means a member left its slot without the house ever falling. A save restore that
+            // put the wrong copy of a duplicated card in a slot did exactly that, and nothing said
+            // so - the house just stood there refusing to fall. Say so now, for the player log.
+            Debug.LogWarning(
+                $"[{nameof(CardHouse)}] '{name}' did not collapse when '{taken?.name}' was taken " +
+                $"({cause}): it was no longer whole. {DescribeBreak()}",
+                this);
         }
 
         /// <summary>
@@ -233,6 +245,32 @@ namespace CardsChaos.Cards
             }
         }
 
+        /// <summary>
+        /// Whether <paramref name="card"/>, set at this world pose, would be standing in its own
+        /// slot in this house - the same test <see cref="IsWhole"/> puts to each member. False for a
+        /// card that is not one of this house's members.
+        ///
+        /// The save restore asks this to tell a member's own saved row apart from the rows of its
+        /// duplicate twin, which shares the member's identity and nothing else.
+        /// </summary>
+        public bool IsOwnSlot(Card card, Vector3 position, Quaternion rotation)
+        {
+            if (card == null)
+                return false;
+
+            foreach (Member member in _members)
+            {
+                if (member.Card != card)
+                    continue;
+
+                Vector3 localPosition = transform.InverseTransformPoint(position);
+                Quaternion localRotation = Quaternion.Inverse(transform.rotation) * rotation;
+                return IsAtAuthoredPose(member, localPosition, localRotation);
+            }
+
+            return false;
+        }
+
         private bool IsWhole()
         {
             foreach (Member member in _members)
@@ -242,15 +280,45 @@ namespace CardsChaos.Cards
                     return false;
 
                 Transform t = card.transform;
-                if ((t.localPosition - member.LocalPosition).sqrMagnitude >
-                    PositionTolerance * PositionTolerance)
-                    return false;
-
-                if (Quaternion.Angle(t.localRotation, member.LocalRotation) > RotationTolerance)
+                if (!IsAtAuthoredPose(member, t.localPosition, t.localRotation))
                     return false;
             }
 
             return _members.Count > 0;
+        }
+
+        private static bool IsAtAuthoredPose(
+            Member member, Vector3 localPosition, Quaternion localRotation)
+        {
+            if ((localPosition - member.LocalPosition).sqrMagnitude >
+                PositionTolerance * PositionTolerance)
+                return false;
+
+            return Quaternion.Angle(localRotation, member.LocalRotation) <= RotationTolerance;
+        }
+
+        // The first thing keeping the house from being whole, in words for the log.
+        private string DescribeBreak()
+        {
+            foreach (Member member in _members)
+            {
+                Card card = member.Card;
+                if (card == null)
+                    return "A member card no longer exists.";
+
+                if (card.IsHeld)
+                    return $"Member '{card.name}' is in the hand.";
+
+                Transform t = card.transform;
+                if (!IsAtAuthoredPose(member, t.localPosition, t.localRotation))
+                {
+                    float moved = Vector3.Distance(t.localPosition, member.LocalPosition);
+                    float turned = Quaternion.Angle(t.localRotation, member.LocalRotation);
+                    return $"Member '{card.name}' is {moved:0.###} m / {turned:0.#} deg off its slot.";
+                }
+            }
+
+            return _members.Count == 0 ? "The house has no members." : "No member is out of place.";
         }
 
         private void Collapse(Card taken, HouseCollapseCause cause)

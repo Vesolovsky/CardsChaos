@@ -123,6 +123,14 @@ namespace Vesolovsky.Game.Views.MainMenu
         /// <summary>Whether this card is part of the menu at all - Continue is not, on a fresh save.</summary>
         public bool IsShown => gameObject.activeSelf;
 
+        /// <summary>
+        /// The object that takes the pad's focus for this card - the face, which carries the button.
+        /// For handing the focus back to the card that opened a popup once the popup has gone,
+        /// rather than leaving the focus keeper to pick whichever card happens to sit highest in
+        /// the bowed fan. Null when the card has no button.
+        /// </summary>
+        public GameObject FocusTarget => button != null ? button.gameObject : null;
+
         private void Awake()
         {
             EnsureCached();
@@ -132,6 +140,11 @@ namespace Vesolovsky.Game.Views.MainMenu
                 button.Bind(OnClicked);
                 button.PointerEnter += OnPointerEnter;
                 button.PointerExit += OnPointerExit;
+
+                // On a pad there is no cursor to land on a card, so the focus raises it instead -
+                // same event out to the fan, same card lifted, same glow.
+                button.Selected += OnPointerEnter;
+                button.Deselected += OnPointerExit;
             }
             else
             {
@@ -295,6 +308,8 @@ namespace Vesolovsky.Game.Views.MainMenu
             {
                 button.PointerEnter -= OnPointerEnter;
                 button.PointerExit -= OnPointerExit;
+                button.Selected -= OnPointerEnter;
+                button.Deselected -= OnPointerExit;
                 button.Unbind();
             }
 

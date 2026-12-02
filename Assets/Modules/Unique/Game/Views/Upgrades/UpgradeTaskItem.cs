@@ -1,7 +1,10 @@
+using Vesolovsky.Core.Localization;
 using PrimeTween;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Vesolovsky.Core.Audio;
+using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.UISystem.UIComponents;
 using Vesolovsky.Game.Upgrades;
 using VInspector;
@@ -75,17 +78,6 @@ namespace Vesolovsky.Game.Views.Upgrades
             if (fill != null)
                 _fullFillWidth = fill.sizeDelta.x;
 
-            // Both faces name the ability: the task heading tells the player what finishing the
-            // task earns, and the skill face names it again once claimed.
-            if (unlockTitle != null)
-                unlockTitle.SetText(definition.DisplayName);
-
-            if (abilityName != null)
-                abilityName.SetText(definition.DisplayName);
-
-            if (abilityDescription != null)
-                abilityDescription.SetText(definition.Description);
-
             if (unlockButton != null)
                 unlockButton.Bind(OnUnlockClicked);
 
@@ -99,6 +91,18 @@ namespace Vesolovsky.Game.Views.Upgrades
                 return;
 
             StopClaimTween();
+
+            // Both faces name the ability: the task heading tells the player what finishing the
+            // task earns, and the skill face names it again once claimed. Written on every refresh
+            // rather than once on bind, so a language changed between two opens reaches them.
+            if (unlockTitle != null)
+                unlockTitle.SetText(LocalizedText.Get(_definition.DisplayName));
+
+            if (abilityName != null)
+                abilityName.SetText(LocalizedText.Get(_definition.DisplayName));
+
+            if (abilityDescription != null)
+                abilityDescription.SetText(LocalizedText.Get(_definition.Description));
 
             UpgradeTaskProgress progress = _viewModel.GetTaskProgress(_definition);
 
@@ -124,7 +128,8 @@ namespace Vesolovsky.Game.Views.Upgrades
             SetFill(progress.FillRatio);
 
             if (progressText != null)
-                progressText.SetText(progress.IsComplete ? CompletedLabel : ProgressLabel);
+                progressText.SetText(LocalizedText.Get(
+                    progress.IsComplete ? CompletedLabel : ProgressLabel));
 
             // The Unlock button only exists once the task is done; before that its object is off.
             if (unlockButton != null)
@@ -163,6 +168,10 @@ namespace Vesolovsky.Game.Views.Upgrades
         {
             StopClaimTween();
 
+            // Before the Unlock button stops being pressable, because that is what the pad is
+            // standing on. See HandOverGamepadFocus.
+            HandOverGamepadFocus();
+
             _audioService?.Play(AudioSFXKey.RewardUnlock);
 
             if (unlockButton != null)
@@ -188,6 +197,70 @@ namespace Vesolovsky.Game.Views.Upgrades
                     // Kept in the same field so a teardown mid-fade stops whichever half is running.
                     _claimTween = Tween.Custom(0f, 1f, fadeDuration, FadeInSkillAndIcon);
                 }, warnIfTargetDestroyed: false);
+        }
+
+        /// <summary>
+        /// Moves the pad's selection to the row above this one, just before claiming takes this row's
+        /// own button away.
+        ///
+        /// Without it the player is thrown to the top of the list. The focus keeper drops a selection
+        /// that has stopped being pressable and, finding nothing else to prefer, takes the first
+        /// control in the panel - which scrolls the whole list up and away from the reward that has
+        /// just appeared, so the one thing the player wants to look at is the one thing they have to
+        /// scroll back down to find.
+        ///
+        /// The row above rather than below, because the list grows downwards and the row above is
+        /// already on screen; the selection barely moves and the view stays where it was. Falls
+        /// forward only if this row is the first one.
+        ///
+        /// Pad only. A mouse does not carry a selection around, and moving one it cannot see would
+        /// scroll the list under the player's cursor for no reason.
+        /// </summary>
+        private void HandOverGamepadFocus()
+        {
+            if (!ActiveInputScheme.IsGamepad)
+                return;
+
+            EventSystem events = EventSystem.current;
+            if (events == null)
+                return;
+
+            GameObject selected = events.currentSelectedGameObject;
+
+            // Only if the pad is actually standing on this row. Claiming from a mouse click, or with
+            // the selection somewhere else entirely, is none of our business.
+            if (selected == null || !selected.transform.IsChildOf(transform))
+                return;
+
+            Selectable next = NeighbourSelectable(-1) ?? NeighbourSelectable(1);
+            if (next != null)
+                events.SetSelectedGameObject(next.gameObject);
+        }
+
+        /// <summary>
+        /// The nearest pressable control in a sibling row, walking away from this one in the given
+        /// direction. Null when there is none that way.
+        /// </summary>
+        private Selectable NeighbourSelectable(int step)
+        {
+            Transform parent = transform.parent;
+            if (parent == null)
+                return null;
+
+            for (int i = transform.GetSiblingIndex() + step; i >= 0 && i < parent.childCount; i += step)
+            {
+                Transform sibling = parent.GetChild(i);
+                if (!sibling.gameObject.activeInHierarchy)
+                    continue;
+
+                foreach (Selectable candidate in sibling.GetComponentsInChildren<Selectable>())
+                {
+                    if (candidate != null && candidate.IsActive() && candidate.IsInteractable())
+                        return candidate;
+                }
+            }
+
+            return null;
         }
 
         private void SetTaskShown(bool taskShown)

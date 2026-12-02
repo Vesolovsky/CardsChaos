@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: HeirloomsOfTheElderwood
+  m_EditorClassIdentifier: 
+  setId: HeirloomsOfTheElderwood
+  setName: Heirlooms of the Elderwood
+  icon: {fileID: 21300000, guid: c2e95da28becb2840a8ab422cd5f2db3, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: 65a349fe2dac949468628794b17cddb9, type: 3}
+  backArtwork: {fileID: 2800000, guid: 8df8583ff5ec35a47a466b80e9f2a7ca, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 7109517051590807911, guid: e0e11926f6dc7a54885203d9aea09f71, type: 3}
+  - {fileID: 5540733987754321646, guid: 7ea36cddb64bd8d4babd867f2dadc625, type: 3}
+  - {fileID: 4145870230415301245, guid: b4f8975d2b00e324eb00575f2bf69375, type: 3}
+  - {fileID: 1390042109157390448, guid: 18155d173d0d36f4294ec4f769b84a1d, type: 3}
+  - {fileID: 5968413250753252837, guid: b65831988349825468fe693bd6deaeba, type: 3}
+  - {fileID: 6388428467375608745, guid: abb045d368f7a7d41b3c7c3b0d3cb42c, type: 3}
+  - {fileID: 7305240780280304031, guid: 29a41ac71c57a3045abc9652a2de04f7, type: 3}
+  - {fileID: 1881378415139427860, guid: aaa3d6d6649c778439abaec749af77ab, type: 3}
+  - {fileID: 5582456717612238867, guid: 1e61740057801b9429786af02941adf4, type: 3}
+  - {fileID: 8128771580936876728, guid: ed031f18c9ddbea4dbf82a8dfbde8f3c, type: 3}
+  - {fileID: 7975678407048560881, guid: 9abc2bfe9dc99f14f8a3aa05323f00ab, type: 3}
+  - {fileID: 6083404921431790749, guid: 5614156a50c794846a3d7385d81bf7c4, type: 3}
+  - {fileID: 7409894907353336826, guid: c80f6a4f77c30f64bad6f9a505d367bd, type: 3}
+  - {fileID: 7451154274634228730, guid: 095b7fb6c2ce28b408ca1115d2150f08, type: 3}
+  - {fileID: 5458269908626283953, guid: aebd41114a470a1488c0b43afa11bc40, type: 3}
+  - {fileID: 7591851244049620095, guid: 9c307ddc282414d4a9de1390d7815cf9, type: 3}
+  - {fileID: 1550983960709129606, guid: cb1bd4aa9ee16a24a8748bd0fce5f18d, type: 3}
+  - {fileID: 4926366849768157054, guid: 31c43667f21ba6c4a979d9c0d0202a6c, type: 3}
+  - {fileID: 3888720837473497214, guid: 6752f1843d0c9a24f97be2216849f2b2, type: 3}
+  - {fileID: 7937973408135061384, guid: ae7d8512687b73c448adf32c3e0146c9, type: 3}
+  - {fileID: 883091211960930002, guid: 25db46287ecf1e64eabb59349cd1553d, type: 3}
+  - {fileID: 4109366172819873929, guid: 87da0babdb3654f4b89dc11fe75da31a, type: 3}
+  - {fileID: 4190309112174130042, guid: 541e1ec19b36c7d4396fa16bd95936ff, type: 3}
+  - {fileID: 2991448493077993181, guid: f0e5358038158744a87f120f9b98c0bf, type: 3}
+  - {fileID: 9012410748538696175, guid: 3332666dc7a28824b8568ded3889c0c9, type: 3}
+  - {fileID: 5390492298708836473, guid: 94775906987bf434eb641de36e67538a, type: 3}
+  - {fileID: 5362932539157271667, guid: fafcfbc3d2bebc74f8a82f90713d5810, type: 3}
+  - {fileID: 6981742906307564281, guid: 07525ba270c9e7d46b665e0e3d6bbe25, type: 3}
+  - {fileID: 970251630751318066, guid: 03dbede2555bf3047b451592e300ad49, type: 3}
+  - {fileID: 6413321008084918118, guid: 628efab9781425e46ab7a4efd447bdf2, type: 3}

@@ -1,3 +1,6 @@
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using Vesolovsky.Core.Localization;
 using System;
 using Cysharp.Threading.Tasks;
 using RoboRyanTron.SceneReference;
@@ -5,6 +8,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Vesolovsky.Core.Audio;
 using Vesolovsky.Core.Services;
+using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.Services.Save;
 using Vesolovsky.Core.Services.Settings;
 using Vesolovsky.Core.UISystem;
@@ -71,6 +75,9 @@ namespace Vesolovsky.Game.Views
         private DynamicViewsCanvas _dynamicViewsCanvas;
         private IPlayerStats _playerStats;
         private ISceneTransition _sceneTransition;
+        private InputAction _cancelAction;
+        private InputAction _backAction;
+        private InputAction _leaveAction;
 
         private IDisposable _worldHandle;
         private bool _isOpen;
@@ -81,6 +88,9 @@ namespace Vesolovsky.Game.Views
         // Set once the player has answered the "save before quitting?" question, so the quit it
         // starts is let through rather than stopped to ask again.
         private bool _quitConfirmed;
+
+        // A leave question is being put up. Only guards the building of it - see ConfirmLeave.
+        private bool _isConfirmingLeave;
 
         // Set the moment the player commits to leaving for the menu, and only cleared if that
         // turns out to be impossible. Escape stands down while it is set: the room is on its way
@@ -100,7 +110,8 @@ namespace Vesolovsky.Game.Views
             [InjectOptional] IGameSettingsService gameSettings,
             [InjectOptional] DynamicViewsCanvas dynamicViewsCanvas,
             [InjectOptional] IPlayerStats playerStats,
-            [InjectOptional] ISceneTransition sceneTransition)
+            [InjectOptional] ISceneTransition sceneTransition,
+            [InjectOptional] IInputActions input = null)
         {
             _worldLock = worldLock;
             _skillGate = skillGate;
@@ -110,6 +121,11 @@ namespace Vesolovsky.Game.Views
             _dynamicViewsCanvas = dynamicViewsCanvas;
             _playerStats = playerStats;
             _sceneTransition = sceneTransition;
+            // Pause rather than Cancel: on a pad the two are different buttons, and only Start
+            // raises the menu. Back is left to mean "out of whatever I am inside".
+            _cancelAction = input?.Find(GameInputActions.Pause);
+            _backAction = input?.Find(GameInputActions.Back);
+            _leaveAction = input?.Find(GameInputActions.Cancel);
         }
 
         protected override void InitialViewSetup(IViewInitData viewInitData)
@@ -121,8 +137,18 @@ namespace Vesolovsky.Game.Views
 
             settingsButton?.Bind(() => OpenSettings().Forget());
             saveButton?.Bind(() => SaveProgress().Forget());
-            mainMenuButton?.Bind(() => OpenMainMenu().Forget());
-            quitButton?.Bind(QuitGame);
+
+            // Both of these end the session, and both sit a few pixels from Resume. A slipped
+            // click should not be able to take the room away, so each asks first.
+            mainMenuButton?.Bind(() => ConfirmLeave(
+                "Return to main menu?",
+                "Your progress will be saved before you leave.",
+                () => OpenMainMenu().Forget()).Forget());
+
+            quitButton?.Bind(() => ConfirmLeave(
+                "Quit the game?",
+                "Your progress will be saved before the game closes.",
+                QuitGame).Forget());
 
             // Covers the window's close button and Alt+F4 as well as the Quit button: with
             // auto-save off the player is asked before anything is written or thrown away.
@@ -149,13 +175,24 @@ namespace Vesolovsky.Game.Views
             if (_isLeaving)
                 return;
 
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard == null)
-                return;
-
             bool worldFree = _worldLock == null || !_worldLock.IsLocked;
 
-            if (keyboard.escapeKey.wasPressedThisFrame)
+            // Two ways out, neither of which is a way in. B is the album out in the room and Back
+            // means "out of whatever I am inside" - pressing either of them out there must not
+            // raise the pause menu, which is Start's job and only Start's.
+            bool backPressed = _isOpen
+                               && ActiveInputScheme.IsGamepad
+                               && ((_backAction != null && _backAction.WasPressedThisFrame())
+                                   || (_leaveAction != null && _leaveAction.WasPressedThisFrame()));
+
+            if (backPressed && !HasSettingsOverlay())
+            {
+                Close();
+                _worldFreeLastFrame = worldFree;
+                return;
+            }
+
+            if (CancelPressed())
             {
                 // Settings and its rebinding popup own Escape while they are on top of Pause.
                 // In particular, canceling a rebind must not also close the pause menu behind it.
@@ -172,6 +209,24 @@ namespace Vesolovsky.Game.Views
             }
 
             _worldFreeLastFrame = worldFree;
+        }
+
+        /// <summary>
+        /// Escape on the keyboard, Start on a pad. On the keyboard the key is shared with backing
+        /// out of a panel, which is why the room-is-free checks around the call site exist; on a pad
+        /// it is not shared at all, and Start means only this.
+        ///
+        /// The bare Escape read is kept as a fallback rather than dropped: this view is the player's
+        /// only way to save and leave, and a scene that somehow came up without the input asset must
+        /// not strand them in a room they cannot pause.
+        /// </summary>
+        private bool CancelPressed()
+        {
+            if (_cancelAction != null)
+                return _cancelAction.WasPressedThisFrame();
+
+            Keyboard keyboard = Keyboard.current;
+            return keyboard != null && keyboard.escapeKey.wasPressedThisFrame;
         }
 
         /// <summary>Brings the pause menu up and pauses the game behind it.</summary>
@@ -198,6 +253,11 @@ namespace Vesolovsky.Game.Views
             // playtime clock stops while the game is paused, so the same is true of that.
             RefreshCollectionProgress();
             RefreshPlaytime();
+
+            // Both lines are formatted in code, so nothing refreshes them when the language
+            // changes. The autosave line beside them already answered at once because the settings
+            // service raises its own event; these two had no such prompt.
+            LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
 
             AudioService.Play(AudioSFXKey.PauseOpen);
 
@@ -228,8 +288,10 @@ namespace Vesolovsky.Game.Views
             if (collectionProgressText == null || _playerStats == null)
                 return;
 
-            collectionProgressText.SetText(
-                $"Collection progress: {_playerStats.CorrectlyPlacedCards}/{_playerStats.TotalCards}");
+            collectionProgressText.SetText(LocalizedText.Format(
+                "Collection progress: {0}/{1}",
+                _playerStats.CorrectlyPlacedCards,
+                _playerStats.TotalCards));
         }
 
         /// <summary>
@@ -242,7 +304,8 @@ namespace Vesolovsky.Game.Views
             if (playtimeText == null || _playerStats == null)
                 return;
 
-            playtimeText.SetText($"Time played: {StatsFormat.Playtime(_playerStats.PlaytimeSeconds)}");
+            playtimeText.SetText(LocalizedText.Format(
+                "Time played: {0}", StatsFormat.Playtime(_playerStats.PlaytimeSeconds)));
         }
 
         private void QuitGame()
@@ -390,8 +453,13 @@ namespace Vesolovsky.Game.Views
 
             // The room's save contributors are torn down with the gameplay scene, so the world has
             // to be captured while they are still alive - before the load below.
-            if (save && _saveCoordinator != null)
-                await _saveCoordinator.SaveNow(force: true);
+            // Only when the player chose to keep the progress; a save that fails keeps them in the
+            // room, so nothing is lost on the way out.
+            if (save && _saveCoordinator != null && !await _saveCoordinator.SaveNow(force: true))
+            {
+                _isLeaving = false;
+                return;
+            }
 
             // Hand the room back before leaving it, rather than trusting teardown order to do it.
             // The muffle in particular is not the room's - the audio service lives on the project
@@ -457,12 +525,66 @@ namespace Vesolovsky.Game.Views
             _isSaving = true;
             try
             {
-                await _saveCoordinator.SaveNow();
-                await ShowSavedConfirmation();
+                if (await _saveCoordinator.SaveNow())
+                    await ShowSavedConfirmation();
             }
             finally
             {
                 _isSaving = false;
+            }
+        }
+
+        /// <summary>
+        /// Asks before doing something that ends the session. Nothing happens on decline; the popup
+        /// simply goes and the menu is still there.
+        ///
+        /// The popup lives on the same shared canvas as the saved-progress one, and
+        /// <see cref="HasSettingsOverlay"/> already counts it as owning Escape - so the key that
+        /// dismisses the question cannot also close the pause menu behind it.
+        /// </summary>
+        private async UniTask ConfirmLeave(string title, string description, Action onConfirm)
+        {
+            if (_isLeaving || _isConfirmingLeave || _dynamicViewsCanvas == null || this == null)
+                return;
+
+            // Settings, or a question already up. Either way it owns the screen.
+            if (HasSettingsOverlay())
+                return;
+
+            _isConfirmingLeave = true;
+
+            // Cleared by whichever button is pressed rather than once the popup is up: the menu
+            // behind stays clickable, and a second click on Quit must not stack a second question
+            // on top of the first.
+            var definition = new ConfirmationPopupViewDefinition
+            {
+                ViewModelInitData = new ConfirmationPopupViewModelInitData(
+                    LocalizedText.Get(title),
+                    LocalizedText.Get(description),
+                    ConfirmationPopupButtons.ConfirmAndDecline,
+                    confirmAction: () =>
+                    {
+                        _isConfirmingLeave = false;
+                        onConfirm?.Invoke();
+                    },
+                    declineAction: () => _isConfirmingLeave = false)
+            };
+
+            try
+            {
+                await SceneViewsService.AddView(
+                    definition,
+                    _dynamicViewsCanvas.transform,
+                    throughQueue: false);
+            }
+            catch (Exception exception)
+            {
+                // A question that never came up has no button to clear the flag, and leaving it set
+                // would make Quit and Main Menu dead for the rest of the session.
+                _isConfirmingLeave = false;
+
+                Debug.LogError($"[{nameof(PauseView)}] Could not open the leave confirmation.", this);
+                Debug.LogException(exception, this);
             }
         }
 
@@ -474,8 +596,8 @@ namespace Vesolovsky.Game.Views
             var definition = new ConfirmationPopupViewDefinition
             {
                 ViewModelInitData = new ConfirmationPopupViewModelInitData(
-                    "Progress saved",
-                    "Your progress has been saved.",
+                    LocalizedText.Get("Progress saved"),
+                    LocalizedText.Get("Your progress has been saved."),
                     ConfirmationPopupButtons.Confirm)
             };
 
@@ -543,9 +665,9 @@ namespace Vesolovsky.Game.Views
 
         private void RefreshSaveUi(bool autoSaveEnabled)
         {
-            autoSaveStatusText?.SetText(autoSaveEnabled
+            autoSaveStatusText?.SetText(LocalizedText.Get(autoSaveEnabled
                 ? "Your progress is saved automatically."
-                : "Your progress is NOT saved automatically!");
+                : "Your progress is NOT saved automatically!"));
 
             if (saveButton != null)
                 saveButton.gameObject.SetActive(!autoSaveEnabled);
@@ -563,12 +685,20 @@ namespace Vesolovsky.Game.Views
                 _pauseState.IsPaused = false;
         }
 
+        private void OnSelectedLocaleChanged(Locale locale)
+        {
+            RefreshCollectionProgress();
+            RefreshPlaytime();
+        }
+
         protected override void OnDestroy()
         {
             Application.wantsToQuit -= OnWantsToQuit;
 
             if (_gameSettings != null)
                 _gameSettings.Applied -= OnSettingsApplied;
+
+            LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
 
             // A menu torn down while it is up must not leave the room locked, the skills gated, the
             // clock stopped or the music stuck behind its muffle filter.

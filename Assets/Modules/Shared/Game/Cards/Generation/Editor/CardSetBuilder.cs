@@ -28,6 +28,19 @@ namespace CardsChaos.Cards.CardEditor
         private const string BasePrefabPath = BaseFolder + "/Card_Base.prefab";
         private const string CatalogPath = CardsRoot + "/CardCatalog.asset";
 
+        // Level 2 has its own cards. They live in a sibling folder rather than under Sets, so
+        // they never reach level 1's catalog, and are collected into the catalog the level 2
+        // scene's CardsInstaller is wired to.
+        private const string Level2SetsRoot = CardsRoot + "/Level2Sets";
+        private const string Level2CatalogPath = "Assets/Modules/Unique/Game/Level2/Level2CardCatalog.asset";
+
+        /// <summary>Each folder of sets is built into exactly one catalog.</summary>
+        private static readonly (string SetsRoot, string CatalogPath)[] Collections =
+        {
+            (SetsRoot, CatalogPath),
+            (Level2SetsRoot, Level2CatalogPath),
+        };
+
         // log2(1536 / 2048): compensates only for the extra LOD introduced when the usual
         // 1024x1536 source is imported at the next power-of-two height.
         private const float CloseViewMipBias = -0.415f;
@@ -118,35 +131,43 @@ namespace CardsChaos.Cards.CardEditor
                 UIInspectMaterialPath, grayscale: 0f, mipBias: CloseViewMipBias,
                 inspectSharpen: InspectSharpen);
 
-            var setDefinitions = new List<CardSetDefinition>();
             int built = 0;
             int reused = 0;
 
-            string[] setFolders = Directory.GetDirectories(SetsRoot);
-            foreach (string folder in setFolders)
+            foreach ((string setsRoot, string catalogPath) in Collections)
             {
-                string setFolder = folder.Replace('\\', '/');
+                // A missing folder is skipped rather than read as "no sets": rebuilding its
+                // catalog from nothing would wipe whatever it already lists.
+                if (!Directory.Exists(setsRoot))
+                    continue;
 
-                if (!rebuildExisting)
+                var setDefinitions = new List<CardSetDefinition>();
+
+                foreach (string folder in Directory.GetDirectories(setsRoot))
                 {
-                    CardSetDefinition existing = LoadGeneratedSet(setFolder);
-                    if (existing != null)
+                    string setFolder = folder.Replace('\\', '/');
+
+                    if (!rebuildExisting)
                     {
-                        setDefinitions.Add(existing);
-                        reused++;
-                        continue;
+                        CardSetDefinition existing = LoadGeneratedSet(setFolder);
+                        if (existing != null)
+                        {
+                            setDefinitions.Add(existing);
+                            reused++;
+                            continue;
+                        }
+                    }
+
+                    CardSetDefinition definition = BuildSet(basePrefab, setFolder);
+                    if (definition != null)
+                    {
+                        setDefinitions.Add(definition);
+                        built++;
                     }
                 }
 
-                CardSetDefinition definition = BuildSet(basePrefab, setFolder);
-                if (definition != null)
-                {
-                    setDefinitions.Add(definition);
-                    built++;
-                }
+                BuildCatalog(catalogPath, setDefinitions);
             }
-
-            BuildCatalog(setDefinitions);
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
@@ -506,13 +527,13 @@ namespace CardsChaos.Cards.CardEditor
             return definition;
         }
 
-        private static void BuildCatalog(List<CardSetDefinition> setDefinitions)
+        private static void BuildCatalog(string catalogPath, List<CardSetDefinition> setDefinitions)
         {
-            var catalog = AssetDatabase.LoadAssetAtPath<CardCatalog>(CatalogPath);
+            var catalog = AssetDatabase.LoadAssetAtPath<CardCatalog>(catalogPath);
             if (catalog == null)
             {
                 catalog = ScriptableObject.CreateInstance<CardCatalog>();
-                AssetDatabase.CreateAsset(catalog, CatalogPath);
+                AssetDatabase.CreateAsset(catalog, catalogPath);
             }
 
             var serialized = new SerializedObject(catalog);

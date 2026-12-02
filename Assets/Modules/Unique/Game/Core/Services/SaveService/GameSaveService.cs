@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Vesolovsky.Core;
 using Vesolovsky.Core.Services.Save;
 using Vesolovsky.Core.Services.Wallet;
+using Vesolovsky.Game.Services.Achievements;
 using Vesolovsky.Game.Services.Album;
 
 namespace Vesolovsky.Game.Services.Save
@@ -38,6 +40,17 @@ namespace Vesolovsky.Game.Services.Save
         /// skill point exactly once - emptying and refilling it must not pay out again.
         /// </summary>
         public List<string> CompletedPages { get; set; }
+
+        /// <summary>
+        /// The ids of every set the player has ever had complete - every card of it in its own
+        /// slot at once. Kept beside the page tally rather than worked out from it: a page stays
+        /// on that tally once it has been correct, so a set read off the pages would count as
+        /// finished for a player who never had more than one page of it right at a time. Null on a
+        /// save written before sets were recorded, which
+        /// <see cref="Vesolovsky.Game.Services.Progress.CollectionProgress"/> fills in from the
+        /// page tally so nothing already earned is taken back.
+        /// </summary>
+        public List<string> CompletedSets { get; set; }
 
         /// <summary>
         /// Seed for the album's default (unsorted) set order. Fixed once on first use and kept, so
@@ -86,11 +99,88 @@ namespace Vesolovsky.Game.Services.Save
         public bool EpilogueCardReleased { get; set; }
 
         /// <summary>
+        /// Whether the player has ever turned a card over in the album's close-up. It is the one
+        /// thing about that close-up nobody would guess, so until this is true every card opened
+        /// carries a line naming the key - and the first flip puts that line away for good.
+        ///
+        /// Saved rather than counted per session because turning a card over is simple enough that
+        /// nobody who has done it once needs telling again, and a nudge that came back every launch
+        /// would read as the game not noticing. False on a save written before it was tracked,
+        /// which costs such a player one more showing of a hint they can dismiss by flipping.
+        /// </summary>
+        public bool HasFlippedCard { get; set; }
+
+        /// <summary>
         /// The closing tally, frozen at the moment the final card was filed, plus the date it
         /// happened. Null until the game has been finished - and null again on a new game.
         /// See <see cref="EndgameSummary"/> for why it is a copy rather than a live read.
         /// </summary>
         public EndgameSummary Endgame { get; set; }
+
+        /// <summary>
+        /// Whether this game is still being filed strictly A to Z - the A-Z achievement's one
+        /// condition, latched here because the album cannot be asked after the fact how it was
+        /// filled. <see cref="AlphabeticalRunState.Unknown"/> on a save written before it was
+        /// tracked, which <see cref="Vesolovsky.Game.Services.Achievements.AlphabeticalRunWatch"/>
+        /// settles once on load.
+        /// </summary>
+        public AlphabeticalRunState AlphabeticalRun { get; set; }
+
+        /// <summary>
+        /// The album order <see cref="AlphabeticalRun"/> was last held against, as
+        /// <see cref="Vesolovsky.Game.Services.Upgrades.IAlbumSetOrder.CurrentOrderKey"/> names it
+        /// (the language the album was alphabetical in). It is what lets a load tell "the order has
+        /// moved since this run was last looked at" - the language was changed while another save
+        /// slot was being played - from "same order as ever", so a run is only judged again when
+        /// there is a new order to judge it against.
+        ///
+        /// Null on a save written before it was recorded, and on a new game. The watch stamps it
+        /// the first time the game is loaded, without judging: a run kept under an older order -
+        /// the album used to be sorted at runtime, by the machine's own culture - must not be put
+        /// on trial against one it was never held to. Ignored in a Discovery game, which has no
+        /// run.
+        /// </summary>
+        public string AlphabeticalRunOrder { get; set; }
+
+        /// <summary>
+        /// How this game is played. Fixed when the game is started and never changed after.
+        /// <see cref="GameMode.Classic"/> on every save written before modes existed - see
+        /// <see cref="GameMode"/> for why that has to be the zero value.
+        /// </summary>
+        public GameMode Mode { get; set; }
+
+        /// <summary>
+        /// Whether this game is being played as the hidden-card challenge: every card in the room
+        /// shows one cover until it is picked up. Chosen alongside the mode when the game is
+        /// started and never changed after, and orthogonal to it - either mode can be played this
+        /// way, which is why it is a flag of its own rather than a third <see cref="GameMode"/>.
+        ///
+        /// False on every save written before the challenge existed, which a missing field reads
+        /// as - the same rule <see cref="GameMode"/> relies on, and the one the polarity of the
+        /// per-card flag is chosen around too.
+        /// </summary>
+        public bool HiddenCards { get; set; }
+
+        /// <summary>
+        /// <see cref="GameMode.Discovery"/> only: the ids of the sets the player has discovered, in
+        /// the order the player has arranged them - top of the album's category list first. One
+        /// list answers both "is it discovered?" and "where does it sit?". Null in a Classic game,
+        /// whose list is every set in alphabetical order and is not the player's to arrange.
+        /// </summary>
+        public List<string> DiscoveredSets { get; set; }
+
+        /// <summary>
+        /// The level being played (see <see cref="GameLevels"/>). Every per-level field above
+        /// belongs to this level; the others wait in <see cref="Levels"/>. Zero on a save from
+        /// before levels, read as level 1.
+        /// </summary>
+        public int CurrentLevel { get; set; }
+
+        /// <summary>
+        /// Progress of the levels not being played, by level. Null or empty until the player first
+        /// goes through a portal.
+        /// </summary>
+        public Dictionary<int, LevelProgress> Levels { get; set; }
 
         /// <summary>
         /// Deep copy for the off-thread write. Every collection is a fresh instance so the writer
@@ -115,6 +205,7 @@ namespace Vesolovsky.Game.Services.Save
                     ? null
                     : new List<string>(UnlockedOneTimeUpgrades),
                 CompletedPages = CompletedPages == null ? null : new List<string>(CompletedPages),
+                CompletedSets = CompletedSets == null ? null : new List<string>(CompletedSets),
                 SetOrderSeed = SetOrderSeed,
                 World = CloneWorld(World),
                 SkillCooldowns = SkillCooldowns == null
@@ -128,8 +219,30 @@ namespace Vesolovsky.Game.Services.Save
                     ? null
                     : new List<string>(PendingLetters),
                 EpilogueCardReleased = EpilogueCardReleased,
+                HasFlippedCard = HasFlippedCard,
                 Endgame = Endgame?.Clone(),
+                AlphabeticalRun = AlphabeticalRun,
+                AlphabeticalRunOrder = AlphabeticalRunOrder,
+                Mode = Mode,
+                HiddenCards = HiddenCards,
+                DiscoveredSets = DiscoveredSets == null
+                    ? null
+                    : new List<string>(DiscoveredSets),
+                CurrentLevel = CurrentLevel,
+                Levels = CloneLevels(Levels),
             };
+        }
+
+        private static Dictionary<int, LevelProgress> CloneLevels(Dictionary<int, LevelProgress> levels)
+        {
+            if (levels == null)
+                return null;
+
+            var copy = new Dictionary<int, LevelProgress>(levels.Count);
+            foreach (KeyValuePair<int, LevelProgress> pair in levels)
+                copy[pair.Key] = pair.Value?.Clone();
+
+            return copy;
         }
 
         private static WorldState CloneWorld(WorldState world)
@@ -139,6 +252,7 @@ namespace Vesolovsky.Game.Services.Save
 
             return new WorldState
             {
+                CardInventoryRevision = world.CardInventoryRevision,
                 PlayerPosition = world.PlayerPosition,
                 PlayerRotation = world.PlayerRotation,
                 HandLayout = world.HandLayout,
@@ -152,6 +266,24 @@ namespace Vesolovsky.Game.Services.Save
 
     public class GameSaveService : SaveService<GameSave>
     {
+        /// <summary>
+        /// How many save slots the game offers. Slot 1 is the original <c>gameSave.json</c>.
+        /// Raising this later is safe - a new slot is simply an empty one - but lowering it would
+        /// hide a slot a player may have a game in.
+        /// </summary>
+        public const int SLOT_COUNT = 3;
+
+        public override int SlotCount => SLOT_COUNT;
+
+        /// <summary>
+        /// Boot's test for "is the last-played slot worth loading" - the same test the slot picker,
+        /// Continue and the A-to-Z guard use, so boot can never land on a slot those call empty
+        /// while another slot holds a game.
+        /// </summary>
+        protected override bool IsStartedSave(GameSave save) => save.IsStarted();
+
+        protected override DateTime? LastPlayedAtOf(GameSave save) => save?.PlayerStats?.LastPlayedAt;
+
         protected override GameSave CreateInitialSave()
         {
             return new GameSave()
@@ -167,6 +299,7 @@ namespace Vesolovsky.Game.Services.Save
                 UpgradeLevels = new Dictionary<string, int>(),
                 UnlockedOneTimeUpgrades = new List<string>(),
                 CompletedPages = new List<string>(),
+                CompletedSets = new List<string>(),
                 SetOrderSeed = 0,
 
                 // Left null on a fresh game so the world apply keeps the authored scene untouched;
@@ -178,8 +311,30 @@ namespace Vesolovsky.Game.Services.Save
                 PendingLetters = new List<string>(),
                 EpilogueCardReleased = false,
 
+                // Nobody has turned a card over yet, so the close-up still says how.
+                HasFlippedCard = false,
+
                 // No ending behind a game that has not been played.
                 Endgame = null,
+
+                // A game with an empty album has broken nothing yet, so it starts able to earn
+                // the A-Z. Written explicitly rather than left at the enum's zero, which means
+                // "a save from before this was tracked".
+                AlphabeticalRun = AlphabeticalRunState.Intact,
+
+                // Held against no order yet: the watch stamps the one the album is in the first
+                // time the game is loaded - an empty album fits any order, so there is nothing to
+                // judge until then.
+                AlphabeticalRunOrder = null,
+
+                // The game as it shipped, until the player starting a game picks otherwise.
+                Mode = GameMode.Classic,
+                HiddenCards = false,
+                DiscoveredSets = null,
+
+                // Every game starts in the house.
+                CurrentLevel = GameLevels.First,
+                Levels = null,
             };
         }
 
@@ -226,6 +381,7 @@ namespace Vesolovsky.Game.Services.Save
             CurrentSave.UpgradeLevels?.Clear();
             CurrentSave.UnlockedOneTimeUpgrades?.Clear();
             CurrentSave.CompletedPages?.Clear();
+            CurrentSave.CompletedSets?.Clear();
 
             // Dropped so the next open picks a fresh shuffle rather than the order the wiped
             // collection was last seen in.
@@ -245,10 +401,30 @@ namespace Vesolovsky.Game.Services.Save
             CurrentSave.PendingLetters?.Clear();
             CurrentSave.EpilogueCardReleased = false;
 
+            // A new game is a new player as far as the game knows, so the close-up teaches the
+            // flip once more.
+            CurrentSave.HasFlippedCard = false;
+
             // The ending belonged to the game that has just been thrown away. A new game has not
             // been finished, so it has no closing tally and no completion date - and when it is
             // finished, it will record its own.
             CurrentSave.Endgame = null;
+
+            // An empty album has broken no order, so a new game may earn the A-Z however the last
+            // one was filed - and it has not been held against any order yet, whichever one the
+            // last game was.
+            CurrentSave.AlphabeticalRun = AlphabeticalRunState.Intact;
+            CurrentSave.AlphabeticalRunOrder = null;
+
+            // The mode belonged to the game that has just been thrown away too. Whoever starts the
+            // new one sets its own, after this.
+            CurrentSave.Mode = GameMode.Classic;
+            CurrentSave.HiddenCards = false;
+            CurrentSave.DiscoveredSets = null;
+
+            // And back to the first level, with no other level's progress kept anywhere.
+            CurrentSave.CurrentLevel = GameLevels.First;
+            CurrentSave.Levels = null;
         }
     }
 }

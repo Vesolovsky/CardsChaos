@@ -15,11 +15,17 @@ MonoBehaviour:
   m_GroupName: Localization-Asset-Tables-Russian (ru)
   m_Data:
     m_SerializedData: []
-  m_GUID: aa8407e0c7f41b648b71e5b79f34ba14
-  m_SerializeEntries: []
+  m_GUID: 439f5706f0bf4fd4489cab73da2d103d
+  m_SerializeEntries:
+  - m_GUID: 2fe1a030e8ecd3147af166b0d71cb592
+    m_Address: FontsTable_ru
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ru
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 2d61bd0d62eb649488d0c9a1e4721ae2, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: 0a85a1e8a0e51024896d55f52ef832f4, type: 2}
-    - {fileID: 11400000, guid: 9aa57c8907f14a447980dfb549a154c3, type: 2}
+    - {fileID: 11400000, guid: ad90cfe19651ccd47a4267d2c6b60434, type: 2}
+    - {fileID: 11400000, guid: 5cd4c9c1fda9ac7428b38a6f9aed90f2, type: 2}

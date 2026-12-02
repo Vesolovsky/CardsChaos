@@ -1,4 +1,4 @@
-namespace Vesolovsky.Game.Views.GameplayHud
+﻿namespace Vesolovsky.Game.Views.GameplayHud
 {
     /// <summary>
     /// Names a hint the HUD can raise. Each id maps to one authored entry on the <see cref="HudHint"/>
@@ -16,16 +16,22 @@ namespace Vesolovsky.Game.Views.GameplayHud
         /// <summary>Shown the first time the hand holds more than one card: the wheel cycles them.</summary>
         CycleCards,
 
-        /// <summary>Shown when the Card Magnet skill is first unlocked.</summary>
+        /// <summary>
+        /// Retired. A skill now says it is ready on its own HUD button, in the label that slides
+        /// out from behind it - see <see cref="HudSkillButton"/>. Kept, along with the three below
+        /// and <see cref="MuscleMemoryReady"/>, because the values are what the HUD prefab stores
+        /// against its authored hints: taking one out would slide every hint after it onto the
+        /// wrong id. Nothing raises them.
+        /// </summary>
         CardMagnetReady,
 
-        /// <summary>Shown when the Smart Album Open skill is first unlocked.</summary>
+        /// <summary>Retired - see <see cref="CardMagnetReady"/>.</summary>
         SmartAlbumOpenReady,
 
-        /// <summary>Shown when the Hand Sort skill is first unlocked.</summary>
+        /// <summary>Retired - see <see cref="CardMagnetReady"/>.</summary>
         HandSortReady,
 
-        /// <summary>Shown when the Levitate skill is first unlocked (its "Is this magic?..." task claimed).</summary>
+        /// <summary>Retired - see <see cref="CardMagnetReady"/>.</summary>
         LevitateReady,
 
         /// <summary>Shown when a letter slides into the room. Always-on (not silenced by "Show hints").</summary>
@@ -47,7 +53,7 @@ namespace Vesolovsky.Game.Views.GameplayHud
         /// </summary>
         LevitateNothingNearby,
 
-        /// <summary>Shown when the Muscle memory skill has recovered and can be cast again.</summary>
+        /// <summary>Retired - see <see cref="CardMagnetReady"/>.</summary>
         MuscleMemoryReady,
 
         /// <summary>
@@ -55,5 +61,40 @@ namespace Vesolovsky.Game.Views.GameplayHud
         /// the first thing a new player needs, so it takes the moment the throw hint used to have.
         /// </summary>
         OpenAlbum,
+
+        /// <summary>
+        /// Shown when a task's condition has just been met, so the reward waiting in the upgrades
+        /// screen is not left to be discovered. Raised by the task announcer beside the upgrade
+        /// service, once per task.
+        /// </summary>
+        TaskFinished,
+
+        /// <summary>
+        /// Shown the first time a card the album does not need comes up off the floor: where a
+        /// spare copy is meant to go. Raised by the duplicate service, which is the one place that
+        /// knows a card in hand is a spare.
+        /// </summary>
+        StoreDuplicates,
+
+        /// <summary>
+        /// Shown the first time the cursor rests on a slot of the duplicate box while holding a
+        /// card the box would take: which key files it. Raised by the box itself, at the moment its
+        /// placement ghost appears.
+        /// </summary>
+        StoreDuplicateHere,
+
+        /// <summary>
+        /// Shown once at the start: which button opens the wheel of everything the HUD can do. It is
+        /// the only way into the album, the upgrades screen and the letters shelf for a player on a
+        /// pad or with mouse look on, so it is worth a line of its own at the beginning.
+        ///
+        /// On the end, like every id before it: the values are what the HUD prefab stores against its
+        /// authored hints, so inserting one in the middle slides every entry after it onto the wrong
+        /// hint.
+        /// </summary>
+        OpenSkillWheel,
+
+        // Looking at an open level portal: the key that goes through it.
+        EnterPortal,
     }
 }

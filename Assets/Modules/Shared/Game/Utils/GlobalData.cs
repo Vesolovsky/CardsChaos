@@ -10,7 +10,7 @@ namespace Vesolovsky.Game.Utils
     /// </summary>
     public static class GlobalData
     {
-        private const string LOCALIZATION_STRINGS_TABLE = "StringsLocalizationTable";
+        public const string LOCALIZATION_STRINGS_TABLE = "StringsLocalizationTable";
 
         public static LayerMask UILayerMask => LayerMask.GetMask("UI");
 

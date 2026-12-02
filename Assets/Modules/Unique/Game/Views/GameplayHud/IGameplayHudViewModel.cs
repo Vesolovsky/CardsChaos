@@ -26,9 +26,9 @@ namespace Vesolovsky.Game.Views
         event Action BindingsChanged;
 
         /// <summary>
-        /// Raised each time a skill actually fires. The HUD uses it to arm that skill's "ready" hint,
-        /// so the hint only plays once the player has used the skill and its cooldown then ends -
-        /// never on entry or unlock.
+        /// Raised each time a skill actually fires. Each skill button uses it to arm its own "ready"
+        /// announcement, so the label only slides out once the player has used that skill and its
+        /// cooldown then ends - never on entry or unlock.
         /// </summary>
         event Action<SkillId> SkillActivated;
 
@@ -44,9 +44,34 @@ namespace Vesolovsky.Game.Views
         /// <summary>Raised after settings are applied, so the HUD can re-read <see cref="HintsEnabled"/>.</summary>
         event Action HintsEnabledChanged;
 
+        /// <summary>
+        /// Whether the mouse turns the camera on its own - the "Mouse look" setting. The HUD asks
+        /// because one of its hints teaches the right-button drag, and under this option there is
+        /// no drag to teach: turning the camera is moving the mouse, which nobody needs telling.
+        /// </summary>
+        bool MouseLook { get; }
+
+        /// <summary>How many letters the player has read, and how many there are to find.</summary>
+        int LettersRead { get; }
+
+        int LettersTotal { get; }
+
+        /// <summary>Raised when a letter is read, so the readout can re-count and kick.</summary>
+        event Action LettersChanged;
+
+        /// <summary>
+        /// Raised once the room is the player's again after they have read a letter they had not
+        /// read before - the moment the letters readout should point at itself, so the player
+        /// learns where what they just read is kept and how many are still out there.
+        /// </summary>
+        event Action LettersAttentionRequested;
+
         void ToggleAlbum();
 
         void ToggleUpgrades();
+
+        /// <summary>Opens the shelf of letters. A no-op while something else holds the room.</summary>
+        void OpenLetterArchive();
 
         void ToggleHandLayout();
 

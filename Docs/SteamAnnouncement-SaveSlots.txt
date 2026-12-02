@@ -1,0 +1,129 @@
+Suggested title:  Save Slots, Discovery Mode and the Wheel Menu
+Suggested subtitle:  Three save slots, a second way to play, and one ring that reaches everything.
+
+Everything below this line is the announcement body, in Steam BBCode. Paste it as-is.
+================================================================================
+
+[h1]Save Slots, Discovery Mode and the Wheel Menu[/h1]
+
+This is the biggest update the game has had. There are now three save slots, so a second playthrough no longer costs you your first. There is a second way to play, where the album starts empty and you uncover and arrange it yourself. And there is a wheel menu that puts everything the HUD can do into one ring, which finally gives controller players a way to reach all of it.
+
+Your current game is safe. The first time you launch this build it is simply there in slot 1, exactly as you left it, and Continue goes straight into it. Nothing is renamed, moved or copied.
+
+[h2]Three save slots[/h2]
+
+[list]
+[*]Three separate slots instead of one. A second or third playthrough no longer overwrites the first.
+[*]A new [b]Load Game[/b] card on the main menu opens the slot picker, so you can pick up any slot that holds a game, not only the one you played last.
+[*]Each slot shows what is in it: the mode it is being played in, when you last played it, cards collected out of the total, time played, and a Completed badge once the final card is filed.
+[*][b]New Game[/b] no longer warns you that it is about to erase your progress. It asks which slot the new game goes in. If that slot already holds a game it asks again before overwriting it; an empty slot goes straight through.
+[*]Continue goes into whichever slot you played most recently, and keeps doing so on every later launch.
+[*]The whole picker works on a controller: the stick moves along the row, B or Escape backs out, and the selection is put somewhere sensible for you — the first empty slot when starting a new game, the last-played slot when loading.
+[/list]
+
+[h2]Discovery mode[/h2]
+
+When you start a new game you now choose how it is played. [b]Classic[/b] is the game as it was: every category in the album from the beginning, listed alphabetically. [b]Discovery[/b] is new.
+
+[list]
+[*]A Discovery album starts with no categories at all. A category appears the first time you open the album while carrying a card from it, and stays for good.
+[*]Every card in your hand counts, not just the one on top — open the album with a handful and you discover all of their categories at once.
+[*]A counter above the list keeps track of how many categories you have found out of how many there are.
+[*]You can drag the categories into any order you like. Press and hold a row with the mouse: a ring fills around the pointer, the row lifts and follows it, the rows it passes slide out of its way, and the list scrolls by itself near the edges. Let go before the ring fills and it is an ordinary click.
+[*]On a controller, hold the north button on the open category until the ring fills. The row lifts and stays lifted when you let go, so you can move it with the stick or the d-pad and set it down with the same button.
+[*]Your order is kept with that save, and can be rearranged from the album on the main menu as well.
+[*]The choice of mode is made once, when that slot's game begins, and never changes afterwards. Your existing game is a Classic game.
+[/list]
+
+[h2]The wheel menu[/h2]
+
+Hold [b]R[/b] on the keyboard, or the north face button on a gamepad (Y on an Xbox-style pad, Triangle on a PlayStation-style one).
+
+[list]
+[*]One ring in the middle of the screen carrying everything the HUD can do: your skills, the album, the upgrades screen, the letters shelf, and the switch between holding your cards as a pile or a fan.
+[*]Aim with the mouse, or with the left stick on a pad — and on a pad the pointer stays where you left it, so you do not have to hold the stick over through the release.
+[*]Let go on a slice to take it. Let go in the small circle in the middle and the wheel just closes, having done nothing. Escape, or B on a pad, closes it too. If you would rather not let go, a left click, the right trigger or A confirms what you are pointing at.
+[*]The middle of the wheel names whatever you are pointing at, and adds a second line under it: how many letters you have read, the seconds left on a skill that is cooling, or the reason a skill will not fire.
+[*]A skill that cannot be used right now is drawn clearly switched off and says why in plain words — "Pick up a card first", "Your hand is full", "Nothing to sort". Cooldowns wind down on the ring itself.
+[*]Skills you have not bought yet are left off the ring entirely rather than shown greyed out, so a new game opens a small ring that grows as you unlock things. A skill on cooldown keeps its place, so the ring never rearranges itself underneath you.
+[*]The room holds still while the wheel is up: the view stops turning and cards cannot be picked up.
+[/list]
+
+For anyone playing with mouse look switched on, this is the quickest way into the album and the upgrades screen. On a gamepad it is the only way to reach the letters shelf.
+
+[h2]The letters shelf[/h2]
+
+[list]
+[*]The HUD now shows how many letters you have read out of how many there are, beside an envelope under the card counter. There are fourteen in the game, and the endgame certificate is the fourteenth.
+[*]Press [b]L[/b], click the counter, or pick the shelf out of the wheel menu, and you get a screen listing every letter in the game at once — so how many you are missing is on screen rather than guessed at.
+[*]Any letter you have found can be read again, in the same handwriting and with the same signature it arrived with.
+[*]A letter you have not found yet gives nothing away: no author, no words, just "Not found yet". You can see that something belongs there without learning what it is.
+[*]Once you put a letter down the counter pulses, so you can see where what you just read is kept.
+[*]The shelf works fully on a controller, and skips straight over the letters you have not found.
+[/list]
+
+[h2]Two things to know before you play[/h2]
+
+[list]
+[*][b]On a gamepad, the north button now opens the wheel menu.[/b] Levitate used to be on it. Levitate has not been removed — it is cast from the wheel instead, and its row in the controls list says so. On the keyboard nothing changes: Levitate is still on 4 and can still be re-bound.
+[*][b]The A-to-Z achievement cannot be earned in a Discovery game.[/b] A Discovery album is in whatever order you arranged it, so there is no alphabetical order to follow. Every other achievement is unaffected, and so is every game you are already playing — nothing that already happened is re-judged by this update.
+[/list]
+
+[h2]Full changelog[/h2]
+
+[h3]New[/h3]
+[list]
+[*]Three save slots, with a slot picker for starting and loading games.
+[*]A Load Game card on the main menu.
+[*]A game mode chosen per save: Classic or Discovery.
+[*]Discovery mode: an album that starts with no categories and fills as you play.
+[*]Rearrange the album's categories in any order, with the mouse or on a controller, from the game or from the main menu.
+[*]A wheel menu on R, or the north face button on a gamepad, carrying every skill and every screen.
+[*]A letters shelf listing all fourteen letters in the game, with every letter you have found readable again.
+[*]A letters counter on the HUD, openable with a click or with L.
+[*]Two new rows in the keyboard controls settings: Wheel menu open/close and Letters open/close, both re-bindable.
+[*]A one-time hint at the start of a game naming the button that opens the wheel.
+[/list]
+
+[h3]Improved[/h3]
+[list]
+[*]New Game asks which slot to use instead of warning you that it is about to erase what you have.
+[*]Saves are now written to a temporary file and swapped into place, with the previous version kept as a backup. A crash or a power cut mid-write can no longer leave a truncated save.
+[*]A save file that cannot be read is never written over, so a file that was only locked for a moment by an antivirus scan or a sync client is still there and intact next launch.
+[*]If the slot the game would open cannot be read, it loads the most recently played slot that can be.
+[*]The warning before a language change now takes every save you have into account, not only the one you are playing, and says so.
+[*]Re-binding now warns you when a button is already taken by a control you are not allowed to change.
+[*]On a controller, the Levitate row in the controls list reads "In the wheel menu" rather than naming a button that no longer does it.
+[*]Rows in the controls list that report a fixed control are now shown in the language you are playing in.
+[*]Holding the button that slides the HUD's labels out now labels the letters counter as well.
+[*]Smart Album Open works in a Discovery game, including for a category you have not met yet.
+[*]A tidier heading above the album's category list, which now scales itself down in languages that spell the word long.
+[/list]
+
+[h3]Fixed[/h3]
+[list]
+[*]A damaged save file no longer leaves the game stuck on the loading screen for good.
+[*]Closing the window while the game was still loading could write an empty save over your real one, which the next launch then read as having no save at all. It cannot any more.
+[*]A save last played in a much older version could lose its A-to-Z run to a language change even though every card had gone in in order. It is now left alone until it is next loaded.
+[*]On a controller, claiming a finished task threw the selection to the top of the upgrades list and scrolled the reward you had just unlocked off the screen. It now stays where you were.
+[*]Escape and B now answer "no" on yes/no confirmations, instead of leaving the mouse as the only way out.
+[*]Clicking a main menu card in the moment a panel was still opening over it could start loading the game behind it.
+[*]The album's artwork could be drawn for a frame before its opening fade.
+[/list]
+
+[h3]Languages[/h3]
+[list]
+[*]Everything new in this update is translated into all thirteen languages the game speaks — the slot picker, the mode descriptions, the Discovery album, the wheel menu, the letters shelf and all fourteen letter titles.
+[*]Translation fixes in nine languages. The largest is the Born to Run upgrade, which read as an idiom along the lines of "running is in the blood" in seven of them and now says what it is meant to say. Alongside it: a German spelling fix, a Dutch tense fix, a Polish upgrade name that was not quite a word, two Brazilian Portuguese fixes — the control for throwing a card away said "play card" — a Turkish grammar fix, and a Russian grammar fix in the endgame certificate.
+[*]No English text has changed.
+[/list]
+
+[h2]Notes[/h2]
+
+[list]
+[*]The wheel menu takes [b]R[/b] and the letters shelf takes [b]L[/b]. Both were unbound before, so they clash with nothing the game shipped — but if you had put something on either key yourself, change one of them in Settings.
+[*]Save slots are new in this version. If you go back to an older build, only the game in slot 1 will be visible to it.
+[*]The Feedback Form card has come off the main menu. If you have something to tell us, the Discord server is the place — its card is still in the fan, and we read everything.
+[/list]
+
+Thank you to everyone who has been sending notes about what they were missing in the album — the letters shelf exists because of you.

@@ -131,10 +131,36 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 07d3f24fdba4c57449c745f6134a0bff, type: 3}
     volume: 0.646
     pitchRange: {x: 1, y: 1}
+  - key: 395174
+    clips:
+    - {fileID: 8300000, guid: c75630a639c17f040a2484a40aee2a64, type: 3}
+    - {fileID: 8300000, guid: 17b69e6e857b8924ba9cff684536059f, type: 3}
+    volume: 0.561
+    pitchRange: {x: 1, y: 1}
+  - key: 284961
+    clips:
+    - {fileID: 8300000, guid: 626d4ffc93aff194a820e79124783826, type: 3}
+    volume: 0.561
+    pitchRange: {x: 1, y: 1}
   music:
   - key: 697484
-    clip: {fileID: 8300000, guid: 44eb32389c4c53940b9447f97690a630, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 8dadd13f5213b654d9dbc9a872bea68f, type: 3}
+    - {fileID: 8300000, guid: c2cba689beb900b46a2d8d63efd63af6, type: 3}
+    - {fileID: 8300000, guid: ad82ff7b5e252ff4792c734dfe1c9951, type: 3}
+    - {fileID: 8300000, guid: bf4e22a4b15291f4c860e11cc6e8cc25, type: 3}
+    - {fileID: 8300000, guid: 50e17a8cb53f1dd4caf12a840cae3aab, type: 3}
+    - {fileID: 8300000, guid: 784e72910bbb2954eadb37648442ded8, type: 3}
+    - {fileID: 8300000, guid: 6519d96c3bdcc3f4ab7f197107fd3332, type: 3}
+    - {fileID: 8300000, guid: ad2613d9f9895bc4a9469c505c3c8a20, type: 3}
+    - {fileID: 8300000, guid: ec1dbffc603c09d4bb4f621d84e3d4bf, type: 3}
+    - {fileID: 8300000, guid: 2b5cefa544857ac4886061f627358342, type: 3}
+    - {fileID: 8300000, guid: 7d63ba6e1fc29514eb7b45f18631f50a, type: 3}
     volume: 1
   musicStates:
-  - state: 315060
+  - state: 757156
     music: 697484
+    openingTrack: {fileID: 8300000, guid: 8dadd13f5213b654d9dbc9a872bea68f, type: 3}
+  - state: 481293
+    music: 697484
+    openingTrack: {fileID: 8300000, guid: c2cba689beb900b46a2d8d63efd63af6, type: 3}

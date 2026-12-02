@@ -97,6 +97,49 @@ namespace Vesolovsky.Game.Views.Album
         private void OnCycled(Card traveller) => _pendingTraveller = traveller;
 
         /// <summary>Brings the pile back in line with the hand, animating the difference.</summary>
+        /// <summary>
+        /// The card the player would pick up off the pile - the one the hand has selected, or the
+        /// front of the fan if the hand has no opinion. What the pad grabs, since it cannot point
+        /// at a particular card the way a cursor can.
+        ///
+        /// <b>Not the card on top.</b> Whenever the hand is fanned out, pointing at any spread card
+        /// claims the selection and moving the cursor away does not give it back, so the selected
+        /// card can be anywhere in the spread while index 0 is still the one drawn over the rest.
+        /// Anything describing what the player can *see* on top wants the front of the hand -
+        /// <c>CardHand.Cards[0]</c> - not this. A label here once read this and spent its life
+        /// naming a card nothing on screen pointed at.
+        /// </summary>
+        public AlbumHandCard TopCard
+        {
+            get
+            {
+                if (_cards.Count == 0)
+                    return null;
+
+                Card selected = _hand != null ? _hand.SelectedCard : null;
+                if (selected != null)
+                {
+                    for (int i = 0; i < _cards.Count; i++)
+                    {
+                        if (_cards[i] != null && _cards[i].WorldCard == selected)
+                            return _cards[i];
+                    }
+                }
+
+                return _cards[0];
+            }
+        }
+
+        /// <summary>
+        /// The pile itself, card or no card: where a card taken back out of the album lands. The
+        /// container rather than this rect, because the fan is centred on it - so this is where the
+        /// cards actually sit, however the pile is anchored on the screen.
+        ///
+        /// The pointer needs it even with an empty hand, which has no <see cref="TopCard"/> to aim
+        /// at; see <see cref="AlbumGamepadCursor"/>.
+        /// </summary>
+        public RectTransform PileRect => container != null ? container : transform as RectTransform;
+
         public void Refresh() => Reconcile(immediately: false);
 
         /// <summary>

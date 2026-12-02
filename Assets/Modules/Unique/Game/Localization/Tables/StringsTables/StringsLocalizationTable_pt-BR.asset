@@ -1,0 +1,1695 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: StringsLocalizationTable_pt-BR
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: pt-BR
+  m_SharedData: {fileID: 11400000, guid: cfeab4266c93b254aa9d5b90f0abec77, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 77965841657188352
+    m_Localized: "Caminh\xF5es do futuro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908608
+    m_Localized: Feras 2077
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908609
+    m_Localized: Fantasmas 2077
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908610
+    m_Localized: Animais na cozinha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908611
+    m_Localized: Animais na chuva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908612
+    m_Localized: Bolas douradas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908613
+    m_Localized: Aves do sol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908614
+    m_Localized: "Cer\xE2micas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908615
+    m_Localized: Casinhas charmosas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908616
+    m_Localized: Cozinha chinesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908617
+    m_Localized: Circo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908618
+    m_Localized: Roupinhas de menino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908619
+    m_Localized: Roupinhas de menina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908620
+    m_Localized: Criaturas das profundezas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908621
+    m_Localized: Aranhas fofas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908622
+    m_Localized: Vestidos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908623
+    m_Localized: Reis da enterrada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908624
+    m_Localized: Aparelhos vintage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908625
+    m_Localized: Elfos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908626
+    m_Localized: Fadas famosas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908627
+    m_Localized: "Feras fant\xE1sticas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908628
+    m_Localized: Flores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908629
+    m_Localized: Cozinha francesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908630
+    m_Localized: Peludos para sempre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908631
+    m_Localized: "Gr\xE9cia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908632
+    m_Localized: Halloween
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908633
+    m_Localized: Bolsas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908634
+    m_Localized: "Isl\xE2ndia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908636
+    m_Localized: Cozinha italiana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908637
+    m_Localized: "It\xE1lia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908635
+    m_Localized: "\xC9 s\xF3 um banco"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908638
+    m_Localized: "Lap\xF4nia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908639
+    m_Localized: Aves da lua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908640
+    m_Localized: Instrumentos musicais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908641
+    m_Localized: Meu primeiro quadro!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908642
+    m_Localized: Origami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908643
+    m_Localized: "Farm\xE1cia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908644
+    m_Localized: "Plantas da \xC1frica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908645
+    m_Localized: "Her\xF3is de bolso"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908646
+    m_Localized: "Pol\xF4nia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908647
+    m_Localized: Cozinha polonesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908648
+    m_Localized: Lendas da estrada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908649
+    m_Localized: Animais dormindo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908650
+    m_Localized: Espanha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908651
+    m_Localized: O colecionador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908652
+    m_Localized: "T\xF3quio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908653
+    m_Localized: Mundo submarino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908654
+    m_Localized: "Varinhas \xFAnicas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908655
+    m_Localized: Universo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908656
+    m_Localized: Legumes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908657
+    m_Localized: Terra do inverno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807489
+    m_Localized: Recusar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807491
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5437776046018560
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19114354789535744
+    m_Localized: Recusar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19139831847669760
+    m_Localized: Pronto!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19115665924771840
+    m_Localized: Tem certeza?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23814866608803840
+    m_Localized: Entre no nosso servidor do Discord!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468416
+    m_Localized: Jogar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468417
+    m_Localized: "Op\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468418
+    m_Localized: "Adicione \xE0 lista de desejos!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24173682420568064
+    m_Localized: Voltar ao jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24173859776712704
+    m_Localized: Pausado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807494
+    m_Localized: +1 ponto de habilidade!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807495
+    m_Localized: VOLTAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807498
+    m_Localized: CATEGORIAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807500
+    m_Localized: "progresso da cole\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807504
+    m_Localized: "pr\xF3xima p\xE1gina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807505
+    m_Localized: "Abrir a cole\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807507
+    m_Localized: "Clique na carta ou pressione <b>{0}</b> para vir\xE1-la."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807508
+    m_Localized: Pressione <b>{0}</b> para virar a carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807509
+    m_Localized: "P\xE1gina anterior"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807511
+    m_Localized: "S\xC9RIE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807512
+    m_Localized: +{0} ponto de habilidade!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807513
+    m_Localized: +{0} pontos de habilidade!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468419
+    m_Localized: "Configura\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807516
+    m_Localized: "Atrai at\xE9 {0} cartas da mesma s\xE9rie para voc\xEA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807517
+    m_Localized: Pacote de ajuda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807518
+    m_Localized: "D\xE1 5 pontos de habilidade"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807519
+    m_Localized: Cancelar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807520
+    m_Localized: Confirmar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807522
+    m_Localized: "Cr\xE9ditos de materiais:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807523
+    m_Localized: 'Todo o resto: Piotr Wesolowski'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807524
+    m_Localized: Jogo criado por
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807525
+    m_Localized: "M\xFAsica: Donat Baracsi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807526
+    m_Localized: "\xCDcones de bot\xF5es: Kenney"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807527
+    m_Localized: "Pressione qualquer bot\xE3o para pular"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807528
+    m_Localized: 'Modelo do pergaminho: FlukierJupiter https://skfb.ly/6pIAU'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807529
+    m_Localized: 'Agradecimentos especiais:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807530
+    m_Localized: 'Arte da Steam: Zofia Ulman'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807531
+    m_Localized: 'Steam Audio e efeitos sonoros: Wladyslaw Myslinski'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807532
+    m_Localized: Testadores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807533
+    m_Localized: "As cartas repetidas na sua m\xE3o ficam cinza"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807534
+    m_Localized: "D\xE9j\xE0 vu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807535
+    m_Localized: "Carregue at\xE9 {0} cartas de uma vez"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807536
+    m_Localized: Ativo - {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807537
+    m_Localized: "\xC1lbum {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807538
+    m_Localized: "\xC1lbum [B]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807539
+    m_Localized: "\xCDm\xE3 de cartas {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807540
+    m_Localized: "\xCDm\xE3 de cartas [1]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807541
+    m_Localized: "O \xEDm\xE3 de cartas est\xE1 pronto <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807542
+    m_Localized: "A \xFAltima carta chegou perto de uma das portas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807543
+    m_Localized: "Organizar a m\xE3o {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807544
+    m_Localized: "Organizar a m\xE3o [2]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807545
+    m_Localized: "Organizar a m\xE3o est\xE1 pronto <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807546
+    m_Localized: Levitar {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807547
+    m_Localized: "Levitar est\xE1 pronto <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807548
+    m_Localized: "Mem\xF3ria muscular {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807549
+    m_Localized: "A mem\xF3ria muscular est\xE1 pronta <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807550
+    m_Localized: Chegou uma nova carta perto de uma das portas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807551
+    m_Localized: "N\xE3o havia cartas desta s\xE9rie por perto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807552
+    m_Localized: Pressione <b>{0}</b> ou <b>{1}</b> para passar suas cartas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807553
+    m_Localized: "Pressione <b>{0}</b> para abrir o \xE1lbum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807554
+    m_Localized: Pressione <b>{0}</b> para colocar a repetida na caixa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807555
+    m_Localized: "<b>[Bot\xE3o direito]</b> + arrastar para girar a c\xE2mera"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807556
+    m_Localized: Use a <b>roda do mouse</b> para passar suas cartas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807557
+    m_Localized: Abertura inteligente {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807558
+    m_Localized: Abertura inteligente [3]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807559
+    m_Localized: "A abertura inteligente est\xE1 pronta <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807560
+    m_Localized: "Ir para a m\xE3o {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807561
+    m_Localized: "Ir para a m\xE3o [TAB]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807562
+    m_Localized: Ir para o monte {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807563
+    m_Localized: "Tarefa conclu\xEDda! Pegue sua recompensa no painel de melhorias."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807564
+    m_Localized: "Esta carta j\xE1 est\xE1 na caixa de repetidas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807565
+    m_Localized: "Esta carta n\xE3o \xE9 repetida!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807566
+    m_Localized: '{0} para olhar em volta'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807567
+    m_Localized: "{2} para girar a c\xE2mera"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807568
+    m_Localized: Melhorias {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807569
+    m_Localized: Melhorias [U]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807570
+    m_Localized: "Voc\xEA encontrou uma repetida: coloque na caixa perto da TV"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807571
+    m_Localized: "Sua m\xE3o est\xE1 cheia. Pressione <b>{0}</b> para jogar uma carta
+      fora"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807589
+    m_Localized: "Organiza as cartas que voc\xEA tem na m\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807590
+    m_Localized: "O \xEDm\xE3 de cartas atrai uma carta a mais"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807591
+    m_Localized: "M\xE3os amigas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807592
+    m_Localized: "Isso \xE9 m\xE1gica?..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807593
+    m_Localized: "Desbloqueia Levitar: ergue do ch\xE3o as cartas da mesma s\xE9rie
+      da carta selecionada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807594
+    m_Localized: Restaurar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807595
+    m_Localized: Jogar carta fora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807601
+    m_Localized: "Ergue do ch\xE3o as cartas da mesma s\xE9rie da carta selecionada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807603
+    m_Localized: "\xC1lbum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807604
+    m_Localized: Cartas coletadas {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807606
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807607
+    m_Localized: "Cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807608
+    m_Localized: Discord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807609
+    m_Localized: Sair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807613
+    m_Localized: Novo jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807614
+    m_Localized: "Come\xE7ar um novo jogo?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807615
+    m_Localized: "Isso vai apagar seu progresso atual e criar um novo save. N\xE3o
+      d\xE1 para desfazer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807616
+    m_Localized: Velocidade de movimento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807617
+    m_Localized: "Voc\xEA anda mais r\xE1pido pelo quarto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807618
+    m_Localized: "Mem\xF3ria muscular"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807619
+    m_Localized: "Use e jogue as repetidas em at\xE9 {0} s: elas voam sozinhas para
+      a caixa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807621
+    m_Localized: Jogo pausado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807622
+    m_Localized: Menu principal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807624
+    m_Localized: Sair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807625
+    m_Localized: Salvar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807626
+    m_Localized: "Seu progresso \xE9 salvo automaticamente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807627
+    m_Localized: "A recarga de Organizar a m\xE3o \xE9 20% menor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807628
+    m_Localized: Armador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807629
+    m_Localized: "No \xE1lbum, o \xEDcone de cada s\xE9rie da qual voc\xEA tem uma
+      carta nova pulsa suavemente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807630
+    m_Localized: "Faro para s\xE9ries"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807631
+    m_Localized: "Abrir/fechar \xE1lbum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807632
+    m_Localized: Aplicar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807633
+    m_Localized: "\xC1udio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807634
+    m_Localized: "Salvamento autom\xE1tico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807635
+    m_Localized: "Campo de vis\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807636
+    m_Localized: Carta abaixo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807637
+    m_Localized: "\xCDm\xE3 de cartas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807638
+    m_Localized: "Trocar monte/m\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807639
+    m_Localized: Carta acima
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807640
+    m_Localized: Fechar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807641
+    m_Localized: Zona morta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807642
+    m_Localized: Modo de tela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807643
+    m_Localized: Volume do ambiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807644
+    m_Localized: Virar a carta examinada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807645
+    m_Localized: Limite de FPS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807646
+    m_Localized: Controle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807647
+    m_Localized: Geral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807648
+    m_Localized: "Organizar a m\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807649
+    m_Localized: Info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807650
+    m_Localized: Examinar carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807651
+    m_Localized: Interagir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807652
+    m_Localized: Inverter eixo X do mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807653
+    m_Localized: Inverter eixo Y do mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807654
+    m_Localized: Inverter eixo X
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807655
+    m_Localized: Inverter eixo Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807656
+    m_Localized: Teclado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807657
+    m_Localized: Levitar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807659
+    m_Localized: Volume geral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807660
+    m_Localized: Sensibilidade do mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807661
+    m_Localized: Sensibilidade da roda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807662
+    m_Localized: "Mem\xF3ria muscular"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807663
+    m_Localized: "Volume da m\xFAsica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807664
+    m_Localized: "Pr\xF3xima p\xE1gina (\xE1lbum)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807665
+    m_Localized: "N\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807666
+    m_Localized: Sim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807667
+    m_Localized: "P\xE1gina anterior (\xE1lbum)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807668
+    m_Localized: Qualidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807669
+    m_Localized: Restaurar tudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807670
+    m_Localized: "Resolu\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807671
+    m_Localized: Sensibilidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807673
+    m_Localized: Mostrar dicas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807674
+    m_Localized: "Abertura inteligente do \xE1lbum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807675
+    m_Localized: Volume dos efeitos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807677
+    m_Localized: Correr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807679
+    m_Localized: "Girar a c\xE2mera sem segurar o bot\xE3o direito"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807680
+    m_Localized: Abrir/fechar melhorias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807681
+    m_Localized: "Vibra\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807682
+    m_Localized: "V\xEDdeo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807683
+    m_Localized: VSync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807684
+    m_Localized: Zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807686
+    m_Localized: "Espa\xE7o extra para cartas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807687
+    m_Localized: "Aumenta quantas cartas voc\xEA pode carregar de uma vez"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807689
+    m_Localized: PERMANENTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807690
+    m_Localized: MELHORAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807691
+    m_Localized: "Abre o \xE1lbum na s\xE9rie e na p\xE1gina certas para a carta
+      na m\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807692
+    m_Localized: Nasceu para correr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807693
+    m_Localized: "Permite que voc\xEA corra"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807695
+    m_Localized: "conclu\xEDdo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807697
+    m_Localized: Como desbloquear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807698
+    m_Localized: Progresso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807699
+    m_Localized: DESBLOQUEAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807700
+    m_Localized: "Melhoria j\xE1 ativa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807701
+    m_Localized: "As repetidas no ch\xE3o ficam cinza"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807702
+    m_Localized: Eles sentem mais...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807704
+    m_Localized: "A recarga de todas as habilidades \xE9 20% menor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807705
+    m_Localized: Viajante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807706
+    m_Localized: "pontos de habilidade dispon\xEDveis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807707
+    m_Localized: "Complete uma s\xE9rie inteira e ganhe 2 pontos de habilidade"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807708
+    m_Localized: "1 ponto de habilidade por p\xE1gina completa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807709
+    m_Localized: HABILIDADES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807710
+    m_Localized: MELHORIAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807711
+    m_Localized: "Reduz a n\xE9voa cinza e revela mais do ambiente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807712
+    m_Localized: "Vis\xE3o mais ampla"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807602
+    m_Localized: "Formul\xE1rio\nde feedback"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807596
+    m_Localized: 'Clique aqui para ver
+
+      o texto manuscrito'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807597
+    m_Localized: 'Clique aqui para ver
+
+      o texto normal'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807599
+    m_Localized: 'Mira Finch
+
+      <i><size=20>~A Colecionadora errante</size></i>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807585
+    m_Localized: O Grande Colecionador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807612
+    m_Localized: "\xDAltima partida: {0:dd/MM/yyyy HH:mm}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807572
+    m_Localized: "Est\xE1 bem.\nVou admitir uma coisa.\nQuase todo mundo j\xE1 teria
+      desistido.\nVoc\xEA n\xE3o.\nN\xE3o confunda isso com um elogio.\nO t\xEDtulo
+      de Grande Colecionador continua ocupado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807573
+    m_Localized: "Quem sabe colecionar de verdade nunca procura a p\xE1gina certa.\nA
+      p\xE1gina certa\u2026 simplesmente aparece.\nMas, por favor.\nContinue virando
+      uma por uma.\n\xC9 ador\xE1vel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807574
+    m_Localized: "Uma pequena confiss\xE3o:\ntalvez eu tenha exagerado um pouco aqui.\nNem
+      eu imaginava que voc\xEA tinha tantas cartas.\nVoc\xEA tem um problema.\nEu
+      respeito isso."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807577
+    m_Localized: "Lembro perfeitamente de ter deixado aqui v\xE1rias centenas de
+      cartas.\n\nHavia cartas aqui.\n\nMuitas cartas.\n\nCad\xEA as cartas?!...\n\nP.S.:
+      pare de fazer isso."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807579
+    m_Localized: "Andei acompanhando o seu progresso.\nPuramente por divers\xE3o,
+      \xE9 claro.\nE mesmo assim\u2026\nParece haver bem menos cartas no ch\xE3o.\nQue
+      irritante."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807583
+    m_Localized: "Ainda nisso?\n\xD3timo.\nUm segredinho sobre o nosso querido Grande
+      Colecionador:\nele detesta ser ignorado.\nEnt\xE3o, fa\xE7a o que fizer\u2026\nn\xE3o
+      imagine a cara dele toda vez que voc\xEA coloca mais uma carta certinha no
+      lugar.\nIsso seria terrivelmente infantil."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807587
+    m_Localized: "Espere.\nIsso foi m\xE1gica?\nN\xE3o.\nCom certeza n\xE3o.\nVoc\xEA
+      s\xF3 teve sorte.\nFa\xE7a de novo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807588
+    m_Localized: "Voc\xEA encontrou todas as Varinhas \xFAnicas!\nMuito bem.\n\nUm
+      segredinho: algumas delas j\xE1 fizeram parte da minha cole\xE7\xE3o.\nA Featherquill
+      Wand sempre foi a minha preferida.\n\nNa verdade\u2026 ainda \xE9.\n\nEu a
+      uso at\xE9 hoje."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807576
+    m_Localized: "Oi.\nFiquei sabendo do que aconteceu.\n\nDeixa eu adivinhar.\nEntrada
+      dram\xE1tica?\nMagia por toda parte?\nBilhetinhos rid\xEDculos escritos \xE0
+      m\xE3o?\n\n\xC9. A cara dele.\nN\xE3o deixe o \xABGrande\xBB Colecionador te
+      abalar.\n\nEle acha que magia \xE9 o que faz um grande Colecionador.\nN\xE3o
+      \xE9. \xC9 paci\xEAncia.\n\nBom\u2026 paci\xEAncia e um \xE1lbum muito bom.\nVoc\xEA
+      consegue."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807578
+    m_Localized: "Passei por a\xED.\nO quarto est\xE1 diferente.\nSabe o que tem
+      gra\xE7a?\nEle espalhou as cartas para provar que colecionar n\xE3o \xE9 para
+      voc\xEA.\nMas colecionar de verdade n\xE3o \xE9 espalhar mil cartas com magia.\n\xC9
+      estar disposto a recolher a mil\xE9sima.\nTermine a cole\xE7\xE3o.\nE depois
+      fa\xE7a quest\xE3o de que ele veja."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807580
+    m_Localized: "Mira,\neu queria perguntar se voc\xEA consideraria me acompanhar
+      na pr\xF3xima expedi\xE7\xE3o.\nN\xE3o porque eu precise de ajuda.\nNaturalmente.\n\xC9
+      que eu simplesmente acho estas viagens\u2026 melhores quando voc\xEA est\xE1.\nVoc\xEA
+      faz os momentos de sil\xEAncio ficarem menos silenciosos.\n\nE suponho que
+      eu\u2026\nN\xE3o. N\xE3o faz o menor sentido.\nEsque\xE7a isto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807581
+    m_Localized: "Mira,\nh\xE1 uma coisa que faz tempo que quero te dizer.\nA sua
+      companhia \xE9\u2026 agrad\xE1vel.\nMais agrad\xE1vel que a da maioria das
+      pessoas.\nConsideravelmente mais, na verdade.\n\n\xC0s vezes eu percebo quando
+      voc\xEA n\xE3o est\xE1 por perto.\nO que \xE9 inconveniente.\nEnt\xE3o, se
+      um dia voc\xEA quiser me acompanhar em outra expedi\xE7\xE3o\u2026\nsuponho
+      que eu possa abrir espa\xE7o para voc\xEA.\n\nN\xE3o leia nada demais nisso.\nP.S.:
+      por favor, n\xE3o comente sobre esta carta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807582
+    m_Localized: "Ent\xE3o\u2026 voc\xEA achou mesmo que podia desafiar o Grande
+      Colecionador?\n\nTalvez eu tenha deixado a sua cole\xE7\xE3ozinha um pouco
+      bagun\xE7ada.\nColocar tudo isso de volta no lugar deve te ocupar por um tempo.\nUm
+      tempo muito, muito longo.\n\nClaro, seria bem mais f\xE1cil se voc\xEA tivesse
+      os meus dons.\nVoc\xEA n\xE3o tem nenhum poder m\xE1gico de colecionador, tem?\n\u2026Tem?\n\nBoa
+      sorte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807600
+    m_Localized: "Ent\xE3o\u2026 voc\xEA achou mesmo que podia desafiar o \xFAnico
+      Colecionador de verdade?\n\nTalvez eu tenha deixado a sua cole\xE7\xE3ozinha
+      um pouco bagun\xE7ada.\nColocar tudo isso de volta no lugar deve te ocupar
+      por um tempo.\nUm tempo muito, muito longo.\n\nClaro, seria bem mais f\xE1cil
+      se voc\xEA tivesse os meus dons.\nVoc\xEA n\xE3o tem nenhum poder m\xE1gico
+      de colecionador, tem?\n\u2026Tem?\n\nBoa sorte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807598
+    m_Localized: "Fica registrado que quem porta este certificado demonstrou a paci\xEAncia,
+      a dedica\xE7\xE3o e a curiosidade dignas de um verdadeiro Colecionador.\n\nPor
+      ter restaurado uma cole\xE7\xE3o que se julgava imposs\xEDvel de completar,\nrecebe
+      oficialmente o t\xEDtulo de\n<b>Colecionador</b>\n\nPor recomenda\xE7\xE3o
+      de\n<b>Mira Finch</b>, a Colecionadora errante,\ne de\n<b>Lucien Vale</b>,
+      o Grande Colecionador\n\nQue nenhuma carta fique perdida,\ne nenhuma cole\xE7\xE3o
+      fique por terminar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77990463874224128
+    m_Localized: Reconfigurar {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77990463874224129
+    m_Localized: "Pressione qualquer bot\xE3o para reconfigurar {0}. Pressione {1}
+      para cancelar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77990463874224130
+    m_Localized: Pressione qualquer tecla para reconfigurar {0}. Pressione Esc para
+      cancelar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045163118592
+    m_Localized: Conflito de atalho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045184090112
+    m_Localized: "{0} j\xE1 est\xE1 atribu\xEDdo a {1}. Quer substituir mesmo assim?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045184090113
+    m_Localized: "Configura\xE7\xF5es salvas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867328
+    m_Localized: "Suas mudan\xE7as foram aplicadas e salvas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867329
+    m_Localized: "Mudan\xE7as n\xE3o salvas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867330
+    m_Localized: "Voc\xEA tem mudan\xE7as n\xE3o salvas. Tem certeza de que quer
+      sair sem salvar?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867331
+    m_Localized: Progresso salvo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867332
+    m_Localized: Seu progresso foi salvo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867333
+    m_Localized: Voltar ao menu principal?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867334
+    m_Localized: "Seu progresso ser\xE1 salvo antes de voc\xEA sair."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867335
+    m_Localized: Sair do jogo?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867336
+    m_Localized: "Seu progresso ser\xE1 salvo antes de o jogo fechar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867337
+    m_Localized: Sem limite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867338
+    m_Localized: Tela cheia (sem bordas)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867339
+    m_Localized: Tela cheia (exclusiva)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867340
+    m_Localized: Em janela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867341
+    m_Localized: Desempenho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867342
+    m_Localized: Equilibrado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867343
+    m_Localized: Alta qualidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867344
+    m_Localized: Texto normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867345
+    m_Localized: Manuscrito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78220507938770944
+    m_Localized: Idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78234208267882496
+    m_Localized: "Traduzir os nomes das s\xE9ries?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78246479958331392
+    m_Localized: "Progresso da cole\xE7\xE3o: {0}/{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78246479970914304
+    m_Localized: 'Tempo de jogo: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78246479970914305
+    m_Localized: "Seu progresso N\xC3O \xE9 salvo automaticamente!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632056590336
+    m_Localized: "Conclu\xEDdo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339072
+    m_Localized: "No m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339073
+    m_Localized: "N\xEDvel {0}/{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339074
+    m_Localized: 'Custo: {0} pontos de habilidade'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339075
+    m_Localized: 'Recarga: {0} s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339076
+    m_Localized: Complete {0} por inteiro para desbloquear esta habilidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339077
+    m_Localized: "Complete {0} p\xE1ginas por inteiro para desbloquear esta habilidade"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339078
+    m_Localized: "Complete {0} s\xE9ries por inteiro para desbloquear esta habilidade"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339079
+    m_Localized: Coloque {0} repetidas na caixa para desbloquear esta habilidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339080
+    m_Localized: "Faltam \u2014 {1}: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339081
+    m_Localized: "s\xE9rie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339082
+    m_Localized: "s\xE9ries"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339083
+    m_Localized: "p\xE1gina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339084
+    m_Localized: "p\xE1ginas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339085
+    m_Localized: repetida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339086
+    m_Localized: repetidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339087
+    m_Localized: Permanente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339088
+    m_Localized: Habilidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339089
+    m_Localized: "Cartas na cole\xE7\xE3o: {0}/{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339090
+    m_Localized: 'Cartas recolhidas: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339091
+    m_Localized: 'Cartas jogadas: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339092
+    m_Localized: 'Habilidades usadas: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339093
+    m_Localized: 'Tempo de jogo: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339094
+    m_Localized: "Sess\xF5es jogadas: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339095
+    m_Localized: "Dist\xE2ncia percorrida: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339096
+    m_Localized: "Maior sequ\xEAncia de acertos: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339097
+    m_Localized: "Data de conclus\xE3o: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807672
+    m_Localized: Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807658
+    m_Localized: "Bot\xE3o esq."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807678
+    m_Localized: Tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807676
+    m_Localized: "Espa\xE7o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807515
+    m_Localized: "Configura\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976485990400
+    m_Localized: "Sequ\xEAncia alfab\xE9tica em risco"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976532127744
+    m_Localized: "O \xE1lbum organiza as s\xE9ries em ordem alfab\xE9tica no idioma
+      em que voc\xEA est\xE1 lendo. Mudar isso reordena tudo, e as cartas que voc\xEA
+      j\xE1 colocou deixariam de estar em ordem, ent\xE3o este save n\xE3o poderia
+      mais ganhar a conquista \xABde A a Z\xBB. Mudar mesmo assim?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976532127745
+    m_Localized: "De A a Z: ainda \xE9 poss\xEDvel neste save: at\xE9 agora cada
+      carta entrou em ordem alfab\xE9tica."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976532127746
+    m_Localized: "De A a Z: n\xE3o \xE9 mais poss\xEDvel neste save: uma carta entrou
+      fora de ordem."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920480919552
+    m_Localized: Pedir para a Mira ajudar a encontrar as cartas que faltam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251200
+    m_Localized: A Mira vai ajudar quando faltarem {0} cartas ou menos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251201
+    m_Localized: "Pedir ajuda \xE0 Mira?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251202
+    m_Localized: "A Mira vai juntar todas as cartas que ainda est\xE3o soltas pelo
+      quarto e deix\xE1-las ao lado da caixa de repetidas. As cartas na sua m\xE3o,
+      no \xE1lbum e na caixa ficam onde est\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251203
+    m_Localized: A Mira procurou pelo quarto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251204
+    m_Localized: 'A Mira deixou as cartas que encontrou ao lado da caixa de repetidas.
+      Cartas encontradas: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251205
+    m_Localized: "A Mira n\xE3o encontrou nenhuma carta solta pelo quarto. Se a sua
+      cole\xE7\xE3o ainda n\xE3o est\xE1 completa, confira as cartas na sua m\xE3o
+      e procure cartas cinza no \xE1lbum - elas est\xE3o no lugar errado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81969840345534464
+    m_Localized: "Ou girar a c\xE2mera sem segurar o bot\xE3o direito: Configura\xE7\xF5es
+      \u2192 Teclado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981833949433856
+    m_Localized: "Fora da n\xE9voa cinza, ergue at\xE9 10 cartas da mesma s\xE9rie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959808
+    m_Localized: "Desbloqueia Levitar: fora da n\xE9voa cinza, ergue at\xE9 10 cartas
+      da mesma s\xE9rie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959809
+    m_Localized: "Reduz a n\xE9voa cinza, revela mais do ambiente e aumenta o alcance
+      de Levitar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959810
+    m_Localized: "N\xE3o havia cartas desta s\xE9rie fora da n\xE9voa cinza"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769191223296
+    m_Localized: Uma repetida! Na caixa perto da escrivaninha, no meio do quarto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972032
+    m_Localized: "A Mira vai juntar todas as cartas que ainda est\xE3o soltas pelo
+      quarto e deix\xE1-las na mesinha ao lado da TV. As cartas na sua m\xE3o, no
+      \xE1lbum e na caixa de repetidas ficam onde est\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972033
+    m_Localized: 'A Mira deixou as cartas que encontrou na mesinha ao lado da TV.
+      Cartas encontradas: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429276934144
+    m_Localized: Carregar jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265792
+    m_Localized: Escolha um slot para salvar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265793
+    m_Localized: Slot {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265794
+    m_Localized: Slot vazio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265795
+    m_Localized: "N\xE3o \xE9 poss\xEDvel ler este save"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460096
+    m_Localized: Sobrescrever o slot {0}?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460097
+    m_Localized: "O jogo salvo neste slot ser\xE1 apagado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460098
+    m_Localized: Escolha um modo de jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460099
+    m_Localized: "Cl\xE1ssico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460100
+    m_Localized: Descoberta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460101
+    m_Localized: "Todas as categorias est\xE3o no \xE1lbum desde o in\xEDcio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460102
+    m_Localized: "As categorias ficam em ordem alfab\xE9tica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460103
+    m_Localized: "\xC9 poss\xEDvel ganhar todas as conquistas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460104
+    m_Localized: "O \xE1lbum come\xE7a sem categorias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460105
+    m_Localized: "Abra o \xE1lbum com uma carta na m\xE3o para descobrir a categoria
+      dela"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460106
+    m_Localized: Organize as categorias na ordem que quiser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460107
+    m_Localized: "N\xE3o \xE9 poss\xEDvel ganhar a conquista \xABde A a Z\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460108
+    m_Localized: Pegue uma carta para descobrir a categoria dela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460109
+    m_Localized: Clique e segure para reordenar as categorias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460110
+    m_Localized: Segure {0} para reordenar as categorias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460111
+    m_Localized: '{0} para colocar, {1} para cancelar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460112
+    m_Localized: "O \xE1lbum organiza as s\xE9ries em ordem alfab\xE9tica no idioma
+      em que voc\xEA est\xE1 lendo. Mudar isso reordena tudo, e as cartas que voc\xEA
+      j\xE1 colocou em alguns dos seus saves deixariam de estar em ordem, ent\xE3o
+      esses saves n\xE3o poderiam mais ganhar a conquista \xABde A a Z\xBB. Mudar
+      mesmo assim?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470379556864
+    m_Localized: Cartas {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277120
+    m_Localized: Cartas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277121
+    m_Localized: '{0} de {1} encontradas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277122
+    m_Localized: "Ainda n\xE3o encontrada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277123
+    m_Localized: Abrir/fechar cartas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87608089315332096
+    m_Localized: Certificado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909454061568
+    m_Localized: Abrir/fechar menu circular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810304
+    m_Localized: No menu circular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810305
+    m_Localized: Primeiro pegue uma carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810306
+    m_Localized: "Sua m\xE3o est\xE1 cheia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781824
+    m_Localized: Nada para ordenar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781825
+    m_Localized: "\xC1lbum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781826
+    m_Localized: Melhorias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781827
+    m_Localized: "Ir para a m\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781828
+    m_Localized: Ir para o monte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086503936000
+    m_Localized: O desafio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044864
+    m_Localized: "Onde est\xE3o as cartas?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044865
+    m_Localized: "A p\xE1gina certa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044866
+    m_Localized: "Uma pequena confiss\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044867
+    m_Localized: "Esque\xE7a isto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044868
+    m_Localized: "N\xE3o leia nada nisso"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044869
+    m_Localized: "Isso foi m\xE1gica?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044870
+    m_Localized: Que irritante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044871
+    m_Localized: "N\xE3o \xE9 um elogio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044872
+    m_Localized: "Paci\xEAncia, n\xE3o magia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044873
+    m_Localized: Odeia ser ignorado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044874
+    m_Localized: "A mil\xE9sima carta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044875
+    m_Localized: Minhas varinhas antigas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044876
+    m_Localized: "A cole\xE7\xE3o, restaurada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044877
+    m_Localized: Pressione <b>{0}</b> para abrir o menu circular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932424380416
+    m_Localized: "As cartas n\xE3o mostram o que s\xE3o at\xE9 voc\xEA peg\xE1-las"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932466323456
+    m_Localized: "Desafio dif\xEDcil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056487780352
+    m_Localized: "Em breve, um novo n\xEDvel com cartas novas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056529723392
+    m_Localized: "Veja o nosso jogo aconchegante e relaxante sobre organizar m\xF3veis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240526831616
+    m_Localized: Sob o gelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580352
+    m_Localized: "Rel\xEDquias da Floresta Ancestral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580353
+    m_Localized: Pesadelos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580354
+    m_Localized: Bulevar do Sol Escaldante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580355
+    m_Localized: A fornalha das profundezas
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

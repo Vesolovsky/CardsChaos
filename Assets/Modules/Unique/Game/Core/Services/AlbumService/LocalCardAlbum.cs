@@ -45,12 +45,14 @@ namespace Vesolovsky.Game.Services.Album
             _saveCoordinator = saveCoordinator;
 
             _saveService.Cleared += DropIndex;
+            _saveService.SlotChanged += DropIndex;
             _saveService.Reloaded += DropIndex;
         }
 
         public void Dispose()
         {
             _saveService.Cleared -= DropIndex;
+            _saveService.SlotChanged -= DropIndex;
             _saveService.Reloaded -= DropIndex;
         }
 
@@ -64,6 +66,10 @@ namespace Vesolovsky.Game.Services.Album
         /// one in the same sitting would walk into a room whose album still held every card of the
         /// game they had just retired. Worse than looking wrong - the next card filed rewrites the
         /// save's list from this index, and the finished game would be back in the file for good.
+        ///
+        /// A change of save slot is the same danger, only sharper: the save is a different object
+        /// altogether, so without this the next card filed would write one slot's whole album into
+        /// another slot's file. Both the clear and the slot change land here.
         /// </summary>
         private void DropIndex()
         {

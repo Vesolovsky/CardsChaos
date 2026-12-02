@@ -15,11 +15,17 @@ MonoBehaviour:
   m_GroupName: Localization-Asset-Tables-Turkish (tr)
   m_Data:
     m_SerializedData: []
-  m_GUID: 98a3515c805df79498b25f15121ef709
-  m_SerializeEntries: []
+  m_GUID: 77c11e7032fc36843ad0978febb5f9a3
+  m_SerializeEntries:
+  - m_GUID: c7e9952404f54f048985778a86f0bdc5
+    m_Address: FontsTable_tr
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-tr
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 2d61bd0d62eb649488d0c9a1e4721ae2, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: 62eed5e21641f0a429fb3820bef0a919, type: 2}
-    - {fileID: 11400000, guid: 171058d75eedbb245824847650d0fe41, type: 2}
+    - {fileID: 11400000, guid: 95ea92ba3adc14445a0a60a49c2684b1, type: 2}
+    - {fileID: 11400000, guid: aef35dd513f174e4a82398bfeb83c083, type: 2}

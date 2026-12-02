@@ -7,6 +7,7 @@ using RoboRyanTron.SearchableEnum;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Vesolovsky.Game.Services.Hud;
+using Vesolovsky.Game.Utils;
 using Vesolovsky.Game.Views.GameplayHud;
 using Zenject;
 
@@ -828,7 +829,11 @@ namespace CardsChaos.Cards
                 delta / distance,
                 ObstacleHits,
                 distance,
-                flourishObstacles,
+
+                // Never the player-only blockers, whatever the mask was authored with: they exist
+                // to stop the player walking somewhere and nothing else is meant to see them, so a
+                // card must not bend its flight around one.
+                GameLayers.ExceptPlayerColliders(flourishObstacles),
                 QueryTriggerInteraction.Ignore);
 
             for (int i = 0; i < count; i++)
@@ -913,19 +918,35 @@ namespace CardsChaos.Cards
         /// Queues one translucent, collider-free preview draw for the current frame. The preview
         /// shows where the card would land, not whether it may: a card the box refuses is turned
         /// away on the key press, with a hint saying why.
+        ///
+        /// A hover that has just begun over a card the box would take also teaches the key that
+        /// files it - the ghost is on screen saying where, and this says how. Only at the start of
+        /// a hover, so a cursor left resting on the box does not re-run the store test every frame.
         /// </summary>
         public void ShowGhost(Card card, SlotTarget target, Camera camera)
         {
+            // A fresh hover: either nothing was previewed on the previous frame, or the card being
+            // carried has changed since it was.
+            bool startedHovering = _ghostFrame != Time.frameCount - 1 || _ghostCard != card;
+
             _ghostCard = card;
             _ghostTarget = target;
             _ghostCamera = camera;
             _ghostFrame = Time.frameCount;
+
+            if (startedHovering && CanStore(card, out StoreRejection _))
+                _hudHints?.Raise(HintId.StoreDuplicateHere);
         }
 
         private void LateUpdate()
         {
             if (_ghostFrame != Time.frameCount ||
-                _ghostCard == null || !_ghostCard.IsHeld || _ghostCamera == null)
+                _ghostCard == null || !_ghostCard.IsHeld || _ghostCamera == null ||
+                // The ghost reads the card's textures straight off its material, and reaches past
+                // it to the artwork when it has to - so a card still turning over would be
+                // previewed with the face the dissolve has not finished showing. It is a third of
+                // a second, and the preview comes back the moment the turn lands.
+                _ghostCard.IsRevealing)
             {
                 return;
             }

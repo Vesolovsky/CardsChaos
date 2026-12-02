@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5d17a21594effb4e9591490b009e7aa, type: 3}
   m_Name: Localization-Asset-Tables-Polish (pl)_BundledAssetGroupSchema
   m_EditorClassIdentifier: 
-  m_Group: {fileID: 11400000, guid: 17ecfe4b2c9117e4fb841d108e8b0eb0, type: 2}
+  m_Group: {fileID: 11400000, guid: faad7a4f00f0d1947b79f6df5c91d53f, type: 2}
   m_InternalBundleIdMode: 1
   m_Compression: 1
   m_IncludeAddressInCatalog: 1

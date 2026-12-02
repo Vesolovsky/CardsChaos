@@ -12,5 +12,8 @@ namespace Vesolovsky.Game.Letters
     {
         TheGrandCollector = 401725,
         MiraFinch = 962438,
+
+        /// <summary>The Collector's oldest friend, in level 2.</summary>
+        Theo = 573816,
     }
 }

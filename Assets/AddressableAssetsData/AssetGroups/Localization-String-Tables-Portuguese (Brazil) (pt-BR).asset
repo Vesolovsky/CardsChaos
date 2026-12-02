@@ -15,11 +15,17 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Portuguese (Brazil) (pt-BR)
   m_Data:
     m_SerializedData: []
-  m_GUID: caf09102abc4bd14ab9471f4ab463ce8
-  m_SerializeEntries: []
+  m_GUID: e34f735e1a2415843bc96dcc5d49b357
+  m_SerializeEntries:
+  - m_GUID: 42d950a0c8a3fb44b81c5e313f0fdfe0
+    m_Address: StringsLocalizationTable_pt-BR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-BR
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 2d61bd0d62eb649488d0c9a1e4721ae2, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: 5492c060abacd614fbea59c1c6d0315a, type: 2}
-    - {fileID: 11400000, guid: 20cb087b1299d7e498468e54bc7eb48d, type: 2}
+    - {fileID: 11400000, guid: 57d803cc7482d8341bff924fc79b1beb, type: 2}
+    - {fileID: 11400000, guid: 9f047647aed7ea14c87a98d173fc0b75, type: 2}

@@ -183,6 +183,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 3164410182499887968}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d5407087071519f47950998a4fb46e76,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 644783051724461861}
   m_SourcePrefab: {fileID: 100100000, guid: d5407087071519f47950998a4fb46e76, type: 3}
 --- !u!1 &3486799981630477648 stripped
 GameObject:
@@ -240,6 +244,47 @@ MonoBehaviour:
   placementSideArc: 0.06
   placementRollDegrees: 9
   placementPitchDegrees: 4
+  flourishDuration: 0.85
+  flourishSecondsPerUnit: 0.18
+  flourishMaxDuration: 2
+  flourishBow: 0.3
+  flourishMinBow: 0.15
+  flourishMaxBow: 1.5
+  flourishTurns: 1
+  flourishRollDegrees: 14
+  flourishPitchDegrees: 7
+  flourishEase: 4
+  flourishObstacles:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  flourishClearance: 0.04
+  flourishCheckedPart: 0.45
+  flourishCheckSteps: 5
+--- !u!114 &644783051724461861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3486799981630477648}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cc8b35780976dc4295a5dbbe81c060e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outerMin: {x: -0.1632, y: 0, z: -0.1103}
+  outerMax: {x: 0.1632, y: 0.1063, z: 0.1103}
+  cavityHalfSize: {x: 0.1481, y: 0.0998}
+  innerFloor: 0.0173
+  tolerance: 0.002
+  dropAnchor: {fileID: 0}
+  dropOffset: {x: 0.1733, y: 0, z: 0.2}
+  dropYaw: -90
+  columns: 3
+  rows: 3
+  gap: 0.012
+  lift: 0.001
+  preferredPileHeight: 0.03
 --- !u!4 &4262739169653821418 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d5407087071519f47950998a4fb46e76,

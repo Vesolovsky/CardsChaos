@@ -1,3 +1,5 @@
+using Vesolovsky.Core.Localization;
+using Vesolovsky.Game.Localization;
 using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
@@ -5,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Vesolovsky.Core.Services;
+using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.UISystem;
 using Vesolovsky.Core.UISystem.Services;
 using Vesolovsky.Core.UISystem.UIComponents;
@@ -35,6 +38,9 @@ namespace Vesolovsky.Game.Letters
         private readonly LetterSettings _settings;
         private readonly ISceneViewsService _sceneViews;
         private readonly DynamicViewsCanvas _canvas;
+        private readonly InputAction _cancel;
+        private readonly InputAction _back;
+        private readonly InputAction _flip;
 
         private Letter _letter;
         private LetterView _view;
@@ -57,6 +63,7 @@ namespace Vesolovsky.Game.Letters
             ILetterCollection collection,
             LetterSettings settings,
             ISceneViewsService sceneViews,
+            IInputActions input,
             [InjectOptional] DynamicViewsCanvas canvas)
         {
             _worldLock = worldLock;
@@ -64,6 +71,9 @@ namespace Vesolovsky.Game.Letters
             _settings = settings;
             _sceneViews = sceneViews;
             _canvas = canvas;
+            _cancel = input.Find(GameInputActions.Cancel);
+            _back = input.Find(GameInputActions.Back);
+            _flip = input.Find(GameInputActions.FlipCard);
         }
 
         public bool TryOpen(Letter letter)
@@ -94,11 +104,21 @@ namespace Vesolovsky.Game.Letters
             else
             {
                 LetterAuthorInfo authorInfo = _settings?.GetAuthor(letter.Author);
-                string signature = authorInfo != null ? authorInfo.DisplayName : string.Empty;
+                string signature = authorInfo != null && !letter.IsUnsigned ? authorInfo.DisplayName : string.Empty;
                 TMP_FontAsset font = authorInfo != null ? authorInfo.Font : null;
 
+                // The author's hand is the letter's character, so English keeps it. Another script
+                // cannot: AlexBrush has no kana and no hanzi, and the translated note would come out
+                // as a page of boxes. In those languages the handwriting comes from the fonts table
+                // instead - one face for everyone rather than one per author, which is the price of
+                // being readable at all.
+                TMP_FontAsset localizedHand = LocalizedFonts.Handwriting();
+
+                if (localizedHand != null)
+                    font = localizedHand;
+
                 initData = new LetterViewModelInitData(
-                    letter.Body, signature, font, isCertificate: false, RequestClose);
+                    LocalizedText.Get(letter.Body), signature, font, isCertificate: false, RequestClose);
             }
 
             OpenViewAsync(++_generation, initData).Forget();
@@ -116,12 +136,24 @@ namespace Vesolovsky.Game.Letters
             if (Time.frameCount == _openedFrame)
                 return;
 
-            // Escape, or a click on the dimmed backdrop, closes the letter. Nothing else is read: a
-            // click anywhere else in the room does nothing while a letter is open.
-            Keyboard keyboard = Keyboard.current;
-            bool escape = keyboard != null && keyboard.escapeKey.wasPressedThisFrame;
+            // On a pad the same button that turns a card over swaps the letter between the author's
+            // hand and a plain reading font - there is no cursor to put on the button that does it.
+            // Gated to the pad so the keyboard keeps exactly the letter it has always had.
+            if (ActiveInputScheme.IsGamepad && _view != null
+                && _flip != null && _flip.WasPressedThisFrame())
+            {
+                _view.TogglePlainFont();
+                return;
+            }
 
-            if (escape || _closeRequested)
+            // The Cancel action - Escape on the keyboard, Start on a pad - the pad's Back button,
+            // or a click on the dimmed backdrop closes the letter. Nothing else is read: a click
+            // anywhere else in the room does nothing while a letter is open.
+            bool cancelled = (_cancel != null && _cancel.WasPressedThisFrame())
+                             || (ActiveInputScheme.IsGamepad && _back != null
+                                 && _back.WasPressedThisFrame());
+
+            if (cancelled || _closeRequested)
                 Exit();
         }
 

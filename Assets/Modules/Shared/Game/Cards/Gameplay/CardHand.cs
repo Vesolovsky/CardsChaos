@@ -194,6 +194,14 @@ namespace CardsChaos.Cards
             Changed?.Invoke();
             PickedUp?.Invoke(card);
             _audioService?.Play(AudioSFXKey.CardPickUp);
+
+            // A card that was lying hidden turns over on the way in. Handed the flight time
+            // because the hand is the only thing that knows it, and because the turn should be
+            // finishing as the card arrives rather than starting then. Does nothing at all for an
+            // ordinary card, which is every card in every game not playing the hidden
+            // challenge - and nothing for a hand restored from a save, which comes in through
+            // AttachTo without ever passing here.
+            card.PlayReveal(moveDuration);
             return true;
         }
 
@@ -310,13 +318,19 @@ namespace CardsChaos.Cards
         }
 
         /// <summary>
-        /// Walks the whole hand round by one card, without touching the selection.
+        /// Walks the whole hand round by one card.
         ///
         /// <see cref="Step"/> is the wheel as the room understands it, and there its meaning
         /// depends on the layout - the fan has no stack to turn, so it moves the selection
         /// instead. The album has no such choice to make: it draws the hand one way, the wheel
         /// there always means "bring a different card round", and it would be a poor joke if
         /// that stopped working because the player happened to press TAB before opening it.
+        ///
+        /// A pile takes the selection with it, exactly as <see cref="Step"/> does: the top of the
+        /// stack is the card in play, so leaving the selection behind on a card now buried in the
+        /// middle would send the player back to the room pointed at one card while holding up
+        /// another. The fan does keep its selection, because there the player chose that card by
+        /// pointing at it and turning the order over is not a change of mind.
         /// </summary>
         public void Cycle(int direction)
         {
@@ -326,6 +340,11 @@ namespace CardsChaos.Cards
             _audioService?.Play(AudioSFXKey.CardScroll);
 
             Card traveller = Rotate(direction);
+
+            // Claimed before the layout is issued, for the same reason Step does it: the arc the
+            // traveller is given has to already include the lift of being the selected card.
+            if (_layout == CardHandLayout.Pile)
+                Claim(_cards[0]);
 
             Relayout(traveller);
             Cycled?.Invoke(traveller);
@@ -478,6 +497,12 @@ namespace CardsChaos.Cards
                 return null;
 
             card.StopAnimation();
+
+            // Going up to be read, so any turn still running is finished rather than played out
+            // under the reading light. Card.SetInspected does this too; doing it here as well
+            // means the card is already whole by the time the close-up measures it.
+            card.FinishReveal();
+
             card.transform.SetParent(inspectAnchor, worldPositionStays: true);
 
             return card;

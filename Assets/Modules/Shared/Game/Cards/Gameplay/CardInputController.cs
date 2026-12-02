@@ -3,6 +3,8 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using Vesolovsky.Core.Services;
 using Vesolovsky.Core.Services.Input;
+using Vesolovsky.Core.Services.Settings;
+using Vesolovsky.Game.Utils;
 using Zenject;
 
 namespace CardsChaos.Cards
@@ -22,7 +24,6 @@ namespace CardsChaos.Cards
     public class CardInputController : ITickable
     {
         private const float MaxPickDistance = 50f;
-        private const float ScrollDeadzone = 0.01f;
 
         private readonly ICameraService _cameraService;
         private readonly CardHand _hand;
@@ -34,9 +35,27 @@ namespace CardsChaos.Cards
         // to work in a test scene that has no upgrade system at all.
         private readonly IDuplicateCards _duplicates;
 
+        // Optional for the same reason the duplicates are: a test scene with no settings service
+        // still thumbs the pile, at the sensitivity the game ships with.
+        private readonly IGameSettingsService _gameSettings;
+
+        // Optional for the same reason the two above are: a bare test scene has no pad service and
+        // simply goes without the buzz.
+        private readonly IRumble _rumble;
+
+        private readonly WheelStepper _wheel = new WheelStepper();
+
         private readonly InputAction _throw;
         private readonly InputAction _toggleHand;
         private readonly InputAction _interact;
+        private readonly InputAction _inspectCard;
+        private readonly InputAction _handStepUp;
+        private readonly InputAction _handStepDown;
+        private readonly InputAction _revealLabels;
+
+        // See the note in Tick: a tap of the back button only switches the hand when the room was
+        // already the player's when the button went down.
+        private bool _toggleHandArmed = true;
 
         private Card _target;
         private Card _outlined;
@@ -49,31 +68,54 @@ namespace CardsChaos.Cards
             ICardOutlinePresenter outline,
             IWorldInteractionLock worldLock,
             IInputActions input,
-            [InjectOptional] IDuplicateCards duplicates)
+            [InjectOptional] IDuplicateCards duplicates,
+            [InjectOptional] IGameSettingsService gameSettings = null,
+            [InjectOptional] IRumble rumble = null)
         {
+            _rumble = rumble;
             _cameraService = cameraService;
             _hand = hand;
             _inspector = inspector;
             _outline = outline;
             _worldLock = worldLock;
             _duplicates = duplicates;
+            _gameSettings = gameSettings;
 
             _throw = input.Find(GameInputActions.Throw);
             _toggleHand = input.Find(GameInputActions.ToggleHand);
             _interact = input.Find(GameInputActions.Interact);
+            _inspectCard = input.Find(GameInputActions.InspectCard);
+            _handStepUp = input.Find(GameInputActions.HandStepUp);
+            _handStepDown = input.Find(GameInputActions.HandStepDown);
+            _revealLabels = input.Find(GameInputActions.Info);
         }
 
         public void Tick()
         {
-            Mouse mouse = Mouse.current;
+            // The back button does three things, and two of them can collide. It backs out of a
+            // panel, and a quick tap of it switches the hand between its pile and its fan - but a
+            // tap performs on release, by which time the panel it just closed has already handed
+            // the room back. Without this, every panel closed with that button would also reshuffle
+            // the hand on the way out. Tracked here, above the early return below, so it keeps
+            // running while a panel is up.
+            //
+            // The release frame is deliberately not a re-arming frame. The button reads as no
+            // longer held on exactly the frame the tap performs, so re-arming on "not held" would
+            // hand the tap back its permission in the very frame it was meant to be refused - which
+            // is the whole thing this exists to prevent.
+            // Only on a pad, where this action and switching the hand are the same physical
+            // button. On the keyboard they are two separate keys with nothing to disentangle, and
+            // reading it there would have holding Info quietly refuse Tab.
+            bool onPad = ActiveInputScheme.IsGamepad;
+            bool backHeld = onPad && _revealLabels != null && _revealLabels.IsPressed();
+            bool backReleased = onPad && _revealLabels != null && _revealLabels.WasReleasedThisFrame();
 
-            if (mouse == null)
-            {
-                Aim(null);
-                return;
-            }
+            if (_worldLock.IsLocked)
+                _toggleHandArmed = false;
+            else if (!backHeld && !backReleased)
+                _toggleHandArmed = true;
 
-            // Whoever holds the room owns the mouse - the close-up, the album. This runs before
+            // Whoever holds the room owns the input - the close-up, the album. This runs before
             // the close-up does (see the execution order in CardsInstaller), so the click that
             // closes it is swallowed here instead of also grabbing whatever sits under the cursor.
             if (_worldLock.IsLocked)
@@ -82,24 +124,43 @@ namespace CardsChaos.Cards
                 return;
             }
 
-            // The right button is the camera's. While it is down the pointer is parked in the
-            // middle of the screen, so anything it appears to be over is an accident.
-            if (mouse.rightButton.isPressed)
+            Mouse mouse = Mouse.current;
+
+            if (!ActiveInputScheme.IsGamepad)
             {
-                Aim(null);
-                return;
+                if (mouse == null)
+                {
+                    Aim(null);
+                    return;
+                }
+
+                // The right button is the camera's. While it is down the pointer is parked in the
+                // middle of the screen, so anything it appears to be over is an accident. On a pad
+                // the camera needs no button and the aim is the middle of the screen by design, so
+                // there is nothing here to stand aside for - and the same is true under mouse look,
+                // where the button has been given back and the aim is the crosshair.
+                if (!AimPoint.MouseLookActive && mouse.rightButton.isPressed)
+                {
+                    Aim(null);
+                    return;
+                }
             }
 
             // A HUD button (a skill icon, say) can sit right over a floor card. When the pointer
             // rests on an interactable UI element the click belongs to the button, so aim at nothing:
             // that stops the pickup below - it needs a target - and hides the card's hover outline,
             // while Throw, Toggle Hand and the wheel still work off the keyboard as before.
-            bool pointerOverUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+            // On a pad this is always false: there is no cursor to rest on a button, the HUD is not
+            // reachable there at all, and a mouse left parked over a skill icon must not go on
+            // blocking pickups from underneath it. See AimPoint.
+            bool pointerOverUi = AimPoint.IsOverUi();
             bool interactPressed = _interact != null && _interact.WasPressedThisFrame();
             bool throwPressed = _throw != null && _throw.WasPressedThisFrame();
 
+            // The cursor on keyboard and mouse, the middle of the screen on a pad - where the
+            // crosshair is, and the only place a pad player can aim.
             Ray cursorRay = !pointerOverUi
-                ? _cameraService.SceenPointToRay(mouse.position.ReadValue())
+                ? _cameraService.SceenPointToRay(AimPoint.Screen)
                 : default;
             RaycastHit cursorHit = default;
             bool hasWorldHit = !pointerOverUi && TryFindWorldHit(cursorRay, out cursorHit);
@@ -151,7 +212,17 @@ namespace CardsChaos.Cards
                     {
                         pickedFromStack = _hand.PickUp(cursorCard);
                         if (pickedFromStack)
+                        {
+                            // No buzz for a card that comes up. See RumbleId.CardPicked.
                             Aim(null);
+                        }
+                        else
+                        {
+                            // The only reason a card refuses to come up is a full hand, and that is
+                            // worth saying on a pad, where there is no cursor resting on the card to
+                            // make it obvious which one was refused.
+                            _rumble?.Play(RumbleId.Denied);
+                        }
                     }
 
                     if (slot.IsValid)
@@ -172,9 +243,18 @@ namespace CardsChaos.Cards
             if (!containerOwnsPointer && interactPressed && _target != null)
             {
                 if (_target.IsHeld)
+                {
                     _inspector.TryOpen();
+                }
                 else if (_hand.PickUp(_target))
+                {
+                    // No buzz for a card that comes up. See RumbleId.CardPicked.
                     Aim(null);
+                }
+                else
+                {
+                    _rumble?.Play(RumbleId.Denied);
+                }
             }
 
             if (throwPressed && !containerOwnsPointer)
@@ -190,27 +270,67 @@ namespace CardsChaos.Cards
                 Aim(null);
             }
 
-            if (_toggleHand != null && _toggleHand.WasPressedThisFrame())
+            // Performed rather than pressed: on a pad this shares its button with bringing out the
+            // HUD labels and only answers a quick tap, which is an interaction the plain "was it
+            // pushed down" reading does not see. On the keyboard a tap-less button performs on the
+            // press, so Tab behaves exactly as it always did.
+            if (_toggleHandArmed && _toggleHand != null && _toggleHand.WasPerformedThisFrame())
                 _hand.ToggleLayout();
 
-            float scroll = mouse.scroll.ReadValue().y;
-            if (Mathf.Abs(scroll) > ScrollDeadzone)
-            {
-                // Read the way a stack of paper is thumbed through: pushing the wheel away sends
-                // the card on top under the rest and brings up the next one.
-                _hand.Step(scroll > 0f ? 1 : -1);
-            }
+            // A pad cannot look at the cards in the player's own hand - they are authored below
+            // where the crosshair points - so opening the close-up gets a button of its own rather
+            // than the mouse's "click the card you are holding".
+            if (_inspectCard != null && _inspectCard.WasPressedThisFrame())
+                _inspector.TryOpen();
+
+            int steps = ReadHandSteps(mouse);
+            int direction = steps > 0 ? 1 : -1;
+
+            for (int i = 0; i < Mathf.Abs(steps); i++)
+                _hand.Step(direction);
         }
+
+        /// <summary>
+        /// How many cards to carry across the hand this frame, and which way.
+        ///
+        /// On a mouse this is read the way a stack of paper is thumbed through: pushing the wheel
+        /// away sends the card on top under the rest and brings up the next one, and how much wheel
+        /// that takes is the player's to set - see WheelStepper, which the album's fan reads the
+        /// same way. On a pad the shoulder buttons stand in, one card a press, with no sensitivity
+        /// to set because a button has nothing to be sensitive about.
+        /// </summary>
+        private int ReadHandSteps(Mouse mouse)
+        {
+            if (ActiveInputScheme.IsGamepad)
+            {
+                int steps = 0;
+
+                if (_handStepUp != null && _handStepUp.WasPressedThisFrame())
+                    steps++;
+
+                if (_handStepDown != null && _handStepDown.WasPressedThisFrame())
+                    steps--;
+
+                return steps;
+            }
+
+            return mouse != null ? _wheel.Read(mouse.scroll.ReadValue().y, WheelSensitivity) : 0;
+        }
+
+        private float WheelSensitivity =>
+            _gameSettings?.Current?.WheelSensitivity ?? GameSettingsData.DEFAULT_WHEEL_SENSITIVITY;
 
         private static bool TryFindWorldHit(Ray ray, out RaycastHit hit)
         {
             // Triggers count here: a card in hand is one, so that it can be pointed at without
-            // barging the floor around as it rides along with the camera.
+            // barging the floor around as it rides along with the camera. The player-only blockers
+            // are left out: they are invisible walls the player walks around, and a click aimed at
+            // the floor past one belongs to the floor. See GameLayers.
             return Physics.Raycast(
                 ray,
                 out hit,
                 MaxPickDistance,
-                Physics.DefaultRaycastLayers,
+                GameLayers.WorldPick,
                 QueryTriggerInteraction.Collide);
         }
 

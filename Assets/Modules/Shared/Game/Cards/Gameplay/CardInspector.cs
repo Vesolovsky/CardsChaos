@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Vesolovsky.Core.Services;
 using Vesolovsky.Core.Services.Input;
+using Vesolovsky.Game.Utils;
 using Zenject;
 
 namespace CardsChaos.Cards
@@ -32,6 +33,46 @@ namespace CardsChaos.Cards
 
         [Tooltip("How sharply the card chases the cursor and settles into the inspect pose.")]
         public float Smoothing = 14f;
+
+        [Header("Lighting")]
+        [Tooltip("Rendering layer a card is moved onto once it is in the player's hands, held or " +
+                 "inspected. The room's lights stay on the default layer and therefore stop " +
+                 "reaching it, while the two lamps at the camera are given this layer " +
+                 "automatically. Zero turns the whole arrangement off and cards in hand light the " +
+                 "way they did before. Needs Use Rendering Layers on in the URP asset.")]
+        [Range(0, 31)] public int RenderingLayer = 1;
+
+        [Tooltip("The close-up, where the two lamps do most of the work.")]
+        public CardCloseUpLook Inspected = new CardCloseUpLook();
+
+        [Tooltip("The fan of cards in hand, which the lamps are not lit for. Everything here is " +
+                 "flat by design: a card in hand is a matte rectangle facing the player, so its " +
+                 "whole shading is one multiplier, and a constant one reads the same wherever the " +
+                 "player is standing.")]
+        public CardCloseUpLook InHand = new CardCloseUpLook
+        {
+            Fill = new Color(0.9f, 0.86f, 0.78f)
+        };
+    }
+
+    /// <summary>
+    /// How a card is lit once the room's lights no longer reach it. Two of these: one for the
+    /// close-up, one for the hand.
+    /// </summary>
+    [System.Serializable]
+    public class CardCloseUpLook
+    {
+        [Tooltip("How much of the room's indirect light still reaches the card: the ambient probe " +
+                 "and the sky it mirrors. Both are read through a world direction, so both change " +
+                 "as the player turns - most of all on an inspected card, which is at its most " +
+                 "metallic exactly then. 1 keeps them, 0 cuts them and hands the job to Fill.")]
+        [Range(0f, 1f)] public float EnvironmentLight = 1f;
+
+        [Tooltip("Flat light added to the artwork, standing in for whatever the room no longer " +
+                 "contributes. A constant, so it reads the same from every direction the player " +
+                 "can face. Black adds nothing; white is the artwork at full strength. HDR, so " +
+                 "the picker's intensity slider can push it past white if a card still reads dark.")]
+        [ColorUsage(false, true)] public Color Fill = Color.black;
     }
 
     /// <summary>
@@ -64,6 +105,11 @@ namespace CardsChaos.Cards
         private readonly ICardInspectLight _light;
         private readonly CardInspectSettings _settings;
         private readonly InputAction _flipCard;
+        private readonly InputAction _cancel;
+        private readonly InputAction _back;
+        private readonly InputAction _look;
+        private readonly InputAction _handStepUp;
+        private readonly InputAction _handStepDown;
 
         private Card _card;
         private bool _showingBack;
@@ -90,6 +136,11 @@ namespace CardsChaos.Cards
             _worldLock = worldLock;
             _settings = settings;
             _flipCard = input.Find(GameInputActions.FlipCard);
+            _cancel = input.Find(GameInputActions.Cancel);
+            _back = input.Find(GameInputActions.Back);
+            _look = input.Find(GameInputActions.Look);
+            _handStepUp = input.Find(GameInputActions.HandStepUp);
+            _handStepDown = input.Find(GameInputActions.HandStepDown);
             _light = light;
         }
 
@@ -130,10 +181,13 @@ namespace CardsChaos.Cards
 
         public void Tick()
         {
-            Keyboard keyboard = Keyboard.current;
+            if (!IsInspecting)
+                return;
+
+            bool onGamepad = ActiveInputScheme.IsGamepad;
             Mouse mouse = Mouse.current;
 
-            if (keyboard == null || mouse == null || !IsInspecting)
+            if (!onGamepad && mouse == null)
                 return;
 
             // The hand can drop the card underneath us - thrown out from somewhere else, say.
@@ -151,7 +205,11 @@ namespace CardsChaos.Cards
                 return;
             }
 
-            if (mouse.rightButton.wasPressedThisFrame || keyboard.escapeKey.wasPressedThisFrame)
+            // Backing out: the right button, the Cancel action - Escape or Start - or, on a pad,
+            // the Back button, which is what backing out of one layer means on a controller.
+            if ((mouse != null && mouse.rightButton.wasPressedThisFrame)
+                || (_cancel != null && _cancel.WasPressedThisFrame())
+                || (onGamepad && _back != null && _back.WasPressedThisFrame()))
             {
                 Exit();
                 return;
@@ -167,8 +225,9 @@ namespace CardsChaos.Cards
 
             // The left button turns the card over when it lands on the card, and leaves when it
             // lands anywhere else - the card is the thing you are looking at, so clicking off it
-            // means you are done.
-            if (mouse.leftButton.wasPressedThisFrame)
+            // means you are done. There is no pointer on a pad, so there is nothing here for it:
+            // the flip is on its own button and backing out is on Back.
+            if (!onGamepad && mouse.leftButton.wasPressedThisFrame)
             {
                 if (PointerOnCard(mouse))
                 {
@@ -181,14 +240,42 @@ namespace CardsChaos.Cards
                 }
             }
 
-            float scroll = mouse.scroll.ReadValue().y;
-            if (Mathf.Abs(scroll) > ScrollDeadzone)
+            int step = ReadNeighbourStep(mouse);
+            if (step != 0)
             {
-                Switch(scroll > 0f ? 1 : -1);
+                Switch(step);
                 return;
             }
 
             Drive(mouse);
+        }
+
+        /// <summary>
+        /// Stepping onto the card beside this one: the wheel on a mouse, the shoulder buttons on a
+        /// pad - the same pair that carries a card across the hand out in the room, so the gesture
+        /// means the same thing in the close-up as it does behind it.
+        /// </summary>
+        private int ReadNeighbourStep(Mouse mouse)
+        {
+            if (ActiveInputScheme.IsGamepad)
+            {
+                if (_handStepUp != null && _handStepUp.WasPressedThisFrame())
+                    return 1;
+
+                if (_handStepDown != null && _handStepDown.WasPressedThisFrame())
+                    return -1;
+
+                return 0;
+            }
+
+            if (mouse == null)
+                return 0;
+
+            float scroll = mouse.scroll.ReadValue().y;
+            if (Mathf.Abs(scroll) <= ScrollDeadzone)
+                return 0;
+
+            return scroll > 0f ? 1 : -1;
         }
 
         private void Exit()
@@ -275,7 +362,7 @@ namespace CardsChaos.Cards
             Ray ray = _cameraService.SceenPointToRay(mouse.position.ReadValue());
 
             if (!Physics.Raycast(ray, out RaycastHit hit, MaxPickDistance,
-                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
+                    GameLayers.WorldPick, QueryTriggerInteraction.Collide))
             {
                 return false;
             }
@@ -299,11 +386,25 @@ namespace CardsChaos.Cards
             card.localRotation = Quaternion.Slerp(card.localRotation, target, t);
         }
 
-        /// <summary>Cursor position as -1..1 from the centre of the screen.</summary>
-        private static Vector2 ScreenOffset(Mouse mouse)
+        /// <summary>
+        /// How far off centre the card is being tilted, as -1..1 on each axis.
+        ///
+        /// The cursor on a mouse. On a pad the right stick stands in for it - the same stick that
+        /// aims the camera out in the room, so "look at the thing" is one gesture whether the thing
+        /// is across the floor or held up in front of the player. Pushing it tilts the card exactly
+        /// as far as carrying the cursor to the edge of the screen would.
+        /// </summary>
+        private Vector2 ScreenOffset(Mouse mouse)
         {
+            if (ActiveInputScheme.IsGamepad)
+            {
+                return _look != null
+                    ? Vector2.ClampMagnitude(_look.ReadValue<Vector2>(), 1f)
+                    : Vector2.zero;
+            }
+
             var half = new Vector2(Screen.width, Screen.height) * 0.5f;
-            if (half.x <= 0f || half.y <= 0f)
+            if (mouse == null || half.x <= 0f || half.y <= 0f)
                 return Vector2.zero;
 
             Vector2 position = mouse.position.ReadValue();

@@ -34,11 +34,16 @@ namespace Vesolovsky.Core.Audio
         private sealed class MusicEntry
         {
             [SerializeField] private AudioMusicKey key;
-            [SerializeField] private AudioClip clip;
+
+            [Tooltip("The tracks under this key, played through in this order and then started " +
+                     "again from the top. One clip on its own simply loops, which is what music " +
+                     "here has always done.")]
+            [SerializeField] private List<AudioClip> clips = new List<AudioClip>();
+
             [SerializeField, Range(0f, 1f)] private float volume = 1f;
 
             public AudioMusicKey Key => key;
-            public AudioClip Clip => clip;
+            public List<AudioClip> Clips => clips;
             public float Volume => volume;
         }
 
@@ -48,8 +53,17 @@ namespace Vesolovsky.Core.Audio
             [SerializeField] private AudioStateKey state;
             [SerializeField] private AudioMusicKey music;
 
+            [Tooltip("Optional. The track this state always opens on - so a scene can be relied " +
+                     "on to greet the player with the same piece every time. Left empty the " +
+                     "playlist is dealt at random as it always has been.\n\n" +
+                     "Must be one of the tracks listed under the music key above: it sets which " +
+                     "of them comes first, not what is in the list. The rest of the round follows " +
+                     "in a random order behind it.")]
+            [SerializeField] private AudioClip openingTrack;
+
             public AudioStateKey State => state;
             public AudioMusicKey Music => music;
+            public AudioClip OpeningTrack => openingTrack;
         }
 
         [SerializeField] private List<SfxEntry> sfx = new List<SfxEntry>();
@@ -84,11 +98,25 @@ namespace Vesolovsky.Core.Audio
             return true;
         }
 
-        public bool TryGetMusic(AudioStateKey state, out AudioMusicKey key, out AudioClip clip, out float volume)
+        /// <summary>
+        /// The tracks a state plays, in the order they are listed. Several of them is a playlist
+        /// the service walks through and then starts again; one is the single looping track music
+        /// here used to be.
+        ///
+        /// <paramref name="openingTrack"/> is the one the state is authored to always start on, or
+        /// null where it is free to start on any of them.
+        /// </summary>
+        public bool TryGetMusic(
+            AudioStateKey state,
+            out AudioMusicKey key,
+            out List<AudioClip> clips,
+            out float volume,
+            out AudioClip openingTrack)
         {
             key = AudioMusicKey.None;
-            clip = null;
+            clips = null;
             volume = 0f;
+            openingTrack = null;
 
             for (var stateIndex = 0; stateIndex < musicStates.Count; stateIndex++)
             {
@@ -97,6 +125,7 @@ namespace Vesolovsky.Core.Audio
                     continue;
 
                 key = stateEntry.Music;
+                openingTrack = stateEntry.OpeningTrack;
                 break;
             }
 
@@ -106,10 +135,27 @@ namespace Vesolovsky.Core.Audio
             for (var musicIndex = 0; musicIndex < music.Count; musicIndex++)
             {
                 var musicEntry = music[musicIndex];
-                if (musicEntry == null || musicEntry.Key != key || musicEntry.Clip == null)
+                if (musicEntry == null || musicEntry.Key != key)
                     continue;
 
-                clip = musicEntry.Clip;
+                // Empty slots in the list are ignored rather than played as silence, so a half
+                // filled playlist in the inspector still plays the tracks that are in it.
+                List<AudioClip> found = null;
+
+                for (var clipIndex = 0; clipIndex < musicEntry.Clips.Count; clipIndex++)
+                {
+                    AudioClip candidate = musicEntry.Clips[clipIndex];
+                    if (candidate == null)
+                        continue;
+
+                    found ??= new List<AudioClip>(musicEntry.Clips.Count);
+                    found.Add(candidate);
+                }
+
+                if (found == null)
+                    continue;
+
+                clips = found;
                 volume = Mathf.Clamp01(musicEntry.Volume);
                 return true;
             }

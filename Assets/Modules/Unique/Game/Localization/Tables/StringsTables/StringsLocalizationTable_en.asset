@@ -18,58 +18,8 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
-  - m_Id: 355724703518720
-    m_Localized: Play
-    m_Metadata:
-      m_Items: []
-  - m_Id: 355803820675072
-    m_Localized: Options
-    m_Metadata:
-      m_Items: []
-  - m_Id: 355907369652224
-    m_Localized: Wishlist Now!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5437282128973824
-    m_Localized: Be part of Game Title!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5438005906460672
-    m_Localized: Privacy Policy
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5438365886795776
-    m_Localized: "Hi! \n<b>Thank you for trying Game Title!</b>\n\nTo help us improve
-      the game, we collect <b>anonymous</b> gameplay data - things like level progress,
-      scores, and which mechanics you use.\n\nWe only use this data to improve balance,
-      stability, and overall game quality. <b>We do not collect personal details
-      like your name or email.</b>\n\nYou can disable analytics anytime in Settings,
-      and you can request deletion of your analytics data at any time.\nPlease read
-      our Privacy Policy. for details."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5438677955596288
-    m_Localized: No thanks
-    m_Metadata:
-      m_Items: []
   - m_Id: 5437776046018560
     m_Localized: OK
-    m_Metadata:
-      m_Items: []
-  - m_Id: 19099382151860224
-    m_Localized: Thanks for playing the early version of...
-    m_Metadata:
-      m_Items: []
-  - m_Id: 19099473642213376
-    m_Localized: More content is coming in the full version.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 19108764277231616
-    m_Localized: Report a bug
-    m_Metadata:
-      m_Items: []
-  - m_Id: 19108828471054336
-    m_Localized: Send feedback
     m_Metadata:
       m_Items: []
   - m_Id: 19114354789535744
@@ -94,6 +44,1667 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 24173859776712704
     m_Localized: Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807489
+    m_Localized: Decline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807491
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807493
+    m_Localized: 18 Wheels of Future Steel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807494
+    m_Localized: +1 skill point!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807495
+    m_Localized: BACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807496
+    m_Localized: 'Cards picked up: 9999'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807497
+    m_Localized: 'Cards thrown: 9999'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807498
+    m_Localized: CATEGORIES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807499
+    m_Localized: 'Collected cards: 9999/9999
+
+'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807500
+    m_Localized: collection progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807501
+    m_Localized: 'Completion date: 31.31.9999'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807502
+    m_Localized: 'Correctly placed streak: 9999'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807503
+    m_Localized: 'Distance traveled: 9999m'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807504
+    m_Localized: next page
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807505
+    m_Localized: Open collection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807506
+    m_Localized: 'Playtime: 99:99:99'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807507
+    m_Localized: Click the card or press <b>{0}</b> to flip it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807508
+    m_Localized: Press <b>{0}</b> to flip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807509
+    m_Localized: Previous page
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807511
+    m_Localized: SET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807512
+    m_Localized: +{0} Skill point!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807513
+    m_Localized: +{0} Skill points!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807515
+    m_Localized: <b>Settings</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807516
+    m_Localized: Pull up to {0} matching cards toward you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807517
+    m_Localized: Care Package
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807518
+    m_Localized: Grants 5 skill points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807519
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807520
+    m_Localized: Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807522
+    m_Localized: 'Attributions:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807523
+    m_Localized: 'Everything else: Piotr Wesolowski'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807524
+    m_Localized: Game created by
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807525
+    m_Localized: 'Game Music: Donat Baracsi'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807526
+    m_Localized: 'Input icons: Kenney'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807527
+    m_Localized: Press any button to skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807528
+    m_Localized: 'Scroll model: FlukierJupiter https://skfb.ly/6pIAU'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807529
+    m_Localized: 'Special thanks to:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807530
+    m_Localized: 'Steam art: Zofia Ulman'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807531
+    m_Localized: 'Steam Audio & SFX: Wladyslaw Myslinski'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807532
+    m_Localized: Testers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807533
+    m_Localized: Cards in your hand that are duplicates become gray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807534
+    m_Localized: Deja vu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807535
+    m_Localized: Hold up to {0} cards at once
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807536
+    m_Localized: Active - {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807537
+    m_Localized: Album {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807538
+    m_Localized: Album [B]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807539
+    m_Localized: Card magnet {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807540
+    m_Localized: Card magnet [1]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807541
+    m_Localized: Card Magnet is ready <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807542
+    m_Localized: Final card arrived near one of the doors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807543
+    m_Localized: Hand sort {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807544
+    m_Localized: Hand sort [2]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807545
+    m_Localized: Hand Sort is ready <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807546
+    m_Localized: Levitate {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807547
+    m_Localized: Levitate is ready <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807548
+    m_Localized: Muscle memory {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807549
+    m_Localized: Muscle Memory is ready <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807550
+    m_Localized: New letter arrived near one of the doors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807551
+    m_Localized: No cards from this set were nearby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807552
+    m_Localized: Press <b>{0}</b> or <b>{1}</b> to cycle through your cards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807553
+    m_Localized: Press <b>{0}</b> to open the album
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807554
+    m_Localized: Press <b>{0}</b> to put the duplicate in the box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807555
+    m_Localized: <b>[RMB]</b> + Drag to rotate camera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807556
+    m_Localized: Scroll the <b>mouse wheel</b> to cycle through your cards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807557
+    m_Localized: Smart album open {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807558
+    m_Localized: Smart album open [3]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807559
+    m_Localized: Smart Album Open is ready <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807560
+    m_Localized: Switch to hand {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807561
+    m_Localized: Switch to hand [TAB]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807562
+    m_Localized: Switch to pile {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807563
+    m_Localized: Task finished! Get your reward in upgrades panel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807564
+    m_Localized: This card is already in the duplicates box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807565
+    m_Localized: This card is not a duplicate!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807566
+    m_Localized: '{0} to look around'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807567
+    m_Localized: '{2} to rotate camera'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807568
+    m_Localized: Upgrades {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807569
+    m_Localized: Upgrades [U]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807570
+    m_Localized: You just found a duplicate - put it in the box near the TV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807571
+    m_Localized: Your hand is full. Press <b>{0}</b> to throw a card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807572
+    m_Localized: "All right.\nI will admit one thing.\nMost people would have given
+      up by now.\nYou haven\u2019t.\nDo not mistake this for praise.\nThe title of
+      Grand Collector is still taken."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807573
+    m_Localized: "A proper Collector never searches for the right page.\nThe right
+      page simply\u2026 presents itself.\nBut please.\nKeep flipping through them
+      manually.\nIt\u2019s adorable."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807574
+    m_Localized: "A small confession:\nI may have gotten a little carried away here.\nEven
+      I didn\u2019t realize you owned this many cards.\nYou have a problem.\nI respect
+      it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807575
+    m_Localized: duplicate-container-01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807576
+    m_Localized: "Hey. \nI heard what happened.\n\nLet me guess. \nDramatic entrance?\nMagic
+      everywhere?\nRidiculous handwritten notes?\n\nYeah. That sounds like him.\nDon\u2019t
+      let The \"Grand\" Collector get to you.\n\nHe thinks magic makes someone a
+      great Collector.\nIt doesn\u2019t. Patience does.\n\nWell\u2026 patience and
+      a very good album.\nYou\u2019ve got this."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807577
+    m_Localized: 'I distinctly remember leaving several hundred cards here.
+
+
+      There
+      were cards here.
+
+
+      A lot of cards.
+
+
+      Where are the cards?!...
+
+
+      P.S.
+      Stop doing that.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807578
+    m_Localized: "I stopped by.\nThe room looks different.\nYou know what\u2019s
+      funny?\nHe scattered the cards because he wanted to prove you weren\u2019t
+      a real Collector.\nBut a real Collector isn\u2019t the person who can scatter
+      a thousand cards with magic.\nIt\u2019s the person willing to pick up the thousandth
+      one.\nFinish the collection.\nThen make sure he sees it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807579
+    m_Localized: "I\u2019ve been checking on your progress.\nPurely for entertainment,
+      obviously.\nAnd yet\u2026\nThere seem to be considerably fewer cards on the
+      floor.\nHow irritating."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807580
+    m_Localized: "Mira,\nI wanted to ask whether you might consider joining me on
+      my next expedition.\nNot because I require assistance.\nNaturally.\nI simply
+      find that these journeys are\u2026 better when you are there.\nYou make the
+      quiet parts less quiet.\n\nAnd I suppose I\u2026\nNo. It doesn't make any sense.\nForget
+      this."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807581
+    m_Localized: "Mira,\nThere is something I\u2019ve been meaning to tell you.\nYour
+      company is\u2026 pleasant.\nMore pleasant than most.\nConsiderably more, actually.\n\nI
+      sometimes notice when you\u2019re not around.\nWhich is inconvenient.\nSo,
+      if you ever wished to join me for another expedition\u2026\nI suppose I could
+      make room for you.\n\nDo not read too much into that.\nP.S. Please don\u2019t
+      mention this letter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807582
+    m_Localized: "So\u2026 you really thought you could challenge The Grand Collector?\n\nI
+      may have left your little collection in a bit of a mess.\nPutting all of this
+      back together should keep you busy for a while.\nA very, very long while.\n\nOf
+      course, it would be much easier if you had my talents.\nYou don\u2019t have
+      any magical collecting abilities, do you?\n\u2026Do you?\n\nGood luck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807583
+    m_Localized: "Still going?\nGood.\nA little secret about our dear Grand Collector:\nHe
+      hates being ignored.\nSo whatever you do\u2026\ndon\u2019t imagine his face
+      every time you neatly put another card back where it belongs.\nThat would be
+      terribly immature."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807584
+    m_Localized: TheCollector
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807585
+    m_Localized: The Grand Collector
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807586
+    m_Localized: UniqueWands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807587
+    m_Localized: 'Wait.
+
+      Was that magic?
+
+      No.
+
+      Surely not.
+
+      You
+      probably just got lucky.
+
+      Do it again.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807588
+    m_Localized: "You found all Unique Wands!\nNicely done.\n\nA little secret: a
+      few of those used to be part of my own collection.\nThe Featherquill Wand was
+      always my favorite.\n\nActually\u2026 it still is.\n\nI use it to this day."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807589
+    m_Localized: Sort the cards currently held in your hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807590
+    m_Localized: Card Magnet attracts one additional card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807591
+    m_Localized: Helping Hands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807592
+    m_Localized: Is this magic?...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807593
+    m_Localized: Unlocks Levitate - raise the selected card's set-mates off the ground
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807594
+    m_Localized: Reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807595
+    m_Localized: Throw card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807596
+    m_Localized: 'Click here to see
+
+      handwritten text'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807597
+    m_Localized: 'Click here to see
+
+      plain text'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807598
+    m_Localized: 'Let it be known that the bearer of this certificate has demonstrated
+      the patience, dedication, and curiosity worthy of a true Collector.
+
+
+      Having
+      restored a collection once thought impossible to complete,
+
+      they are
+      hereby officially recognized as
+
+      <b>The Collector</b>
+
+
+      By recommendation
+      of
+
+      <b>Mira Finch</b>, The Wandering Collector
+
+      and
+
+      <b>Lucien
+      Vale</b>, The Grand Collector
+
+
+      May no card remain lost,
+
+      and no
+      collection remain unfinished.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807599
+    m_Localized: 'Mira Finch
+
+      <i><size=20>~The Wandering Collector</size></i>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807600
+    m_Localized: "So\u2026 you really thought you could challenge the one true Collector?\n\nI
+      may have left your little collection in a bit of a mess.\nPutting all of this
+      back together should keep you busy for a while.\nA very, very long while.\n\nOf
+      course, it would be much easier if you had my talents.\nYou don\u2019t have
+      any magical collecting abilities, do you?\n\u2026Do you?\n\nGood luck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807601
+    m_Localized: Raise the selected card's set-mates off the ground
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807602
+    m_Localized: '<b>Feedback
+
+      Form</b>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807603
+    m_Localized: <b>Album</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807604
+    m_Localized: Cards collected {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807606
+    m_Localized: <b>Continue</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807607
+    m_Localized: <b>Credits</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807608
+    m_Localized: <b>Discord</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807609
+    m_Localized: <b>Exit</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807612
+    m_Localized: 'Last played: {0:yyyy-MM-dd HH:mm}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807613
+    m_Localized: <b>New Game</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807614
+    m_Localized: Start a new game?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807615
+    m_Localized: This will erase your current progress and start a new save. This
+      cannot be undone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807616
+    m_Localized: Move speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807617
+    m_Localized: Walk around the room faster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807618
+    m_Localized: Muscle memory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807619
+    m_Localized: Use it, then throw duplicates within {0}s - they fly to the box
+      automatically
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807620
+    m_Localized: 'Collection progress: 2000/2000'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807621
+    m_Localized: Game paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807622
+    m_Localized: Main Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807624
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807625
+    m_Localized: Save
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807626
+    m_Localized: Your progress is saved automatically.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807627
+    m_Localized: Hand Sort's cooldown is 20% shorter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807628
+    m_Localized: Playmaker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807629
+    m_Localized: In the album, the icon of every set you are holding a new card from
+      gently pulses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807630
+    m_Localized: Set sense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807631
+    m_Localized: Album open/close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807632
+    m_Localized: Apply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807633
+    m_Localized: Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807634
+    m_Localized: Autosave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807635
+    m_Localized: Camera Field of View
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807636
+    m_Localized: Card down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807637
+    m_Localized: Card magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807638
+    m_Localized: Cards stack/hand swap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807639
+    m_Localized: Card up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807640
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807641
+    m_Localized: Deadzone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807642
+    m_Localized: Display mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807643
+    m_Localized: Environment volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807644
+    m_Localized: Flip inspected card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807645
+    m_Localized: FPS limit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807646
+    m_Localized: Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807647
+    m_Localized: General
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807648
+    m_Localized: Hand sort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807649
+    m_Localized: Info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807650
+    m_Localized: Inspect card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807651
+    m_Localized: Interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807652
+    m_Localized: Invert mouse X axis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807653
+    m_Localized: Invert mouse Y axis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807654
+    m_Localized: Invert X axis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807655
+    m_Localized: Invert Y axis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807656
+    m_Localized: Keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807657
+    m_Localized: Levitate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807658
+    m_Localized: LMB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807659
+    m_Localized: Master volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807660
+    m_Localized: Mouse sensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807661
+    m_Localized: Mouse wheel sensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807662
+    m_Localized: Muscle Memory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807663
+    m_Localized: Music volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807664
+    m_Localized: Next page (Album)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807665
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807666
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807667
+    m_Localized: Previous page (Album)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807668
+    m_Localized: Quality
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807669
+    m_Localized: Reset all to defaults
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807670
+    m_Localized: Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807671
+    m_Localized: Sensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807672
+    m_Localized: Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807673
+    m_Localized: Show hints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807674
+    m_Localized: Smart album open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807675
+    m_Localized: Sound effects volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807676
+    m_Localized: Space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807677
+    m_Localized: Sprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807678
+    m_Localized: Tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807679
+    m_Localized: Turn camera without holding RMB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807680
+    m_Localized: Upgrades open/close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807681
+    m_Localized: Vibrations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807682
+    m_Localized: Video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807683
+    m_Localized: VSync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807684
+    m_Localized: Zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807686
+    m_Localized: Extra card slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807687
+    m_Localized: Increase how many cards you can hold at once
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807689
+    m_Localized: PERMANENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807690
+    m_Localized: UPGRADE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807691
+    m_Localized: Opens album on correct set and page for current card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807692
+    m_Localized: Born to run
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807693
+    m_Localized: Grants you sprint ability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807695
+    m_Localized: completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807697
+    m_Localized: How to unlock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807698
+    m_Localized: Progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807699
+    m_Localized: UNLOCK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807700
+    m_Localized: Upgrade already in use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807701
+    m_Localized: Duplicates on the floor turn gray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807702
+    m_Localized: They sense more...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807703
+    m_Localized: Shot 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807704
+    m_Localized: Every skill's cooldown is 20% shorter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807705
+    m_Localized: Traveler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807706
+    m_Localized: available skill points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807707
+    m_Localized: Complete a whole set to get 2 skill points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807708
+    m_Localized: Earn 1 skill point for each completed page
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807709
+    m_Localized: SKILL UPGRADES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807710
+    m_Localized: UPGRADES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807711
+    m_Localized: Reduce the gray fog and reveal more of the area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807712
+    m_Localized: Wider vision
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77990463874224128
+    m_Localized: Rebind {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77990463874224129
+    m_Localized: Press any button to rebind {0}. Press {1} to cancel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77990463874224130
+    m_Localized: Press any key to rebind {0}. Press Escape to cancel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045163118592
+    m_Localized: Binding conflict
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045184090112
+    m_Localized: '{0} is already assigned to {1}. Are you sure you want to override
+      it?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045184090113
+    m_Localized: Settings saved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867328
+    m_Localized: Your changes have been applied and saved.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867329
+    m_Localized: Unsaved changes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867330
+    m_Localized: You have unsaved changes. Are you sure you want to leave without
+      saving them?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867331
+    m_Localized: Progress saved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867332
+    m_Localized: Your progress has been saved.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867333
+    m_Localized: Return to main menu?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867334
+    m_Localized: Your progress will be saved before you leave.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867335
+    m_Localized: Quit the game?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867336
+    m_Localized: Your progress will be saved before the game closes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867337
+    m_Localized: Unlimited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867338
+    m_Localized: Fullscreen (Borderless)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867339
+    m_Localized: Fullscreen (Exclusive)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867340
+    m_Localized: Windowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867341
+    m_Localized: Performance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867342
+    m_Localized: Balanced
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867343
+    m_Localized: High Fidelity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867344
+    m_Localized: Plain text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867345
+    m_Localized: Handwriting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468416
+    m_Localized: Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468417
+    m_Localized: Options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468418
+    m_Localized: Wishlist Now!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468419
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78220507938770944
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78234208267882496
+    m_Localized: Translate card set names?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78246479958331392
+    m_Localized: 'Collection progress: {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78246479970914304
+    m_Localized: 'Time played: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78246479970914305
+    m_Localized: Your progress is NOT saved automatically!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632056590336
+    m_Localized: Completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339072
+    m_Localized: Maxed out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339073
+    m_Localized: Level {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339074
+    m_Localized: 'Cost: {0} skill points'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339075
+    m_Localized: 'Cooldown: {0}s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339076
+    m_Localized: Complete {0} to unlock this ability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339077
+    m_Localized: Fully complete {0} pages to unlock this ability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339078
+    m_Localized: Fully complete {0} sets to unlock this ability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339079
+    m_Localized: Put {0} duplicates away in the box to unlock this ability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339080
+    m_Localized: "Remaining \u2014 {1}: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339081
+    m_Localized: set
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339082
+    m_Localized: sets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339083
+    m_Localized: page
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339084
+    m_Localized: pages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339085
+    m_Localized: duplicate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339086
+    m_Localized: duplicates
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339087
+    m_Localized: Permanent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339088
+    m_Localized: Skill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339089
+    m_Localized: 'Collected cards: {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339090
+    m_Localized: 'Cards picked up: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339091
+    m_Localized: 'Cards thrown: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339092
+    m_Localized: 'Skills used: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339093
+    m_Localized: 'Playtime: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339094
+    m_Localized: 'Sessions played: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339095
+    m_Localized: 'Distance traveled: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339096
+    m_Localized: 'Longest correctly placed streak: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339097
+    m_Localized: 'Completion date: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976485990400
+    m_Localized: Alphabetical run at risk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976532127744
+    m_Localized: The album lists its sets alphabetically in the language you are
+      reading. Changing this reorders them, and the cards you have already filed
+      would no longer be in order - so this save could no longer earn the A-to-Z
+      achievement. Change it anyway?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976532127745
+    m_Localized: 'A to Z: still possible in this save - every card so far went in
+      alphabetical order.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976532127746
+    m_Localized: 'A to Z: no longer possible in this save - a card went in out of
+      alphabetical order.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920480919552
+    m_Localized: Ask Mira to help find the missing cards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251200
+    m_Localized: Mira will help once {0} or fewer cards are missing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251201
+    m_Localized: Ask Mira for help?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251202
+    m_Localized: Mira will gather every card still lying loose in the room and leave
+      them next to the duplicates box. Cards in your hand, in the album and in the
+      box stay where they are.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251203
+    m_Localized: Mira searched the room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251204
+    m_Localized: 'Mira left the cards she found next to the duplicates box. Cards
+      found: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251205
+    m_Localized: Mira found no cards lying around the room. If your collection is
+      still incomplete, check the cards in your hand and look for gray cards in the
+      album - those are in the wrong place.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81969840345534464
+    m_Localized: "Or turn camera without holding RMB: Settings \u2192 Keyboard"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981833949433856
+    m_Localized: Raise up to 10 of the selected card's set-mates outside the gray
+      fog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959808
+    m_Localized: Unlocks Levitate - raise up to 10 of the selected card's set-mates
+      outside the gray fog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959809
+    m_Localized: Reduce the gray fog to reveal more of the area and extend Levitate's
+      reach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959810
+    m_Localized: No cards from this set outside the gray fog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769191223296
+    m_Localized: A duplicate! Put it in the box by the desk in the middle of the
+      room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972032
+    m_Localized: Mira will gather every card still lying loose in the room and leave
+      them on the coffee table next to the TV. Cards in your hand, in the album and
+      in the duplicates box stay where they are.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972033
+    m_Localized: 'Mira left the cards she found on the coffee table next to the TV.
+      Cards found: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429276934144
+    m_Localized: <b>Load Game</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265792
+    m_Localized: Choose a save slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265793
+    m_Localized: Slot {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265794
+    m_Localized: Empty slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265795
+    m_Localized: This save can't be read
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460096
+    m_Localized: Overwrite slot {0}?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460097
+    m_Localized: The game saved in this slot will be erased.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460098
+    m_Localized: Choose a game mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460099
+    m_Localized: Classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460100
+    m_Localized: Discovery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460101
+    m_Localized: Every category is in the album from the start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460102
+    m_Localized: Categories are listed alphabetically
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460103
+    m_Localized: Every achievement can be earned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460104
+    m_Localized: The album starts with no categories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460105
+    m_Localized: Open the album with a card in hand to discover its category
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460106
+    m_Localized: Arrange the categories in any order you like
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460107
+    m_Localized: The A-to-Z achievement can't be earned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460108
+    m_Localized: Pick up a card to discover its category
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460109
+    m_Localized: Click and hold to reorder categories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460110
+    m_Localized: Hold {0} to reorder categories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460111
+    m_Localized: '{0} to place, {1} to cancel'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460112
+    m_Localized: The album lists its sets alphabetically in the language you are
+      reading. Changing this reorders them, and the cards already filed in some of
+      your saves would no longer be in order - so those saves could no longer earn
+      the A-to-Z achievement. Change it anyway?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470379556864
+    m_Localized: Letters {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277120
+    m_Localized: Letters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277121
+    m_Localized: Found {0} of {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277122
+    m_Localized: Not found yet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277123
+    m_Localized: Letters open/close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87608089315332096
+    m_Localized: Certificate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909454061568
+    m_Localized: Wheel menu open/close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810304
+    m_Localized: In the wheel menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810305
+    m_Localized: Pick up a card first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810306
+    m_Localized: Your hand is full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781824
+    m_Localized: Nothing to sort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781825
+    m_Localized: Album
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781826
+    m_Localized: Upgrades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781827
+    m_Localized: Switch to hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781828
+    m_Localized: Switch to pile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086503936000
+    m_Localized: The Challenge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044864
+    m_Localized: Where Are the Cards?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044865
+    m_Localized: The Right Page
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044866
+    m_Localized: A Small Confession
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044867
+    m_Localized: Forget This
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044868
+    m_Localized: Do Not Read Into It
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044869
+    m_Localized: Was That Magic?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044870
+    m_Localized: How Irritating
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044871
+    m_Localized: Not Praise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044872
+    m_Localized: Patience, Not Magic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044873
+    m_Localized: He Hates Being Ignored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044874
+    m_Localized: The Thousandth Card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044875
+    m_Localized: My Old Wands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044876
+    m_Localized: The Collection, Restored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044877
+    m_Localized: Press <b>{0}</b> to open the wheel menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932424380416
+    m_Localized: Cards don't show what they are until you pick them up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932466323456
+    m_Localized: Hard challenge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056487780352
+    m_Localized: A new level with new cards is coming soon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056529723392
+    m_Localized: See our cozy, relaxing game about arranging furniture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580400
+    m_Localized: "Duplicates Set Aside"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580401
+    m_Localized: "Old Times"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580402
+    m_Localized: "Show Them the Album"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580403
+    m_Localized: "That One Card"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580404
+    m_Localized: "From Theo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580405
+    m_Localized: "Coming Back"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580406
+    m_Localized: "It Can Wait"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580407
+    m_Localized: "The First Pages"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580408
+    m_Localized: "One More Question"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580409
+    m_Localized: "I Have to Tell You"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580410
+    m_Localized: "He Knew All Along"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580411
+    m_Localized: "I Remember"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580412
+    m_Localized: "The Reply"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580413
+    m_Localized: "The Last Letter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580414
+    m_Localized: "All in Place"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580415
+    m_Localized: "Grand Collector"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580416
+    m_Localized: "Theo,\n\nI went through your list and set aside three of the cards you're missing. I'll bring them to the next meeting.\n\nMira's getting her envelope too. Lately I think I spend more time completing your sets than my own.\n\nRemember our first trade? You spent half the evening convincing me your bent duplicate was rarer, because nobody else had one bent quite like that.\n\nI still have it. It looks rather proud in the album."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580417
+    m_Localized: "Thanks for the duplicates. You remembered what I was missing again.\n\nThe other day I dug out our first list of cards. Back then we had almost the same number. Now at every meeting everyone asks about your collection, and they ask me to pass things on to you.\n\nI kind of miss those evenings when we both had half-empty albums.\n\nI'll bring something for you to the next meeting. I should remember things for once, too."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580418
+    m_Localized: "At the last meeting, your name came up for the title of Grand Collector.\n\nYes, yours. Bring that new album at last and show us what you've been working on. A few people still remember finishing their sets thanks to you. Now they want to see yours.\n\nI know you're about to write back with every card you're still missing. I know that list. I also know a man who can talk for an hour about a single illustration.\n\nCome. We'd love to listen to him again."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580419
+    m_Localized: "Theo,\n\nI know how much you'd like that unique card, but I want to keep it. I waited years for it. Now every time I open the new album, I open it on that very page.\n\nI hope you understand.\n\nI've already packed your duplicates. I've also added the set you're looking for to my list. I'll ask around for it at the meeting on Saturday.\n\nI hope you can finally fill that last empty row."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580420
+    m_Localized: "I'm so sorry. I can't believe someone broke into your place and scattered your cards all over the apartment.\n\nI remember you showing me that new album just last week. If anything's missing, let me know. I'll go through my duplicates.\n\nI know how much time you've put into that collection. Write when you feel up to it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580421
+    m_Localized: "Mira,\n\nWhen I got back from the meeting, there were cards everywhere. Someone had emptied the album and gone through the boxes in every room.\n\nI recognise them from across the room. That one I got from you. That one I hunted for two years. For now it's hard to look at them.\n\nPlease let the others know I'm withdrawing from the showing of my collection.\n\nTheo has already written. I'm glad I have you both. On my own, I think I would simply shut the door and leave it all as it is."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580422
+    m_Localized: "I read your letter about the break-in. I'm so sorry.\n\nI've told the others you need time. The title and the showing of your collection can wait.\n\nI remember how long you were happy about your first finished set. For a whole week I kept getting new descriptions of the same album page from you.\n\nIf you decide to start collecting again, write and tell me which card you find first. I'd gladly read its story once more."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580423
+    m_Localized: "Theo,\n\nI already have a few full pages. Today I even found that bent duplicate of yours. It still fits in the same spot.\n\nThe cards I'd set aside for you turned up too. I'll leave them in an envelope, as usual.\n\nI'm trying to stop thinking about whoever did this. With every message it gets easier to go back to the album.\n\nThank you for writing. I can tell you about a single card I picked up and know you'll understand."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580424
+    m_Localized: "I'm glad you're collecting again.\n\nHave you found that unique card yet? I know how much it means to you. I keep thinking about it.\n\nMaybe it's still lying somewhere among the others. I'd like you to know for sure that nothing was taken from you.\n\nI've started answering your last message several times. You thank me for my support, and I sit here over a blank page.\n\nI'll write again."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580425
+    m_Localized: "It was me who broke into your apartment.\n\nI knew you'd be at the meeting on Saturday. I wanted to steal that unique card. I emptied the album, then searched box after box, room after room. I didn't find it.\n\nI envied you your collection, the recognition, even the way everyone asks you for advice. I told myself that with so many cards, you'd hardly notice one was gone.\n\nThen I wrote to tell you how sorry I was.\n\nAfter your last letter, where you set aside duplicates for me yet again, I can't pretend any longer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580426
+    m_Localized: "Mira,\n\nTheo has confessed to the break-in. He wanted to take that one card from me.\n\nI read his first message and I can't understand how he could have written it. I told him what I'd come home to. I thanked him for writing. He knew all along.\n\nYesterday I found more duplicates and, without thinking, decided one of them would be for him.\n\nI put the card back. The album lies closed.\n\nI no longer know how many of my friends came to me just for the cards."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580427
+    m_Localized: "I read that it was Theo who broke into your apartment. I've known him for years, and I find it hard to believe too.\n\nYou wrote that maybe we only came to you for the cards.\n\nI remember the evening you spent two hours telling me about a set neither of us had even seen. I also remember your letters from the days when you had more empty slots than duplicates.\n\nI liked getting them then. I like getting them now.\n\nWrite when you feel like it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580428
+    m_Localized: "Theo,\n\nI've started this letter several times.\n\nSince you confessed to the break-in, I keep going back over our conversations. I'd like to remember them the way I used to. Now I wonder when you started counting how many more I had than you.\n\nI'm trying to finish the collection. For now, please stop writing and stop coming round.\n\nI've put away the envelope with your duplicates. I don't know yet what I'll do with it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580429
+    m_Localized: "I'll respect your wish. This is my last letter.\n\nWhen you set cards aside for me, I began to feel like someone who was always falling behind. I was ashamed of it, so I turned everything into a joke. And you kept remembering the sets I was missing.\n\nI broke something I don't know how to mend.\n\nI hope you finish the album. I remember how much you wanted to show it to everyone.\n\nYou don't have to write back."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580430
+    m_Localized: "Mira,\n\nEvery card is back in its place. The unique one too. It was lying among the others, like so many times before when I couldn't find something.\n\nI'll come to the next meeting. I want to show the collection before I find another reason to hide it away.\n\nI've put your duplicate in a separate envelope. I remembered.\n\nJust one thing: please warn the others that this time I'll turn the album's pages myself. For now, that will be easier for me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580431
+    m_Localized: "Grand Collector,\n\nGet used to it. At yesterday's meeting we awarded you the title unanimously.\n\nYour finished album surpassed every expectation. And when you started talking about the cards, a few people took out their own sets and remembered how many of them they had completed thanks to you.\n\nI remember your letter after the break-in. That makes me all the happier that yesterday I could listen to the story of your collection again.\n\nI'm proud of you.\n\nPS Thank you for the duplicate. It's already in my album."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580432
+    m_Localized: "Look around \u2013 there are more letters in the apartment."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580433
+    m_Localized: "A week went by\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580434
+    m_Localized: "Another week went by\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580435
+    m_Localized: "A few days went by\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580436
+    m_Localized: "A few weeks went by\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580437
+    m_Localized: "New letters have turned up in the apartment."
     m_Metadata:
       m_Items: []
   references:

@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using TransitionsPlus;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Vesolovsky.Core.Audio;
 using Vesolovsky.Core.Utils.Extensions;
+using Zenject;
 
 namespace Vesolovsky.Game
 {
@@ -47,6 +49,31 @@ namespace Vesolovsky.Game
 
         [SerializeField] private float fadeDuration = 1.0f;
 
+        [Tooltip("Whether the music rides the wipe: down to silence as the screen closes over the " +
+                 "old scene, back up as it opens onto the new one. Off leaves the music alone " +
+                 "across the change.")]
+        [SerializeField] private bool fadeMusic = true;
+
+        [Tooltip("How much of the wipe the music fade takes. 1 matches it exactly; below that the " +
+                 "music is gone before the screen is, which usually reads better - the ear " +
+                 "notices the silence arriving early far less than it notices music cut off.")]
+        [Range(0.1f, 1f)]
+        [SerializeField] private float musicFadeShare = 0.8f;
+
+        [Tooltip("Whether the new scene opens on the next track rather than carrying on with the " +
+                 "one that was playing. On, a scene change is heard as well as seen. Off, the " +
+                 "music simply dips and comes back where it left off.")]
+        [SerializeField] private bool changeTrackOnSceneChange = true;
+
+        // Optional: the transition is decoration and must work in a context with no audio at all.
+        private IAudioService _audioService;
+
+        [Inject]
+        private void Inject([InjectOptional] IAudioService audioService)
+        {
+            _audioService = audioService;
+        }
+
         // Reused rather than allocated per transition, and it is also what keeps a list with one
         // good shape among several broken ones from ever picking a broken one.
         private readonly List<Sprite> _usableShapes = new List<Sprite>();
@@ -55,6 +82,12 @@ namespace Vesolovsky.Game
 
         public async UniTask FadeIn()
         {
+            // Started with the wipe rather than before it, so the music leaves at the same moment
+            // the picture does. It keeps playing underneath at zero - the scene being entered may
+            // well be on the same playlist, and taking it away outright would restart the track it
+            // was halfway through.
+            FadeMusicTo(0f);
+
             Sprite shape = PickShape(closingShapes);
 
             if (shape != null)
@@ -81,6 +114,14 @@ namespace Vesolovsky.Game
 
         public async UniTask FadeOut()
         {
+            // A new scene opens on a new piece of music. The old track has already been faded to
+            // silence by the closing half and is still sitting there at zero, so this steps the
+            // playlist on first and then brings the next one up under the opening wipe.
+            //
+            // A scene that brought music of its own is left alone - see NextMusicTrack.
+            NextMusicTrack();
+            FadeMusicTo(1f);
+
             // No opening shape is a real setup rather than a mistake - it means "come back the way
             // you went in" - so unlike the closing half this says nothing when the list is empty.
             Sprite shape = PickShape(openingShapes);
@@ -103,6 +144,22 @@ namespace Vesolovsky.Game
                     transitionAnimator.SetProgress(v);
                 }
             );
+        }
+
+        private void FadeMusicTo(float target)
+        {
+            if (!fadeMusic || _audioService == null)
+                return;
+
+            _audioService.FadeMusic(target, fadeDuration * musicFadeShare);
+        }
+
+        private void NextMusicTrack()
+        {
+            if (!fadeMusic || !changeTrackOnSceneChange || _audioService == null)
+                return;
+
+            _audioService.NextMusicTrack();
         }
 
         /// <summary>

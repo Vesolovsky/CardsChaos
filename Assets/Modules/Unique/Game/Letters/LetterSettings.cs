@@ -49,6 +49,14 @@ namespace Vesolovsky.Game.Letters
                  "reached, a set completed). Arrivals queue and show one at a time.")]
         public List<LetterTrigger> Triggers = new List<LetterTrigger>();
 
+        [Header("Time skips")]
+        [Tooltip("The large \"a week went by\" line shown when a LetterChapter's letters arrive. " +
+                 "A handwriting face; swapped for the language's own handwriting outside English.")]
+        public TMP_FontAsset TimeSkipTimeFont;
+
+        [Tooltip("The smaller line under it (\"New letters have turned up...\").")]
+        public TMP_FontAsset TimeSkipCaptionFont;
+
         [Header("Endgame")]
         [Tooltip("The set id of the one-card endgame set. Its card does not count toward the " +
                  "collection total (set CountsTowardCollection = false on the set asset too), and " +

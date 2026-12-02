@@ -16,10 +16,10 @@ MonoBehaviour:
     m_Code: de
   m_Metadata:
     m_Items: []
-  m_LocaleName: German
+  m_LocaleName: German (de)
   m_CustomFormatCultureCode: 
   m_UseCustomFormatter: 0
-  m_SortOrder: 4
+  m_SortOrder: 10000
   references:
     version: 2
     RefIds: []

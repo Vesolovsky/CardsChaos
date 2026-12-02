@@ -1,0 +1,1757 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: StringsLocalizationTable_nl
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: nl
+  m_SharedData: {fileID: 11400000, guid: cfeab4266c93b254aa9d5b90f0abec77, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 77965841657188352
+    m_Localized: Trucks van de toekomst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908608
+    m_Localized: 2077 Beesten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908609
+    m_Localized: 2077 Fantomen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908610
+    m_Localized: Dieren in de keuken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908611
+    m_Localized: Dieren in de regen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908612
+    m_Localized: Gouden ballen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908613
+    m_Localized: Vogels van de zon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908614
+    m_Localized: Keramiek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908615
+    m_Localized: Schattige huisjes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908616
+    m_Localized: Chinese keuken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908617
+    m_Localized: Circus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908618
+    m_Localized: Babykleertjes voor jongens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908619
+    m_Localized: Babykleertjes voor meisjes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908620
+    m_Localized: Wezens uit de diepte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908621
+    m_Localized: Schattige spinnen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908622
+    m_Localized: Jurken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908623
+    m_Localized: Dunkkoningen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908624
+    m_Localized: Vintage apparaten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908625
+    m_Localized: Elfen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908626
+    m_Localized: "Beroemde fee\xEBn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908627
+    m_Localized: Fantastische beesten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908628
+    m_Localized: Bloemen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908629
+    m_Localized: Franse keuken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908630
+    m_Localized: Voor altijd harig
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908631
+    m_Localized: Griekenland
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908632
+    m_Localized: Halloween
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908633
+    m_Localized: Handtassen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908634
+    m_Localized: IJsland
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908636
+    m_Localized: Italiaanse keuken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908637
+    m_Localized: "Itali\xEB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908635
+    m_Localized: Gewoon een bankje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908638
+    m_Localized: Lapland
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908639
+    m_Localized: Vogels van de maan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908640
+    m_Localized: Muziekinstrumenten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908641
+    m_Localized: Mijn eerste schilderij!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908642
+    m_Localized: Origami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908643
+    m_Localized: Apotheek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908644
+    m_Localized: Planten van Afrika
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908645
+    m_Localized: Helden op zakformaat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908646
+    m_Localized: Polen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908647
+    m_Localized: Poolse keuken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908648
+    m_Localized: Legendes van de weg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908649
+    m_Localized: Slapende dieren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908650
+    m_Localized: Spanje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908651
+    m_Localized: De verzamelaar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908652
+    m_Localized: Tokio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908653
+    m_Localized: Onderwaterwereld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908654
+    m_Localized: Unieke toverstaven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908655
+    m_Localized: Heelal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908656
+    m_Localized: Groenten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965841715908657
+    m_Localized: Winterland
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807489
+    m_Localized: Weigeren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807491
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5437776046018560
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19114354789535744
+    m_Localized: Weigeren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19139831847669760
+    m_Localized: Gelukt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19115665924771840
+    m_Localized: Weet je het zeker?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23814866608803840
+    m_Localized: Kom naar onze Discord-server!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468416
+    m_Localized: Spelen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468417
+    m_Localized: Opties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468418
+    m_Localized: Zet op je verlanglijst!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24173682420568064
+    m_Localized: Hervatten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24173859776712704
+    m_Localized: Gepauzeerd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807494
+    m_Localized: +1 vaardigheidspunt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807495
+    m_Localized: TERUG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807498
+    m_Localized: "CATEGORIE\xCBN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807500
+    m_Localized: voortgang van de verzameling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807504
+    m_Localized: volgende pagina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807505
+    m_Localized: Verzameling openen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807507
+    m_Localized: Klik op de kaart of druk op <b>{0}</b> om hem om te draaien.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807508
+    m_Localized: Druk op <b>{0}</b> om de kaart om te draaien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807509
+    m_Localized: Vorige pagina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807511
+    m_Localized: SERIE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807512
+    m_Localized: +{0} vaardigheidspunt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807513
+    m_Localized: +{0} vaardigheidspunten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78218686113468419
+    m_Localized: Instellingen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807516
+    m_Localized: Trekt tot {0} kaarten uit dezelfde serie naar je toe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807517
+    m_Localized: Hulppakket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807518
+    m_Localized: Geeft 5 vaardigheidspunten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807519
+    m_Localized: Annuleren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807520
+    m_Localized: Bevestigen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807522
+    m_Localized: 'Met dank aan:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807523
+    m_Localized: 'Al het andere: Piotr Wesolowski'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807524
+    m_Localized: Spel gemaakt door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807525
+    m_Localized: 'Muziek: Donat Baracsi'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807526
+    m_Localized: 'Knoppictogrammen: Kenney'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807527
+    m_Localized: Druk op een knop om over te slaan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807528
+    m_Localized: 'Perkamentmodel: FlukierJupiter https://skfb.ly/6pIAU'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807529
+    m_Localized: 'Speciale dank aan:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807530
+    m_Localized: 'Steam-artwork: Zofia Ulman'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807531
+    m_Localized: 'Steam Audio en geluidseffecten: Wladyslaw Myslinski'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807532
+    m_Localized: Testers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807533
+    m_Localized: Dubbele kaarten in je hand worden grijs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807534
+    m_Localized: "D\xE9j\xE0 vu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807535
+    m_Localized: Draag tot {0} kaarten tegelijk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807536
+    m_Localized: Actief - {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807537
+    m_Localized: Album {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807538
+    m_Localized: Album [B]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807539
+    m_Localized: Kaartmagneet {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807540
+    m_Localized: Kaartmagneet [1]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807541
+    m_Localized: De kaartmagneet is klaar <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807542
+    m_Localized: De laatste kaart ligt bij een van de deuren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807543
+    m_Localized: Hand sorteren {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807544
+    m_Localized: Hand sorteren [2]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807545
+    m_Localized: Hand sorteren is klaar <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807546
+    m_Localized: Zweven {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807547
+    m_Localized: Zweven is klaar <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807548
+    m_Localized: Spiergeheugen {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807549
+    m_Localized: Spiergeheugen is klaar <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807550
+    m_Localized: Er ligt een nieuwe brief bij een van de deuren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807551
+    m_Localized: Er lagen geen kaarten uit deze serie in de buurt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807552
+    m_Localized: Druk op <b>{0}</b> of <b>{1}</b> om door je kaarten te bladeren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807553
+    m_Localized: Druk op <b>{0}</b> om het album te openen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807554
+    m_Localized: Druk op <b>{0}</b> om de dubbele kaart in de doos te doen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807555
+    m_Localized: <b>[Rechterknop]</b> + slepen om de camera te draaien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807556
+    m_Localized: Rol met het <b>muiswiel</b> om door je kaarten te bladeren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807557
+    m_Localized: Slim openen {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807558
+    m_Localized: Slim openen [3]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807559
+    m_Localized: Slim openen is klaar <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807560
+    m_Localized: Naar je hand {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807561
+    m_Localized: Naar je hand [TAB]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807562
+    m_Localized: Naar de stapel {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807563
+    m_Localized: Opdracht voltooid! Haal je beloning op bij de verbeteringen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807564
+    m_Localized: Deze kaart zit al in de doos met dubbele kaarten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807565
+    m_Localized: Deze kaart is geen dubbele!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807566
+    m_Localized: '{0} om rond te kijken'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807567
+    m_Localized: '{2} om de camera te draaien'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807568
+    m_Localized: Verbeteringen {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807569
+    m_Localized: Verbeteringen [U]
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807570
+    m_Localized: 'Je hebt een dubbele kaart gevonden: doe hem in de doos bij de tv'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807571
+    m_Localized: Je handen zijn vol. Druk op <b>{0}</b> om een kaart weg te gooien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807589
+    m_Localized: Sorteert de kaarten die je in je hand hebt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807590
+    m_Localized: "De kaartmagneet trekt \xE9\xE9n kaart extra aan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807591
+    m_Localized: Extra handen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807592
+    m_Localized: Is dit magie?...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807593
+    m_Localized: 'Ontgrendelt Zweven: tilt de kaarten uit dezelfde serie als de gekozen
+      kaart van de grond'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807594
+    m_Localized: Herstellen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807595
+    m_Localized: Kaart weggooien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807601
+    m_Localized: Tilt de kaarten uit dezelfde serie als de gekozen kaart van de grond
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807603
+    m_Localized: Album
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807604
+    m_Localized: Kaarten verzameld {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807606
+    m_Localized: Doorgaan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807607
+    m_Localized: Aftiteling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807608
+    m_Localized: Discord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807609
+    m_Localized: Afsluiten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807613
+    m_Localized: Nieuw spel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807614
+    m_Localized: Nieuw spel beginnen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807615
+    m_Localized: Dit wist je huidige voortgang en begint een nieuwe save. Dit kan
+      niet ongedaan worden gemaakt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807616
+    m_Localized: Loopsnelheid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807617
+    m_Localized: Je loopt sneller door de kamer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807618
+    m_Localized: Spiergeheugen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807619
+    m_Localized: 'Activeer het en gooi dubbele kaarten binnen {0} s weg: ze vliegen
+      vanzelf naar de doos'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807621
+    m_Localized: Spel gepauzeerd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807622
+    m_Localized: Hoofdmenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807624
+    m_Localized: Afsluiten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807625
+    m_Localized: Opslaan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807626
+    m_Localized: Je voortgang wordt automatisch opgeslagen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807627
+    m_Localized: De wachttijd van Hand sorteren is 20% korter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807628
+    m_Localized: Spelverdeler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807629
+    m_Localized: In het album knippert het pictogram van elke serie waarvan je een
+      nieuwe kaart vasthoudt zachtjes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807630
+    m_Localized: Serie-instinct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807631
+    m_Localized: Album openen/sluiten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807632
+    m_Localized: Toepassen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807633
+    m_Localized: Geluid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807634
+    m_Localized: Automatisch opslaan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807635
+    m_Localized: Gezichtsveld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807636
+    m_Localized: Kaart omlaag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807637
+    m_Localized: Kaartmagneet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807638
+    m_Localized: Stapel/hand wisselen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807639
+    m_Localized: Kaart omhoog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807640
+    m_Localized: Sluiten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807641
+    m_Localized: Dode zone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807642
+    m_Localized: Weergavemodus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807643
+    m_Localized: Omgevingsvolume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807644
+    m_Localized: Bekeken kaart omdraaien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807645
+    m_Localized: FPS-limiet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807646
+    m_Localized: Controller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807647
+    m_Localized: Algemeen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807648
+    m_Localized: Hand sorteren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807649
+    m_Localized: Info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807650
+    m_Localized: Kaart bekijken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807651
+    m_Localized: Gebruiken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807652
+    m_Localized: Muis-X-as omkeren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807653
+    m_Localized: Muis-Y-as omkeren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807654
+    m_Localized: X-as omkeren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807655
+    m_Localized: Y-as omkeren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807656
+    m_Localized: Toetsenbord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807657
+    m_Localized: Zweven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807659
+    m_Localized: Hoofdvolume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807660
+    m_Localized: Muisgevoeligheid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807661
+    m_Localized: Gevoeligheid muiswiel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807662
+    m_Localized: Spiergeheugen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807663
+    m_Localized: Muziekvolume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807664
+    m_Localized: Volgende pagina (album)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807665
+    m_Localized: Uit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807666
+    m_Localized: Aan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807667
+    m_Localized: Vorige pagina (album)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807668
+    m_Localized: Kwaliteit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807669
+    m_Localized: Alles terugzetten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807670
+    m_Localized: Resolutie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807671
+    m_Localized: Gevoeligheid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807673
+    m_Localized: Tips tonen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807674
+    m_Localized: Slim album openen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807675
+    m_Localized: Volume geluidseffecten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807677
+    m_Localized: Sprinten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807679
+    m_Localized: Camera draaien zonder rechterknop ingedrukt te houden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807680
+    m_Localized: Verbeteringen openen/sluiten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807681
+    m_Localized: Trillingen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807682
+    m_Localized: Beeld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807683
+    m_Localized: VSync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807684
+    m_Localized: Zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807686
+    m_Localized: Extra kaartplek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807687
+    m_Localized: Verhoogt hoeveel kaarten je tegelijk kunt vasthouden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807689
+    m_Localized: PERMANENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807690
+    m_Localized: VERBETER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807691
+    m_Localized: Opent het album op de juiste serie en pagina voor de kaart in je
+      hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807692
+    m_Localized: Geboren om te rennen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807693
+    m_Localized: Je kunt sprinten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807695
+    m_Localized: voltooid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807697
+    m_Localized: Hoe ontgrendel je dit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807698
+    m_Localized: Voortgang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807699
+    m_Localized: ONTGRENDEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807700
+    m_Localized: Verbetering al actief
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807701
+    m_Localized: Dubbele kaarten op de vloer worden grijs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807702
+    m_Localized: Ze voelen meer...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807704
+    m_Localized: De wachttijd van elke vaardigheid is 20% korter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807705
+    m_Localized: Reiziger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807706
+    m_Localized: beschikbare vaardigheidspunten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807707
+    m_Localized: Maak een hele serie af voor 2 vaardigheidspunten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807708
+    m_Localized: 1 vaardigheidspunt voor elke voltooide pagina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807709
+    m_Localized: VAARDIGHEDEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807710
+    m_Localized: VERBETERINGEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807711
+    m_Localized: Vermindert de grijze mist en laat meer van de kamer zien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807712
+    m_Localized: Ruimer zicht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807602
+    m_Localized: 'Feedback-
+
+      formulier'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807596
+    m_Localized: 'Klik hier voor
+
+      het handschrift'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807597
+    m_Localized: 'Klik hier voor
+
+      de gewone tekst'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807599
+    m_Localized: 'Mira Finch
+
+      <i><size=20>~De zwervende verzamelaar</size></i>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807585
+    m_Localized: De Grote Verzamelaar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807612
+    m_Localized: 'Laatst gespeeld: {0:dd-MM-yyyy HH:mm}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807572
+    m_Localized: "Goed dan.\n\xC9\xE9n ding geef ik toe.\nDe meeste mensen zouden
+      het nu hebben opgegeven.\nJij niet.\nZie dat vooral niet aan voor een compliment.\nDe
+      titel Grote Verzamelaar is nog steeds bezet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807573
+    m_Localized: "Wie echt kan verzamelen zoekt nooit naar de juiste pagina.\nDe
+      juiste pagina\u2026 dient zich vanzelf aan.\nMaar ga gerust door.\nBlijf ze
+      maar met de hand omslaan.\nHet is schattig."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807574
+    m_Localized: 'Een kleine bekentenis:
+
+      ik ben hier misschien iets te ver
+      gegaan.
+
+      Zelfs ik wist niet dat je zoveel kaarten had.
+
+      Jij hebt
+      een probleem.
+
+      Daar heb ik respect voor.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807577
+    m_Localized: 'Ik weet heel zeker dat ik hier een paar honderd kaarten heb achtergelaten.
+
+
+      Hier
+      lagen kaarten.
+
+
+      Heel veel kaarten.
+
+
+      Waar zijn de kaarten?!...
+
+
+      P.S.
+      Hou daarmee op.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807579
+    m_Localized: "Ik heb je vorderingen gevolgd.\nPuur voor het vermaak, uiteraard.\nEn
+      toch\u2026\nEr lijken een stuk minder kaarten op de vloer te liggen.\nWat vervelend."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807583
+    m_Localized: "Nog steeds bezig?\nMooi.\nEen klein geheimpje over onze beste Grote
+      Verzamelaar:\nhij haat het om genegeerd te worden.\nDus wat je ook doet\u2026\nstel
+      je vooral niet zijn gezicht voor elke keer dat je weer een kaart netjes op
+      zijn plek legt.\nDat zou vreselijk kinderachtig zijn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807587
+    m_Localized: 'Wacht.
+
+      Was dat magie?
+
+      Nee.
+
+      Vast niet.
+
+      Je
+      had gewoon geluk.
+
+      Doe het nog eens.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807588
+    m_Localized: "Je hebt alle Unieke toverstaven gevonden!\nGoed gedaan.\n\nEen
+      klein geheimpje: een paar daarvan hoorden ooit bij mijn eigen verzameling.\nDe
+      Featherquill Wand was altijd mijn favoriet.\n\nSterker nog\u2026 dat is hij
+      nog steeds.\n\nIk gebruik hem tot op de dag van vandaag."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807576
+    m_Localized: "H\xE9.\nIk heb gehoord wat er is gebeurd.\n\nLaat me raden.\nDramatische
+      entree?\nOveral magie?\nBelachelijke handgeschreven briefjes?\n\nJa. Dat klinkt
+      als hem.\nLaat die \xABGrote\xBB Verzamelaar je niet van slag brengen.\n\nHij
+      denkt dat magie iemand een groot Verzamelaar maakt.\nDat is niet zo. Geduld
+      wel.\n\nNou ja\u2026 geduld en een heel goed album.\nJij kunt dit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807578
+    m_Localized: 'Ik ben even langsgeweest.
+
+      De kamer ziet er anders uit.
+
+      Weet
+      je wat grappig is?
+
+      Hij heeft de kaarten rondgestrooid om te bewijzen
+      dat verzamelen niets voor jou is.
+
+      Maar echt verzamelen is niet duizend
+      kaarten rondstrooien met magie.
+
+      Het is bereid zijn om die duizendste
+      op te rapen.
+
+      Maak de verzameling af.
+
+      En zorg dan dat hij het
+      ziet.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807580
+    m_Localized: "Mira,\nik wilde vragen of je zou willen overwegen om met me mee
+      te gaan op mijn volgende expeditie.\nNiet omdat ik hulp nodig heb.\nUiteraard
+      niet.\nIk merk alleen dat deze reizen\u2026 beter zijn als jij erbij bent.\nJij
+      maakt de stille stukken minder stil.\n\nEn ik denk dat ik\u2026\nNee. Het slaat
+      nergens op.\nVergeet deze brief."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807581
+    m_Localized: "Mira,\ner is iets wat ik je al een tijd wil zeggen.\nJouw gezelschap
+      is\u2026 aangenaam.\nAangenamer dan dat van de meeste mensen.\nAanzienlijk
+      aangenamer, eerlijk gezegd.\n\nSoms merk ik het als je er niet bent.\nWat onhandig
+      is.\nDus als je ooit nog een keer mee zou willen op expeditie\u2026\ndan kan
+      ik vast wel plaats voor je maken.\n\nZoek er niet te veel achter.\nP.S. Noem
+      deze brief alsjeblieft niet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807582
+    m_Localized: "Dus\u2026 je dacht echt dat je de Grote Verzamelaar kon uitdagen?\n\nIk
+      heb je kleine verzameling misschien een beetje overhoop gehaald.\nDit allemaal
+      weer op orde krijgen houdt je wel even bezig.\nHeel, heel lang.\n\nMet mijn
+      talenten zou het natuurlijk veel makkelijker gaan.\nJij hebt zeker geen magische
+      verzamelkrachten, of wel?\n\u2026Of wel?\n\nSucces."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807600
+    m_Localized: "Dus\u2026 je dacht echt dat je de enige echte Verzamelaar kon uitdagen?\n\nIk
+      heb je kleine verzameling misschien een beetje overhoop gehaald.\nDit allemaal
+      weer op orde krijgen houdt je wel even bezig.\nHeel, heel lang.\n\nMet mijn
+      talenten zou het natuurlijk veel makkelijker gaan.\nJij hebt zeker geen magische
+      verzamelkrachten, of wel?\n\u2026Of wel?\n\nSucces."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807598
+    m_Localized: 'Hierbij wordt verklaard dat de houder van dit certificaat het geduld,
+      de toewijding en de nieuwsgierigheid heeft getoond die een echte Verzamelaar
+      waardig zijn.
+
+
+      Na het herstellen van een verzameling die ooit onmogelijk
+      te voltooien werd geacht,
+
+      wordt hierbij officieel de titel toegekend
+      van
+
+      <b>De Verzamelaar</b>
+
+
+      Op aanbeveling van
+
+      <b>Mira
+      Finch</b>, de zwervende verzamelaar,
+
+      en
+
+      <b>Lucien Vale</b>, de
+      Grote Verzamelaar
+
+
+      Moge geen kaart verloren blijven,
+
+      en geen
+      verzameling onvoltooid.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77990463874224128
+    m_Localized: 'Opnieuw instellen: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77990463874224129
+    m_Localized: Druk op een knop om {0} opnieuw in te stellen. Druk op {1} om te
+      annuleren.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77990463874224130
+    m_Localized: Druk op een toets om {0} opnieuw in te stellen. Druk op Escape om
+      te annuleren.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045163118592
+    m_Localized: Toetsconflict
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045184090112
+    m_Localized: '{0} is al toegewezen aan {1}. Weet je zeker dat je dit wilt overschrijven?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045184090113
+    m_Localized: Instellingen opgeslagen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867328
+    m_Localized: Je wijzigingen zijn toegepast en opgeslagen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867329
+    m_Localized: Niet-opgeslagen wijzigingen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867330
+    m_Localized: Je hebt wijzigingen die niet zijn opgeslagen. Weet je zeker dat
+      je wilt weggaan zonder ze op te slaan?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867331
+    m_Localized: Voortgang opgeslagen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867332
+    m_Localized: Je voortgang is opgeslagen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867333
+    m_Localized: Terug naar het hoofdmenu?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867334
+    m_Localized: Je voortgang wordt opgeslagen voordat je weggaat.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867335
+    m_Localized: Het spel afsluiten?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867336
+    m_Localized: Je voortgang wordt opgeslagen voordat het spel sluit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867337
+    m_Localized: Onbeperkt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867338
+    m_Localized: Volledig scherm (randloos)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867339
+    m_Localized: Volledig scherm (exclusief)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867340
+    m_Localized: Venster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867341
+    m_Localized: Prestaties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867342
+    m_Localized: Gebalanceerd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867343
+    m_Localized: Hoogste kwaliteit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867344
+    m_Localized: Gewone tekst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78205045200867345
+    m_Localized: Handschrift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78220507938770944
+    m_Localized: Taal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78234208267882496
+    m_Localized: Serienamen vertalen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78246479958331392
+    m_Localized: 'Voortgang verzameling: {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78246479970914304
+    m_Localized: 'Speeltijd: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78246479970914305
+    m_Localized: Je voortgang wordt NIET automatisch opgeslagen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632056590336
+    m_Localized: Voltooid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339072
+    m_Localized: Maximaal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339073
+    m_Localized: Niveau {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339074
+    m_Localized: 'Kosten: {0} vaardigheidspunten'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339075
+    m_Localized: 'Wachttijd: {0} s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339076
+    m_Localized: Maak {0} helemaal af om deze vaardigheid te ontgrendelen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339077
+    m_Localized: Maak {0} pagina's helemaal af om deze vaardigheid te ontgrendelen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339078
+    m_Localized: Maak {0} series helemaal af om deze vaardigheid te ontgrendelen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339079
+    m_Localized: Doe {0} dubbele kaarten in de doos om deze vaardigheid te ontgrendelen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339080
+    m_Localized: "Nog te gaan \u2014 {1}: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339081
+    m_Localized: serie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339082
+    m_Localized: series
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339083
+    m_Localized: pagina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339084
+    m_Localized: pagina's
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339085
+    m_Localized: dubbele kaart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339086
+    m_Localized: dubbele kaarten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339087
+    m_Localized: Permanent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339088
+    m_Localized: Vaardigheid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339089
+    m_Localized: 'Verzamelde kaarten: {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339090
+    m_Localized: 'Opgeraapte kaarten: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339091
+    m_Localized: 'Weggegooide kaarten: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339092
+    m_Localized: 'Gebruikte vaardigheden: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339093
+    m_Localized: 'Speeltijd: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339094
+    m_Localized: 'Gespeelde sessies: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339095
+    m_Localized: 'Afgelegde afstand: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339096
+    m_Localized: 'Langste reeks goed geplaatste kaarten: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78258632094339097
+    m_Localized: 'Voltooid op: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807672
+    m_Localized: Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807658
+    m_Localized: Linkerknop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807678
+    m_Localized: Tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807676
+    m_Localized: Spatie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77965910271807515
+    m_Localized: Instellingen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976485990400
+    m_Localized: Alfabetische reeks in gevaar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976532127744
+    m_Localized: "Het album zet de series op alfabetische volgorde in de taal die
+      je leest. Deze wijziging verandert die volgorde, en de kaarten die je al hebt
+      ingevoegd staan dan niet meer op volgorde, dus deze save kan de prestatie \xABvan
+      A tot Z\xBB niet meer halen. Toch wijzigen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976532127745
+    m_Localized: 'Van A tot Z: nog mogelijk in deze save: tot nu toe ging elke kaart
+      er op alfabetische volgorde in.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 78601976532127746
+    m_Localized: 'Van A tot Z: niet meer mogelijk in deze save: een kaart ging er
+      buiten de volgorde in.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920480919552
+    m_Localized: Mira vragen de ontbrekende kaarten te helpen zoeken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251200
+    m_Localized: Mira helpt je zodra er nog {0} of minder kaarten ontbreken.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251201
+    m_Localized: Mira om hulp vragen?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251202
+    m_Localized: Mira verzamelt alle kaarten die nog los in de kamer liggen en legt
+      ze naast de doos met dubbele kaarten. Kaarten in je hand, in het album en in
+      de doos blijven waar ze zijn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251203
+    m_Localized: Mira heeft de kamer doorzocht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251204
+    m_Localized: 'Mira heeft de gevonden kaarten naast de doos met dubbele kaarten
+      gelegd. Gevonden kaarten: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81106920531251205
+    m_Localized: Mira heeft geen losse kaarten in de kamer gevonden. Is je verzameling
+      nog niet compleet? Kijk dan naar de kaarten in je hand en zoek in het album
+      naar grijze kaarten - die zitten op de verkeerde plek.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81969840345534464
+    m_Localized: "Of camera draaien zonder rechterknop ingedrukt te houden: Instellingen
+      \u2192 Toetsenbord"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981833949433856
+    m_Localized: Tilt buiten de grijze mist tot 10 kaarten uit dezelfde serie op
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959808
+    m_Localized: 'Ontgrendelt Zweven: tilt buiten de grijze mist tot 10 kaarten uit
+      dezelfde serie op'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959809
+    m_Localized: Vermindert de grijze mist, laat meer van de kamer zien en vergroot
+      het bereik van Zweven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 81981834003959810
+    m_Localized: Er liggen geen kaarten uit deze serie buiten de grijze mist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769191223296
+    m_Localized: Een dubbele kaart! In de doos bij het bureau midden in de kamer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972032
+    m_Localized: Mira verzamelt alle kaarten die nog los in de kamer liggen en legt
+      ze op het tafeltje naast de tv. Kaarten in je hand, in het album en in de doos
+      met dubbele kaarten blijven waar ze zijn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82203769228972033
+    m_Localized: 'Mira heeft de gevonden kaarten op het tafeltje naast de tv gelegd.
+      Gevonden kaarten: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429276934144
+    m_Localized: Spel laden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265792
+    m_Localized: Kies een opslagslot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265793
+    m_Localized: Slot {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265794
+    m_Localized: Leeg slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429327265795
+    m_Localized: Deze save kan niet worden gelezen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460096
+    m_Localized: Slot {0} overschrijven?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460097
+    m_Localized: Het spel dat in dit slot is opgeslagen, wordt gewist.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460098
+    m_Localized: Kies een spelmodus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460099
+    m_Localized: Klassiek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460100
+    m_Localized: Ontdekking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460101
+    m_Localized: "Alle categorie\xEBn staan vanaf het begin in het album"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460102
+    m_Localized: "Categorie\xEBn staan op alfabetische volgorde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460103
+    m_Localized: Alle prestaties zijn te halen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460104
+    m_Localized: "Het album begint zonder categorie\xEBn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460105
+    m_Localized: Open het album met een kaart in je hand om de categorie ervan te
+      ontdekken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460106
+    m_Localized: "Zet de categorie\xEBn in de volgorde die je wilt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460107
+    m_Localized: "De prestatie \xABvan A tot Z\xBB is niet te halen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460108
+    m_Localized: Raap een kaart op om de categorie ervan te ontdekken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460109
+    m_Localized: "Klik en houd ingedrukt om categorie\xEBn te herschikken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460110
+    m_Localized: "Houd {0} ingedrukt om categorie\xEBn te herschikken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460111
+    m_Localized: '{0} om te plaatsen, {1} om te annuleren'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86898429331460112
+    m_Localized: "Het album zet de series op alfabetische volgorde in de taal die
+      je leest. Deze wijziging verandert die volgorde, en de kaarten die je in sommige
+      van je saves al hebt ingevoegd staan dan niet meer op volgorde, dus die saves
+      kunnen de prestatie \xABvan A tot Z\xBB niet meer halen. Toch wijzigen?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470379556864
+    m_Localized: Brieven {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277120
+    m_Localized: Brieven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277121
+    m_Localized: '{0} van {1} gevonden'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277122
+    m_Localized: Nog niet gevonden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87598470438277123
+    m_Localized: Brieven openen/sluiten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87608089315332096
+    m_Localized: Certificaat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909454061568
+    m_Localized: Wielmenu openen/sluiten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810304
+    m_Localized: In het wielmenu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810305
+    m_Localized: Pak eerst een kaart op
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909491810306
+    m_Localized: Je handen zijn vol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781824
+    m_Localized: Niets te sorteren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781825
+    m_Localized: Album
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781826
+    m_Localized: Verbeteringen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781827
+    m_Localized: Naar je hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87642909512781828
+    m_Localized: Naar de stapel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086503936000
+    m_Localized: De uitdaging
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044864
+    m_Localized: Waar zijn de kaarten?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044865
+    m_Localized: De juiste pagina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044866
+    m_Localized: Een kleine bekentenis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044867
+    m_Localized: Vergeet dit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044868
+    m_Localized: Zoek er niets achter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044869
+    m_Localized: Was dat magie?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044870
+    m_Localized: Wat irritant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044871
+    m_Localized: Geen lof
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044872
+    m_Localized: Geduld, geen magie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044873
+    m_Localized: Hij haat het om genegeerd te worden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044874
+    m_Localized: De duizendste kaart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044875
+    m_Localized: Mijn oude toverstaven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044876
+    m_Localized: De verzameling, hersteld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 87776086571044877
+    m_Localized: Druk op <b>{0}</b> om het wielmenu te openen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932424380416
+    m_Localized: Kaarten laten niet zien wat ze zijn tot je ze oppakt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88166932466323456
+    m_Localized: Zware uitdaging
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056487780352
+    m_Localized: Binnenkort een nieuw level met nieuwe kaarten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 88723056529723392
+    m_Localized: Bekijk ons gezellige, ontspannen spel over meubels neerzetten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240526831616
+    m_Localized: Onder het ijs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580352
+    m_Localized: Erfstukken van het Oeroude Woud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580353
+    m_Localized: Nachtmerries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580354
+    m_Localized: Zonnebrandboulevard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580355
+    m_Localized: De oven in de diepte
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

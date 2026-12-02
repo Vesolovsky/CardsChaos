@@ -1,3 +1,4 @@
+using Vesolovsky.Core.Localization;
 using System;
 using System.Collections.Generic;
 using UniRx;
@@ -26,9 +27,18 @@ namespace Vesolovsky.Game.Views.Upgrades
         private const string SkillLabel = "Skill";
         private const string CompletedLabel = "Completed";
 
-        // What the buy button says once there is nothing left to buy. The label it started with is
-        // whatever the prefab authored, so the button is not told what to say until it is maxed.
+        // What the buy button says once there is nothing left to buy.
         private const string MaxedButtonLabel = "Maxed out";
+
+        // ...and what it says while there is a level left. Both are held here in English because
+        // both are lookup keys, and a key has to be English to find anything.
+        //
+        // This used to be read off the label at bind time, which was a trap: a LocalizeStringEvent
+        // on the button writes the translation into the prefab's own serialized text while the
+        // editor previews a language, so the "English" being snapshotted could be "ULEPSZ" - a
+        // string in no table, which then came back unchanged in every language forever. Reading it
+        // from here means nothing the prefab holds can become the key.
+        private const string UpgradeButtonLabel = "UPGRADE";
 
         // The dimmed alpha the buy label drops to once the upgrade is maxed - 64 of 255.
         private const float DimLabelAlpha = 64f / 255f;
@@ -60,8 +70,8 @@ namespace Vesolovsky.Game.Views.Upgrades
 
         private IUpgradesViewModel _viewModel;
         private LeveledUpgradeDefinition _definition;
+        private bool _isPermanent;
         private float _defaultLabelAlpha = 1f;
-        private string _defaultButtonLabel = string.Empty;
         private Action _onInsufficientPoints;
         private IAudioService _audioService;
 
@@ -76,21 +86,13 @@ namespace Vesolovsky.Game.Views.Upgrades
         {
             _viewModel = viewModel;
             _definition = definition;
+            _isPermanent = isPermanent;
             _onInsufficientPoints = onInsufficientPoints;
 
             ApplyIcon(icon, definition.Icon);
 
-            if (typeLabel != null)
-                typeLabel.SetText(isPermanent ? PermanentLabel : SkillLabel);
-
-            if (nameText != null)
-                nameText.SetText(definition.DisplayName);
-
             if (upgradeButtonLabel != null)
-            {
                 _defaultLabelAlpha = upgradeButtonLabel.color.a;
-                _defaultButtonLabel = upgradeButtonLabel.text;
-            }
 
             BuildLevels(definition.MaxLevel);
 
@@ -112,11 +114,19 @@ namespace Vesolovsky.Game.Views.Upgrades
             if (_viewModel == null || _definition == null)
                 return;
 
+            // Redrawn here rather than written once on bind, even though neither of these can change
+            // while the row lives: the language can, and the screen re-reads every row on open.
+            if (typeLabel != null)
+                typeLabel.SetText(LocalizedText.Get(_isPermanent ? PermanentLabel : SkillLabel));
+
+            if (nameText != null)
+                nameText.SetText(LocalizedText.Get(_definition.DisplayName));
+
             int level = _viewModel.GetLevel(_definition);
             int max = _viewModel.GetMaxLevel(_definition);
 
             if (levelText != null)
-                levelText.SetText($"Level {level}/{max}");
+                levelText.SetText(LocalizedText.Format("Level {0}/{1}", level, max));
 
             // Redrawn with the rest of the row, not just on bind: the blurb quotes the level being
             // sold, so buying one has to move its numbers on to the level after it.
@@ -135,7 +145,9 @@ namespace Vesolovsky.Game.Views.Upgrades
             bool maxed = _viewModel.IsMaxed(_definition);
 
             if (costText != null)
-                costText.SetText(maxed ? CompletedLabel : $"Cost: {_viewModel.GetNextCost(_definition)} skill points");
+                costText.SetText(maxed
+                    ? LocalizedText.Get(CompletedLabel)
+                    : LocalizedText.Format("Cost: {0} skill points", _viewModel.GetNextCost(_definition)));
 
             RefreshButtonState();
         }
@@ -159,7 +171,8 @@ namespace Vesolovsky.Game.Views.Upgrades
             // The button stops offering something it cannot give: "Upgrade" is only honest while
             // there is a level left, and the blurb drops its own "Upgrade to" on the same edge.
             if (upgradeButtonLabel != null)
-                upgradeButtonLabel.SetText(maxed ? MaxedButtonLabel : _defaultButtonLabel);
+                upgradeButtonLabel.SetText(LocalizedText.Get(
+                    maxed ? MaxedButtonLabel : UpgradeButtonLabel));
 
             float alpha = maxed
                 ? DimLabelAlpha

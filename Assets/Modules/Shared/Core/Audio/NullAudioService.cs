@@ -14,5 +14,7 @@ namespace Vesolovsky.Core.Audio
         public void SetState(AudioStateKey stateKey) { }
         public void SetMuffled(bool muffled) { }
         public bool IsMuffled => false;
+        public void FadeMusic(float target, float seconds) { }
+        public void NextMusicTrack() { }
     }
 }

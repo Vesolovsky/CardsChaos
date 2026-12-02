@@ -15,11 +15,17 @@ MonoBehaviour:
   m_GroupName: Localization-Asset-Tables-Portuguese (Portugal) (pt-PT)
   m_Data:
     m_SerializedData: []
-  m_GUID: ac775b3903b110942b90b86b8ee229e6
-  m_SerializeEntries: []
+  m_GUID: c4d02fb95ff53f64db5c8ef6ce12eda8
+  m_SerializeEntries:
+  - m_GUID: 3c0e2ce8f175c254aac0357f57416d36
+    m_Address: FontsTable_pt-PT
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-PT
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 2d61bd0d62eb649488d0c9a1e4721ae2, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: 13cfa9e570c851d41af62b310a504bfa, type: 2}
-    - {fileID: 11400000, guid: 05aa986612120664aa4b87ee1963587d, type: 2}
+    - {fileID: 11400000, guid: 9119192088dfb4c4f9c5aafb20462ea4, type: 2}
+    - {fileID: 11400000, guid: 622cb6564290abf408a2e77d87c9ad86, type: 2}

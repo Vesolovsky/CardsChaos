@@ -340,58 +340,83 @@ namespace Vesolovsky.Game.Services.Stats
             // away in the duplicate box. Sets flagged out of the collection (the endgame set) count
             // toward neither side.
             int total = 0;
-            int correct = 0;
-            foreach (CardSetDefinition set in _catalog.Sets)
-            {
-                if (set == null || !set.CountsTowardCollection)
-                    continue;
+            int totalAlbumCards = 0;
+            int totalDuplicateQuota = 0;
+            int albumCorrect = 0;
+            bool anyCountedSet = false;
 
-                total += set.CardCount + set.DuplicateCount;
-                correct += _album.CountCorrect(set.SetId);
-            }
-
-            // A boxed card is put away whether or not its twin is in the album yet - the two halves
-            // are earned independently, in whichever order the player gets to them. The containers
-            // keep their own tally, so this does not sweep the room; they also refuse a second copy
-            // of the same card, and the count is clamped in case a hand-edited save slipped one in.
-            int duplicates = 0;
+            // Count distinct, valid stored identities per set first. The dictionary already groups
+            // physical copies of one CardRef, so one corrupted repeated copy can earn at most one
+            // point. A set-level clamp below also prevents surplus identities in one set from
+            // borrowing unused duplicate quota from another set.
+            var storedBySet = new Dictionary<string, int>();
             foreach (KeyValuePair<CardRef, int> stored in CardStackContainer.StoredCards)
             {
                 if (!stored.Key.IsValid || stored.Value <= 0)
                     continue;
 
                 CardSetDefinition set = _catalog.FindSet(stored.Key.SetId);
-                if (set != null && set.CountsTowardCollection)
-                    duplicates++;
+                if (set == null || !set.CountsTowardCollection ||
+                    !set.TryGetCard(stored.Key.Number, out _))
+                {
+                    continue;
+                }
+
+                storedBySet.TryGetValue(set.SetId, out int count);
+                storedBySet[set.SetId] = count + 1;
             }
+
+            int duplicates = 0;
+            foreach (CardSetDefinition set in _catalog.Sets)
+            {
+                if (set == null || !set.CountsTowardCollection)
+                    continue;
+
+                anyCountedSet = true;
+                int cardCount = Mathf.Max(0, set.CardCount);
+                int duplicateQuota = Mathf.Clamp(set.DuplicateCount, 0, cardCount);
+                totalAlbumCards += cardCount;
+                totalDuplicateQuota += duplicateQuota;
+                total += cardCount + duplicateQuota;
+
+                albumCorrect += Mathf.Clamp(_album.CountCorrect(set.SetId), 0, cardCount);
+
+                storedBySet.TryGetValue(set.SetId, out int stored);
+                duplicates += Mathf.Clamp(stored, 0, duplicateQuota);
+            }
+
+            // An empty or not-yet-populated catalog is not evidence that the player's historical
+            // collection vanished. Leave the last good snapshot untouched and retry on the next
+            // normal refresh instead of persisting zeroed peaks.
+            if (!anyCountedSet || totalAlbumCards <= 0)
+                return;
 
             // Kept before the duplicates are folded in: the album milestones are counted in filed
             // cards alone, so they need the album half on its own as well as the combined figure.
-            int albumCorrect = correct;
+            int correct = Mathf.Min(total, albumCorrect + duplicates);
 
-            correct += duplicates;
+            // Peaks remain high-water marks, but impossible values from an old corrupt snapshot are
+            // brought back to the hard catalog limits. The lower bound preserves a newly reached
+            // legitimate high even when the saved peak was missing or hand-edited downward.
+            int peakCorrect = Mathf.Clamp(stats.PeakCorrectlyPlaced, correct, total);
+            int peakDuplicates = Mathf.Clamp(
+                stats.PeakDuplicatesStored, duplicates, totalDuplicateQuota);
+            int peakAlbum = Mathf.Clamp(
+                stats.PeakAlbumCorrect, albumCorrect, totalAlbumCards);
 
-            bool peakRose = correct > stats.PeakCorrectlyPlaced;
-            bool duplicatePeakRose = duplicates > stats.PeakDuplicatesStored;
-            bool albumPeakRose = albumCorrect > stats.PeakAlbumCorrect;
-            bool snapshotMoved = correct != stats.CorrectlyPlacedCards || total != stats.TotalCards;
-            if (!peakRose && !duplicatePeakRose && !albumPeakRose && !snapshotMoved)
+            bool changed = correct != stats.CorrectlyPlacedCards
+                           || total != stats.TotalCards
+                           || peakCorrect != stats.PeakCorrectlyPlaced
+                           || peakDuplicates != stats.PeakDuplicatesStored
+                           || peakAlbum != stats.PeakAlbumCorrect;
+            if (!changed)
                 return;
 
             stats.CorrectlyPlacedCards = correct;
             stats.TotalCards = total;
-            if (peakRose)
-                stats.PeakCorrectlyPlaced = correct;
-
-            // The same one-way rule as the other two peaks: taking a card back out of the album
-            // does not undo the milestone it crossed on the way in.
-            if (albumPeakRose)
-                stats.PeakAlbumCorrect = albumCorrect;
-
-            // The duplicate task is measured against the high-water mark, so emptying a box later
-            // cannot take a claimed reward - or a nearly finished task - back off the player.
-            if (duplicatePeakRose)
-                stats.PeakDuplicatesStored = duplicates;
+            stats.PeakCorrectlyPlaced = peakCorrect;
+            stats.PeakAlbumCorrect = peakAlbum;
+            stats.PeakDuplicatesStored = peakDuplicates;
 
             _saveCoordinator.MarkDirty();
             Log($"Collection {correct}/{total} (remaining {Mathf.Max(0, total - correct)}, " +
@@ -440,16 +465,15 @@ namespace Vesolovsky.Game.Services.Stats
 
         // --- IPlayerStats: collection snapshot reads (straight from the save) ---
 
-        public int TotalCards => Stats?.TotalCards ?? 0;
-        public int CorrectlyPlacedCards => Stats?.CorrectlyPlacedCards ?? 0;
+        public int TotalCards => Mathf.Max(0, Stats?.TotalCards ?? 0);
+        public int CorrectlyPlacedCards => Mathf.Clamp(
+            Stats?.CorrectlyPlacedCards ?? 0,
+            0,
+            TotalCards);
 
         public int CardsRemainingToPlace
         {
-            get
-            {
-                PlayerStatsData stats = Stats;
-                return stats == null ? 0 : Mathf.Max(0, stats.TotalCards - stats.CorrectlyPlacedCards);
-            }
+            get => Mathf.Max(0, TotalCards - CorrectlyPlacedCards);
         }
 
         /// <summary>

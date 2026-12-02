@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using CardsChaos.Cards;
 using CardsChaos.Cards.Album;
 using Vesolovsky.Game.Services.Upgrades;
@@ -11,12 +12,16 @@ namespace Vesolovsky.Game.Services.Duplicates
     /// Greys the cards lying in the room whose place in the album is already taken - the "They
     /// sense more..." reward, and the floor's half of what Déjà vu does in the hand.
     ///
-    /// The rule is deliberately the plainest one that is always true: a card whose album slot is
-    /// filled is a card the collection has no further use for, so it can go in the box. That is a
-    /// fact about the card face, not about which copy of it this is, so the grey never has to pick
-    /// between two identical cards on the floor and never wanders from one to the other. A card
-    /// still needed for the album stays in colour even when its twin is lying beside it, which is
-    /// right: at that point the player needs one of them.
+    /// The rule is a fact about the card face rather than about which copy of it this is: a face
+    /// whose album slot is already accounted for is a card the collection has no further use for,
+    /// so it can go in the box. Because it is about the face, the grey never has to pick between
+    /// two identical cards on the floor and never wanders from one to the other.
+    ///
+    /// Accounted for means one of two things. Filed in the album is the obvious one. Carried in
+    /// hand is the other, and it counts from the moment the card is picked up rather than from the
+    /// moment it is filed - the player has already solved that face, and leaving its twin in
+    /// colour on the floor until they walk to the album is asking them to pick up a card they are
+    /// about to be told they did not need.
     ///
     /// Nothing is polled. The answer only moves when the album gains or loses a card, when a card
     /// joins or leaves the room, when one is picked up, boxed or thrown, or when the reward is
@@ -34,6 +39,10 @@ namespace Vesolovsky.Game.Services.Duplicates
 
         // Cached so walking the room does not allocate a delegate per pass.
         private readonly Action<CardRef, Card> _applyToCard;
+
+        // The faces in hand this pass. Rebuilt at the top of each pass and kept between them, so
+        // the walk over the room's cards is a set lookup rather than a search of the hand.
+        private readonly HashSet<CardRef> _heldFaces = new HashSet<CardRef>();
 
         private bool _dirty = true;
 
@@ -126,17 +135,42 @@ namespace Vesolovsky.Game.Services.Duplicates
             if (!_ownedThisPass && !_anyShaded)
                 return;
 
+            CollectHeldFaces();
+
             _anyShaded = false;
             CardRegistry.ForEach(_applyToCard);
+        }
+
+        /// <summary>
+        /// The faces the player is carrying, gathered once per pass rather than searched for again
+        /// on each of the room's thousand-odd cards. The hand holds a handful, so the set is tiny
+        /// and reused between passes.
+        /// </summary>
+        private void CollectHeldFaces()
+        {
+            _heldFaces.Clear();
+
+            if (!_ownedThisPass || _hand == null)
+                return;
+
+            foreach (Card card in _hand.Cards)
+            {
+                if (card != null && card.Identity != null)
+                    _heldFaces.Add(CardRef.From(card.Identity));
+            }
         }
 
         private void ApplyToCard(CardRef key, Card card)
         {
             // Held cards are the in-hand wash's business, and a card already in a box is put away -
             // greying the box's contents would say nothing the box does not already say.
+            bool accountedFor = (_album != null && _album.Contains(key)) || _heldFaces.Contains(key);
+
+            // Unchanged by the hidden-card challenge, deliberately: hiding is a matter of what a
+            // card shows, not of what the game does. A hidden card the album has no further use
+            // for greys like any other - the wash goes over its cover instead of over its face.
             bool grey = _ownedThisPass
-                        && _album != null
-                        && _album.Contains(key)
+                        && accountedFor
                         && !card.IsHeld
                         && !CardStackContainer.IsStored(card);
 

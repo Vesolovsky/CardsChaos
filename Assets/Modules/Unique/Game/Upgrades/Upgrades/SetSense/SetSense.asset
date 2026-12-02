@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: SetSense
   displayName: Set sense
-  description: In the album, the icon of every set you are holding a card from gently
+  description: In the album, the icon of every set you are holding a new card from gently
     pulses
   icon: {fileID: 21300000, guid: bdb74914a7cc07e408e2185cf01113d5, type: 3}
   unlockedBy: {fileID: 0}

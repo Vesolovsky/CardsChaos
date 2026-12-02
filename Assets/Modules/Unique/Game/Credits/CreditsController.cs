@@ -1,6 +1,9 @@
 using RoboRyanTron.SceneReference;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Vesolovsky.Core.Audio;
+using Vesolovsky.Core.Services.Input;
+using Zenject;
 
 namespace Vesolovsky.Game.Credits
 {
@@ -9,8 +12,11 @@ namespace Vesolovsky.Game.Credits
     /// corner "Press any key to skip" line lets the player cut to the main menu at any moment, and
     /// once the roll has fully passed it goes to the main menu on its own.
     ///
-    /// A plain scene script - no DI, no album, nothing but a rect climbing the screen and a key that
-    /// ends it. Both the Credits scene and the main menu scene must be in Build Settings.
+    /// A plain scene script - no album, nothing but a rect climbing the screen and a key that ends
+    /// it. The scene has no container of its own, so the one thing it wants from the rest of the
+    /// game - telling the audio service which scene this is, so the credits can be given music of
+    /// their own - is taken from the project context by hand; see <see cref="AnnounceMusicState"/>.
+    /// Both the Credits scene and the main menu scene must be in Build Settings.
     /// </summary>
     [AddComponentMenu("CardsChaos/Credits/Credits Controller")]
     public class CreditsController : MonoBehaviour
@@ -43,6 +49,8 @@ namespace Vesolovsky.Game.Credits
 
         private void Start()
         {
+            AnnounceMusicState();
+
             if (content == null)
             {
                 Debug.LogError($"[{nameof(CreditsController)}] No content assigned; nothing to scroll.", this);
@@ -92,6 +100,26 @@ namespace Vesolovsky.Game.Credits
                 GoToMenu();
         }
 
+        /// <summary>
+        /// Tells the audio service the credits are up, so the catalog can give this scene music of
+        /// its own. Left unauthored there - which is how it ships until someone fills it in - the
+        /// service says so once and the roll keeps playing whatever the menu was playing, exactly
+        /// as it always has.
+        ///
+        /// Reached through the project context rather than injected, because this scene has no
+        /// container of its own and the whole point of this script is that it does not need one.
+        /// If the credits ever grow enough to want proper wiring, give the scene a SceneContext and
+        /// this becomes an ordinary [Inject].
+        /// </summary>
+        private void AnnounceMusicState()
+        {
+            IAudioService audio = ProjectContext.Instance != null
+                ? ProjectContext.Instance.Container.TryResolve<IAudioService>()
+                : null;
+
+            audio?.SetState(AudioStateKey.Music_Credits);
+        }
+
         private void GoToMenu()
         {
             if (_leaving)
@@ -103,6 +131,9 @@ namespace Vesolovsky.Game.Credits
 
         private static bool AnyKeyPressed()
         {
+            if (ActiveInputScheme.AnyButtonPressedThisFrame())
+                return true;
+
             Keyboard keyboard = Keyboard.current;
             if (keyboard != null && keyboard.anyKey.wasPressedThisFrame)
                 return true;

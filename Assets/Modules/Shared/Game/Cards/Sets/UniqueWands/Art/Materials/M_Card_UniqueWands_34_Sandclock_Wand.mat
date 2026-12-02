@@ -34,9 +34,14 @@ Material:
     m_Ints: []
     m_Floats:
     - _EdgeDarken: 0.18
-    - _Metallic: 0
-    - _Smoothness: 0.55
+    - _EnvOcclusion: 1
+    - _Grayscale: 0
+    - _InspectSharpen: 0.35
+    - _Metallic: 0.21
+    - _MipBias: -0.275
+    - _Smoothness: 0.712
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _EdgeTint: {r: 1, g: 1, b: 1, a: 1}
+    - _InspectFill: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []

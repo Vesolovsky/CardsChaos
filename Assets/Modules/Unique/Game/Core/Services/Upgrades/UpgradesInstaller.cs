@@ -1,6 +1,8 @@
 using UnityEngine;
+using Vesolovsky.Core.Services.Settings;
 using Vesolovsky.Game.Services.Achievements;
 using Vesolovsky.Game.Services.Duplicates;
+using Vesolovsky.Game.Services.Hidden;
 using Vesolovsky.Game.Services.Hud;
 using Vesolovsky.Game.Services.Pause;
 using Vesolovsky.Game.Services.Progress;
@@ -49,7 +51,17 @@ namespace Vesolovsky.Game.Services.Upgrades
             // Pays out skill points for finished pages; NonLazy so it subscribes without prompting.
             Container.BindInterfacesAndSelfTo<SkillPointRewarder>().AsSingle().NonLazy();
 
-            Container.Bind<IAlbumSetOrder>().To<AlbumSetOrder>().AsSingle();
+            // Interfaces rather than the one: the order now follows the interface language and the
+            // translate-set-names setting, so it has subscriptions to take out and put back.
+            Container.BindInterfacesTo<AlbumSetOrder>().AsSingle().NonLazy();
+
+            // What the album's category list actually shows: the order above, passed straight
+            // through in a Classic game; the sets found so far, in the player's own order, in a
+            // Discovery game. Beside the order rather than instead of it, because the A-to-Z watch
+            // must go on reading the alphabetical order and never a list the player can rearrange.
+            // NonLazy so it is already forwarding the order's changes before the album first asks.
+            Container.BindInterfacesTo<AlbumSetList>().AsSingle().NonLazy();
+
             Container.Bind<IAlbumFocusRequest>().To<AlbumFocusRequest>().AsSingle();
 
             // The HUD's channel to open the album and upgrades screens. Bound here beside the
@@ -61,6 +73,16 @@ namespace Vesolovsky.Game.Services.Upgrades
             // announcing "New letter arrived"). Bound beside the panels channel for the same reason.
             Container.Bind<IHudHints>().To<HudHints>().AsSingle();
 
+            // The wheel of everything the HUD can do - the only way a pad, or a player with mouse
+            // look on, reaches any of it. NonLazy because it reads the button that opens it; nothing
+            // resolves it except the presenter that draws it, which only exists while the HUD does.
+            Container.BindInterfacesTo<HudWheel>().AsSingle().NonLazy();
+
+            // NonLazy: nothing resolves it, it only listens. Bound here rather than beside the card
+            // table because the room's events it watches - the hint channel above, a house coming
+            // down - are gathered on this context.
+            Container.BindInterfacesTo<GameplayRumbleHooks>().AsSingle().NonLazy();
+
             // Read by the skill input, set by the upgrades view while it is open.
             Container.Bind<ISkillGate>().To<SkillGate>().AsSingle();
 
@@ -68,6 +90,12 @@ namespace Vesolovsky.Game.Services.Upgrades
             // for the skill and its HUD pulse. Both are read live where they matter.
             Container.Bind<ISkillCooldownModifiers>().To<SkillCooldownModifiers>().AsSingle();
             Container.Bind<ILevitateTargeting>().To<LevitateTargeting>().AsSingle();
+
+            // How far the player can see - the fog revealer's clear circle with Wider Vision applied -
+            // answered by the WiderVisionApplier on the FoWRevealer object. Levitate reads it live so
+            // its reach ends where the fog begins. Taken optionally there, so a scene without the
+            // applier only loses that link rather than failing to build the skills.
+            Container.Bind<IPlayerSight>().FromComponentInHierarchy().AsSingle();
 
             // "Is the clock stopped" - set by the pause menu, read by anything that runs on game
             // time (currently the skill cooldowns).
@@ -82,6 +110,12 @@ namespace Vesolovsky.Game.Services.Upgrades
             // reward. NonLazy for the same reason: nothing resolves it, and it has to be listening
             // for the first card the save drops into the scene.
             Container.BindInterfacesAndSelfTo<FloorDuplicateShading>().AsSingle().NonLazy();
+
+            // The hidden-card challenge: which cards in the room are lying with their faces hidden.
+            // NonLazy for the same reason as the two above - nothing resolves it, and it has to be
+            // listening before the save drops the room in. In any game not playing the challenge
+            // its pass returns on a single bool and never visits a card.
+            Container.BindInterfacesAndSelfTo<HiddenCardMode>().AsSingle().NonLazy();
 
             // Each handler is registered as an ISkillHandler; the service takes them as a list.
             Container.BindInterfacesAndSelfTo<CardMagnetSkill>().AsSingle();
@@ -116,6 +150,27 @@ namespace Vesolovsky.Game.Services.Upgrades
             Container.BindInterfacesTo<SkillPointGrantApplier>().AsSingle().NonLazy();
 
             Container.BindInterfacesTo<UpgradeEffectsBootstrap>().AsSingle().NonLazy();
+
+            // The one achievement condition that cannot be asked after the fact - whether the album
+            // was filled A to Z - so it latches every card as it is filed. NonLazy: it has to be
+            // watching from the first frame, before the first card can be filed.
+            Container.BindInterfacesTo<AlphabeticalRunWatch>().AsSingle().NonLazy();
+
+            // What the settings screen asks before it changes the language or the translate-set-
+            // names setting, both of which reorder the album. Bound here rather than in the shared
+            // settings installer because the run and the album's order are the game's, not the
+            // screen's; the screen only sees the interface.
+            Container.Bind<IAlphabeticalRunGuard>().To<AlphabeticalRunGuard>().AsSingle();
+
+            // The settings screen's "ask Mira to help find the missing cards" row. Bound here for the
+            // same reason as the guard above: the room and its cards are the game's, and the screen
+            // only sees the interface - in the menu, where there is no room to search, nothing binds
+            // it and the row stays hidden.
+            Container.Bind<IMissingCardsHelp>().To<MissingCardsHelp>().AsSingle();
+
+            // Announces a finished task on the HUD, so a player who is not in the upgrades screen
+            // still hears that there is a reward waiting. NonLazy for the same reason.
+            Container.BindInterfacesTo<TaskCompletionAnnouncer>().AsSingle().NonLazy();
 
             // Awards the Steam achievements. It belongs here rather than in an installer of its own
             // because every condition it watches is bound in this file or beside it - the progress

@@ -19,20 +19,30 @@ namespace Vesolovsky.Core.UISystem.Animations
         private bool _isOpening = false;
         private bool _isClosing = false;
 
+        // Both flags are cleared in a finally, and that matters more than it looks: a view shut
+        // while it was still opening cancels the open, the await throws, and a flag left standing
+        // there would refuse every open the view was ever asked for afterwards - a panel that
+        // simply stops appearing, for the rest of the session.
         public async UniTask Open(CancellationToken ct, bool immediately = false)
         {
             if (_isOpening) return;
             _isOpening = true;
 
-            List<UniTask> openTasks = new();
-
-            foreach(var animationPart in  openViewAnimationParts)
+            try
             {
-                openTasks.Add(animationPart.Value.PlayOpen(ct, immediately));
-            }
+                List<UniTask> openTasks = new();
 
-            await UniTask.WhenAll(openTasks);
-            _isOpening = false;
+                foreach(var animationPart in  openViewAnimationParts)
+                {
+                    openTasks.Add(animationPart.Value.PlayOpen(ct, immediately));
+                }
+
+                await UniTask.WhenAll(openTasks);
+            }
+            finally
+            {
+                _isOpening = false;
+            }
         }
 
         public async UniTask Close(CancellationToken ct, bool immediately = false)
@@ -40,15 +50,21 @@ namespace Vesolovsky.Core.UISystem.Animations
             if (_isClosing) return;
             _isClosing = true;
 
-            List<UniTask> closeTasks = new();
-
-            foreach (var animationPart in closeViewAnimationParts)
+            try
             {
-                closeTasks.Add(animationPart.Value.PlayClose(ct, immediately));
-            }
+                List<UniTask> closeTasks = new();
 
-            await UniTask.WhenAll(closeTasks);
-            _isClosing = false;
+                foreach (var animationPart in closeViewAnimationParts)
+                {
+                    closeTasks.Add(animationPart.Value.PlayClose(ct, immediately));
+                }
+
+                await UniTask.WhenAll(closeTasks);
+            }
+            finally
+            {
+                _isClosing = false;
+            }
         }
     }
 }

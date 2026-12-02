@@ -2,7 +2,7 @@ using PrimeTween;
 using RoboRyanTron.SearchableEnum;
 using TMPro;
 using UnityEngine;
-using Vesolovsky.Core.Services.Input;
+using Vesolovsky.Core.UISystem.UIComponents;
 
 namespace Vesolovsky.Game.Views.GameplayHud
 {
@@ -45,15 +45,9 @@ namespace Vesolovsky.Game.Views.GameplayHud
         /// <summary>Sets what the label reads. Safe to call while hidden.</summary>
         public void SetText(string value)
         {
-            if (text == null)
-                return;
-
-            // A Steam Deck button glyph is drawn as an inline sprite, which needs rich text. Only
-            // switched on when a glyph is present, so every other label renders exactly as before.
-            if (ControllerPrompts.IsGlyph(value))
-                text.richText = true;
-
-            text.SetText(value ?? string.Empty);
+            // Through GlyphText because these labels name a button, and on a pad that name is an
+            // inline picture of the button rather than a word.
+            GlyphText.Write(text, value);
         }
 
         /// <summary>Slides the label out from behind the mask.</summary>

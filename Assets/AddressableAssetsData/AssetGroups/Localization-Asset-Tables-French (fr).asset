@@ -15,11 +15,17 @@ MonoBehaviour:
   m_GroupName: Localization-Asset-Tables-French (fr)
   m_Data:
     m_SerializedData: []
-  m_GUID: d0f354a73d3396a47bc3abe247f2a38e
-  m_SerializeEntries: []
+  m_GUID: d601518f5d4296446951b619433ffe27
+  m_SerializeEntries:
+  - m_GUID: 15826a14515771f43a3114e750cf1936
+    m_Address: FontsTable_fr
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-fr
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 2d61bd0d62eb649488d0c9a1e4721ae2, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: 75b67caf25f8d294c9c752f819215b25, type: 2}
-    - {fileID: 11400000, guid: be4afa2f30356eb4e94252286b9a858c, type: 2}
+    - {fileID: 11400000, guid: 13ec40427a3de58499aab4fea759bb56, type: 2}
+    - {fileID: 11400000, guid: a5aa8f884828d30429c44b239befc02d, type: 2}

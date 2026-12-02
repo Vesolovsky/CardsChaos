@@ -15,11 +15,17 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-Polish (pl)
   m_Data:
     m_SerializedData: []
-  m_GUID: 38ff95aedf8deec4e8e193d2d51815cf
-  m_SerializeEntries: []
+  m_GUID: 6c600c2aaccd58048a5e3e0ade504b49
+  m_SerializeEntries:
+  - m_GUID: 660d84ebb3ddde54c84e9e4415c0e858
+    m_Address: StringsLocalizationTable_pl
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pl
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 2d61bd0d62eb649488d0c9a1e4721ae2, type: 2}
   m_SchemaSet:
     m_Schemas:
-    - {fileID: 11400000, guid: 5df54fb817a9bd6438b99143b0022528, type: 2}
-    - {fileID: 11400000, guid: b4b96462e9d694c498934673cce627e4, type: 2}
+    - {fileID: 11400000, guid: 89069861b5648a14f9ead267ae90a2bc, type: 2}
+    - {fileID: 11400000, guid: 2ce6c4f69fc6b2542bbe5d694078cec5, type: 2}

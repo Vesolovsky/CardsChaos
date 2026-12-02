@@ -1,0 +1,482 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b84d69b46b1d39c44991d074e40665aa, type: 3}
+  m_Name: InputGlyphSettings
+  m_EditorClassIdentifier: 
+  VerticalOffset: 0.3
+  HorizontalOffset: 0.75
+  Scale: 1.5
+  Xbox:
+    SpriteAsset: {fileID: 11400000, guid: b77f5dd82519f3d44bcf855fa4e675a7, type: 2}
+    Bindings:
+    - Path: <Gamepad>/buttonSouth
+      Sprite: {fileID: -1994572441, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: A
+    - Path: <Gamepad>/buttonEast
+      Sprite: {fileID: -1173398023, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: B
+    - Path: <Gamepad>/buttonWest
+      Sprite: {fileID: -75720464, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: X
+    - Path: <Gamepad>/buttonNorth
+      Sprite: {fileID: 1437552204, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: Y
+    - Path: <Gamepad>/leftShoulder
+      Sprite: {fileID: -73315360, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: LB
+    - Path: <Gamepad>/rightShoulder
+      Sprite: {fileID: -1867682724, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: RB
+    - Path: <Gamepad>/leftTrigger
+      Sprite: {fileID: -520660970, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: LT
+    - Path: <Gamepad>/rightTrigger
+      Sprite: {fileID: 560102911, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: RT
+    - Path: <Gamepad>/leftStick
+      Sprite: {fileID: 1278708347, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: Left Stick
+    - Path: <Gamepad>/rightStick
+      Sprite: {fileID: 403586629, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: Right Stick
+    - Path: <Gamepad>/leftStickPress
+      Sprite: {fileID: -2081617587, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: L3
+    - Path: <Gamepad>/rightStickPress
+      Sprite: {fileID: 1978470125, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: R3
+    - Path: <Gamepad>/start
+      Sprite: {fileID: 869542982, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: Start
+    - Path: <Gamepad>/select
+      Sprite: {fileID: 566982002, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: Back
+    - Path: <Gamepad>/dpad/up
+      Sprite: {fileID: -1388449911, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: D-Pad Up
+    - Path: <Gamepad>/dpad/down
+      Sprite: {fileID: -1163465898, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: D-Pad Down
+    - Path: <Gamepad>/dpad/left
+      Sprite: {fileID: -1440120923, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: D-Pad Left
+    - Path: <Gamepad>/dpad/right
+      Sprite: {fileID: -1360682259, guid: eab5f8b6abaed4d40a0365362afd87c9, type: 3}
+      Text: D-Pad Right
+  PlayStation:
+    SpriteAsset: {fileID: 11400000, guid: 2abbf0dfed8991643b1e3bef4c5de2c0, type: 2}
+    Bindings:
+    - Path: <Gamepad>/buttonSouth
+      Sprite: {fileID: -280434115, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: Cross
+    - Path: <Gamepad>/buttonEast
+      Sprite: {fileID: -74188788, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: Circle
+    - Path: <Gamepad>/buttonWest
+      Sprite: {fileID: 1697747136, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: Square
+    - Path: <Gamepad>/buttonNorth
+      Sprite: {fileID: 140398568, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: Triangle
+    - Path: <Gamepad>/leftShoulder
+      Sprite: {fileID: 966068094, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: L1
+    - Path: <Gamepad>/rightShoulder
+      Sprite: {fileID: 1485511237, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: R1
+    - Path: <Gamepad>/leftTrigger
+      Sprite: {fileID: 848054355, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: L2
+    - Path: <Gamepad>/rightTrigger
+      Sprite: {fileID: 320141517, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: R2
+    - Path: <Gamepad>/leftStick
+      Sprite: {fileID: -174967298, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: Left Stick
+    - Path: <Gamepad>/rightStick
+      Sprite: {fileID: 460059156, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: Right Stick
+    - Path: <Gamepad>/leftStickPress
+      Sprite: {fileID: -1886677678, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: L3
+    - Path: <Gamepad>/rightStickPress
+      Sprite: {fileID: -1074490667, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: R3
+    - Path: <Gamepad>/start
+      Sprite: {fileID: -1945660945, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: Options
+    - Path: <Gamepad>/select
+      Sprite: {fileID: -1951612058, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: Create
+    - Path: <Gamepad>/dpad/up
+      Sprite: {fileID: -1112497521, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: D-Pad Up
+    - Path: <Gamepad>/dpad/down
+      Sprite: {fileID: -593596292, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: D-Pad Down
+    - Path: <Gamepad>/dpad/left
+      Sprite: {fileID: -2021488385, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: D-Pad Left
+    - Path: <Gamepad>/dpad/right
+      Sprite: {fileID: -1173385123, guid: 1e74de4c1dd4b71478092c6f9bdff008, type: 3}
+      Text: D-Pad Right
+  KeyboardMouse:
+    SpriteAsset: {fileID: 11400000, guid: 557b58315e75c9d4eb8412faa70939b2, type: 2}
+    Bindings:
+    - Path: <Mouse>/leftButton
+      Sprite: {fileID: 1247818887, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: LMB
+    - Path: <Keyboard>/f
+      Sprite: {fileID: -466989210, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: F
+    - Path: <Keyboard>/tab
+      Sprite: {fileID: 1227441992, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Tab
+    - Path: <Keyboard>/b
+      Sprite: {fileID: 175834611, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: B
+    - Path: <Keyboard>/u
+      Sprite: {fileID: 1915265598, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: U
+    - Path: <Keyboard>/shift
+      Sprite: {fileID: -1285356358, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Shift
+    - Path: <Keyboard>/space
+      Sprite: {fileID: 1535024588, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Space
+    - Path: <Keyboard>/1
+      Sprite: {fileID: -719940633, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: 1
+    - Path: <Keyboard>/2
+      Sprite: {fileID: -943808138, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: 2
+    - Path: <Keyboard>/3
+      Sprite: {fileID: 2127630384, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: 3
+    - Path: <Keyboard>/4
+      Sprite: {fileID: -613049540, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: 4
+    - Path: <Keyboard>/5
+      Sprite: {fileID: -906737809, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: 5
+    - Path: <Keyboard>/z
+      Sprite: {fileID: -1072625425, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Z
+    - Path: <Keyboard>/q
+      Sprite: {fileID: -1179531478, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Q
+    - Path: <Keyboard>/e
+      Sprite: {fileID: -1064150398, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: E
+    - Path: <Keyboard>/escape
+      Sprite: {fileID: -1687649318, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Esc
+    - Path: <Mouse>/rightButton
+      Sprite: {fileID: -1479676701, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: RMB
+    - Path: <Mouse>/middleButton
+      Sprite: {fileID: 1198706334, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: MMB
+    - Path: <Mouse>/scroll
+      Sprite: {fileID: 1003245708, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Wheel
+    - Path: <Keyboard>/upArrow
+      Sprite: {fileID: -1833155973, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Up
+    - Path: <Keyboard>/downArrow
+      Sprite: {fileID: -872946224, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Down
+    - Path: <Keyboard>/leftArrow
+      Sprite: {fileID: 1614905428, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Left
+    - Path: <Keyboard>/rightArrow
+      Sprite: {fileID: -44384950, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Right
+    - Path: <Keyboard>/enter
+      Sprite: {fileID: 4938748, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Enter
+    - Path: <Keyboard>/backspace
+      Sprite: {fileID: 260600701, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Backspace
+    - Path: <Keyboard>/ctrl
+      Sprite: {fileID: -553267522, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Ctrl
+    - Path: <Keyboard>/alt
+      Sprite: {fileID: -2040426471, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Alt
+    - Path: <Keyboard>/a
+      Sprite: {fileID: 1538614922, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: A
+    - Path: <Keyboard>/c
+      Sprite: {fileID: -1938371406, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: C
+    - Path: <Keyboard>/d
+      Sprite: {fileID: -77845899, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: D
+    - Path: <Keyboard>/g
+      Sprite: {fileID: -1169662587, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: G
+    - Path: <Keyboard>/h
+      Sprite: {fileID: -457735744, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: H
+    - Path: <Keyboard>/i
+      Sprite: {fileID: 1603884001, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: I
+    - Path: <Keyboard>/j
+      Sprite: {fileID: -469346385, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: J
+    - Path: <Keyboard>/k
+      Sprite: {fileID: 1349316574, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: K
+    - Path: <Keyboard>/l
+      Sprite: {fileID: 1356507281, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: L
+    - Path: <Keyboard>/m
+      Sprite: {fileID: -1942535277, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: M
+    - Path: <Keyboard>/n
+      Sprite: {fileID: -1088971727, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: N
+    - Path: <Keyboard>/o
+      Sprite: {fileID: -1251294205, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: O
+    - Path: <Keyboard>/p
+      Sprite: {fileID: -1291275231, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: P
+    - Path: <Keyboard>/r
+      Sprite: {fileID: -1265378301, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: R
+    - Path: <Keyboard>/s
+      Sprite: {fileID: 102756985, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: S
+    - Path: <Keyboard>/t
+      Sprite: {fileID: 1702523000, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: T
+    - Path: <Keyboard>/v
+      Sprite: {fileID: -785911431, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: V
+    - Path: <Keyboard>/w
+      Sprite: {fileID: 642163928, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: W
+    - Path: <Keyboard>/x
+      Sprite: {fileID: -31749930, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: X
+    - Path: <Keyboard>/y
+      Sprite: {fileID: -1872870112, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Y
+    - Path: <Keyboard>/0
+      Sprite: {fileID: 2064946718, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: 0
+    - Path: <Keyboard>/6
+      Sprite: {fileID: -1269445000, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: 6
+    - Path: <Keyboard>/7
+      Sprite: {fileID: -1382005746, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: 7
+    - Path: <Keyboard>/8
+      Sprite: {fileID: -138298900, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: 8
+    - Path: <Keyboard>/9
+      Sprite: {fileID: -536766861, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: 9
+    - Path: <Keyboard>/f1
+      Sprite: {fileID: 99351134, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: F1
+    - Path: <Keyboard>/f2
+      Sprite: {fileID: 1485119104, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: F2
+    - Path: <Keyboard>/f3
+      Sprite: {fileID: -1213779190, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: F3
+    - Path: <Keyboard>/f4
+      Sprite: {fileID: -1387264615, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: F4
+    - Path: <Keyboard>/f5
+      Sprite: {fileID: -187936110, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: F5
+    - Path: <Keyboard>/f6
+      Sprite: {fileID: 1231870430, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: F6
+    - Path: <Keyboard>/f7
+      Sprite: {fileID: 533581534, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: F7
+    - Path: <Keyboard>/f8
+      Sprite: {fileID: -653859748, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: F8
+    - Path: <Keyboard>/f9
+      Sprite: {fileID: 177678571, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: F9
+    - Path: <Keyboard>/f10
+      Sprite: {fileID: -1182994679, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: F10
+    - Path: <Keyboard>/f11
+      Sprite: {fileID: -1904468259, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: F11
+    - Path: <Keyboard>/f12
+      Sprite: {fileID: -1037753166, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: F12
+    - Path: <Keyboard>/capsLock
+      Sprite: {fileID: -1739798064, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Caps Lock
+    - Path: <Keyboard>/insert
+      Sprite: {fileID: 1625142156, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Insert
+    - Path: <Keyboard>/delete
+      Sprite: {fileID: -1360489001, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Delete
+    - Path: <Keyboard>/home
+      Sprite: {fileID: -1796183310, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Home
+    - Path: <Keyboard>/end
+      Sprite: {fileID: -727821510, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: End
+    - Path: <Keyboard>/pageUp
+      Sprite: {fileID: 667741478, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Page Up
+    - Path: <Keyboard>/pageDown
+      Sprite: {fileID: 1518279117, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Page Down
+    - Path: <Keyboard>/leftShift
+      Sprite: {fileID: -1285356358, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Left Shift
+    - Path: <Keyboard>/rightShift
+      Sprite: {fileID: -1285356358, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Right Shift
+    - Path: <Keyboard>/leftCtrl
+      Sprite: {fileID: -553267522, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Left Ctrl
+    - Path: <Keyboard>/rightCtrl
+      Sprite: {fileID: -553267522, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Right Ctrl
+    - Path: <Keyboard>/leftAlt
+      Sprite: {fileID: -2040426471, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Left Alt
+    - Path: <Keyboard>/rightAlt
+      Sprite: {fileID: -2040426471, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Right Alt
+    - Path: <Keyboard>/leftMeta
+      Sprite: {fileID: 0}
+      Text: Win
+    - Path: <Keyboard>/rightMeta
+      Sprite: {fileID: 0}
+      Text: Win
+    - Path: <Keyboard>/contextMenu
+      Sprite: {fileID: 0}
+      Text: Menu
+    - Path: <Keyboard>/backquote
+      Sprite: {fileID: -1026067041, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: '`'
+    - Path: <Keyboard>/minus
+      Sprite: {fileID: 765409027, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: '-'
+    - Path: <Keyboard>/equals
+      Sprite: {fileID: 1966351613, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: =
+    - Path: <Keyboard>/leftBracket
+      Sprite: {fileID: -575432212, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: '['
+    - Path: <Keyboard>/rightBracket
+      Sprite: {fileID: -452465327, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: ']'
+    - Path: <Keyboard>/backslash
+      Sprite: {fileID: -1752046876, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: \
+    - Path: <Keyboard>/slash
+      Sprite: {fileID: -599207431, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: /
+    - Path: <Keyboard>/semicolon
+      Sprite: {fileID: 349459188, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: ;
+    - Path: <Keyboard>/quote
+      Sprite: {fileID: -1533316250, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: ''''
+    - Path: <Keyboard>/comma
+      Sprite: {fileID: 1143654283, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: ','
+    - Path: <Keyboard>/period
+      Sprite: {fileID: 786941312, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: .
+    - Path: <Keyboard>/numLock
+      Sprite: {fileID: -2139142437, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num Lock
+    - Path: <Keyboard>/printScreen
+      Sprite: {fileID: -822037767, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Print Screen
+    - Path: <Keyboard>/scrollLock
+      Sprite: {fileID: 1709470523, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Scroll Lock
+    - Path: <Keyboard>/pause
+      Sprite: {fileID: 979932347, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Pause
+    - Path: <Keyboard>/numpad0
+      Sprite: {fileID: 2064946718, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num 0
+    - Path: <Keyboard>/numpad1
+      Sprite: {fileID: -719940633, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num 1
+    - Path: <Keyboard>/numpad2
+      Sprite: {fileID: -943808138, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num 2
+    - Path: <Keyboard>/numpad3
+      Sprite: {fileID: 2127630384, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num 3
+    - Path: <Keyboard>/numpad4
+      Sprite: {fileID: -613049540, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num 4
+    - Path: <Keyboard>/numpad5
+      Sprite: {fileID: -906737809, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num 5
+    - Path: <Keyboard>/numpad6
+      Sprite: {fileID: -1269445000, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num 6
+    - Path: <Keyboard>/numpad7
+      Sprite: {fileID: -1382005746, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num 7
+    - Path: <Keyboard>/numpad8
+      Sprite: {fileID: -138298900, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num 8
+    - Path: <Keyboard>/numpad9
+      Sprite: {fileID: -536766861, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num 9
+    - Path: <Keyboard>/numpadEnter
+      Sprite: {fileID: 900243042, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num Enter
+    - Path: <Keyboard>/numpadPlus
+      Sprite: {fileID: 975493045, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num +
+    - Path: <Keyboard>/numpadMinus
+      Sprite: {fileID: 765409027, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num -
+    - Path: <Keyboard>/numpadMultiply
+      Sprite: {fileID: 157613156, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num *
+    - Path: <Keyboard>/numpadDivide
+      Sprite: {fileID: -599207431, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num /
+    - Path: <Keyboard>/numpadPeriod
+      Sprite: {fileID: 786941312, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num .
+    - Path: <Keyboard>/numpadEquals
+      Sprite: {fileID: 1966351613, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Num =
+    - Path: <Mouse>/forwardButton
+      Sprite: {fileID: 1054217826, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Mouse 5
+    - Path: <Mouse>/backButton
+      Sprite: {fileID: -1572950740, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Mouse 4
+    - Path: RMBRotate
+      Sprite: {fileID: -1479676701, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: RMB + Drag
+    - Path: MouseWheelUpDown
+      Sprite: {fileID: 1003245708, guid: 455ca06fd690ad345bf034fab6a4e7cc, type: 3}
+      Text: Mouse Wheel

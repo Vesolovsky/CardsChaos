@@ -14,17 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: WiderVision
   displayName: Wider vision
-  description: Reduce the gray fog and reveal more of the area
+  description: Reduce the gray fog to reveal more of the area and extend Levitate's reach
   icon: {fileID: 21300000, guid: 5034d882a0b63774da53b749ba42381c, type: 3}
+  unlockedBy: {fileID: 0}
   kind: 1
   levels:
   - cost: 1
-    value: 0.5
-  - cost: 2
-    value: 0.75
-  - cost: 4
     value: 1
-  - cost: 6
-    value: 1.25
-  - cost: 9
+  - cost: 2
     value: 1.5
+  - cost: 4
+    value: 2
+  - cost: 6
+    value: 2.5
+  - cost: 9
+    value: 3
