@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: Norway
+  m_EditorClassIdentifier: 
+  setId: Norway
+  setName: Norway
+  icon: {fileID: 21300000, guid: 1f7f8d6f0280bb145b5ee7dc029ae7c2, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: e560252d3a244c24785be28c2d4d205c, type: 3}
+  backArtwork: {fileID: 2800000, guid: a8aadb5805998fe4883c2da6869e9d2d, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 3902239664185598458, guid: c55e9a64bec942c4bb4d74d38c1647e0, type: 3}
+  - {fileID: 4992527871246985465, guid: 15d33381e9d93734b8605113bc158321, type: 3}
+  - {fileID: 7886945421634776607, guid: 84335cfa1e2124145a11c3ad1a4ad278, type: 3}
+  - {fileID: 4944291223222192249, guid: 3d5e744905624d64290ee28d8a3ff7e7, type: 3}
+  - {fileID: 4275794363602254300, guid: 9f289a69d7934a8498b0d7682df1809b, type: 3}
+  - {fileID: 130638039738668348, guid: 0cc52c6cf4191694bad1d5da5849c2b7, type: 3}
+  - {fileID: 7249231638530656451, guid: 9caa38069c233764ba8b852a1654dd49, type: 3}
+  - {fileID: 3937902069014514349, guid: c810b4262bc92a744bf662050bff69c8, type: 3}
+  - {fileID: 3565123030787415549, guid: aa6da0d480b865f4f85ca6c72cf9f5e2, type: 3}
+  - {fileID: 4143218891200742595, guid: 503ceca847359354eb327cadf1cf29b1, type: 3}
+  - {fileID: 528438526524272863, guid: 997b9469caa0eb54e96faf533bbffda8, type: 3}
+  - {fileID: 1797372043119605893, guid: 7266671a4d811174b94e256d396e17fc, type: 3}
+  - {fileID: 2609283297052583668, guid: 3adb39931be91224e952166323c9fa06, type: 3}
+  - {fileID: 5664826579896151742, guid: af04adf40df8afa41bc5cf097dd76652, type: 3}
+  - {fileID: 670421885430326557, guid: 1e929d6ff21d64a4eb952dd4a451b7e3, type: 3}
+  - {fileID: 2497110400414109873, guid: 64ef091545643574689c3d35430ea7e9, type: 3}
+  - {fileID: 8255079044065602141, guid: dde3cc974211e8c4db126924f6fcc24c, type: 3}
+  - {fileID: 4479370021456984074, guid: 20c89a1c2756e8f4998eb495c7a3559b, type: 3}
+  - {fileID: 2504007067142165193, guid: 38fb21f4f51878e4fac5edcc670ab12e, type: 3}
+  - {fileID: 1768630239817064031, guid: 283f41acf980fab43a6a8e7f35d8bb60, type: 3}
+  - {fileID: 2213240651026378265, guid: 1fd3010c038425445ae3d620c0b72518, type: 3}
+  - {fileID: 8150207418882332822, guid: 51c5c36a3074ab341b8308222370d76e, type: 3}
+  - {fileID: 3563176434353800695, guid: 48e3bd195c44b5e479416b24f26dc301, type: 3}
+  - {fileID: 5860594741119456722, guid: a5d09696dc92de743b7ba3e432a956d8, type: 3}
+  - {fileID: 7967816864246612281, guid: c41c0a4fea252e242977756c59599fd0, type: 3}
+  - {fileID: 6611629237768654119, guid: 2b61f7172f340534490227e030cc3723, type: 3}
+  - {fileID: 387299716489144058, guid: c070a0599aa9b6f418d8ea32df797363, type: 3}
+  - {fileID: 4596189409811924485, guid: 1ed7141559a05f544a7f9909a117f627, type: 3}
+  - {fileID: 623694096014307961, guid: 37928b4add37b484ea894ffea687828a, type: 3}
+  - {fileID: 725795995144222795, guid: ee8aff655f8f7364cb4762b1ebf88090, type: 3}

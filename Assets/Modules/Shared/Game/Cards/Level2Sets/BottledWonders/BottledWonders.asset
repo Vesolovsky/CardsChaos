@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: BottledWonders
+  m_EditorClassIdentifier: 
+  setId: BottledWonders
+  setName: Bottled wonders
+  icon: {fileID: 21300000, guid: e3df4aee9b949e849aff8af441621bf5, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: de332797760fb354ca1c82d71e365544, type: 3}
+  backArtwork: {fileID: 2800000, guid: d66fc854034ecd846aa8aa20efa42898, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 2375259799854525373, guid: e17932d9e83efd447805acf018fe3541, type: 3}
+  - {fileID: 3756631918110806233, guid: 03a148e0384c76b45ab83b711e1d62e1, type: 3}
+  - {fileID: 5815040186409119697, guid: b8d574e44055e23428a58cca732b1b13, type: 3}
+  - {fileID: 1274314354574748759, guid: 99aecbd92603f224ca3cbaabe5e5e2d7, type: 3}
+  - {fileID: 190401863140133608, guid: ee0bd39ef8af4654fa4595d7d5a4337d, type: 3}
+  - {fileID: 6383555805181549186, guid: 047eedfd1cf908244809f018123ca7f7, type: 3}
+  - {fileID: 4906992741910701886, guid: 3969774bb01cf374d9a5a78ebf728b4d, type: 3}
+  - {fileID: 4480811475667833756, guid: ab53fd421ab8bba419487fccaf3e06e7, type: 3}
+  - {fileID: 4371747154240942744, guid: 5f4580ad2874f4148a573f26f86bf30b, type: 3}
+  - {fileID: 4830348470327731317, guid: 6046f32f499c5b045a6ccf356b289c7a, type: 3}
+  - {fileID: 1303752466324962124, guid: d409100cbaebe6b4ca355087daee38bf, type: 3}
+  - {fileID: 4506684547142803910, guid: 055f0d7bd0be3614fa7cb0bf650f3192, type: 3}
+  - {fileID: 4618381139606376032, guid: c08ce70b0398e1b4b98d51a84b5f5a81, type: 3}
+  - {fileID: 3769540778272262999, guid: 1a6e96be36cd9a742bf4a7ae767003ba, type: 3}
+  - {fileID: 6150015266472651332, guid: 2dbb082280bae114695b200c7e680fdf, type: 3}
+  - {fileID: 5353584856192866649, guid: 2655d5214f71d424485fa1a8c7f953fa, type: 3}
+  - {fileID: 5150388949378101950, guid: e6c790ec06ebe5c4bb8c77516edf2996, type: 3}
+  - {fileID: 4761520624917469212, guid: d0930886faa9ec54d990a27374370f1d, type: 3}
+  - {fileID: 6735962486714789401, guid: bfc52ea1c5064ad489d31a29962740eb, type: 3}
+  - {fileID: 2681912803497738887, guid: 720109ffaa0fa6746b0efcd57437b1b5, type: 3}
+  - {fileID: 8200823091961788636, guid: 4b33555356add444ea3274de083d4765, type: 3}
+  - {fileID: 669352789185091894, guid: 5aab9b116dd0513468115925fab71814, type: 3}
+  - {fileID: 6158000236383537671, guid: c93731578326ead43a8c636c593ecccc, type: 3}
+  - {fileID: 8056897549570274257, guid: aac411f060b80e54d8e869b3478da496, type: 3}
+  - {fileID: 7308964177696107229, guid: 2f31c1b8086db6a4aa2f216d58d52d73, type: 3}
+  - {fileID: 1807479863435742313, guid: 50b1deb9fcd71664a8fe1d86ff045406, type: 3}
+  - {fileID: 8538409663430053428, guid: 2ebd88d2cf2bed64694e3084c4f5dd35, type: 3}
+  - {fileID: 7533560276237941467, guid: 7877b210734964848aec6eba6d6d5943, type: 3}
+  - {fileID: 3288812179230700601, guid: 9cbfa1ef55f748944be2859ea85ef606, type: 3}
+  - {fileID: 2260982419945496751, guid: 930e6349ab96feb458a23d4c68fe6125, type: 3}

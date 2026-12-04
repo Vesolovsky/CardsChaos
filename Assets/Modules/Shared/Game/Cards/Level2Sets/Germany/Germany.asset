@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: Germany
+  m_EditorClassIdentifier: 
+  setId: Germany
+  setName: Germany
+  icon: {fileID: 21300000, guid: 9f08521e923735b468bfd1f7cc83af06, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: f1243e2e89f9abe46961a66797eac45b, type: 3}
+  backArtwork: {fileID: 2800000, guid: 8f6adb420aca2b242b6297a3effdd3ac, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 9046288385043065034, guid: edf9aa9e229725a49abee04f1fa87139, type: 3}
+  - {fileID: 8124763516228685792, guid: 9d74bcb1fc01dec40bd99ea468559e70, type: 3}
+  - {fileID: 8022854929385227094, guid: e7a81ad547962814d9dff98d400d307f, type: 3}
+  - {fileID: 1643174449678966524, guid: da2634656156cf449992b7e592844734, type: 3}
+  - {fileID: 1697662444318149236, guid: cc2466c4f6f5ee04595c94af755a8832, type: 3}
+  - {fileID: 4724816427853848944, guid: 72ea7f08a80619042a4ea7b74020d9d7, type: 3}
+  - {fileID: 6101697150377172192, guid: 1bcf29501c7a77e4ba63339eac6d595d, type: 3}
+  - {fileID: 7667282056349778166, guid: 4d53b9e6ae3aaa244b7a5819d52df68b, type: 3}
+  - {fileID: 8718425400204637653, guid: 06891a1dd0ad47846bb57784e842c327, type: 3}
+  - {fileID: 1497786996167802255, guid: f02f129816390604e8a7c3e02d92db00, type: 3}
+  - {fileID: 7889102086347959598, guid: a8c415895e150af42b5577b76890138a, type: 3}
+  - {fileID: 875058854866321552, guid: b9f7ad6b32e19a04aa77e16462864407, type: 3}
+  - {fileID: 5674998661246406530, guid: 4a0e7bb96d05c5e419c797cfb45a90c6, type: 3}
+  - {fileID: 376119342681755561, guid: 6a070c132c6d2a441a751034224e6074, type: 3}
+  - {fileID: 8000426223247517712, guid: ce74d422b3cef9e4a966214e7aeda7ce, type: 3}
+  - {fileID: 3919040323390258166, guid: 94816ac4da8b1904489c1a0d8132cde5, type: 3}
+  - {fileID: 8218427261211751599, guid: 7e3c59ffb69b4f34e8db8f90b51f3db0, type: 3}
+  - {fileID: 6596057462887369843, guid: 3192d2e39e8f6b94793a5a19657e96d3, type: 3}
+  - {fileID: 1646422985723909044, guid: 30add6b5a2420b94b84cf2a1506b1565, type: 3}
+  - {fileID: 9053881217169226105, guid: 035f6c8bbb801004ba2d2e4905ef64ae, type: 3}
+  - {fileID: 126743360299938474, guid: 814f68fd81535dd4bb29db07be2cb340, type: 3}
+  - {fileID: 2172103533793094204, guid: f500da9b4c2a60148a7c1fd08156fc9c, type: 3}
+  - {fileID: 7232965646662117770, guid: fe8c8e90781525549922ac8547a7cbaa, type: 3}
+  - {fileID: 2013642503854311851, guid: 73ae750c8cc02ee4c89d2ab785a0efe1, type: 3}
+  - {fileID: 2265322820117928349, guid: e413a55056cabe746be56bccbbefe0d8, type: 3}
+  - {fileID: 758953329693106496, guid: 7a3fbbd88c2c31645b2eca1f37096a10, type: 3}
+  - {fileID: 6521273141148397646, guid: 857f3b94e5ce94349ba2158e8b61b825, type: 3}
+  - {fileID: 5794585146337314313, guid: db177f7726c1b5c409963d2933e2f3f0, type: 3}
+  - {fileID: 6940606811575626639, guid: 2db30c77860497c45b67047deb535498, type: 3}
+  - {fileID: 6269890389859683968, guid: 2a2d85bf6d6b1cf4d81f4b70db8b5afb, type: 3}

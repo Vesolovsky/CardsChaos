@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: Dubai
+  m_EditorClassIdentifier: 
+  setId: Dubai
+  setName: Dubai
+  icon: {fileID: 21300000, guid: 5c26aca17c7f4c647b1929a90f350180, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: 0b32abb0cbd68d243919b7a3eb67ffef, type: 3}
+  backArtwork: {fileID: 2800000, guid: 59831821aa1ac6b449f6db0da76fca38, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 6608113145199949613, guid: bd0e0a1911b1bde41a0e82a40ed1d3dc, type: 3}
+  - {fileID: 7144122915070099433, guid: cc80472073263ba4bb6e4d4717773d1e, type: 3}
+  - {fileID: 3849759691455999613, guid: 14c3e3832190f704584e97e99f224d26, type: 3}
+  - {fileID: 4748597887581220074, guid: fbdc54f2b88023346baa0444845c620f, type: 3}
+  - {fileID: 7608060856206385943, guid: b684c28eadcae554bb5e8fe01597c922, type: 3}
+  - {fileID: 1544156057466817840, guid: 3c0644885ca48b447a8dbf5f8663f3f6, type: 3}
+  - {fileID: 4161166794975725679, guid: 199c6bcd3f2d67648b51788ccba02537, type: 3}
+  - {fileID: 804866183163122354, guid: f89698f3734cc6a488a888f1f79ab37e, type: 3}
+  - {fileID: 7465285688408672181, guid: d80d409513751cc4a88a18e0c6689994, type: 3}
+  - {fileID: 35504433728783660, guid: d9de6600b91d42f48bc71ce9190c4b99, type: 3}
+  - {fileID: 1649587862463102663, guid: 864dcafe96485a344908858fcf854077, type: 3}
+  - {fileID: 338474875319786517, guid: 9603419fae8814149916eeeddfa77c73, type: 3}
+  - {fileID: 3769219147314981975, guid: 4e26889aa97f89848b138ff078fdab7e, type: 3}
+  - {fileID: 3411454029789026995, guid: 5216046332bb112488e3ee36966903db, type: 3}
+  - {fileID: 38976167170334355, guid: 96c83d1170448484cacb3ff809ccc35a, type: 3}
+  - {fileID: 3980809144924237634, guid: 73627a5c964cb1842a36dfcd43242c75, type: 3}
+  - {fileID: 8232034090458328238, guid: 5f90ddd4ad157974c8000176aede8b82, type: 3}
+  - {fileID: 8227918720824280041, guid: 87679851314afb5448e3a1e9622944ce, type: 3}
+  - {fileID: 8985654895489423586, guid: cf7d0066b1c873c40bc0a4d08f82d249, type: 3}
+  - {fileID: 1144256172840623824, guid: cb199c19bc223384aa2b6ba34ebaab81, type: 3}
+  - {fileID: 212685041681929048, guid: 47c2c591a58dc3e4c88c7db1855e243f, type: 3}
+  - {fileID: 5511493785443933711, guid: add1da89f31e721498c2368e38c43f94, type: 3}
+  - {fileID: 3164863538748832449, guid: e2a932b4370a4c1419077ca17128a32f, type: 3}
+  - {fileID: 8718347478506611600, guid: 7c3923adbcf63c248b13a08e4c22efd1, type: 3}
+  - {fileID: 930426636418601665, guid: 316f159df9879a745bc599a627f9d5ad, type: 3}
+  - {fileID: 8476311396691826455, guid: f7a6c6bc68fb7f045802de32fada16ff, type: 3}
+  - {fileID: 2324938262450805930, guid: 001d73cdaf7aa5f4db8bd20f0e57abe9, type: 3}
+  - {fileID: 784270921450978196, guid: 2ac31f6f4e5a9814faf3327ea11d56c2, type: 3}
+  - {fileID: 2807535893108861147, guid: de1eade92791f3f48988c20f743314c6, type: 3}
+  - {fileID: 811948212473592970, guid: 622ce366e8bfe8f41a386952a336645f, type: 3}

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: FightingAnimals
+  m_EditorClassIdentifier: 
+  setId: FightingAnimals
+  setName: Fighting animals
+  icon: {fileID: 21300000, guid: 9e17530155216ed439d3743a96e3f3bc, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: f01097bd4467a524ab1077db21bb35ba, type: 3}
+  backArtwork: {fileID: 2800000, guid: 97ed0b2de5c763847b283c75c7e4ca18, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 3909410656565484593, guid: f24944953ad68c84dac1b6e9b927eef7, type: 3}
+  - {fileID: 4231070064482266744, guid: 799c5e272c100114f9b817b008eca6d5, type: 3}
+  - {fileID: 489616096913870261, guid: 5b30d645415261f40a6e4db03470a3e1, type: 3}
+  - {fileID: 6910950967506618047, guid: 7614562afd9db9c4fa528d92b0cbae37, type: 3}
+  - {fileID: 3343608397981326431, guid: 261f1e42fd69e6f41a4ce06b9ad4e6c2, type: 3}
+  - {fileID: 1715829732783846318, guid: 58ea2a3ca3bf52c4e90f8a15765de858, type: 3}
+  - {fileID: 9193225453373491073, guid: 54ca6cacb86b4dd46b08058341b7e192, type: 3}
+  - {fileID: 4569002474685247748, guid: fa80014751fc97b48a0bf69088bada26, type: 3}
+  - {fileID: 3853585639227774478, guid: f1e727162b59a584f9922c3fa75bd932, type: 3}
+  - {fileID: 665459969644806245, guid: 12bb7b41473deb24491f4b869d708261, type: 3}
+  - {fileID: 6317788570171508132, guid: 049fc945aa169094c8243f3250d08d82, type: 3}
+  - {fileID: 3734612116921173673, guid: 21c934410c223ef4caf3363944529cda, type: 3}
+  - {fileID: 7630218781033114818, guid: 398bf1938b385bd479646f33518ab7d4, type: 3}
+  - {fileID: 3602017990505401430, guid: 4a25311c0cc0b2f4e8048a1128480359, type: 3}
+  - {fileID: 6252061956200979046, guid: 119fdfa605df4204a92e84d754b45378, type: 3}
+  - {fileID: 608864235129981890, guid: aa152f0aea8f0e646aaa2c9406fee8ec, type: 3}
+  - {fileID: 7706983693572893348, guid: 7be801533ffbdde4aa1145f759ea1cdd, type: 3}
+  - {fileID: 3079610025825894021, guid: 2115fdae1805f3a4cb24ace754963940, type: 3}
+  - {fileID: 762604628950467173, guid: 8021db09b7c9ce74ba40817980f1467c, type: 3}
+  - {fileID: 8257182822801631757, guid: 0757803df84094f4997e1ec9322c42b5, type: 3}
+  - {fileID: 4365776482873718790, guid: df53fa4dd59b0934484b3b91a1d263e6, type: 3}
+  - {fileID: 6944802408285740084, guid: e472926dd8787654eb6cd974a3dcb81a, type: 3}
+  - {fileID: 6516688963362801394, guid: 043e6ec3f02da144cb9fa000a61c7d68, type: 3}
+  - {fileID: 8158907251236631729, guid: 6c0f00ffb2aadf54ea715c50a041e4ef, type: 3}
+  - {fileID: 3855480689427265675, guid: 1b9828b15851ea24a8c23d0622717cb3, type: 3}
+  - {fileID: 1040676071807482845, guid: b1e6d16a5dcbcb54db13c0b9502bc368, type: 3}
+  - {fileID: 3782737079070495073, guid: e8291e92d911cde44956173960791d02, type: 3}
+  - {fileID: 7242792525564306751, guid: 4bb3b6649a46fac40a45264196fae42c, type: 3}
+  - {fileID: 504318183344136077, guid: 12ea0070e88791946bdb0e3f8e11e3dc, type: 3}
+  - {fileID: 7357096460410236344, guid: 41a1e99c4ddf015489aab19c017c9dda, type: 3}

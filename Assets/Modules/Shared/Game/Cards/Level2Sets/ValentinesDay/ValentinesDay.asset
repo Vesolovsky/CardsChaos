@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: ValentinesDay
+  m_EditorClassIdentifier: 
+  setId: ValentinesDay
+  setName: Valentine's Day
+  icon: {fileID: 21300000, guid: 2c47427fff33f4e4898077e8bff7e67d, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: 363b2bf76775d9c468da4e4f520f0a2f, type: 3}
+  backArtwork: {fileID: 2800000, guid: 101b98e09b5c24942b6838489d0b8533, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 400803241574405906, guid: c554f17c5b4ca4642877b2d4dc5e34fc, type: 3}
+  - {fileID: 9153067738417488, guid: 3323036b85b9a24499387d0c739bc845, type: 3}
+  - {fileID: 2486814857098495761, guid: 0cb1bb4b62b7a0c42adfca60f405a03b, type: 3}
+  - {fileID: 6415328409101211610, guid: 025dbbec637871240b05879109bc1011, type: 3}
+  - {fileID: 8978075683241687086, guid: 150890966522b9146adea855f1a073a6, type: 3}
+  - {fileID: 5600413581077919490, guid: 2250f6d12c31ad04bb2b543e98c6b75f, type: 3}
+  - {fileID: 2188369284174206078, guid: 1d21da1373386e847bc2c314bacee363, type: 3}
+  - {fileID: 3534776159027016340, guid: 4db58c6adfebf4f478304a72015181ef, type: 3}
+  - {fileID: 8825193063771657026, guid: 0ed123691163a234ba224b78abcf65aa, type: 3}
+  - {fileID: 1967324193093100728, guid: 6198e47a31e6dc544b574b235f85a2b8, type: 3}
+  - {fileID: 7939795625884938242, guid: a9d103b823c1b724ba7a269f5a658e46, type: 3}
+  - {fileID: 2893351643628776338, guid: 6ce2e13d0ec4b5049b69ad3f992e0eee, type: 3}
+  - {fileID: 340012182302521452, guid: c98f0fd3954f47445a3f05c3b2faeafd, type: 3}
+  - {fileID: 772369872511518169, guid: 7139d8d2f05e85549b13cbdb40f82b93, type: 3}
+  - {fileID: 2587432878247084750, guid: 8ca0d710efde920459a196e3c1861064, type: 3}
+  - {fileID: 3885181073261065189, guid: 456da8e070bb71740a3a6320744031bf, type: 3}
+  - {fileID: 227061960883444526, guid: c53251c2fed65ce4488b0eb6072d8a0c, type: 3}
+  - {fileID: 5715752603292814473, guid: 15fa5809e5d14964fbf828e29560756f, type: 3}
+  - {fileID: 4292792069645944986, guid: 069685dfc44f257428edc395f13bf654, type: 3}
+  - {fileID: 203136603357320149, guid: 6836fd5ad9cf8f648befc2a80fb3b677, type: 3}
+  - {fileID: 6433383378412637161, guid: cdf3681763013144c90f5bb87614f373, type: 3}
+  - {fileID: 3250972173163426328, guid: 22185c88ef0f03742b8a73730d879e9b, type: 3}
+  - {fileID: 854055099351168287, guid: f5d60576249b77c4bb7e68c56786d70c, type: 3}
+  - {fileID: 2954807213778608148, guid: ed70ef0b920f35e4484d9a903fd0ac0b, type: 3}
+  - {fileID: 7929862956340690463, guid: ac03e81e81bf73e44947f4e5d0015425, type: 3}
+  - {fileID: 9137948853917589139, guid: 566f87a0a2c1f0a4e8b3163d13f13b35, type: 3}
+  - {fileID: 6629289716950496736, guid: c131e42bcf8a0914caa1cb7d943e0eac, type: 3}
+  - {fileID: 1744514083885048051, guid: 5cfa6543388d85c40b5708cab8904868, type: 3}
+  - {fileID: 5979763381587306294, guid: f3b3f67363fc0db4e8704ea6cba9fbbc, type: 3}
+  - {fileID: 6339073300506759762, guid: bb209acd99dfdf441ab09c1a3d6c2ee3, type: 3}
