@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: Autumn
+  m_EditorClassIdentifier: 
+  setId: Autumn
+  setName: Autumn
+  icon: {fileID: 21300000, guid: 4849733e4dce61c4f9f234cb7b2e1cba, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: edaef968868e1424ca19f1e858eaaac3, type: 3}
+  backArtwork: {fileID: 2800000, guid: 2e4e6148cb563aa41b11a33f50754eda, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 2234142673580721231, guid: 352bf4bb4c4b2d84983b9a81408fae51, type: 3}
+  - {fileID: 2352347103983489777, guid: f808aa799ac808346b8240d6cfe4e90b, type: 3}
+  - {fileID: 5850554745438940087, guid: 55248c035b8fe3f4089a4aba9c998b1d, type: 3}
+  - {fileID: 5700380267490994046, guid: 4c3568e2a4695484c85e1caefab80299, type: 3}
+  - {fileID: 880369878134244582, guid: 5160e9309e0b6094898740f475d33bd2, type: 3}
+  - {fileID: 6215089575375084091, guid: a09fa765fa3766249a9f0fa30b5e3777, type: 3}
+  - {fileID: 4871205993733995307, guid: 007c1cfe123264d4a8b05974dea3264c, type: 3}
+  - {fileID: 7662445139184202928, guid: 998ab781654071844af5ce219094835e, type: 3}
+  - {fileID: 2870328136933080906, guid: 46706107cb1d39d46bf64b62431c1158, type: 3}
+  - {fileID: 5568043851337841646, guid: 2c457a50aef20fa49a4a4a72d2cb6b54, type: 3}
+  - {fileID: 1308092048155017899, guid: fb127b3d3a4f2c940b8624d6aa94142d, type: 3}
+  - {fileID: 4582931314283715831, guid: 367cb2dfd50367846b681af7d7c56bd1, type: 3}
+  - {fileID: 7246088206518506111, guid: ef518961afbf8204290be6a544b2b7de, type: 3}
+  - {fileID: 9011939425794046532, guid: ecb0a3004d7feda49b641b71d30f4ad0, type: 3}
+  - {fileID: 696952825499346969, guid: 3e33ebde6846aa541888899768c938ee, type: 3}
+  - {fileID: 5951384405303112971, guid: 68c602a22fcda154e89dfbbc55c92230, type: 3}
+  - {fileID: 5737390582869576258, guid: 965c56644383b7245872f00bb593f6d0, type: 3}
+  - {fileID: 3680775257420365418, guid: 504ff76dddefb34408738e4fdfb6f50f, type: 3}
+  - {fileID: 1177916270987850659, guid: eb37db22af8aba548b6cd2a98c47e2a4, type: 3}
+  - {fileID: 4802934347249950689, guid: 466a5da20835443459902d2919a67d00, type: 3}
+  - {fileID: 3489835085360743334, guid: 8faea3d00ebc6974cac184e89ccb45be, type: 3}
+  - {fileID: 2671096839353140454, guid: d5bf0b1a73747044f9f3b69a1231c171, type: 3}
+  - {fileID: 1010293040822201012, guid: 13ec8a43700aae443a9716b27608fcd4, type: 3}
+  - {fileID: 8802048391131372895, guid: 388c3438a2459374abfccb20aad5f9a6, type: 3}
+  - {fileID: 2071849927820964494, guid: f8c166f5f61ee534a8a23c8dae8f4fed, type: 3}
+  - {fileID: 3764240307307506910, guid: 12f3c5777506fc243afaa5363855cfaf, type: 3}
+  - {fileID: 4865108480768013637, guid: b4e33bf51cb681545abed5962395f836, type: 3}
+  - {fileID: 1799752389762986457, guid: a514e365e397426489f1111cfa7203ac, type: 3}
+  - {fileID: 184242980826933396, guid: 0bbc3faff7a59db49bd3b7c3fd79a0c7, type: 3}
+  - {fileID: 3107264536182376685, guid: 064acb5a6755a104bb7e50aad5af7a7d, type: 3}

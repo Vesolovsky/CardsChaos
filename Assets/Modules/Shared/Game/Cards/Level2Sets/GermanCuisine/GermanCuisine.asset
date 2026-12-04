@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: GermanCuisine
+  m_EditorClassIdentifier: 
+  setId: GermanCuisine
+  setName: German cuisine
+  icon: {fileID: 21300000, guid: 0c9f1b5cbf79a2749bd119d53ab624c9, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: 723a97ed324509b40a269e12fbc94930, type: 3}
+  backArtwork: {fileID: 2800000, guid: 4cd83b22c6ceeb444896110112033a79, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 4919626170738140317, guid: 655c23b874f9fc044a42b83edf26144e, type: 3}
+  - {fileID: 5349031982239670442, guid: 0a77546faf4a5ec498c1a16de1e5c31b, type: 3}
+  - {fileID: 2919872544713706581, guid: c696bef193124db43824b2bd92bb61b5, type: 3}
+  - {fileID: 8257736841912053428, guid: 67e0789e1b47a8e46834839b93c4b646, type: 3}
+  - {fileID: 7915095796064265689, guid: db329c5978b72c744b560831d2bdb973, type: 3}
+  - {fileID: 1012960746857513890, guid: e1c2e90c08260dc40a423e6ad0042598, type: 3}
+  - {fileID: 2848507755565411702, guid: 222f86894d3733e48b931316aaa0a950, type: 3}
+  - {fileID: 5264160213905922546, guid: 047f649ca2a5d634db65da5cfd1f55be, type: 3}
+  - {fileID: 4136540365305658438, guid: a230aa9fae3217a4590ff93193afebd0, type: 3}
+  - {fileID: 449740779659239534, guid: 055b54b210824ac449fb057d9f3c4e76, type: 3}
+  - {fileID: 8165412311404582661, guid: 17103fe0d0b43e04e8f4a76a0f38bd92, type: 3}
+  - {fileID: 4663593941934428247, guid: caa22dae45f2adf4687c7ffd16da3ddd, type: 3}
+  - {fileID: 191558626977904743, guid: befd6ecb44c45fc4db6e86f7726a4ff9, type: 3}
+  - {fileID: 1873957325432518049, guid: c82c82c3f2e02994689ad5a1c118b2e2, type: 3}
+  - {fileID: 8242894854369167188, guid: 2029cb6096cc6e84f9b62e89b69aa406, type: 3}
+  - {fileID: 7642027456590215948, guid: 61d49de837176b1438a9647a87d91146, type: 3}
+  - {fileID: 706067357641440814, guid: 0cc33a12f77d1af4f97e3707481f923a, type: 3}
+  - {fileID: 8805085643266612756, guid: bc52f8030ef23204bbbd24efdbc37f3d, type: 3}
+  - {fileID: 1428967289818533282, guid: 88f84f1d33a9fa640b043cdd2ec998ef, type: 3}
+  - {fileID: 2352194555112264819, guid: b1e73e5eb9661904d82c0c2ae0573105, type: 3}

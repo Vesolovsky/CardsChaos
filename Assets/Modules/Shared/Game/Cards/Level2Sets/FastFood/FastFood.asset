@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: FastFood
+  m_EditorClassIdentifier: 
+  setId: FastFood
+  setName: Fast food
+  icon: {fileID: 21300000, guid: 08270dea3921ae74d864c614f0e2898b, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: 4b2aab5597b7ae64c944e6e866d46a50, type: 3}
+  backArtwork: {fileID: 2800000, guid: 166550224f0b0f54da0e1a79fd18b23c, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 5808940002022703084, guid: 712c4dd8060aa5c4c90646737b5dac15, type: 3}
+  - {fileID: 7056621245253594258, guid: 91aa5e974738d4f47a25e688f34becb7, type: 3}
+  - {fileID: 5276794062707331046, guid: 4d809e6ad4451224e8bc783e6b193dc8, type: 3}
+  - {fileID: 7663081257593105888, guid: 10248cadd8fedd64dae0ca34a85e57a7, type: 3}
+  - {fileID: 5507757929821082979, guid: 2383f6d6df6b93c4ea849e0e11b8b4d0, type: 3}
+  - {fileID: 2623719680469671061, guid: 582cd2d7708b7ee4b8adb2a6ead2fed8, type: 3}
+  - {fileID: 6910540305564450899, guid: d26b9864ad1b09f4a992b450c91a2b09, type: 3}
+  - {fileID: 2147263332750530190, guid: 40a7f2860fdd10a47a815fb7aa86c4c7, type: 3}
+  - {fileID: 2093613325280017621, guid: 367a50fc5b1fc534281c018f93f5351b, type: 3}
+  - {fileID: 3354053240378175227, guid: 95d788d11669afb4b97aa539e0fbb03d, type: 3}
+  - {fileID: 2755956957847642060, guid: 19ec9c92824ca304c92e503648aedeff, type: 3}
+  - {fileID: 4163517945052852707, guid: 620a9c204b71872478f6f0af476dca70, type: 3}
+  - {fileID: 3636958607232809954, guid: 7510a43ce8994974ba0eb0a6c392cece, type: 3}
+  - {fileID: 6366099151842126772, guid: d8682a76ae4e745419236c12d906b627, type: 3}
+  - {fileID: 327443404923806483, guid: 78b8ff5b66fc33a478cf68c23e1a605a, type: 3}
+  - {fileID: 2644303972861794280, guid: 4c1ebb9ad331a1f4ca41cbea6fb5ce24, type: 3}
+  - {fileID: 1558660952216981437, guid: 5f9f428544735b84b913c2e118045545, type: 3}
+  - {fileID: 2781623149407187872, guid: 96186cf906e74184fad4b53e886a52ba, type: 3}
+  - {fileID: 773982288972590868, guid: 36ed6a6489d80bb46b081f1c87ff2d9d, type: 3}
+  - {fileID: 7205775835243836052, guid: cfc394914368ec24193ceb86ca59a484, type: 3}
+  - {fileID: 5374628073974927398, guid: 9b252de910512dc4c8564ce7824209f0, type: 3}
+  - {fileID: 525847311944122716, guid: 0fda21522bee01d45a4aeaff35e1529d, type: 3}
+  - {fileID: 28666633479308264, guid: 80a8b45f0ee376742887ddff60561088, type: 3}
+  - {fileID: 7384736332737536488, guid: ef72149186589f4448c6f271a40f9d7b, type: 3}
+  - {fileID: 5743513466120280028, guid: 2405e22699cb3c541b07569942a4262a, type: 3}
+  - {fileID: 996591225288002136, guid: 2283783929405694091e2ca3a3498841, type: 3}
+  - {fileID: 7753915073490460980, guid: 773fb1724f30379459e3912cf05d4b3e, type: 3}
+  - {fileID: 6071223193657612943, guid: efcc229724d4cc14bbee3567a74adad3, type: 3}
+  - {fileID: 8391604592955261379, guid: 24850b98561a4284187f66b1abc8021e, type: 3}
+  - {fileID: 7938105886570829065, guid: 66587da6b8bac0541a1cb35655dc718b, type: 3}

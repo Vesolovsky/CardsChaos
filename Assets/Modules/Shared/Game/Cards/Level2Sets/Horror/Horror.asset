@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: Horror
+  m_EditorClassIdentifier: 
+  setId: Horror
+  setName: Horror
+  icon: {fileID: 21300000, guid: 349a41a4cb0300440abb02bc14bd36fa, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: 998f4883b7a64ec41ad7dca676286423, type: 3}
+  backArtwork: {fileID: 2800000, guid: c1bd1b4121661244faa0d9575ece02a7, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 1235866444759141306, guid: cf029d81c8a47f3428417f7906809419, type: 3}
+  - {fileID: 6508375674883726579, guid: b8d1544c840d57d43891144412dd1156, type: 3}
+  - {fileID: 3526310030262705327, guid: 9d4bc21d4e6ec0b43b27fe5c7472fe29, type: 3}
+  - {fileID: 7783170685838142622, guid: e1ba18911399d6743920282b962979af, type: 3}
+  - {fileID: 3663983319113452674, guid: af93a13ec7a9b9b44acf804187e1f2df, type: 3}
+  - {fileID: 3917689068766357842, guid: c9ccde9030374944aaf0a7e8d9f1b91d, type: 3}
+  - {fileID: 5450510115661874610, guid: 51f3390e8a5785046b8e66d522cc15cf, type: 3}
+  - {fileID: 4718652307651965984, guid: 27d4793108f38f948a9cdabc687960ac, type: 3}
+  - {fileID: 6840583528413524184, guid: 0584fd085a58eaf498d2d9305fc6e344, type: 3}
+  - {fileID: 1768895647101346633, guid: 629e512e3188bb14d8fba2ea6bee88af, type: 3}
+  - {fileID: 2472973217406194972, guid: bcc645bfae957644abc4603619d6abfb, type: 3}
+  - {fileID: 405824264198123188, guid: 3e8d9ac7b64bfcb47b4b65acb7ff1865, type: 3}
+  - {fileID: 28631391286417845, guid: e172d1350528e84429410aa6be5e4acb, type: 3}
+  - {fileID: 1171251110079015985, guid: 897614f326196a14ea64b447dc53c501, type: 3}
+  - {fileID: 4941236245556409390, guid: 5198199ab77a3d54e8c64f3a376e0872, type: 3}
+  - {fileID: 265719177878985037, guid: 9c739296f34a35c4c9cb175349f4cea1, type: 3}
+  - {fileID: 5720438904183270585, guid: 98e379ad18c66ab46855542ecfb60c8b, type: 3}
+  - {fileID: 3012399409982758437, guid: 765c92ca1f92ea4459ddbeb6a665f569, type: 3}
+  - {fileID: 9102122227583852206, guid: 3d69a283e2944a644b53f8d30f0a8292, type: 3}
+  - {fileID: 720805807537463363, guid: 3a33d6e0106c1f84a95a311eb134a4a3, type: 3}

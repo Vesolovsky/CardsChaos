@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: ChristmasInThe90s
+  m_EditorClassIdentifier: 
+  setId: ChristmasInThe90s
+  setName: Christmas in the 90s
+  icon: {fileID: 21300000, guid: 500dcdaaa3c0cfa4e9e7d2a960a66094, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: 898c8477ef752b74aa110ef75b632b61, type: 3}
+  backArtwork: {fileID: 2800000, guid: b6d2536df2b2c65419e57baee445082b, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 2432292778638975563, guid: f7a0dad2835331940a00b6f515b6dd14, type: 3}
+  - {fileID: 5199569517595540410, guid: cd8f1f93195c9964882f2fcdc7976427, type: 3}
+  - {fileID: 762085213077519016, guid: 21f8b9f8de7132c4a9091b4d89078861, type: 3}
+  - {fileID: 731310686372528775, guid: e63eb7d6eb0ab4c46af4963dd3788044, type: 3}
+  - {fileID: 7441297359998418448, guid: b6bc62a3c2126fa4a9d5e5e443135d3c, type: 3}
+  - {fileID: 517196463414130841, guid: 8dcc5975f56e6384e8a1bc2b57d5895a, type: 3}
+  - {fileID: 7470260933806847430, guid: c49bf7aa414043d4ca39e78f5e014259, type: 3}
+  - {fileID: 8164448517320095723, guid: 67884a18efa91f740bde008f430a3cce, type: 3}
+  - {fileID: 3924711912120828286, guid: 86a1ebe0a07aa8d4d9aa394efa14d992, type: 3}
+  - {fileID: 7633846525640608273, guid: b5c45f23d04a627479be3349341dc375, type: 3}
+  - {fileID: 7522145601546735448, guid: e211d81b086ed6142ab2d31fce31af20, type: 3}
+  - {fileID: 7356353321985963125, guid: e7df34cd5deb5404ea39e996041b3b1d, type: 3}
+  - {fileID: 8219288453092520285, guid: 7e5acb69169bb5a42b33e8f512cab41d, type: 3}
+  - {fileID: 9096061091792806372, guid: 57e833459a5b6ea47b18dcd2519f6f1f, type: 3}
+  - {fileID: 4219709481908356419, guid: 16671f343dce2384e87e12a8580fbeeb, type: 3}
+  - {fileID: 3992450332351959881, guid: d2939e7dd2d779f49970acf398f01c68, type: 3}
+  - {fileID: 1390996320440917198, guid: b1a0ca23b13b6f045a3bcb6af0bd0c9c, type: 3}
+  - {fileID: 1582158481011034285, guid: 18b673c1c9a2a1143b3173e6b69f0794, type: 3}
+  - {fileID: 832014756704720841, guid: 6c65b9e2e5a0a4748a2edf8e96a3b4a3, type: 3}
+  - {fileID: 5924452676724099142, guid: 27f25ee9e42ddfe4784a02074353c287, type: 3}
+  - {fileID: 613935907962985650, guid: c3376ce46ab484741931430962121bd7, type: 3}
+  - {fileID: 6871649786825126587, guid: a4d1efc98a2b25548aae576fad624da0, type: 3}
+  - {fileID: 4521978776416433198, guid: a5ea3cf86448bb941a4f0985a67dcc0e, type: 3}
+  - {fileID: 8714829925298422107, guid: 9e4902a2413ca1c42bd3e07a3322d108, type: 3}
+  - {fileID: 442567407207274573, guid: 3c0becbc97b68fc4a99e188b6b9a66bc, type: 3}
+  - {fileID: 8964524461796126402, guid: 1ea04ce157c5b894f8683a73ee69167b, type: 3}
+  - {fileID: 4117362603379525873, guid: c9ad1b12f38a6bb4a8ac3e455cc7d693, type: 3}
+  - {fileID: 7224343466800700787, guid: 6d8fd04c9d72b3646a293eddec367d06, type: 3}
+  - {fileID: 7306221134195987371, guid: 642b901654c4d354d812482248fbfe08, type: 3}
+  - {fileID: 956008039043733099, guid: 15d272b9342a3a24797fa6708f8e0a98, type: 3}

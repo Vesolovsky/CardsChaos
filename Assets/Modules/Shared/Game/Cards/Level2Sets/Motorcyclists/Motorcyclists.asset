@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: Motorcyclists
+  m_EditorClassIdentifier: 
+  setId: Motorcyclists
+  setName: Motorcyclists
+  icon: {fileID: 21300000, guid: 749d43b868906ee43951815287b41759, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: 1cb4623f9b254f24cb2c291a181636a5, type: 3}
+  backArtwork: {fileID: 2800000, guid: f72561c37cc6765438f7ec92011a1ea9, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 3739649115125853266, guid: d0c94bd4cc00f1c48bdeb1c1822fb44e, type: 3}
+  - {fileID: 9110326226833088825, guid: b0d214987c0665a4bafd632c136f6ba9, type: 3}
+  - {fileID: 3370411125706432245, guid: fac71ef2bd1ad9f49818a9c9466b6190, type: 3}
+  - {fileID: 4670402486101413707, guid: 4f834013cdb38664fbfebbd24b2fc1bc, type: 3}
+  - {fileID: 773520198397354105, guid: 87c8913964174054fba4ee2966ba73d0, type: 3}
+  - {fileID: 6942145328841373401, guid: ab75ae4477d2922458314d243f0e61e2, type: 3}
+  - {fileID: 5601525044147254496, guid: 7d2964e4fb011af40babfa2a3254fdf9, type: 3}
+  - {fileID: 4520599444542688631, guid: 170e89e75e2796a4bb4f08267467cfd8, type: 3}
+  - {fileID: 9198923582127405440, guid: 64babc3c81ecabe439cb34276993d039, type: 3}
+  - {fileID: 1179555549664080784, guid: 9eb90520e913c514895eeda7ef289e66, type: 3}
+  - {fileID: 1430553421851376528, guid: 9fa93d17708dabd4c8ca49dfe0bebf01, type: 3}
+  - {fileID: 1115976932976798958, guid: 073144fd425a08d498054a0eface51c6, type: 3}
+  - {fileID: 936987102217733395, guid: 57ab395a74519524e8bb1b8d3aadac34, type: 3}
+  - {fileID: 5029691435164315185, guid: dfdec554db393ea4b86690e91380b8f1, type: 3}
+  - {fileID: 2276976061302348387, guid: ef4c596dfb5f8f342b462d82171ef498, type: 3}
+  - {fileID: 3934891887473670755, guid: e9f0dd8d6044ac4428c8cffd19fab1e7, type: 3}
+  - {fileID: 3321305736657877685, guid: 3d559a7c06dd6fe44859fdb37ce35aee, type: 3}
+  - {fileID: 3420430086383200518, guid: 22375276c68df79448cb543a3deaae52, type: 3}
+  - {fileID: 6989515159144323260, guid: 71f157b68c414fb4696767e0c9756036, type: 3}
+  - {fileID: 6878947910704238151, guid: 959d3d97730fef24f952c572972acfc3, type: 3}

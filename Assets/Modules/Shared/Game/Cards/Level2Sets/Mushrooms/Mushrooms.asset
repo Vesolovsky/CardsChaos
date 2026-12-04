@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: Mushrooms
+  m_EditorClassIdentifier: 
+  setId: Mushrooms
+  setName: Mushrooms
+  icon: {fileID: 21300000, guid: c3a31946ec7162c42b7de715bdecd572, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: c8ec591abfd835844bd999d08d67ab9d, type: 3}
+  backArtwork: {fileID: 2800000, guid: a888048a56cbfd24db56e8ab98d16cd3, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 1733092348616992013, guid: bd853ec20eb11634ea9fd3690ad016d6, type: 3}
+  - {fileID: 9150943143854936808, guid: 66496040a037d094b83527de5701bc3e, type: 3}
+  - {fileID: 8798297538425761236, guid: dc0db16f706dc8e4a9b896802a13a3aa, type: 3}
+  - {fileID: 7814936336431291064, guid: 30a31f0c4ab6d9d45856e00e6e171ad8, type: 3}
+  - {fileID: 2262118446393684386, guid: 2c1d9b0058ba72c438923d442b73af27, type: 3}
+  - {fileID: 487730111821457961, guid: db18d33d2e2775f4d96bde4ac62b066f, type: 3}
+  - {fileID: 7624096751762027233, guid: 819832f6c51abca47add7959f313e9c1, type: 3}
+  - {fileID: 1334226212977802019, guid: b5b6618efbc83cd4d9b5d964e43529e1, type: 3}
+  - {fileID: 5282055693645644251, guid: 6053481f6f95c5c47b08e5568e33e7ad, type: 3}
+  - {fileID: 3539553069868591691, guid: 67cb7c5c71c4a2b41b90102189710900, type: 3}
+  - {fileID: 381971062202641350, guid: 8e4d9d2e4f417144b993dba67a55f3d0, type: 3}
+  - {fileID: 4121686094964482156, guid: e34e4b819f4a68c43b7b61d52947b211, type: 3}
+  - {fileID: 5844134155622070484, guid: 69ef330948594904889901e7bddeca45, type: 3}
+  - {fileID: 7280166640259221953, guid: 19a77ca6ee77bc1428141434cd1f7cb9, type: 3}
+  - {fileID: 1124130936483797868, guid: e56132afeaa9a7044b511b72e40f95bc, type: 3}
+  - {fileID: 2294561109372956270, guid: 9d98df6962bc2f54a84b5328c519480b, type: 3}
+  - {fileID: 6663105988351137165, guid: 4cfd6de231394734badb76590ce6b799, type: 3}
+  - {fileID: 200235887782864378, guid: 2043b6da7820e394f9f5874cdaa22a00, type: 3}
+  - {fileID: 264105500766887226, guid: cc9b93b42e0da4c4e8bba5db2967d6a4, type: 3}
+  - {fileID: 7731064363287260059, guid: 5b3ed8ae0d06fed43bdcf4f060de4a9c, type: 3}
+  - {fileID: 3513637867628004349, guid: f2abb442477b2d44c9f5b809d5aab0c4, type: 3}
+  - {fileID: 1307342180542714823, guid: bf3a7cb349792fe43a775df0afa88206, type: 3}
+  - {fileID: 587163473404546470, guid: 29edf67f4c99c3b4691396b136b80377, type: 3}
+  - {fileID: 8538232045054535365, guid: c38024503abce9b4c926e7ab37bf566a, type: 3}
+  - {fileID: 4427951041616176860, guid: 47fb46691ff18c242bb21a42a19c9381, type: 3}
+  - {fileID: 2500011041659224670, guid: 72359c7605f98dc46a24a6a5a85b9ff7, type: 3}
+  - {fileID: 8411611185145306445, guid: 1c8766d2fdf2dc04f9b4b88b53047808, type: 3}
+  - {fileID: 6824548259328298350, guid: 22e7cbd5955a73347b5c35a0a7c13227, type: 3}
+  - {fileID: 5593843377643549888, guid: 38476f51d5417574b83a98cbf75b29ef, type: 3}
+  - {fileID: 2174346259799804899, guid: 51f344985dce3f4438a16827970c86e9, type: 3}

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: Wedding
+  m_EditorClassIdentifier: 
+  setId: Wedding
+  setName: Wedding
+  icon: {fileID: 21300000, guid: f3ab86f443b084e47842cced0f4d1eb0, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: e74a4924ac1f2e240a681fd2d36c32ec, type: 3}
+  backArtwork: {fileID: 2800000, guid: d66b204c4d710bb41a373de087ad55e9, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 2560350896433760907, guid: c67961fe52bf4c04899ea5a6b29e97e3, type: 3}
+  - {fileID: 7461849957286240087, guid: 76e09404064979c4ea3f906a375923fe, type: 3}
+  - {fileID: 718183473695473591, guid: 055b398940ec52c41b83197ad9dad63e, type: 3}
+  - {fileID: 9173200386701965343, guid: b1c1860cbd204f641b1b36a8ffac3ffd, type: 3}
+  - {fileID: 8538882114734614258, guid: 565a1bc0b65e6d44c966564d713431af, type: 3}
+  - {fileID: 1900847521036375657, guid: 356f0092d3dc38c47af11de41d89c834, type: 3}
+  - {fileID: 4087885499590282265, guid: 8f5d9ac3d1e8de6469790d92a81b6289, type: 3}
+  - {fileID: 6476165422218535597, guid: c5bd13de2fadbfe4896f8ecae17fd324, type: 3}
+  - {fileID: 8859551094948592863, guid: a1fb798f8123fca4c89161fbc404778c, type: 3}
+  - {fileID: 3765695353554700300, guid: 79d8325734d217948808563a9c5ad214, type: 3}
+  - {fileID: 2256668196590823817, guid: d52485c98803f0c4ab0855f765d4ccf3, type: 3}
+  - {fileID: 8904536741695401762, guid: d49dac078da445d4386f5bbcacb7bb86, type: 3}
+  - {fileID: 8281819492723389837, guid: 3cbbef3f21ded8f4698c19da77a7d8f4, type: 3}
+  - {fileID: 688170056018182667, guid: 0cfcbff872af530449e704e378cd13a2, type: 3}
+  - {fileID: 2884066965733396152, guid: 7af5c66f3c5a1f64891349b91064fbbc, type: 3}
+  - {fileID: 6812151467373711264, guid: e0bd98e4ead7d664b80b7d0ff051563f, type: 3}
+  - {fileID: 6905206844076359210, guid: f4855efc274f87b4db7b66cb0a98addc, type: 3}
+  - {fileID: 1589453492792566791, guid: 2cd95d5889f95f944b59c8dc48c2dde0, type: 3}
+  - {fileID: 8146416576032831509, guid: 8f659dd421899f44ca9c3c84b8f05a0e, type: 3}
+  - {fileID: 1335551286331433633, guid: eb18094c4f6afc84c95134cb4f31343d, type: 3}
+  - {fileID: 5680414127764098785, guid: ddc7b13eb9c83cb44b09cd0fbb2a41fb, type: 3}
+  - {fileID: 6950626285147901834, guid: e41b33f2edcb2bf459dc76a7c5afed9d, type: 3}
+  - {fileID: 20441324179974865, guid: cb02c5c4394839d4285fc5771b60fe82, type: 3}
+  - {fileID: 7567720976935677437, guid: c1b72590a23db004997bf1eb8122fde5, type: 3}
+  - {fileID: 9111483869399084676, guid: 48fe50c53e4a70949927b30decaeed93, type: 3}
+  - {fileID: 6271041048251389882, guid: 9bfaf37ac4242704c8679d0781b6ab23, type: 3}
+  - {fileID: 2602222974823134439, guid: fa940acd9f8de504db0f33992f983219, type: 3}
+  - {fileID: 4536147184069946948, guid: e6221e1d9f8b15b46be67b2ba9ba0f06, type: 3}
+  - {fileID: 266249314751021116, guid: da1f87886900c4b4695eaec339f8d618, type: 3}
+  - {fileID: 3856435981226487581, guid: f8f004936b8961c498905aa608861a4a, type: 3}

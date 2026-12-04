@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: MidnightMarket
+  m_EditorClassIdentifier: 
+  setId: MidnightMarket
+  setName: Midnight market
+  icon: {fileID: 21300000, guid: 9bde1d7613d85d7419905ac2dafa29b0, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: 4a39476b5aa4a6348846fe0c50ad40c7, type: 3}
+  backArtwork: {fileID: 2800000, guid: b5b1a4d411a5cea4fb0f011d672875a7, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 265493881559780586, guid: 16a46047ed38cde43b4816ca9dc79602, type: 3}
+  - {fileID: 8882901951852838407, guid: 3dbc1dd1c0672c14fa3dd4178a057c10, type: 3}
+  - {fileID: 8304088560320241028, guid: a057464cc84134d47962817777d1bb9d, type: 3}
+  - {fileID: 453401605437086150, guid: 845673c4af1ac9e449f3c2737546437e, type: 3}
+  - {fileID: 889657367833585448, guid: 01806f634710c804c9bb5e4675afbb86, type: 3}
+  - {fileID: 6083200340700556126, guid: 3aeb3fcd2acde8348af69d6fb5dcaf51, type: 3}
+  - {fileID: 1757734918432951152, guid: 0dd7dbe85462eae4193f0d5a29194a71, type: 3}
+  - {fileID: 1842578173263029019, guid: 9d1bd6941185fde428bf387dd2952f2b, type: 3}
+  - {fileID: 1694558449357571958, guid: a34c12304e802b74387752ec80866de9, type: 3}
+  - {fileID: 4065835670195818996, guid: 001316c5effcdc7468012a96dbfcf4ce, type: 3}
+  - {fileID: 1922440876745944353, guid: 0784b2b186dfda843bee65ff04fb1344, type: 3}
+  - {fileID: 6522646991454071593, guid: a77ef0502ee2261409fcff2d256e55cf, type: 3}
+  - {fileID: 7463742991986276111, guid: 4ddca0d4e4e035b4aa548670f9033a34, type: 3}
+  - {fileID: 3652314922323771937, guid: 616dceaf813a273488fb0320cbe26626, type: 3}
+  - {fileID: 1832906702164918822, guid: 2cc5282d28f373145a984eef3d153d9f, type: 3}
+  - {fileID: 3371798957399601076, guid: 85368c7b0c79727418aa727a13a1baad, type: 3}
+  - {fileID: 5884982643070035083, guid: 0031d80b163cfed459c4af4abd02b158, type: 3}
+  - {fileID: 5346422419101721027, guid: b7e748e59b81333479d3cff2464bd2f5, type: 3}
+  - {fileID: 4006310111528486318, guid: db1a3b9fc1a66cd44bc1596c69b29f9d, type: 3}
+  - {fileID: 6438386976719007226, guid: 0a6c04f5c43b9e946ad6930430608fb1, type: 3}
+  - {fileID: 4849304399596997552, guid: 9da25d2d13e86654dbcdf92b99a84441, type: 3}
+  - {fileID: 125795453421434971, guid: ef7461b374d777643903793f048ad0f8, type: 3}
+  - {fileID: 5516377719906580019, guid: ea799d4207b4e804ca06e75266106345, type: 3}
+  - {fileID: 3537408903962783362, guid: fe1b45e20c651c84cacf86da764c2360, type: 3}
+  - {fileID: 4779742421784154661, guid: a0ea97edff4ff884cafad235d8186106, type: 3}
+  - {fileID: 8695570209370203166, guid: 5028844a6065f0b48add403b515dbc56, type: 3}
+  - {fileID: 6775964248597974071, guid: 347cd2db980286743b70e81f8271fa05, type: 3}
+  - {fileID: 3410361433012086793, guid: 0284dc69b3b749f4cbc6b3755c270b86, type: 3}
+  - {fileID: 3350030064831259495, guid: 5e79743e4e1712c4fa065cc755c2bc01, type: 3}
+  - {fileID: 6581193994656487133, guid: 469b3ba26a5d9cf459d614cf8740d378, type: 3}

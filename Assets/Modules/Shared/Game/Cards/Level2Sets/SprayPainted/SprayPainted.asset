@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: SprayPainted
+  m_EditorClassIdentifier: 
+  setId: SprayPainted
+  setName: Spray painted
+  icon: {fileID: 21300000, guid: 91a5a21dc3aee884b9bc745ec999ec51, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: 52582f4ba5208e945922ea78794aec57, type: 3}
+  backArtwork: {fileID: 2800000, guid: b89bf7c0dc961874b927284caa59f8fc, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 4774770195026919807, guid: 7cc35a2e53deed644b34fc9fe564e539, type: 3}
+  - {fileID: 7216251439703458386, guid: 45aaccd4a5eca8e4dbe8c337cfe09241, type: 3}
+  - {fileID: 722148556336068283, guid: e89fd76093244dc439727284d58905e4, type: 3}
+  - {fileID: 7269845608901097704, guid: a6b0550977732e3448101eca6efa4fe1, type: 3}
+  - {fileID: 3650414404098629151, guid: a3c7cd08fbf67de41a12ca06670fa226, type: 3}
+  - {fileID: 5115259112719844782, guid: d9d45cb5390fc8d4ba5ee4ed99145428, type: 3}
+  - {fileID: 6332395774114229108, guid: a6cf3550fbbc36547b361232bfbbd898, type: 3}
+  - {fileID: 883858542405491043, guid: fc328ba95baa0374ab940c0ff3432781, type: 3}
+  - {fileID: 6408872082380400517, guid: 80d9ed396cf99fc47831aa98e1a36cac, type: 3}
+  - {fileID: 1634923693279154670, guid: 3e0adbb2e9f51294c813e00203fc5568, type: 3}
+  - {fileID: 3568060432066279245, guid: 954bf3d7cd036e640b5ed2ef2abcf6cf, type: 3}
+  - {fileID: 6240764105625838250, guid: 20b65311bd9aab1479df37656cb16266, type: 3}
+  - {fileID: 807580422971927883, guid: eef2fe164cfc76143a10142096516e6e, type: 3}
+  - {fileID: 7248081479398266684, guid: 91196b7c41a4bad4ab07739a90fb9617, type: 3}
+  - {fileID: 2347422409124941173, guid: b123d4bb019229440b5f440a07ae1fc1, type: 3}
+  - {fileID: 392250456766361401, guid: e918b912ce2ff404090296abaf218796, type: 3}
+  - {fileID: 6318150698002351260, guid: fc7150efaa4b24e43946e6d603c29c74, type: 3}
+  - {fileID: 5944052964925529875, guid: 3f45cab3b8ab2e04c95d3214985246a0, type: 3}
+  - {fileID: 3531353544010949562, guid: 7a9e54b4d483eb940be5cc231cad8465, type: 3}
+  - {fileID: 3387825850895399558, guid: 4ef782b8fdc2ee241824046296e56149, type: 3}

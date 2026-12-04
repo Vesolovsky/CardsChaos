@@ -1704,39 +1704,39 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580400
-    m_Localized: "Od\u0142o\u017cone duble"
+    m_Localized: "Od\u0142o\u017Cone duble"
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580401
-    m_Localized: "Stare czasy"
+    m_Localized: Stare czasy
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580402
-    m_Localized: "Poka\u017c im album"
+    m_Localized: "Poka\u017C im album"
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580403
-    m_Localized: "Ta jedna karta"
+    m_Localized: Ta jedna karta
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580404
-    m_Localized: "Od Theo"
+    m_Localized: Od Theo
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580405
-    m_Localized: "Po powrocie"
+    m_Localized: Po powrocie
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580406
-    m_Localized: "Stolik zaczeka"
+    m_Localized: Stolik zaczeka
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580407
-    m_Localized: "Pierwsze strony"
+    m_Localized: Pierwsze strony
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580408
-    m_Localized: "Jeszcze jedno pytanie"
+    m_Localized: Jeszcze jedno pytanie
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580409
@@ -1752,87 +1752,191 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580412
-    m_Localized: "Odpowied\u017a"
+    m_Localized: "Odpowied\u017A"
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580413
-    m_Localized: "Ostatnia wiadomo\u015b\u0107"
+    m_Localized: "Ostatnia wiadomo\u015B\u0107"
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580414
-    m_Localized: "Wszystkie na miejscu"
+    m_Localized: Wszystkie na miejscu
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580415
-    m_Localized: "Grand Collector"
+    m_Localized: Grand Collector
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580416
-    m_Localized: "Theo,\n\nPrzejrza\u0142em twoj\u0105 list\u0119 i od\u0142o\u017cy\u0142em trzy brakuj\u0105ce karty. Wezm\u0119 je na nast\u0119pne spotkanie.\n\nMira te\u017c dostanie swoj\u0105 kopert\u0119. Chyba sp\u0119dzam ostatnio wi\u0119cej czasu na kompletowaniu waszych zestaw\u00f3w ni\u017c w\u0142asnych.\n\nPami\u0119tasz nasz\u0105 pierwsz\u0105 wymian\u0119? Przez p\u00f3\u0142 wieczoru przekonywa\u0142e\u015b mnie, \u017ce tw\u00f3j zagi\u0119ty dubel jest rzadszy, bo drugiego tak zagi\u0119tego nikt nie ma.\n\nNadal go trzymam. W albumie wygl\u0105da ca\u0142kiem dumnie."
+    m_Localized: "Theo,\n\nPrzejrza\u0142em twoj\u0105 list\u0119 i od\u0142o\u017Cy\u0142em
+      trzy brakuj\u0105ce karty. Wezm\u0119 je na nast\u0119pne spotkanie.\n\nMira
+      te\u017C dostanie swoj\u0105 kopert\u0119. Chyba sp\u0119dzam ostatnio wi\u0119cej
+      czasu na kompletowaniu waszych zestaw\xF3w ni\u017C w\u0142asnych.\n\nPami\u0119tasz
+      nasz\u0105 pierwsz\u0105 wymian\u0119? Przez p\xF3\u0142 wieczoru przekonywa\u0142e\u015B
+      mnie, \u017Ce tw\xF3j zagi\u0119ty dubel jest rzadszy, bo drugiego tak zagi\u0119tego
+      nikt nie ma.\n\nNadal go trzymam. W albumie wygl\u0105da ca\u0142kiem dumnie."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580417
-    m_Localized: "Dzi\u0119ki za duble. Znowu pami\u0119ta\u0142e\u015b, czego mi brakuje.\n\nWyci\u0105gn\u0105\u0142em ostatnio nasz pierwszy spis kart. Mieli\u015bmy prawie tyle samo. Teraz na spotkaniach wszyscy pytaj\u0105 o twoj\u0105 kolekcj\u0119, a mnie prosz\u0105, \u017cebym ci co\u015b przekaza\u0142.\n\nTroch\u0119 t\u0119skni\u0119 za tymi wieczorami, kiedy obaj mieli\u015bmy po p\u00f3\u0142 pustego albumu.\n\nNa nast\u0119pne spotkanie wezm\u0119 co\u015b dla ciebie. W ko\u0144cu te\u017c powinienem czasem pami\u0119ta\u0107."
+    m_Localized: "Dzi\u0119ki za duble. Znowu pami\u0119ta\u0142e\u015B, czego mi
+      brakuje.\n\nWyci\u0105gn\u0105\u0142em ostatnio nasz pierwszy spis kart. Mieli\u015Bmy
+      prawie tyle samo. Teraz na spotkaniach wszyscy pytaj\u0105 o twoj\u0105 kolekcj\u0119,
+      a mnie prosz\u0105, \u017Cebym ci co\u015B przekaza\u0142.\n\nTroch\u0119 t\u0119skni\u0119
+      za tymi wieczorami, kiedy obaj mieli\u015Bmy po p\xF3\u0142 pustego albumu.\n\nNa
+      nast\u0119pne spotkanie wezm\u0119 co\u015B dla ciebie. W ko\u0144cu te\u017C
+      powinienem czasem pami\u0119ta\u0107."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580418
-    m_Localized: "Na ostatnim spotkaniu pad\u0142a twoja kandydatura do tytu\u0142u Grand Collectora.\n\nTak, twoja. Przywie\u017a wreszcie ten nowy album i poka\u017c, nad czym pracujesz. Kilka os\u00f3b wci\u0105\u017c pami\u0119ta, \u017ce domkn\u0119\u0142o swoje zestawy dzi\u0119ki tobie. Teraz chc\u0105 zobaczy\u0107 twoje.\n\nWiem, \u017ce zaraz napiszesz mi o wszystkich brakuj\u0105cych kartach. Znam t\u0119 list\u0119. Znam te\u017c cz\u0142owieka, kt\u00f3ry potrafi opowiada\u0107 przez godzin\u0119 o jednej ilustracji.\n\nPrzyjed\u017a. Ch\u0119tnie znowu go pos\u0142uchamy."
+    m_Localized: "Na ostatnim spotkaniu pad\u0142a twoja kandydatura do tytu\u0142u
+      Grand Collectora.\n\nTak, twoja. Przywie\u017A wreszcie ten nowy album i poka\u017C,
+      nad czym pracujesz. Kilka os\xF3b wci\u0105\u017C pami\u0119ta, \u017Ce domkn\u0119\u0142o
+      swoje zestawy dzi\u0119ki tobie. Teraz chc\u0105 zobaczy\u0107 twoje.\n\nWiem,
+      \u017Ce zaraz napiszesz mi o wszystkich brakuj\u0105cych kartach. Znam t\u0119
+      list\u0119. Znam te\u017C cz\u0142owieka, kt\xF3ry potrafi opowiada\u0107 przez
+      godzin\u0119 o jednej ilustracji.\n\nPrzyjed\u017A. Ch\u0119tnie znowu go pos\u0142uchamy."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580419
-    m_Localized: "Theo,\n\nWiem, jak bardzo chcia\u0142by\u015b mie\u0107 t\u0119 unikatow\u0105 kart\u0119, ale chc\u0119 j\u0105 zachowa\u0107. Czeka\u0142em na ni\u0105 latami. Teraz za ka\u017cdym razem otwieram nowy album w\u0142a\u015bnie na tej stronie.\n\nMam nadziej\u0119, \u017ce rozumiesz.\n\nTwoje duble ju\u017c spakowa\u0142em. Dopisa\u0142em te\u017c do swojej listy zestaw, kt\u00f3rego szukasz. B\u0119d\u0119 o niego pyta\u0142 na spotkaniu w sobot\u0119.\n\nOby\u015b wreszcie m\u00f3g\u0142 zamkn\u0105\u0107 ten ostatni pusty rz\u0105d."
+    m_Localized: "Theo,\n\nWiem, jak bardzo chcia\u0142by\u015B mie\u0107 t\u0119
+      unikatow\u0105 kart\u0119, ale chc\u0119 j\u0105 zachowa\u0107. Czeka\u0142em
+      na ni\u0105 latami. Teraz za ka\u017Cdym razem otwieram nowy album w\u0142a\u015Bnie
+      na tej stronie.\n\nMam nadziej\u0119, \u017Ce rozumiesz.\n\nTwoje duble ju\u017C
+      spakowa\u0142em. Dopisa\u0142em te\u017C do swojej listy zestaw, kt\xF3rego
+      szukasz. B\u0119d\u0119 o niego pyta\u0142 na spotkaniu w sobot\u0119.\n\nOby\u015B
+      wreszcie m\xF3g\u0142 zamkn\u0105\u0107 ten ostatni pusty rz\u0105d."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580420
-    m_Localized: "Strasznie mi przykro. Nie mog\u0119 uwierzy\u0107, \u017ce kto\u015b w\u0142ama\u0142 si\u0119 do ciebie i porozrzuca\u0142 karty po ca\u0142ym mieszkaniu.\n\nPami\u0119tam, jak jeszcze w zesz\u0142ym tygodniu pokazywa\u0142e\u015b mi ten nowy album. Gdyby czego\u015b brakowa\u0142o, daj mi zna\u0107. Przejrz\u0119 swoje duble.\n\nWiem, ile czasu po\u015bwi\u0119ci\u0142e\u015b tej kolekcji. Napisz, kiedy b\u0119dziesz mia\u0142 na to si\u0142\u0119."
+    m_Localized: "Strasznie mi przykro. Nie mog\u0119 uwierzy\u0107, \u017Ce kto\u015B
+      w\u0142ama\u0142 si\u0119 do ciebie i porozrzuca\u0142 karty po ca\u0142ym
+      mieszkaniu.\n\nPami\u0119tam, jak jeszcze w zesz\u0142ym tygodniu pokazywa\u0142e\u015B
+      mi ten nowy album. Gdyby czego\u015B brakowa\u0142o, daj mi zna\u0107. Przejrz\u0119
+      swoje duble.\n\nWiem, ile czasu po\u015Bwi\u0119ci\u0142e\u015B tej kolekcji.
+      Napisz, kiedy b\u0119dziesz mia\u0142 na to si\u0142\u0119."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580421
-    m_Localized: "Miro,\n\nKiedy wr\u00f3ci\u0142em ze spotkania, karty le\u017ca\u0142y wsz\u0119dzie. Kto\u015b opr\u00f3\u017cni\u0142 album i przeszuka\u0142 pude\u0142ka we wszystkich pokojach.\n\nRozpoznaj\u0119 je z daleka. T\u0119 dosta\u0142em od ciebie. Tamtej szuka\u0142em dwa lata. Na razie trudno mi na nie patrze\u0107.\n\nProsz\u0119, uprzed\u017a pozosta\u0142ych, \u017ce wycofuj\u0119 si\u0119 z pokazu kolekcji.\n\nTheo ju\u017c napisa\u0142. Dobrze, \u017ce mam was oboje. Sam chyba po prostu zamkn\u0105\u0142bym drzwi i zostawi\u0142 to wszystko."
+    m_Localized: "Miro,\n\nKiedy wr\xF3ci\u0142em ze spotkania, karty le\u017Ca\u0142y
+      wsz\u0119dzie. Kto\u015B opr\xF3\u017Cni\u0142 album i przeszuka\u0142 pude\u0142ka
+      we wszystkich pokojach.\n\nRozpoznaj\u0119 je z daleka. T\u0119 dosta\u0142em
+      od ciebie. Tamtej szuka\u0142em dwa lata. Na razie trudno mi na nie patrze\u0107.\n\nProsz\u0119,
+      uprzed\u017A pozosta\u0142ych, \u017Ce wycofuj\u0119 si\u0119 z pokazu kolekcji.\n\nTheo
+      ju\u017C napisa\u0142. Dobrze, \u017Ce mam was oboje. Sam chyba po prostu zamkn\u0105\u0142bym
+      drzwi i zostawi\u0142 to wszystko."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580422
-    m_Localized: "Przeczyta\u0142am tw\u00f3j list o w\u0142amaniu. Bardzo mi przykro.\n\nPowiadomi\u0142am pozosta\u0142ych, \u017ce potrzebujesz czasu. Sprawa tytu\u0142u i pokaz kolekcji mog\u0105 zaczeka\u0107.\n\nPami\u0119tam, jak d\u0142ugo cieszy\u0142e\u015b si\u0119 z pierwszego uko\u0144czonego zestawu. Przez tydzie\u0144 dostawa\u0142am od ciebie kolejne opisy tej samej strony albumu.\n\nJe\u015bli zechcesz zacz\u0105\u0107 zbiera\u0107, napisz mi, na kt\u00f3r\u0105 kart\u0119 trafisz najpierw. Ch\u0119tnie przeczytam jej histori\u0119 jeszcze raz."
+    m_Localized: "Przeczyta\u0142am tw\xF3j list o w\u0142amaniu. Bardzo mi przykro.\n\nPowiadomi\u0142am
+      pozosta\u0142ych, \u017Ce potrzebujesz czasu. Sprawa tytu\u0142u i pokaz kolekcji
+      mog\u0105 zaczeka\u0107.\n\nPami\u0119tam, jak d\u0142ugo cieszy\u0142e\u015B
+      si\u0119 z pierwszego uko\u0144czonego zestawu. Przez tydzie\u0144 dostawa\u0142am
+      od ciebie kolejne opisy tej samej strony albumu.\n\nJe\u015Bli zechcesz zacz\u0105\u0107
+      zbiera\u0107, napisz mi, na kt\xF3r\u0105 kart\u0119 trafisz najpierw. Ch\u0119tnie
+      przeczytam jej histori\u0119 jeszcze raz."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580423
-    m_Localized: "Theo,\n\nMam ju\u017c kilka pe\u0142nych stron. Dzisiaj znalaz\u0142em nawet tego twojego zagi\u0119tego dubla. Nadal pasuje w to samo miejsce.\n\nOdnalaz\u0142y si\u0119 te\u017c karty, kt\u00f3re dla ciebie od\u0142o\u017cy\u0142em. Zostawi\u0119 je w kopercie, jak zwykle.\n\nPr\u00f3buj\u0119 przesta\u0107 my\u015ble\u0107 o cz\u0142owieku, kt\u00f3ry to zrobi\u0142. Po ka\u017cdej wiadomo\u015bci \u0142atwiej mi wr\u00f3ci\u0107 do albumu.\n\nDzi\u0119kuj\u0119, \u017ce si\u0119 odzywasz. Tobie mog\u0119 napisa\u0107 nawet o jednej podniesionej karcie i wiem, \u017ce zrozumiesz."
+    m_Localized: "Theo,\n\nMam ju\u017C kilka pe\u0142nych stron. Dzisiaj znalaz\u0142em
+      nawet tego twojego zagi\u0119tego dubla. Nadal pasuje w to samo miejsce.\n\nOdnalaz\u0142y
+      si\u0119 te\u017C karty, kt\xF3re dla ciebie od\u0142o\u017Cy\u0142em. Zostawi\u0119
+      je w kopercie, jak zwykle.\n\nPr\xF3buj\u0119 przesta\u0107 my\u015Ble\u0107
+      o cz\u0142owieku, kt\xF3ry to zrobi\u0142. Po ka\u017Cdej wiadomo\u015Bci \u0142atwiej
+      mi wr\xF3ci\u0107 do albumu.\n\nDzi\u0119kuj\u0119, \u017Ce si\u0119 odzywasz.
+      Tobie mog\u0119 napisa\u0107 nawet o jednej podniesionej karcie i wiem, \u017Ce
+      zrozumiesz."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580424
-    m_Localized: "Ciesz\u0119 si\u0119, \u017ce zn\u00f3w zbierasz.\n\nCzy odnalaz\u0142e\u015b ju\u017c tamt\u0105 unikatow\u0105 kart\u0119? Wiem, jak wiele dla ciebie znaczy. Ci\u0105gle o niej my\u015bl\u0119.\n\nMo\u017ce wci\u0105\u017c le\u017cy w\u015br\u00f3d pozosta\u0142ych. Chcia\u0142bym, \u017ceby\u015b m\u00f3g\u0142 mie\u0107 pewno\u015b\u0107, \u017ce niczego ci nie zabrano.\n\nZacz\u0105\u0142em odpisywa\u0107 na twoj\u0105 ostatni\u0105 wiadomo\u015b\u0107 kilka razy. Dzi\u0119kujesz mi za wsparcie, a ja siedz\u0119 nad pust\u0105 kartk\u0105.\n\nNapisz\u0119 jeszcze."
+    m_Localized: "Ciesz\u0119 si\u0119, \u017Ce zn\xF3w zbierasz.\n\nCzy odnalaz\u0142e\u015B
+      ju\u017C tamt\u0105 unikatow\u0105 kart\u0119? Wiem, jak wiele dla ciebie znaczy.
+      Ci\u0105gle o niej my\u015Bl\u0119.\n\nMo\u017Ce wci\u0105\u017C le\u017Cy
+      w\u015Br\xF3d pozosta\u0142ych. Chcia\u0142bym, \u017Ceby\u015B m\xF3g\u0142
+      mie\u0107 pewno\u015B\u0107, \u017Ce niczego ci nie zabrano.\n\nZacz\u0105\u0142em
+      odpisywa\u0107 na twoj\u0105 ostatni\u0105 wiadomo\u015B\u0107 kilka razy.
+      Dzi\u0119kujesz mi za wsparcie, a ja siedz\u0119 nad pust\u0105 kartk\u0105.\n\nNapisz\u0119
+      jeszcze."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580425
-    m_Localized: "To ja w\u0142ama\u0142em si\u0119 do twojego mieszkania.\n\nWiedzia\u0142em, \u017ce w sobot\u0119 b\u0119dziesz na spotkaniu. Chcia\u0142em ukra\u015b\u0107 t\u0119 unikatow\u0105 kart\u0119. Opr\u00f3\u017cni\u0142em album, potem przeszukiwa\u0142em kolejne pude\u0142ka i pokoje. Nie znalaz\u0142em jej.\n\nZazdro\u015bci\u0142em ci kolekcji, uznania, nawet tego, \u017ce wszyscy prosz\u0105 ci\u0119 o rad\u0119. Wmawia\u0142em sobie, \u017ce przy tylu kartach jednej prawie nie zauwa\u017cysz.\n\nPotem napisa\u0142em, jak bardzo ci wsp\u00f3\u0142czuj\u0119.\n\nPo twoim ostatnim li\u015bcie, w kt\u00f3rym znowu od\u0142o\u017cy\u0142e\u015b dla mnie duble, nie potrafi\u0119 d\u0142u\u017cej udawa\u0107."
+    m_Localized: "To ja w\u0142ama\u0142em si\u0119 do twojego mieszkania.\n\nWiedzia\u0142em,
+      \u017Ce w sobot\u0119 b\u0119dziesz na spotkaniu. Chcia\u0142em ukra\u015B\u0107
+      t\u0119 unikatow\u0105 kart\u0119. Opr\xF3\u017Cni\u0142em album, potem przeszukiwa\u0142em
+      kolejne pude\u0142ka i pokoje. Nie znalaz\u0142em jej.\n\nZazdro\u015Bci\u0142em
+      ci kolekcji, uznania, nawet tego, \u017Ce wszyscy prosz\u0105 ci\u0119 o rad\u0119.
+      Wmawia\u0142em sobie, \u017Ce przy tylu kartach jednej prawie nie zauwa\u017Cysz.\n\nPotem
+      napisa\u0142em, jak bardzo ci wsp\xF3\u0142czuj\u0119.\n\nPo twoim ostatnim
+      li\u015Bcie, w kt\xF3rym znowu od\u0142o\u017Cy\u0142e\u015B dla mnie duble,
+      nie potrafi\u0119 d\u0142u\u017Cej udawa\u0107."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580426
-    m_Localized: "Miro,\n\nTheo przyzna\u0142 si\u0119 do w\u0142amania. Chcia\u0142 zabra\u0107 mi t\u0119 jedn\u0105 kart\u0119.\n\nCzytam jego pierwsz\u0105 wiadomo\u015b\u0107 i nie rozumiem, jak m\u00f3g\u0142 j\u0105 napisa\u0107. Opowiada\u0142em mu, co zasta\u0142em. Dzi\u0119kowa\u0142em, \u017ce si\u0119 odezwa\u0142. Wiedzia\u0142 przez ca\u0142y czas.\n\nWczoraj znalaz\u0142em kolejne duble i odruchowo pomy\u015bla\u0142em, \u017ce jeden b\u0119dzie dla niego.\n\nOd\u0142o\u017cy\u0142em kart\u0119 z powrotem. Album le\u017cy zamkni\u0119ty.\n\nNie wiem ju\u017c, ilu znajomych przychodzi\u0142o do mnie po prostu po karty."
+    m_Localized: "Miro,\n\nTheo przyzna\u0142 si\u0119 do w\u0142amania. Chcia\u0142
+      zabra\u0107 mi t\u0119 jedn\u0105 kart\u0119.\n\nCzytam jego pierwsz\u0105
+      wiadomo\u015B\u0107 i nie rozumiem, jak m\xF3g\u0142 j\u0105 napisa\u0107.
+      Opowiada\u0142em mu, co zasta\u0142em. Dzi\u0119kowa\u0142em, \u017Ce si\u0119
+      odezwa\u0142. Wiedzia\u0142 przez ca\u0142y czas.\n\nWczoraj znalaz\u0142em
+      kolejne duble i odruchowo pomy\u015Bla\u0142em, \u017Ce jeden b\u0119dzie dla
+      niego.\n\nOd\u0142o\u017Cy\u0142em kart\u0119 z powrotem. Album le\u017Cy zamkni\u0119ty.\n\nNie
+      wiem ju\u017C, ilu znajomych przychodzi\u0142o do mnie po prostu po karty."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580427
-    m_Localized: "Przeczyta\u0142am, \u017ce to Theo w\u0142ama\u0142 si\u0119 do twojego mieszkania. Znam go od lat i te\u017c trudno mi w to uwierzy\u0107.\n\nNapisa\u0142e\u015b, \u017ce mo\u017ce przychodzili\u015bmy do ciebie po karty.\n\nPami\u0119tam wiecz\u00f3r, kiedy przez dwie godziny opowiada\u0142e\u015b mi o zestawie, kt\u00f3rego \u017cadne z nas nawet nie widzia\u0142o. Pami\u0119tam te\u017c listy z czas\u00f3w, gdy mia\u0142e\u015b wi\u0119cej pustych miejsc ni\u017c dubli.\n\nLubi\u0142am dostawa\u0107 je wtedy. Lubi\u0119 dostawa\u0107 je teraz.\n\nNapisz, kiedy b\u0119dziesz mia\u0142 ochot\u0119."
+    m_Localized: "Przeczyta\u0142am, \u017Ce to Theo w\u0142ama\u0142 si\u0119 do
+      twojego mieszkania. Znam go od lat i te\u017C trudno mi w to uwierzy\u0107.\n\nNapisa\u0142e\u015B,
+      \u017Ce mo\u017Ce przychodzili\u015Bmy do ciebie po karty.\n\nPami\u0119tam
+      wiecz\xF3r, kiedy przez dwie godziny opowiada\u0142e\u015B mi o zestawie, kt\xF3rego
+      \u017Cadne z nas nawet nie widzia\u0142o. Pami\u0119tam te\u017C listy z czas\xF3w,
+      gdy mia\u0142e\u015B wi\u0119cej pustych miejsc ni\u017C dubli.\n\nLubi\u0142am
+      dostawa\u0107 je wtedy. Lubi\u0119 dostawa\u0107 je teraz.\n\nNapisz, kiedy
+      b\u0119dziesz mia\u0142 ochot\u0119."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580428
-    m_Localized: "Theo,\n\nKilka razy zaczyna\u0142em ten list.\n\nOdk\u0105d przyzna\u0142e\u015b si\u0119 do w\u0142amania, przypominam sobie nasze rozmowy. Chcia\u0142bym pami\u0119ta\u0107 je tak jak wcze\u015bniej. Teraz zastanawiam si\u0119, kiedy zacz\u0105\u0142e\u015b liczy\u0107, ile mam wi\u0119cej od ciebie.\n\nPr\u00f3buj\u0119 doko\u0144czy\u0107 kolekcj\u0119. Na razie prosz\u0119, \u017ceby\u015b przesta\u0142 pisa\u0107 i przychodzi\u0107.\n\nKopert\u0119 z twoimi dublami schowa\u0142em. Jeszcze nie wiem, co z ni\u0105 zrobi\u0119."
+    m_Localized: "Theo,\n\nKilka razy zaczyna\u0142em ten list.\n\nOdk\u0105d przyzna\u0142e\u015B
+      si\u0119 do w\u0142amania, przypominam sobie nasze rozmowy. Chcia\u0142bym
+      pami\u0119ta\u0107 je tak jak wcze\u015Bniej. Teraz zastanawiam si\u0119, kiedy
+      zacz\u0105\u0142e\u015B liczy\u0107, ile mam wi\u0119cej od ciebie.\n\nPr\xF3buj\u0119
+      doko\u0144czy\u0107 kolekcj\u0119. Na razie prosz\u0119, \u017Ceby\u015B przesta\u0142
+      pisa\u0107 i przychodzi\u0107.\n\nKopert\u0119 z twoimi dublami schowa\u0142em.
+      Jeszcze nie wiem, co z ni\u0105 zrobi\u0119."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580429
-    m_Localized: "Uszanuj\u0119 twoj\u0105 pro\u015bb\u0119. To m\u00f3j ostatni list.\n\nKiedy odk\u0142ada\u0142e\u015b dla mnie karty, zacz\u0105\u0142em czu\u0107 si\u0119 jak kto\u015b, kto ci\u0105gle zostaje z ty\u0142u. Wstydzi\u0142em si\u0119 tego, wi\u0119c obraca\u0142em wszystko w \u017carty. Ty dalej pami\u0119ta\u0142e\u015b o moich brakuj\u0105cych zestawach.\n\nZepsu\u0142em co\u015b, czego nie umiem naprawi\u0107.\n\nMam nadziej\u0119, \u017ce doko\u0144czysz album. Pami\u0119tam, jak bardzo chcia\u0142e\u015b pokaza\u0107 go wszystkim.\n\nNie musisz odpisywa\u0107."
+    m_Localized: "Uszanuj\u0119 twoj\u0105 pro\u015Bb\u0119. To m\xF3j ostatni list.\n\nKiedy
+      odk\u0142ada\u0142e\u015B dla mnie karty, zacz\u0105\u0142em czu\u0107 si\u0119
+      jak kto\u015B, kto ci\u0105gle zostaje z ty\u0142u. Wstydzi\u0142em si\u0119
+      tego, wi\u0119c obraca\u0142em wszystko w \u017Carty. Ty dalej pami\u0119ta\u0142e\u015B
+      o moich brakuj\u0105cych zestawach.\n\nZepsu\u0142em co\u015B, czego nie umiem
+      naprawi\u0107.\n\nMam nadziej\u0119, \u017Ce doko\u0144czysz album. Pami\u0119tam,
+      jak bardzo chcia\u0142e\u015B pokaza\u0107 go wszystkim.\n\nNie musisz odpisywa\u0107."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580430
-    m_Localized: "Miro,\n\nWszystkie karty wr\u00f3ci\u0142y na miejsce. Unikat te\u017c. Le\u017ca\u0142 w\u015br\u00f3d pozosta\u0142ych, jak wiele razy przedtem, kiedy nie mog\u0142em czego\u015b znale\u017a\u0107.\n\nPrzyjad\u0119 na najbli\u017csze spotkanie. Chc\u0119 pokaza\u0107 kolekcj\u0119, zanim znowu znajd\u0119 pow\u00f3d, \u017ceby j\u0105 schowa\u0107.\n\nTwojego dubla od\u0142o\u017cy\u0142em do osobnej koperty. Pami\u0119ta\u0142em.\n\nProsz\u0119 tylko, uprzed\u017a pozosta\u0142ych, \u017ce tym razem sam b\u0119d\u0119 przewraca\u0142 strony albumu. Na razie tak b\u0119dzie mi \u0142atwiej."
+    m_Localized: "Miro,\n\nWszystkie karty wr\xF3ci\u0142y na miejsce. Unikat te\u017C.
+      Le\u017Ca\u0142 w\u015Br\xF3d pozosta\u0142ych, jak wiele razy przedtem, kiedy
+      nie mog\u0142em czego\u015B znale\u017A\u0107.\n\nPrzyjad\u0119 na najbli\u017Csze
+      spotkanie. Chc\u0119 pokaza\u0107 kolekcj\u0119, zanim znowu znajd\u0119 pow\xF3d,
+      \u017Ceby j\u0105 schowa\u0107.\n\nTwojego dubla od\u0142o\u017Cy\u0142em do
+      osobnej koperty. Pami\u0119ta\u0142em.\n\nProsz\u0119 tylko, uprzed\u017A pozosta\u0142ych,
+      \u017Ce tym razem sam b\u0119d\u0119 przewraca\u0142 strony albumu. Na razie
+      tak b\u0119dzie mi \u0142atwiej."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580431
-    m_Localized: "Grand Collectorze,\n\nPrzyzwyczajaj si\u0119. Na wczorajszym spotkaniu jednog\u0142o\u015bnie przyznali\u015bmy ci ten tytu\u0142.\n\nTw\u00f3j uko\u0144czony album przeszed\u0142 wszelkie oczekiwania. A kiedy zacz\u0105\u0142e\u015b opowiada\u0107 o kartach, kilka os\u00f3b wyci\u0105gn\u0119\u0142o w\u0142asne zestawy i przypomnia\u0142o, ile z nich uzupe\u0142ni\u0142o dzi\u0119ki tobie.\n\nPami\u0119tam tw\u00f3j list po w\u0142amaniu. Tym bardziej ciesz\u0119 si\u0119, \u017ce wczoraj zn\u00f3w mog\u0142am pos\u0142ucha\u0107 historii twojej kolekcji.\n\nJestem z ciebie dumna.\n\nPS Dzi\u0119kuj\u0119 za dubla. Jest ju\u017c w moim albumie."
+    m_Localized: "Grand Collectorze,\n\nPrzyzwyczajaj si\u0119. Na wczorajszym spotkaniu
+      jednog\u0142o\u015Bnie przyznali\u015Bmy ci ten tytu\u0142.\n\nTw\xF3j uko\u0144czony
+      album przeszed\u0142 wszelkie oczekiwania. A kiedy zacz\u0105\u0142e\u015B
+      opowiada\u0107 o kartach, kilka os\xF3b wyci\u0105gn\u0119\u0142o w\u0142asne
+      zestawy i przypomnia\u0142o, ile z nich uzupe\u0142ni\u0142o dzi\u0119ki tobie.\n\nPami\u0119tam
+      tw\xF3j list po w\u0142amaniu. Tym bardziej ciesz\u0119 si\u0119, \u017Ce wczoraj
+      zn\xF3w mog\u0142am pos\u0142ucha\u0107 historii twojej kolekcji.\n\nJestem
+      z ciebie dumna.\n\nPS Dzi\u0119kuj\u0119 za dubla. Jest ju\u017C w moim albumie."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580432
-    m_Localized: "Rozejrzyj si\u0119 \u2013 w mieszkaniu le\u017c\u0105 jeszcze inne listy."
+    m_Localized: "Rozejrzyj si\u0119 \u2013 w mieszkaniu le\u017C\u0105 jeszcze inne
+      listy."
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580433
@@ -1853,6 +1957,110 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 101266240564580437
     m_Localized: "W mieszkaniu pojawi\u0142y si\u0119 nowe listy."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359218188288
+    m_Localized: Dziewczyny z anime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131328
+    m_Localized: Bohaterowie anime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131329
+    m_Localized: "Jesie\u0144"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131330
+    m_Localized: Cuda w butelkach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131331
+    m_Localized: "\u015Awi\u0119ta w latach 90."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131332
+    m_Localized: Dubaj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131333
+    m_Localized: Fast food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131334
+    m_Localized: "Walcz\u0105ce zwierz\u0119ta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131335
+    m_Localized: Kuchnia niemiecka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131336
+    m_Localized: Niemcy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131337
+    m_Localized: "He\u0142my"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131338
+    m_Localized: "Wn\u0119trza dom\xF3w"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131339
+    m_Localized: Horror
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131340
+    m_Localized: Indie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131341
+    m_Localized: "Mi\u0142o\u015B\u0107"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131342
+    m_Localized: Nocny targ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131343
+    m_Localized: "Motocykli\u015Bci"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131344
+    m_Localized: Grzyby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131345
+    m_Localized: Norwegia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131346
+    m_Localized: Pastelowy gotyk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131347
+    m_Localized: Malowane sprayem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131348
+    m_Localized: Wiosna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131349
+    m_Localized: Stany Zjednoczone Ameryki
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131350
+    m_Localized: Walentynki
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131351
+    m_Localized: "Wie\u015B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 108684359260131352
+    m_Localized: "\u015Alub"
     m_Metadata:
       m_Items: []
   references:

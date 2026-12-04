@@ -166,7 +166,7 @@ namespace CardsChaos.Cards.CardEditor
                     }
                 }
 
-                BuildCatalog(catalogPath, setDefinitions);
+                BuildCatalog(catalogPath, setsRoot, setDefinitions);
             }
 
             AssetDatabase.SaveAssets();
@@ -527,7 +527,8 @@ namespace CardsChaos.Cards.CardEditor
             return definition;
         }
 
-        private static void BuildCatalog(string catalogPath, List<CardSetDefinition> setDefinitions)
+        private static void BuildCatalog(
+            string catalogPath, string setsRoot, List<CardSetDefinition> setDefinitions)
         {
             var catalog = AssetDatabase.LoadAssetAtPath<CardCatalog>(catalogPath);
             if (catalog == null)
@@ -538,6 +539,20 @@ namespace CardsChaos.Cards.CardEditor
 
             var serialized = new SerializedObject(catalog);
             SerializedProperty setsProperty = serialized.FindProperty("sets");
+
+            // A set added to a catalog by hand from another collection's folder - a level 1 set
+            // lent to level 2 - is never found by this folder's scan. Keep it, after the folder's
+            // own sets, so a rebuild does not quietly take it out of the level again.
+            for (int i = 0; i < setsProperty.arraySize; i++)
+            {
+                var kept = setsProperty.GetArrayElementAtIndex(i).objectReferenceValue as CardSetDefinition;
+                if (kept == null || setDefinitions.Contains(kept))
+                    continue;
+
+                if (!AssetDatabase.GetAssetPath(kept).StartsWith(setsRoot + "/"))
+                    setDefinitions.Add(kept);
+            }
+
             setsProperty.arraySize = setDefinitions.Count;
             for (int i = 0; i < setDefinitions.Count; i++)
                 setsProperty.GetArrayElementAtIndex(i).objectReferenceValue = setDefinitions[i];
