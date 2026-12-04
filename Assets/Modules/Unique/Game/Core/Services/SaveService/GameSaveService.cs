@@ -284,7 +284,10 @@ namespace Vesolovsky.Game.Services.Save
 
         protected override DateTime? LastPlayedAtOf(GameSave save) => save?.PlayerStats?.LastPlayedAt;
 
-        protected override GameSave CreateInitialSave()
+        protected override GameSave CreateInitialSave() => NewGame();
+
+        /// <summary>A brand-new game, exactly as a fresh slot starts. Static so editor tools can make one.</summary>
+        public static GameSave NewGame()
         {
             return new GameSave()
             {

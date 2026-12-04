@@ -20683,6 +20683,7 @@ MonoBehaviour:
     used to be part of my own collection.\nThe Featherquill Wand was always my favorite.\n\nActually\u2026
     it still is.\n\nI use it to this day."
   certificate: 0
+  unsigned: 0
 --- !u!114 &196873518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26901,6 +26902,7 @@ MonoBehaviour:
     time you neatly put another card back where it belongs.\nThat would be terribly
     immature."
   certificate: 0
+  unsigned: 0
 --- !u!114 &263218865
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28837,6 +28839,7 @@ MonoBehaviour:
   author: 0
   body: 
   certificate: 1
+  unsigned: 0
 --- !u!136 &279262935
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -44946,6 +44949,8 @@ MonoBehaviour:
       Skills: 
       CorrectlyPlacedThreshold: 1800
       SetId: 
+    TimeSkipTimeFont: {fileID: 0}
+    TimeSkipCaptionFont: {fileID: 0}
     EpilogueSetId: TheCollector
     CertificateLetter: 206692
 --- !u!4 &467922917
@@ -55042,6 +55047,7 @@ MonoBehaviour:
 
     Do it again.'
   certificate: 0
+  unsigned: 0
 --- !u!114 &595404233
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66668,6 +66674,7 @@ MonoBehaviour:
     I didn\u2019t realize you owned this many cards.\nYou have a problem.\nI respect
     it."
   certificate: 0
+  unsigned: 0
 --- !u!1001 &737344952
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -71422,6 +71429,51 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 792869729}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &793765323
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 793765325}
+  - component: {fileID: 793765324}
+  m_Layer: 0
+  m_Name: LevelArrival_FromLevel2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &793765324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 793765323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6170597c601ff914cae7b8e8de518b1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pitch: 45.00003
+--- !u!4 &793765325
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 793765323}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.7071067, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -2.3016877, y: 0, z: 4.3169622}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &794209536
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -86250,6 +86302,7 @@ MonoBehaviour:
     Collector.\nIt doesn\u2019t. Patience does.\n\nWell\u2026 patience and a very
     good album.\nYou\u2019ve got this."
   certificate: 0
+  unsigned: 0
 --- !u!1001 &972339294
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -90918,8 +90971,41 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2044468718037721018, guid: c097736a9ffd31a4a9946cd390a47bfc,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1030593794}
   m_SourcePrefab: {fileID: 100100000, guid: c097736a9ffd31a4a9946cd390a47bfc, type: 3}
+--- !u!1 &1030593793 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2044468718037721018, guid: c097736a9ffd31a4a9946cd390a47bfc,
+    type: 3}
+  m_PrefabInstance: {fileID: 1030593792}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1030593794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1030593793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Version: 3
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_LightLayerMask: 1
+  m_RenderingLayers: 1
+  m_CustomShadowLayers: 0
+  m_ShadowLayerMask: 1
+  m_ShadowRenderingLayers: 1
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
 --- !u!1001 &1031274484
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -108382,6 +108468,7 @@ MonoBehaviour:
   body: "I\u2019ve been checking on your progress.\nPurely for entertainment, obviously.\nAnd
     yet\u2026\nThere seem to be considerably fewer cards on the floor.\nHow irritating."
   certificate: 0
+  unsigned: 0
 --- !u!114 &1212392628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140179,6 +140266,7 @@ MonoBehaviour:
     less quiet.\n\nAnd I suppose I\u2026\nNo. It doesn't make any sense.\nForget
     this."
   certificate: 0
+  unsigned: 0
 --- !u!1001 &1562037115
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -145562,6 +145650,7 @@ MonoBehaviour:
     now.\nYou haven\u2019t.\nDo not mistake this for praise.\nThe title of Grand
     Collector is still taken."
   certificate: 0
+  unsigned: 0
 --- !u!114 &1629670063
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150953,6 +151042,7 @@ MonoBehaviour:
     course, it would be much easier if you had my talents.\nYou don\u2019t have any
     magical collecting abilities, do you?\n\u2026Do you?\n\nGood luck."
   certificate: 0
+  unsigned: 0
 --- !u!1001 &1695544067
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -179277,6 +179367,7 @@ MonoBehaviour:
     P.S. Stop
     doing that.'
   certificate: 0
+  unsigned: 0
 --- !u!1001 &1999186436
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -179415,6 +179506,7 @@ MonoBehaviour:
     room for you.\n\nDo not read too much into that.\nP.S. Please don\u2019t mention
     this letter."
   certificate: 0
+  unsigned: 0
 --- !u!1001 &1999690824
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -180158,6 +180250,7 @@ MonoBehaviour:
     magic.\nIt\u2019s the person willing to pick up the thousandth one.\nFinish the
     collection.\nThen make sure he sees it."
   certificate: 0
+  unsigned: 0
 --- !u!114 &2013531870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183313,6 +183406,7 @@ MonoBehaviour:
     presents itself.\nBut please.\nKeep flipping through them manually.\nIt\u2019s
     adorable."
   certificate: 0
+  unsigned: 0
 --- !u!1001 &2056862571
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -192504,3 +192598,4 @@ SceneRoots:
   - {fileID: 1166287365}
   - {fileID: 136372043}
   - {fileID: 1030593792}
+  - {fileID: 793765325}
