@@ -1723,6 +1723,10 @@ MonoBehaviour:
     m_Localized: "\u30DE\u30EB\u30BF"
     m_Metadata:
       m_Items: []
+  - m_Id: 108737917204516864
+    m_Localized: "\u8A93\u3044\u306E\u8056\u907A\u7269"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
