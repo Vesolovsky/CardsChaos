@@ -1907,6 +1907,10 @@ MonoBehaviour:
     m_Key: ID_Set_Wedding
     m_Metadata:
       m_Items: []
+  - m_Id: 108696002811613184
+    m_Key: ID_Set_Malta
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -1715,6 +1715,10 @@ MonoBehaviour:
     m_Localized: "\u5A5A\u793C"
     m_Metadata:
       m_Items: []
+  - m_Id: 108696002811613184
+    m_Localized: "\u9A6C\u8033\u4ED6"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

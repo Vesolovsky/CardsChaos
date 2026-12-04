@@ -1783,6 +1783,10 @@ MonoBehaviour:
     m_Localized: Boda
     m_Metadata:
       m_Items: []
+  - m_Id: 108696002811613184
+    m_Localized: Malta
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
