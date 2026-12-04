@@ -1911,6 +1911,10 @@ MonoBehaviour:
     m_Key: ID_Set_Malta
     m_Metadata:
       m_Items: []
+  - m_Id: 108737917204516864
+    m_Key: ID_Set_OathboundRelics
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

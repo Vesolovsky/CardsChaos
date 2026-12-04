@@ -1796,6 +1796,10 @@ MonoBehaviour:
     m_Localized: Malta
     m_Metadata:
       m_Items: []
+  - m_Id: 108737917204516864
+    m_Localized: Eidgebundene Reliquien
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
