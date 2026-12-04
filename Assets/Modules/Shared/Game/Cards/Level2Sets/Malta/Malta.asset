@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: Malta
+  m_EditorClassIdentifier: 
+  setId: Malta
+  setName: Malta
+  icon: {fileID: 21300000, guid: 2b9188e169b4f5d468c3cdb8eb250ca2, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: 42744ac2a465dd04ca95b7a2ee81387d, type: 3}
+  backArtwork: {fileID: 2800000, guid: 18f5bf235ab8360448984f10e1d49a5b, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 7067184245533547167, guid: fbf41388f541bfe48962c3797ec716da, type: 3}
+  - {fileID: 1637291368218850246, guid: 60a9ea41fbd6dda43a9bc9832b32f941, type: 3}
+  - {fileID: 1239776290468012717, guid: 6827c8c998905c54a8e47f6a1a2fd0a2, type: 3}
+  - {fileID: 1394968463903314525, guid: 70d62ae20bd060042be7d302325328f0, type: 3}
+  - {fileID: 2304701118725745628, guid: 3ad16ef62dcac0d4fb31ab7821b1427e, type: 3}
+  - {fileID: 6522021261265340642, guid: 6e906b2824819354f969f017246d605d, type: 3}
+  - {fileID: 5813970947473591831, guid: 058d168f19db6864f840bb19d3f48771, type: 3}
+  - {fileID: 1385541744781988658, guid: 29a644e36fa26b94aad3b47ed6824191, type: 3}
+  - {fileID: 7264777476971154690, guid: c55ed7533cf2b05429213d8af2563205, type: 3}
+  - {fileID: 8133338783067852449, guid: 5df63055aafd98b418d89b457a76d90b, type: 3}
+  - {fileID: 869168314024908276, guid: eaa9f1bc82772524491d9eb819862c55, type: 3}
+  - {fileID: 8381104134884516685, guid: 95ecb44aac19a0949a9dd1274734423b, type: 3}
+  - {fileID: 2893301093677308745, guid: 0f3e9c27024168f469eb9dd975d6ba43, type: 3}
+  - {fileID: 196300490492305623, guid: 1d2a2e5bd00dfc34da54ea8accb863e8, type: 3}
+  - {fileID: 4634835487197874108, guid: 06854bd8612805b41a44a2844605ec05, type: 3}
+  - {fileID: 3617789470702654685, guid: bc13ec922c0697c4594f62b87c085fce, type: 3}
+  - {fileID: 7974155098505584128, guid: 6019b15fdcabe4e4486b163e8b5b4c39, type: 3}
+  - {fileID: 7965025322323899634, guid: 03c7af4584b1e1c478164be1a5cdc45e, type: 3}
+  - {fileID: 505315502972942731, guid: 769dea4cd05e2204abb83b75dfdfa12e, type: 3}
+  - {fileID: 8337235286189653507, guid: b653a2d493cd4954c9c80d500c1bb395, type: 3}
