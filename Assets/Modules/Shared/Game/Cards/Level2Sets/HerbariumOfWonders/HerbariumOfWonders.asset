@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: HerbariumOfWonders
+  m_EditorClassIdentifier: 
+  setId: HerbariumOfWonders
+  setName: Herbarium of wonders
+  icon: {fileID: 21300000, guid: e6b26b12b40ce69429606182c76c4260, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: e881180986d8ec0498264ca9d86d39ed, type: 3}
+  backArtwork: {fileID: 2800000, guid: 65cccc2d44a54704bbf0dfd751241906, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 4313635730134891845, guid: 364ae76783533cc4e9f3596c5ac3e055, type: 3}
+  - {fileID: 8137177598680791866, guid: 9d02660bc679f4247bd5a37a7fef0634, type: 3}
+  - {fileID: 1811607902091337141, guid: 003e78c21bc1f284dbebb4a5eb2a6401, type: 3}
+  - {fileID: 2007245572821512167, guid: cea11cff7bfecfb47910af1868a98d61, type: 3}
+  - {fileID: 5327775315708592405, guid: 5abfee5e8bd6c3c4d83a29581e51291b, type: 3}
+  - {fileID: 6795691458824025178, guid: 8fb8a5ffa5bda794b85b4ac872142e74, type: 3}
+  - {fileID: 1794132307316615887, guid: 9060049bb596d1a49a24bb279a27f00f, type: 3}
+  - {fileID: 7730692442890516550, guid: 3e37f8cd93608c74f96d50fc0ad749bb, type: 3}
+  - {fileID: 8753741504362210757, guid: 195d21f549eb44947a58fc3404effe3c, type: 3}
+  - {fileID: 914698882552759582, guid: 820361df2569293458ea2ef3d6039595, type: 3}
+  - {fileID: 5662613567928991140, guid: ce7df78f83366d84ebf89a2c8589854f, type: 3}
+  - {fileID: 4457017603530404728, guid: e417206bed93b7140aeff3e6f8e4c535, type: 3}
+  - {fileID: 3600625731594331758, guid: 972e193192f1f4e45a2fd863a1296ee9, type: 3}
+  - {fileID: 4109235306562327511, guid: c66b0e44f910e5446a61f5ba68338307, type: 3}
+  - {fileID: 2718406698553010040, guid: b40ae60536fdcb040a9577da6f47ea62, type: 3}
+  - {fileID: 9048694966047736319, guid: 5e7f32b1f36dca34594281e8ffaf5300, type: 3}
+  - {fileID: 4761621293913391057, guid: db5a2391fbad9064db9e1e3e60cbc695, type: 3}
+  - {fileID: 7721534919661148413, guid: f2ebfdde6d6325f439eab410911928b9, type: 3}
+  - {fileID: 226906831164818296, guid: 37a4d79e38636fb47aadd88313bc449e, type: 3}
+  - {fileID: 2376951915622924536, guid: e189e860b95c4ec488119f81cf237cae, type: 3}
+  - {fileID: 8671328982235284630, guid: b14cd16a6b293414da6d1b374446e7e3, type: 3}
+  - {fileID: 374470227876076641, guid: 87502817eb66ed64196d3f315ba03471, type: 3}
+  - {fileID: 6632896303796369721, guid: 620349a22744a454b8efec68673e8a5f, type: 3}
+  - {fileID: 3656928123412517268, guid: e1e509f3191417b4e915855f6e4b04e5, type: 3}
+  - {fileID: 3511992876095805430, guid: eb1990f6f02261648a6342c9ee3456cb, type: 3}
+  - {fileID: 1354307268475929697, guid: e6cd88600fcf9ab4cb42846a9e4cd76e, type: 3}
+  - {fileID: 9123500835200325769, guid: 0c406ba6218adee43a05ba5e5ec2a8e4, type: 3}
+  - {fileID: 6163113563386887300, guid: 609129bb504e7d440af79a2837679825, type: 3}
+  - {fileID: 6633888880645226814, guid: 3a4aebab22b52da44907d0209dc17116, type: 3}
+  - {fileID: 5404449557259560669, guid: cf91205f34c41ba47bdac907b7000315, type: 3}

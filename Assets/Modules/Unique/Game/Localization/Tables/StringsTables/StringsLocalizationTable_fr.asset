@@ -1809,6 +1809,30 @@ MonoBehaviour:
     m_Localized: Reliques du serment
     m_Metadata:
       m_Items: []
+  - m_Id: 111654930604314624
+    m_Localized: "Voyageurs c\xE9lestes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674752
+    m_Localized: "M\xE9nagerie m\xE9canique"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674753
+    m_Localized: Portes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674754
+    m_Localized: Murmures fossiles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674755
+    m_Localized: Herbier des merveilles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674756
+    m_Localized: Les Invisibles
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

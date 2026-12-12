@@ -1797,6 +1797,30 @@ MonoBehaviour:
     m_Localized: "Rel\xEDquias juramentadas"
     m_Metadata:
       m_Items: []
+  - m_Id: 111654930604314624
+    m_Localized: Viajantes celestiais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674752
+    m_Localized: "Besti\xE1rio mec\xE2nico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674753
+    m_Localized: Portais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674754
+    m_Localized: "Sussurros f\xF3sseis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674755
+    m_Localized: "Herb\xE1rio de maravilhas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674756
+    m_Localized: "Os invis\xEDveis"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: CelestialVoyagers
+  m_EditorClassIdentifier: 
+  setId: CelestialVoyagers
+  setName: Celestial voyagers
+  icon: {fileID: 21300000, guid: 77f97b2be112a694492a8d8b2189560d, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: 4650adb30cf3c834597382ae53ff47c1, type: 3}
+  backArtwork: {fileID: 2800000, guid: e55c4eb4aebda2c419765a90a1f828f4, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 5961671500265424211, guid: 67103a26d186b594ba00e8791005dda7, type: 3}
+  - {fileID: 5667733184531809385, guid: ad9ced43cd85c4f4285549601e247892, type: 3}
+  - {fileID: 4066652823617030708, guid: f890c4922abb0764ca4897a645289fdb, type: 3}
+  - {fileID: 1766156905856863406, guid: ce0e20c410e7bc64184d638a7204092c, type: 3}
+  - {fileID: 4193510895536330974, guid: 676b92da7a46eeb4f85766455ac1d395, type: 3}
+  - {fileID: 6877007616488498753, guid: ce68350cb29c77b498dd5d4f1318c309, type: 3}
+  - {fileID: 5625872995716014284, guid: 4ad5e037ebc31804ab1b5e2b765d35a5, type: 3}
+  - {fileID: 4868387752926980483, guid: ee5018a265f97aa42b1c383d9ea0dc1d, type: 3}
+  - {fileID: 3552094864979589345, guid: b7894c1efd8b2d446a37c2ab5f729ca6, type: 3}
+  - {fileID: 5507917822821072518, guid: 578a049bfcc15224ba6113799116b80e, type: 3}
+  - {fileID: 7031094311044224913, guid: ae847c40337adde49928abc9c196b9eb, type: 3}
+  - {fileID: 3811151414556604196, guid: d2b649093b94b3c4eb1d11cbc24609bf, type: 3}
+  - {fileID: 3007436853764463142, guid: d6ac3fd822bbedc4f944d9b5a842ec1a, type: 3}
+  - {fileID: 5601614132407335021, guid: 3c5deccea392dbb40bba1e3e235d3210, type: 3}
+  - {fileID: 4589348605864925925, guid: c53de4ed401eb2d489bddf57fdff15ff, type: 3}
+  - {fileID: 141430133410362822, guid: aa6b0b2865c38ce42a609f6ef24ca8bc, type: 3}
+  - {fileID: 7976843021441108687, guid: 617bd9006da2bd44e90e2127b7f57f51, type: 3}
+  - {fileID: 3575254410429476399, guid: eec59172c8e7f3141835abc985caeb9e, type: 3}
+  - {fileID: 8150387831283064563, guid: 008c5f8a3babcb54fa9b4f4d1e48e7fa, type: 3}
+  - {fileID: 5700715982359536822, guid: 31d22274f70f0ed4fbec702d2e38388d, type: 3}
+  - {fileID: 4699317288984341275, guid: 1939e55a97ded5744995c71142ff66f3, type: 3}
+  - {fileID: 2345622387725651314, guid: d4567c47ba48bd249b9127d246b73422, type: 3}
+  - {fileID: 3415242401392119731, guid: 908c6b0215e3c854ca508f429f8a5457, type: 3}
+  - {fileID: 947106124071599899, guid: fa96e320b4bf369459a1502bb44d893c, type: 3}
+  - {fileID: 8505193464145271687, guid: 2b717a511542d5c43bf7b0af390434b6, type: 3}
+  - {fileID: 7038979833907045092, guid: cb2241a38191d5847b4f0ad8d754a917, type: 3}
+  - {fileID: 8066047052590471873, guid: 798d862f4344d0440ab443f69f67f248, type: 3}
+  - {fileID: 8158994427224038834, guid: f4f4bbad218df7f488dda4aba25e36e9, type: 3}
+  - {fileID: 5435956302361784431, guid: 0b9b9e20ea203fc4db80540aea8e777c, type: 3}
+  - {fileID: 9212245511968761655, guid: ba37c1fce15e4254c8022f2c7c491c59, type: 3}

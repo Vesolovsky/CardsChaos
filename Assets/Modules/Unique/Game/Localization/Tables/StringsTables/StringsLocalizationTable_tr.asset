@@ -1809,6 +1809,30 @@ MonoBehaviour:
     m_Localized: "Yemin kal\u0131nt\u0131lar\u0131"
     m_Metadata:
       m_Items: []
+  - m_Id: 111654930604314624
+    m_Localized: "G\xF6ksel gezginler"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674752
+    m_Localized: "Kurmal\u0131 hayvanlar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674753
+    m_Localized: "Kap\u0131lar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674754
+    m_Localized: "Fosil f\u0131s\u0131lt\u0131lar\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674755
+    m_Localized: Harikalar herbaryumu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674756
+    m_Localized: "G\xF6r\xFCnmeyenler"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
