@@ -1800,6 +1800,30 @@ MonoBehaviour:
     m_Localized: Eidgebundene Reliquien
     m_Metadata:
       m_Items: []
+  - m_Id: 111654930604314624
+    m_Localized: Himmlische Reisende
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674752
+    m_Localized: Uhrwerk-Menagerie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674753
+    m_Localized: "T\xFCren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674754
+    m_Localized: "Fl\xFCsternde Fossilien"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674755
+    m_Localized: Herbarium der Wunder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674756
+    m_Localized: Die Unsichtbaren
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

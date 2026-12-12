@@ -1791,6 +1791,30 @@ MonoBehaviour:
     m_Localized: Reliquias juramentadas
     m_Metadata:
       m_Items: []
+  - m_Id: 111654930604314624
+    m_Localized: Viajeros celestiales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674752
+    m_Localized: "Bestiario de relojer\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674753
+    m_Localized: Umbrales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674754
+    m_Localized: "Susurros f\xF3siles"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674755
+    m_Localized: Herbario de maravillas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674756
+    m_Localized: Los invisibles
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

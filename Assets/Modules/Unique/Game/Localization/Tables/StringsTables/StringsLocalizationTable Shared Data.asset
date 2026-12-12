@@ -1915,6 +1915,30 @@ MonoBehaviour:
     m_Key: ID_Set_OathboundRelics
     m_Metadata:
       m_Items: []
+  - m_Id: 111654930604314624
+    m_Key: ID_Set_CelestialVoyagers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674752
+    m_Key: ID_Set_ClockworkMenagerie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674753
+    m_Key: ID_Set_Doorways
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674754
+    m_Key: ID_Set_FossilWhispers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674755
+    m_Key: ID_Set_HerbariumOfWonders
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674756
+    m_Key: ID_Set_TheUnseen
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

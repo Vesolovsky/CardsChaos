@@ -1816,6 +1816,30 @@ MonoBehaviour:
     m_Localized: Reliquie del giuramento
     m_Metadata:
       m_Items: []
+  - m_Id: 111654930604314624
+    m_Localized: Viaggiatori celesti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674752
+    m_Localized: Serraglio meccanico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674753
+    m_Localized: Soglie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674754
+    m_Localized: Sussurri fossili
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674755
+    m_Localized: Erbario delle meraviglie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 111654930633674756
+    m_Localized: Gli invisibili
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
