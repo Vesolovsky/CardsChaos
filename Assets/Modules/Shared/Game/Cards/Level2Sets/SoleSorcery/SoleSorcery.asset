@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: SoleSorcery
+  m_EditorClassIdentifier: 
+  setId: SoleSorcery
+  setName: Sole sorcery
+  icon: {fileID: 21300000, guid: d9beb480e19286a4aaaba155ec2b176e, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: dad05c7fac634964dbafacdd028ef6e1, type: 3}
+  backArtwork: {fileID: 2800000, guid: 1b1e611220f302b47bd10ff79dfc750d, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 3738841103738528960, guid: 71a6490d4a6e8d142acf8dc956aa925c, type: 3}
+  - {fileID: 8408480110255432991, guid: 8a5349638f56b7a40bb41d2ba724065c, type: 3}
+  - {fileID: 1440116518196983179, guid: afc307460d86ebd47b9663f2287a725f, type: 3}
+  - {fileID: 2128536144912330598, guid: da9ff62bbd977b940b6a9033b1b87012, type: 3}
+  - {fileID: 8929749673746993611, guid: e6caeee6847730b48b628b4a6eef69b8, type: 3}
+  - {fileID: 1798343016005453247, guid: 189328328fd0d854783f1cd42d0a3e01, type: 3}
+  - {fileID: 2751987495505687459, guid: 863c47892a76d9d4bbb7a143bbc96979, type: 3}
+  - {fileID: 6463347355807277966, guid: 12b751a95ff8ae74383bed675174d9e7, type: 3}
+  - {fileID: 4332130829357353350, guid: 8143fb3ebbd648241a8fe3b98157b52e, type: 3}
+  - {fileID: 6080953240446916897, guid: 94450a47b68d33544a8df6d6ca99ea9c, type: 3}
+  - {fileID: 1345236783302401492, guid: 47a363108e934f9488644a00026fb68b, type: 3}
+  - {fileID: 1610375263141779395, guid: d8b256fcc7bab7045873034a8d8c12a0, type: 3}
+  - {fileID: 4136614597683712755, guid: cf0440561a00eaa4f9d4890fac6ff4ee, type: 3}
+  - {fileID: 6491132086348919780, guid: afb4e3334f29b5245a2fc2638ee81125, type: 3}
+  - {fileID: 8856993666011171290, guid: 34dc13f174741b34893cb1b89a3d5b0b, type: 3}
+  - {fileID: 3758748880096828532, guid: dd4eb25b0e9c9784f87d1705d50012aa, type: 3}
+  - {fileID: 4108856365919931698, guid: d48a108f576b0c4439bf0876709367c5, type: 3}
+  - {fileID: 5683718139540339484, guid: 69b67b31164181b48b7b91812a705e21, type: 3}
+  - {fileID: 3416263264857709819, guid: b12823cf383cedb408c6f44a403b2084, type: 3}
+  - {fileID: 7573159599984517121, guid: 1a5780838e4338546afc52ea3678b039, type: 3}
+  - {fileID: 3452226906769280187, guid: 10ecac3a0f1f03043a1c421c54a2f787, type: 3}
+  - {fileID: 3619570080419472141, guid: a620f38b8f003f24794715b2c176939f, type: 3}
+  - {fileID: 2487612128075896479, guid: 9b1958bc7d5c2e8468a4294d86c0e0e9, type: 3}
+  - {fileID: 7272997409850110293, guid: 8d0205cedfa082b458c8f11836f125b4, type: 3}
+  - {fileID: 2322290809577985434, guid: 80894eb1d6103ba4db0251b25d36caa7, type: 3}
+  - {fileID: 2656709614737475609, guid: 6b5460442d04a6443b0e0294f56b95d0, type: 3}
+  - {fileID: 8214248365724744082, guid: 276f09befc312c543b4abce9555fad59, type: 3}
+  - {fileID: 7882584648094897230, guid: 4da2d2ba9c1f1dc4ebd685ad20570b74, type: 3}
+  - {fileID: 8045615743442068326, guid: b57f97071ec431b4ab4f894966d2d0b1, type: 3}
+  - {fileID: 3500052839153717471, guid: f4db6b34b598e284dacbb1d66731ba6a, type: 3}

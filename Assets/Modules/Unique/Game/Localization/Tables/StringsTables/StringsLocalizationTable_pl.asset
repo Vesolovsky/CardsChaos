@@ -2095,6 +2095,30 @@ MonoBehaviour:
     m_Localized: Niewidzialni
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228235264000
+    m_Localized: "Portowe \u0142odzie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012736
+    m_Localized: "Kieszonkowe \u015Bwiaty"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012737
+    m_Localized: "Odzyskane przez natur\u0119"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012738
+    m_Localized: Czarodziejskie buty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012739
+    m_Localized: Cukrowe czary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012740
+    m_Localized: Oswojeni tytani
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
