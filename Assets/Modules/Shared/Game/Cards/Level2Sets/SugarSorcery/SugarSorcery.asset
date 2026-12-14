@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: SugarSorcery
+  m_EditorClassIdentifier: 
+  setId: SugarSorcery
+  setName: Sugar sorcery
+  icon: {fileID: 21300000, guid: 951de0fe606c67541af84ddd9ab8c0bc, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: 77a1ef38bfc0c354b83529d51f0d80c9, type: 3}
+  backArtwork: {fileID: 2800000, guid: ed9e28980a0c9d24d87fa85231782cf1, type: 3}
+  countsTowardCollection: 1
+  cards:
+  - {fileID: 534720104921788734, guid: 50283f9e1a3fbc44baac1bc70e362067, type: 3}
+  - {fileID: 8593972393292063344, guid: b304fd5982794894299d5490ff00eb11, type: 3}
+  - {fileID: 8454230101003120478, guid: b24ba748ff42a4646b0d0e0464d47343, type: 3}
+  - {fileID: 2494393656032523976, guid: 3613efb9bacf0e04da66d3d255f74bc0, type: 3}
+  - {fileID: 6290011675687303017, guid: e5a0351e22cfe5449834b6841b76ae11, type: 3}
+  - {fileID: 2447992407634377190, guid: fa8f0cb31c28b3840a33cf83361efd7b, type: 3}
+  - {fileID: 5633389097321373484, guid: fa650c0a99d1ca64f88ca3f8b705b343, type: 3}
+  - {fileID: 6866964526203581158, guid: ef1b892632980e942b763fa745efd89a, type: 3}
+  - {fileID: 3277675395893519239, guid: 6d03d0db7f28c3245aea05ccb6696b39, type: 3}
+  - {fileID: 8890653244317644635, guid: bd88f6cda6fd70446bf38ee45375c725, type: 3}
+  - {fileID: 9039072651766125422, guid: b14d784a4fe231642ae296a19f25b985, type: 3}
+  - {fileID: 3814100587701256494, guid: 934f54e0712d5904d8dc67ffcd1d0be9, type: 3}
+  - {fileID: 7961926827489677185, guid: 1a2aea69d53f0354ca780070bd4d80f1, type: 3}
+  - {fileID: 3688136605499633465, guid: 11a12f62db6b3244082a4764cd09801b, type: 3}
+  - {fileID: 8583697043328726191, guid: 361b9e97e43fe6442b14e1534bf206fa, type: 3}
+  - {fileID: 8728138030625967609, guid: 5938add46c84410408b229c81f47e77c, type: 3}
+  - {fileID: 4446769527443025005, guid: e430930f01caa0d49892d466d77a8b34, type: 3}
+  - {fileID: 6976575238454244004, guid: 99428c475013c684e94cef2ecfd4578d, type: 3}
+  - {fileID: 1193637279731824487, guid: debbac2781bbf2f4cb25d79f58d1aeea, type: 3}
+  - {fileID: 6142672573572307488, guid: c4c9bd1e53789d54882d404432da3a83, type: 3}
+  - {fileID: 208547437461625392, guid: 1157f190cd12ea448b67abed37828412, type: 3}
+  - {fileID: 3398068825139031561, guid: aaacc5274e4f7154b9801980c90a4e48, type: 3}
+  - {fileID: 8008527399141750164, guid: 0378632d75d3d214e877ca8b036adc54, type: 3}
+  - {fileID: 4290621026493778295, guid: 547817595dbc1c64480ed033f82560e7, type: 3}
+  - {fileID: 667412719062303061, guid: dfd2d0b1914f85149a0475d309038a75, type: 3}
+  - {fileID: 5750699599185326431, guid: d54688874dab6154693ae64e3a7ab552, type: 3}
+  - {fileID: 2496188279527261520, guid: 7148b20c267e0924eb14100de9606887, type: 3}
+  - {fileID: 1321589978907011697, guid: 2bf2e77456f63b141b988a729a77232a, type: 3}
+  - {fileID: 8119579991704078946, guid: ba514ecb07f7ef44ba9d2554726f2680, type: 3}
+  - {fileID: 5954864425933906311, guid: 0c329ea8e58f13441bd400080008f598, type: 3}

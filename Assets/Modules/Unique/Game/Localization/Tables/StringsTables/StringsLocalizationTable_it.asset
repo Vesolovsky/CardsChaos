@@ -1840,6 +1840,30 @@ MonoBehaviour:
     m_Localized: Gli invisibili
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228235264000
+    m_Localized: Barche del porto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012736
+    m_Localized: Mondi tascabili
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012737
+    m_Localized: Riconquistato dalla natura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012738
+    m_Localized: Scarpe incantate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012739
+    m_Localized: Incantesimi di zucchero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012740
+    m_Localized: Titani addomesticati
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
