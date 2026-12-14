@@ -1864,6 +1864,66 @@ MonoBehaviour:
     m_Localized: Titani addomesticati
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273012741
+    m_Localized: "Linee cinetiche"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012742
+    m_Localized: "Il tempo di ricarica della Calamita per carte \u00e8 pi\u00f9 corto del 20%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012743
+    m_Localized: "Giramondo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012744
+    m_Localized: "Regalo di nozze"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012745
+    m_Localized: "Navigato"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012746
+    m_Localized: "Memoria muscolare dura 2 secondi in pi\u00f9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012747
+    m_Localized: "Visione notturna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012748
+    m_Localized: "La nebbia grigia si ritira ancora e mostra pi\u00f9 ambiente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012749
+    m_Localized: "Picco di zuccheri"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012750
+    m_Localized: "Ti permette di scattare pi\u00f9 veloce"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012751
+    m_Localized: "Istinto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012752
+    m_Localized: "Il tempo di ricarica di Apertura intelligente \u00e8 pi\u00f9 corto del 25%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012753
+    m_Localized: "Pozione pi\u00f9 forte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012754
+    m_Localized: "Sblocca Levitazione: fuori dalla nebbia grigia, solleva fino a 15 carte della stessa serie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012755
+    m_Localized: "Scavare pi\u00f9 a fondo"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

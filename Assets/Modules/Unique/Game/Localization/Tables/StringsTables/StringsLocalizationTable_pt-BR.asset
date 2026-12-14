@@ -1850,6 +1850,66 @@ MonoBehaviour:
     m_Localized: "Tit\xE3s domados"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273012741
+    m_Localized: "Linhas de velocidade"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012742
+    m_Localized: "A recarga do \u00cdm\u00e3 de cartas \u00e9 20% menor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012743
+    m_Localized: "Viajante do mundo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012744
+    m_Localized: "Presente de casamento"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012745
+    m_Localized: "Experiente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012746
+    m_Localized: "Mem\u00f3ria muscular dura 2 segundos a mais"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012747
+    m_Localized: "Vis\u00e3o noturna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012748
+    m_Localized: "A n\u00e9voa cinza recua mais e revela mais do ambiente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012749
+    m_Localized: "Pico de a\u00e7\u00facar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012750
+    m_Localized: "Permite que voc\u00ea corra mais r\u00e1pido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012751
+    m_Localized: "Instinto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012752
+    m_Localized: "A recarga de Abertura inteligente \u00e9 25% menor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012753
+    m_Localized: "Po\u00e7\u00e3o mais forte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012754
+    m_Localized: "Desbloqueia Levitar: fora da n\u00e9voa cinza, ergue at\u00e9 15 cartas da mesma s\u00e9rie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012755
+    m_Localized: "Cavar mais fundo"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

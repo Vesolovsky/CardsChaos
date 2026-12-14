@@ -87,6 +87,13 @@ namespace Vesolovsky.Core.Services
         public bool SprintUnlocked { get; set; }
 
         /// <summary>
+        /// The sprint multiplier to use instead of the authored
+        /// <see cref="CameraPanSettings.SprintMultiplier"/>, or 0 to keep the authored one. Set by
+        /// the same applier as <see cref="SprintUnlocked"/>, for a reward that sprints faster.
+        /// </summary>
+        public float SprintMultiplierOverride { get; set; }
+
+        /// <summary>
         /// How fast the camera walks, in world units per second. Starts at the authored
         /// <see cref="CameraPanSettings.Speed"/> and is raised by the game's Move Speed upgrade -
         /// a plain number for the same reason <see cref="SprintUnlocked"/> is a plain flag. The
@@ -166,7 +173,10 @@ namespace Vesolovsky.Core.Services
             // Sprint scales the target speed while its action is held, so the ease still carries the
             // camera up to and down from the faster pace rather than snapping between the two.
             bool sprinting = SprintUnlocked && ReadSprinting(steer);
-            float speed = sprinting ? Speed * _settings.SprintMultiplier : Speed;
+            float sprintMultiplier = SprintMultiplierOverride > 0f
+                ? SprintMultiplierOverride
+                : _settings.SprintMultiplier;
+            float speed = sprinting ? Speed * sprintMultiplier : Speed;
 
             Vector3 target = Steer(steer, pivot) * speed;
 

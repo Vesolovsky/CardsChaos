@@ -27,7 +27,7 @@ namespace Vesolovsky.Game.Services.Skills
         private readonly IWorldInteractionLock _worldLock;
         private readonly IUpgradeService _upgrades;
         private readonly IAudioService _audioService;
-        private readonly OneTimeUpgradeDefinition _bonus;
+        private readonly UpgradeCatalog _catalog;
 
         // Optional so the skill still builds without an album; with none, only the hand and the
         // pull itself decide which floor cards are duplicates.
@@ -45,7 +45,7 @@ namespace Vesolovsky.Game.Services.Skills
             _upgrades = upgrades;
             _audioService = audioService;
             _album = album;
-            _bonus = catalog.FindOneTime(OneTimeUpgradeKind.CardMagnetBonus);
+            _catalog = catalog;
         }
 
         public SkillId Id => SkillId.CardMagnet;
@@ -85,16 +85,13 @@ namespace Vesolovsky.Game.Services.Skills
         }
 
         /// <summary>
-        /// Extra cards the "Helping Hands" reward adds to the pull once claimed - its authored value,
-        /// or none while it is not owned. Read live so claiming it takes effect on the next magnet.
+        /// Extra cards the claimed "Helping Hands"-kind rewards add to the pull - their authored
+        /// values added up, or none while none is owned. Read live so claiming one takes effect on
+        /// the next magnet.
         /// </summary>
-        private int BonusCards()
-        {
-            if (_bonus == null || !_upgrades.IsUnlocked(_bonus))
-                return 0;
-
-            return Mathf.Max(0, Mathf.RoundToInt(_bonus.Value));
-        }
+        private int BonusCards() =>
+            Mathf.Max(0, Mathf.RoundToInt(
+                _upgrades.SumUnlocked(_catalog, OneTimeUpgradeKind.CardMagnetBonus)));
 
         /// <summary>
         /// Up to <paramref name="count"/> floor cards of the set to pull, in the order to pick them

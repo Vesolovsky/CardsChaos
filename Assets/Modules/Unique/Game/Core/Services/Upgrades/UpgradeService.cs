@@ -26,18 +26,21 @@ namespace Vesolovsky.Game.Services.Upgrades
         private readonly ISaveService<GameSave> _saveService;
         private readonly ISaveCoordinator _saveCoordinator;
         private readonly ICollectionProgress _progress;
+        private readonly UpgradeCatalog _catalog;
 
         [Inject]
         public UpgradeService(
             IWalletService wallet,
             ISaveService<GameSave> saveService,
             ISaveCoordinator saveCoordinator,
-            ICollectionProgress progress)
+            ICollectionProgress progress,
+            [InjectOptional] UpgradeCatalog catalog)
         {
             _wallet = wallet;
             _saveService = saveService;
             _saveCoordinator = saveCoordinator;
             _progress = progress;
+            _catalog = catalog;
         }
 
         private GameSave Save => _saveService.CurrentSave;
@@ -54,7 +57,7 @@ namespace Vesolovsky.Game.Services.Upgrades
                 return 0;
 
             if (definition.IsTaskUnlocked)
-                return IsUnlocked(definition.UnlockedBy) ? 1 : 0;
+                return IsUnlockedByTask(definition.UnlockedBy) ? 1 : 0;
 
             Dictionary<string, int> levels = Save?.UpgradeLevels;
             return levels != null && levels.TryGetValue(definition.Id, out int level) ? level : 0;
@@ -105,9 +108,17 @@ namespace Vesolovsky.Game.Services.Upgrades
             return unlocked != null && unlocked.Contains(definition.Id);
         }
 
+        public bool IsAvailable(OneTimeUpgradeDefinition definition)
+        {
+            if (definition == null)
+                return false;
+
+            return definition.Objective == null || definition.Objective.IsAvailable(_progress);
+        }
+
         public bool CanClaim(OneTimeUpgradeDefinition definition)
         {
-            if (definition == null || IsUnlocked(definition))
+            if (definition == null || IsUnlocked(definition) || !IsAvailable(definition))
                 return false;
 
             return definition.Objective != null && definition.Objective.IsSatisfied(_progress);
@@ -125,6 +136,19 @@ namespace Vesolovsky.Game.Services.Upgrades
         }
 
         public void Refresh() => Changed?.Invoke(null);
+
+        /// <summary>
+        /// Whether a task-unlocked upgrade's task - or another task handing out the same unlock -
+        /// is claimed. Each level has its own task for an unlock like Levitate, and the upgrade
+        /// names only one of them, so the rest are found by kind.
+        /// </summary>
+        private bool IsUnlockedByTask(OneTimeUpgradeDefinition task)
+        {
+            if (IsUnlocked(task))
+                return true;
+
+            return task != null && this.AnyUnlocked(_catalog, task.Kind);
+        }
 
         /// <summary>
         /// Testing hook (see <see cref="IUpgradeService.DebugForceUnlock"/>): claims a one-time

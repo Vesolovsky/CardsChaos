@@ -123,6 +123,9 @@ namespace Vesolovsky.Game.Services.Progress
         public int StoredDuplicateCount =>
             _saveService.CurrentSave?.PlayerStats?.PeakDuplicatesStored ?? 0;
 
+        public bool HasSet(string setId) =>
+            !string.IsNullOrEmpty(setId) && _catalog.FindSet(setId) != null;
+
         /// <summary>
         /// Read off the recorded list rather than worked out from the pages - see the note on the
         /// class. The catalog is still asked first: an id the game no longer has is not a set the

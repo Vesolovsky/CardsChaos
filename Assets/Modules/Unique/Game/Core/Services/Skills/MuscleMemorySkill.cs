@@ -1,5 +1,7 @@
+using UnityEngine;
 using Vesolovsky.Core.Audio;
 using Vesolovsky.Core.Services;
+using Vesolovsky.Game.Services.Upgrades;
 using Vesolovsky.Game.Upgrades;
 using Zenject;
 
@@ -23,12 +25,20 @@ namespace Vesolovsky.Game.Services.Skills
     {
         private readonly IWorldInteractionLock _worldLock;
         private readonly IAudioService _audioService;
+        private readonly IUpgradeService _upgrades;
+        private readonly UpgradeCatalog _catalog;
 
         [Inject]
-        public MuscleMemorySkill(IWorldInteractionLock worldLock, IAudioService audioService)
+        public MuscleMemorySkill(
+            IWorldInteractionLock worldLock,
+            IAudioService audioService,
+            IUpgradeService upgrades,
+            UpgradeCatalog catalog)
         {
             _worldLock = worldLock;
             _audioService = audioService;
+            _upgrades = upgrades;
+            _catalog = catalog;
         }
 
         public SkillId Id => SkillId.MuscleMemory;
@@ -47,7 +57,19 @@ namespace Vesolovsky.Game.Services.Skills
             return true;
         }
 
-        public float GetActiveDuration(SkillDefinition definition, int level) =>
-            definition != null ? definition.GetValue(level) : 0f;
+        /// <summary>
+        /// The level's seconds, plus whatever the claimed duration rewards ("Seasoned") add.
+        /// </summary>
+        public float GetActiveDuration(SkillDefinition definition, int level)
+        {
+            if (definition == null)
+                return 0f;
+
+            float bonus = _upgrades != null
+                ? _upgrades.SumUnlocked(_catalog, OneTimeUpgradeKind.MuscleMemoryDurationBonus)
+                : 0f;
+
+            return definition.GetValue(level) + Mathf.Max(0f, bonus);
+        }
     }
 }

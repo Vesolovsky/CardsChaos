@@ -72,7 +72,52 @@ namespace Vesolovsky.Game.Upgrades
             return null;
         }
 
-        private void OnDisable() => _byId = null;
+        /// <summary>
+        /// Every one-time upgrade of a given kind, in catalog order - empty when there is none.
+        /// Several can share a kind (see <see cref="OneTimeUpgradeKind"/>), which is why the reward
+        /// appliers read this rather than <see cref="FindOneTime"/>.
+        /// </summary>
+        public IReadOnlyList<OneTimeUpgradeDefinition> FindOneTimes(OneTimeUpgradeKind kind)
+        {
+            return ByKind.TryGetValue(kind, out List<OneTimeUpgradeDefinition> defs)
+                ? defs
+                : NoOneTimes;
+        }
+
+        private static readonly List<OneTimeUpgradeDefinition> NoOneTimes =
+            new List<OneTimeUpgradeDefinition>();
+
+        // Cached for the same reason as the id lookup - the skills ask on every cast.
+        [System.NonSerialized] private Dictionary<OneTimeUpgradeKind, List<OneTimeUpgradeDefinition>> _byKind;
+
+        private Dictionary<OneTimeUpgradeKind, List<OneTimeUpgradeDefinition>> ByKind =>
+            _byKind ??= BuildKindLookup();
+
+        private Dictionary<OneTimeUpgradeKind, List<OneTimeUpgradeDefinition>> BuildKindLookup()
+        {
+            var lookup = new Dictionary<OneTimeUpgradeKind, List<OneTimeUpgradeDefinition>>();
+            foreach (OneTimeUpgradeDefinition def in oneTimes)
+            {
+                if (def == null)
+                    continue;
+
+                if (!lookup.TryGetValue(def.Kind, out List<OneTimeUpgradeDefinition> defs))
+                {
+                    defs = new List<OneTimeUpgradeDefinition>();
+                    lookup.Add(def.Kind, defs);
+                }
+
+                defs.Add(def);
+            }
+
+            return lookup;
+        }
+
+        private void OnDisable()
+        {
+            _byId = null;
+            _byKind = null;
+        }
 
         private Dictionary<string, UpgradeDefinition> ById => _byId ??= BuildLookup();
 

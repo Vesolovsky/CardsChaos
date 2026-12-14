@@ -1912,6 +1912,66 @@ MonoBehaviour:
     m_Localized: Getemde titanen
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273012741
+    m_Localized: "Snelheidslijnen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012742
+    m_Localized: "De wachttijd van de Kaartmagneet is 20% korter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012743
+    m_Localized: "Wereldreiziger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012744
+    m_Localized: "Huwelijkscadeau"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012745
+    m_Localized: "Doorgewinterd"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012746
+    m_Localized: "Spiergeheugen duurt 2 seconden langer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012747
+    m_Localized: "Nachtzicht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012748
+    m_Localized: "De grijze mist trekt verder terug en laat meer van de kamer zien"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012749
+    m_Localized: "Suikerkick"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012750
+    m_Localized: "Je kunt sneller sprinten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012751
+    m_Localized: "Instinct"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012752
+    m_Localized: "De wachttijd van Slim openen is 25% korter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012753
+    m_Localized: "Sterker drankje"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012754
+    m_Localized: "Ontgrendelt Zweven: tilt buiten de grijze mist tot 15 kaarten uit dezelfde serie op"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012755
+    m_Localized: "Dieper graven"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

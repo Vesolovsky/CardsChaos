@@ -1848,6 +1848,66 @@ MonoBehaviour:
     m_Localized: "Gez\xE4hmte Titanen"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273012741
+    m_Localized: "Tempolinien"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012742
+    m_Localized: "Abklingzeit des Kartenmagneten um 20 % k\u00fcrzer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012743
+    m_Localized: "Weltenbummler"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012744
+    m_Localized: "Hochzeitsgeschenk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012745
+    m_Localized: "Erfahren"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012746
+    m_Localized: "Muskelged\u00e4chtnis h\u00e4lt 2 Sekunden l\u00e4nger an"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012747
+    m_Localized: "Nachtsicht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012748
+    m_Localized: "Der graue Nebel weicht weiter zur\u00fcck und zeigt mehr vom Raum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012749
+    m_Localized: "Zuckerschock"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012750
+    m_Localized: "Gibt dir die F\u00e4higkeit, schneller zu sprinten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012751
+    m_Localized: "Instinkt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012752
+    m_Localized: "Abklingzeit des direkten \u00d6ffnens um 25 % k\u00fcrzer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012753
+    m_Localized: "St\u00e4rkerer Trank"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012754
+    m_Localized: "Schaltet Schweben frei - hebt au\u00dferhalb des grauen Nebels bis zu 15\u00a0passende Karten an"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012755
+    m_Localized: "Tiefer graben"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

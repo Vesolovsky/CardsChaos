@@ -35,31 +35,34 @@ namespace Vesolovsky.Game.Services.Skills
 
         public float GetMultiplier(SkillId id)
         {
-            float multiplier = 1f;
+            // Traveler (and level 2's Globetrotter): every skill's cooldown is cut.
+            float multiplier = Reduction(OneTimeUpgradeKind.AllSkillsCooldownReduction);
 
-            // Traveler: every skill's cooldown is cut.
-            multiplier *= ReductionFactor(OneTimeUpgradeKind.AllSkillsCooldownReduction);
+            // The per-skill cuts. A new one is another case here.
+            switch (id)
+            {
+                case SkillId.HandSort:
+                    multiplier *= Reduction(OneTimeUpgradeKind.HandSortCooldownReduction);
+                    break;
 
-            // Playmaker: Hand Sort's cooldown is cut. A new per-skill reduction is another case here.
-            if (id == SkillId.HandSort)
-                multiplier *= ReductionFactor(OneTimeUpgradeKind.HandSortCooldownReduction);
+                case SkillId.CardMagnet:
+                    multiplier *= Reduction(OneTimeUpgradeKind.CardMagnetCooldownReduction);
+                    break;
+
+                case SkillId.SmartAlbumOpen:
+                    multiplier *= Reduction(OneTimeUpgradeKind.SmartAlbumOpenCooldownReduction);
+                    break;
+            }
 
             return multiplier;
         }
 
         /// <summary>
-        /// The multiplier a single reduction reward contributes - (1 - its fraction) once claimed,
-        /// or 1 while it is not. The reward's <see cref="OneTimeUpgradeDefinition.Value"/> is the
-        /// fraction, so 0.2 authored there means a 20% shorter cooldown.
+        /// The factor the claimed rewards of one kind leave - see <see cref="OneTimeRewards.ReductionFactor"/>.
+        /// Each reward's <see cref="OneTimeUpgradeDefinition.Value"/> is the fraction, so 0.2
+        /// authored there means a 20% shorter cooldown.
         /// </summary>
-        private float ReductionFactor(OneTimeUpgradeKind kind)
-        {
-            OneTimeUpgradeDefinition definition = _catalog.FindOneTime(kind);
-            if (definition == null || !_upgrades.IsUnlocked(definition))
-                return 1f;
-
-            // Clamped so a mis-authored fraction can only ever shorten, never lengthen or invert.
-            return UnityEngine.Mathf.Clamp01(1f - definition.Value);
-        }
+        private float Reduction(OneTimeUpgradeKind kind) =>
+            _upgrades.ReductionFactor(_catalog, kind);
     }
 }

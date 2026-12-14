@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 785ef1c32e4e03d4da4fae0f8f181010, type: 3}
+  m_Name: NightVision
+  m_EditorClassIdentifier: 
+  id: NightVision
+  displayName: Night vision
+  description: The gray fog pulls back further, revealing more of the area
+  icon: {fileID: 21300000, guid: 5034d882a0b63774da53b749ba42381c, type: 3}
+  kind: 11
+  objective:
+    kind: 0
+    sets:
+    - {fileID: 11400000, guid: f4c85432538873a418225f8f38aa9f6d, type: 2}
+    - {fileID: 11400000, guid: b9ba920f2bd16ac42bcd6e2415a59730, type: 2}
+    - {fileID: 11400000, guid: 30ce1a87107cdd74793facfbe69b5c55, type: 2}
+    count: 0
+  value: 0.5

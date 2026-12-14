@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 785ef1c32e4e03d4da4fae0f8f181010, type: 3}
+  m_Name: Instinct
+  m_EditorClassIdentifier: 
+  id: Instinct
+  displayName: Instinct
+  description: 'Smart Album Open''s cooldown is 25% shorter'
+  icon: {fileID: 21300000, guid: 15f3494971d45a74b811f2a903073ad1, type: 3}
+  kind: 9
+  objective:
+    kind: 0
+    sets:
+    - {fileID: 11400000, guid: 10c6bd094f70a29459549e51ff0c6044, type: 2}
+    - {fileID: 11400000, guid: cf5686faea1682f42815ce40915a091f, type: 2}
+    count: 0
+  value: 0.25

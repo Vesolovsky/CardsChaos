@@ -60,9 +60,21 @@ namespace Vesolovsky.Game.Upgrades
         MuscleMemory,
     }
 
-    /// <summary>Which one-time upgrade a definition drives.</summary>
+    /// <summary>
+    /// Which one-time upgrade a definition drives.
+    ///
+    /// Several definitions may share a kind - each level has its own tasks, and level 2's can hand
+    /// out the same kind of reward as level 1's. Every claimed definition of a kind counts: bonuses
+    /// add up, cooldown cuts multiply, unlocks are on while any one of them is claimed. Each level
+    /// keeps its own claims in the save, so in practice only the current level's ever combine. New
+    /// kinds go on the end - the values are what the upgrade assets store.
+    /// </summary>
     public enum OneTimeUpgradeKind
     {
+        /// <summary>
+        /// Turns sprinting on. The value, when above 0, is the sprint multiplier; 0 keeps the
+        /// camera's authored one. With several claimed, the fastest wins.
+        /// </summary>
         Sprint,
 
         /// <summary>"Helping Hands": Card Magnet pulls one more card. Read live by the magnet.</summary>
@@ -77,7 +89,11 @@ namespace Vesolovsky.Game.Upgrades
         /// <summary>"Traveler": every skill's cooldown is cut. Read live when any skill fires.</summary>
         AllSkillsCooldownReduction,
 
-        /// <summary>"Is this magic?...": unlocks the <see cref="SkillId.Levitate"/> skill.</summary>
+        /// <summary>
+        /// "Is this magic?...": unlocks the <see cref="SkillId.Levitate"/> skill. The value, when
+        /// above 0, is how many cards it raises; 0 keeps the settings' own count. With several
+        /// claimed, the largest wins.
+        /// </summary>
         UnlockLevitate,
 
         /// <summary>
@@ -93,5 +109,26 @@ namespace Vesolovsky.Game.Upgrades
         /// so claiming this is what turns the grey wash in hand on.
         /// </summary>
         UnlockDuplicateSight,
+
+        /// <summary>
+        /// Card Magnet's cooldown is cut by the definition's value, a fraction (0.2 = 20%). Read
+        /// live when the magnet fires, like <see cref="HandSortCooldownReduction"/>.
+        /// </summary>
+        CardMagnetCooldownReduction,
+
+        /// <summary>Smart Album Open's cooldown is cut by the definition's value, a fraction.</summary>
+        SmartAlbumOpenCooldownReduction,
+
+        /// <summary>
+        /// Muscle Memory's spell lasts longer by the definition's value, in seconds. Read live
+        /// each time the spell is cast.
+        /// </summary>
+        MuscleMemoryDurationBonus,
+
+        /// <summary>
+        /// The fog's clear circle grows by the definition's value, in world units, on top of
+        /// whatever Wider Vision gives. Levitate's reach follows, since it ends where the fog does.
+        /// </summary>
+        SightRadiusBonus,
     }
 }

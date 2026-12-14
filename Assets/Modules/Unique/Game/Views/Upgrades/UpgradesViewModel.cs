@@ -66,7 +66,24 @@ namespace Vesolovsky.Game.Views
 
         public IReadOnlyList<SkillDefinition> Skills => _buyableSkills;
 
-        public IReadOnlyList<OneTimeUpgradeDefinition> OneTimes => _catalog.OneTimes;
+        /// <summary>
+        /// The tasks this level can show: the catalog holds every level's, and a task naming sets
+        /// that this level does not have is left out (see <see cref="IUpgradeService.IsAvailable"/>).
+        /// </summary>
+        public IReadOnlyList<OneTimeUpgradeDefinition> OneTimes
+        {
+            get
+            {
+                var available = new List<OneTimeUpgradeDefinition>();
+                foreach (OneTimeUpgradeDefinition oneTime in _catalog.OneTimes)
+                {
+                    if (oneTime != null && _upgrades.IsAvailable(oneTime))
+                        available.Add(oneTime);
+                }
+
+                return available;
+            }
+        }
 
         [Inject]
         public UpgradesViewModel(
