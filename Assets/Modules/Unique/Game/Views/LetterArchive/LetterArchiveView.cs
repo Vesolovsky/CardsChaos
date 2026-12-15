@@ -235,6 +235,11 @@ namespace Vesolovsky.Game.Views
             if (area == null)
                 return;
 
+            // Off before anything new is parented here: Destroy below only takes effect at the end
+            // of the frame, and until then an enabled grid would lay the viewport and the scrollbar
+            // out as two more cells. Its settings are still read off it below.
+            rowsGrid.enabled = false;
+
             // The content: a new child that takes over the grid, and with it the rows.
             var contentObject = new GameObject("Content", typeof(RectTransform));
             contentObject.layer = area.gameObject.layer;
