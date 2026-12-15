@@ -328,8 +328,13 @@ namespace ClaudeRegression
                     case OneTimeUpgradeKind.Sprint:
                         Check(after.Sprint && Mathf.Abs(after.SprintMultiplier - upgrades.MaxUnlocked(catalog, OneTimeUpgradeKind.Sprint)) < 0.001f,
                             $"{task.Id}: sprint on, x{after.SprintMultiplier:0.##} (value {v:0.##})");
+                        // 0 means the task sets no speed of its own and the camera's authored multiplier
+                        // applies (SprintUpgradeApplier); level 2's Sugar rush sets 1.8.
                         float design = L == 2 ? 1.8f : 1.5f;
-                        Observe(Mathf.Abs(v - design) < 0.001f, $"{task.Id}: level {L} sprint multiplier {v:0.##} (design: {design:0.#})");
+                        CameraPanSettings panSettings = Resolve<CameraPanSettings>();
+                        float effective = v > 0f ? v : panSettings?.SprintMultiplier ?? 0f;
+                        Observe(Mathf.Abs(effective - design) < 0.001f,
+                            $"{task.Id}: level {L} sprint x{effective:0.##} ({(v > 0f ? "the task's own" : "the camera's authored one; the task sets none")}; design: x{design:0.#})");
                         break;
 
                     case OneTimeUpgradeKind.UnlockLevitate:
@@ -451,8 +456,9 @@ namespace ClaudeRegression
                     yield return Sleep(1.2f);
                     foreach (Vector2Int size in ShotSizes())
                     {
-                        int offSmall = CardsOffScreen(hand.Cards, cam, size.x / (float)size.y);
-                        Note("INFO", $"Fan at {small} cards, {size.x}x{size.y}: {offSmall} card(s) reach past the screen edge");
+                        int offSmall = CardsOffScreen(hand.Cards, cam, size.x / (float)size.y, out float worstSmall);
+                        Note("INFO", $"Fan at {small} cards, {size.x}x{size.y}: {offSmall} card(s) reach past the screen edge" +
+                                     (offSmall > 0 ? $" (by up to {worstSmall * 100f:0.#}% of the half-screen)" : ""));
                     }
 
                     ShootHand(hand, cam, $"hand_fan_{small}_cards");
@@ -471,8 +477,9 @@ namespace ClaudeRegression
 
             foreach (Vector2Int size in ShotSizes())
             {
-                int off = CardsOffScreen(hand.Cards, cam, size.x / (float)size.y);
-                Observe(off == 0, $"Fan at {count} cards, {size.x}x{size.y}: {off} card(s) reach past the screen edge");
+                int off = CardsOffScreen(hand.Cards, cam, size.x / (float)size.y, out float worst);
+                Observe(off == 0, $"Fan at {count} cards, {size.x}x{size.y}: {off} card(s) reach past the screen edge" +
+                                  (off > 0 ? $" (by up to {worst * 100f:0.#}% of the half-screen)" : ""));
             }
 
             ShootHand(hand, cam, $"hand_fan_{count}_cards");
@@ -515,9 +522,15 @@ namespace ClaudeRegression
             }
         }
 
-        /// <summary>Cards whose bounds reach past the edge of a picture of the given aspect.</summary>
-        private static int CardsOffScreen(IEnumerable<Card> cards, Camera view, float aspect)
+        /// <summary>
+        /// Cards with a corner past the edge of a picture of the given aspect, and how far the worst
+        /// one goes (in parts of the half-screen). The corners are the card's own (its mesh's bounds in
+        /// its own space), not its world box, which grows when the card is turned towards a tilted
+        /// camera and would put cards off screen that are not.
+        /// </summary>
+        private static int CardsOffScreen(IEnumerable<Card> cards, Camera view, float aspect, out float worst)
         {
+            worst = 0f;
             Matrix4x4 viewProjection = Matrix4x4.Perspective(view.fieldOfView, aspect, Mathf.Min(view.nearClipPlane, 0.01f), view.farClipPlane)
                                        * view.worldToCameraMatrix;
             int off = 0;
@@ -529,21 +542,49 @@ namespace ClaudeRegression
                 MeshRenderer renderer = GetOr<MeshRenderer>(card, "_renderer", null);
                 if (renderer == null)
                     renderer = card.GetComponentInChildren<MeshRenderer>();
-                if (renderer == null)
-                    continue;
+                MeshFilter filter = renderer != null ? renderer.GetComponent<MeshFilter>() : null;
 
-                Bounds b = renderer.bounds;
+                Bounds local;
+                Transform space;
+                if (filter != null && filter.sharedMesh != null)
+                {
+                    local = filter.sharedMesh.bounds;
+                    space = filter.transform;
+                }
+                else
+                {
+                    var box = card.GetComponent<BoxCollider>();
+                    if (box == null)
+                        continue;
+
+                    local = new Bounds(box.center, box.size);
+                    space = card.transform;
+                }
+
+                bool isOff = false;
                 for (int i = 0; i < 8; i++)
                 {
-                    Vector3 corner = b.center + Vector3.Scale(b.extents,
+                    Vector3 corner = local.center + Vector3.Scale(local.extents,
                         new Vector3((i & 1) == 0 ? -1f : 1f, (i & 2) == 0 ? -1f : 1f, (i & 4) == 0 ? -1f : 1f));
-                    Vector4 clip = viewProjection * new Vector4(corner.x, corner.y, corner.z, 1f);
-                    if (clip.w <= 0f || Mathf.Abs(clip.x / clip.w) > 1f || Mathf.Abs(clip.y / clip.w) > 1f)
+                    Vector3 world = space.TransformPoint(corner);
+                    Vector4 clip = viewProjection * new Vector4(world.x, world.y, world.z, 1f);
+                    if (clip.w <= 0f)
                     {
-                        off++;
-                        break;
+                        isOff = true;
+                        worst = Mathf.Max(worst, 9f);
+                        continue;
+                    }
+
+                    float past = Mathf.Max(Mathf.Abs(clip.x / clip.w), Mathf.Abs(clip.y / clip.w)) - 1f;
+                    if (past > 0f)
+                    {
+                        isOff = true;
+                        worst = Mathf.Max(worst, past);
                     }
                 }
+
+                if (isOff)
+                    off++;
             }
 
             return off;
