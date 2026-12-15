@@ -654,6 +654,12 @@ namespace ClaudeRegression
             GameObject surface = GetOr<GameObject>(portal, "portal", null);
             Observe(surface == null || surface.activeInHierarchy, $"{label}: portal surface active ({(surface == null ? "none authored" : surface.activeInHierarchy.ToString())})");
 
+            // What the player reads when they look at it; on the way back to an earlier level
+            // (the new "back to the future" wording) on a pad as well.
+            yield return PortalHintCheck(portal, target, label, withPad: RoomLevel > target);
+            if (_fatal)
+                yield break;
+
             int from = GameLevels.Of(CurrentSave);
             double t0 = Now;
             Call(portal, "Leave");

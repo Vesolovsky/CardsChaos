@@ -328,11 +328,13 @@ namespace ClaudeRegression
         {
             yield return BootStep("1");
             yield return Guarded(EnterLevel2, "2", "Into level 2");
+            yield return Guarded(UpgradesGlance, "2b", "Upgrades screen, top and bottom, at 1280x800 and 1920x1080");
             yield return Guarded(Pr29PauseQuestions, "3", "Pause: one save question with auto-save off, localized");
             yield return Guarded(Pr29WalletAfterDontSave, "4", "Wallet after Don't save");
             yield return Guarded(Pr29LeaveQuestionAutoSaveOn, "5", "Pause with auto-save on: the old leave question");
             yield return Guarded(Pr29LetterArchive, "6", "Letter archive with every level 2 letter");
             yield return Guarded(Pr29LettersInLanguages, "7", "Level 2 letters in several languages");
+            yield return Guarded(Pr29MirasHelp, "7b", "Mira's help with ten cards missing: two grids on the coffee table, or the rug");
             yield return Guarded(Pr29FileLastRegularCard, "8", "F3, then file the last ordinary card by hand");
             yield return Guarded(Pr29FinalCardInRoom, "9", "The final card lies in the room, reachable");
             yield return Guarded(Pr29FileFinalCard, "10", "Pick up the final card and file it: finale to Credits");
@@ -763,6 +765,7 @@ namespace ClaudeRegression
                 yield break;
             }
 
+            NoteWaitingFinalCard("level2");
             double t0 = Now;
             Call(cheats, "FillAllExceptLast");
             Note("TIMING", $"FillAllExceptLast took {Now - t0:0.0} s");
@@ -929,6 +932,7 @@ namespace ClaudeRegression
 
             yield return Sleep(2f);
             Check((epilogue.transform.position - at).magnitude < 0.01f, $"The final card stays put ({F(at)} -> {F(epilogue.transform.position)})");
+            FinalCardPlacementChecks(tag, epilogue, card, bounds);
 
             // Reachable: from a spot the player can stand at, at eye height, a pick ray hits it first.
             Camera cam = MainCamera();
@@ -1003,8 +1007,14 @@ namespace ClaudeRegression
 
             int warningsBefore = WarningTotal();
             CardHand hand = FindAny<CardHand>();
-            Check(hand.PickUp(card), $"Picked up the final card ({hand.Cards.Count}/{hand.SlotCount} in hand)");
+            // Level 2: picked up the way a player does it, with a click from where a pad could aim
+            // at it too. Level 1 keeps the direct pickup (its card is not what PR #37 changed).
+            if (expectCredits)
+                yield return ClickFinalCard(card, hand);
+            if (!card.IsHeld)
+                Check(hand.PickUp(card), $"Picked up the final card ({hand.Cards.Count}/{hand.SlotCount} in hand)");
             yield return Sleep(2f);
+            yield return FinalCardCloseUp(card, hand, strict: expectCredits);
 
             bool certificateUp = FindAll<Letter>().Any(l => l.IsCertificate && l.gameObject.activeInHierarchy);
             bool certificateQueued = CurrentSave.PendingLetters?.Contains(LetterId.CertificateLetter.ToString()) == true;
@@ -1030,6 +1040,7 @@ namespace ClaudeRegression
             }
 
             yield return Shot("closing_spread");
+            CheckCover(layout, "Closing spread");
             bool filed = false;
             yield return DragFromHandOntoSlot(view, card, layout.AwaitingSlot ?? (AlbumCardSlot)Get(layout, "slot"), r => filed = r);
             Check(filed && layout.IsSealed, $"Final card filed; the finale sealed the album (filed {filed}, sealed {layout.IsSealed})");
@@ -1106,6 +1117,7 @@ namespace ClaudeRegression
                 Check(!lyingAbout, $"The filed final card is not lying in the room again ({Describe(finalCard)})");
                 LevelPortal back = PortalTo(GameLevels.First);
                 Check(back != null && GetOr(back, "_open", false), "The portal back to level 1 is open");
+                yield return PortalHintCheck(back, GameLevels.First, "Level 2 portal back, after the ending", withPad: true);
                 yield return Shot("level2_after_ending");
                 yield return ReturnToMenuThroughPause();
             }
@@ -1125,6 +1137,8 @@ namespace ClaudeRegression
             var layout = (AlbumFinalCardLayout)Get(menuAlbum, "finalLayout");
             bool memento = layout != null && layout.gameObject.activeInHierarchy;
             Check(memento, "The menu album opens on the finished closing spread");
+            if (memento)
+                CheckCover(layout, "Menu album memento");
             var see = layout != null ? GetOr<VButton>(layout, "seeCollectionButton", null) : null;
             Check(see != null && see.gameObject.activeInHierarchy, "It offers See Collection");
             CheckNoRawText(menuAlbum.gameObject, "menu album memento");
@@ -1264,9 +1278,11 @@ namespace ClaudeRegression
                 yield break;
             }
 
+            NoteWaitingFinalCard("level1");
             Call(cheats, "FillAllExceptLast");
             yield return Sleep(2f);
             Check(stats.CorrectlyPlacedCards == stats.TotalCards - 1, $"One short after F3 ({stats.CorrectlyPlacedCards} / {stats.TotalCards})");
+            NoteMirasWording("Level 1");
 
             // The last one through the cheat's own filing path (the drag is tested on level 2).
             ICardAlbum album = Resolve<ICardAlbum>();

@@ -295,7 +295,10 @@ namespace ClaudeRegression
                                 s.Scroll.velocity = Vector2.zero;
                             }
 
-                            Canvas.ForceUpdateCanvases();
+                            // Laid out and meshed again after the move: with only a canvas update,
+                            // a glyph drawn by a fallback font's sub-mesh (the em dash in an
+                            // upgrades row) stayed out of a 16:10 shot.
+                            Relayout(roots);
                         }
 
                         MeasureLabels(roots, width, height, fit);

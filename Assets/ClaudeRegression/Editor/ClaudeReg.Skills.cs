@@ -144,7 +144,16 @@ namespace ClaudeRegression
             List<LeveledUpgradeDefinition> sold = SoldUpgrades(catalog);
             int total = sold.Sum(d => Enumerable.Range(1, d.MaxLevel).Sum(l => d.GetCost(l)));
             if (L == 2)
-                Observe(total == 139, $"Everything sold in level 2 costs {total} SP in all (the design notes say 139)");
+            {
+                Observe(total == 210, $"Everything sold in level 2 costs {total} SP in all (Piotr approved 210 in PR #37; 139 before it)");
+                // Deep pockets I-V: how many boxed duplicates each asks for (Piotr approved 50/130/220/310/420 in PR #37).
+                List<int> pockets = catalog.OneTimes
+                    .Where(t => t != null && t.Objective != null && t.Id != null && t.Id.IndexOf("DeepPockets", StringComparison.OrdinalIgnoreCase) >= 0)
+                    .Select(t => Convert.ToInt32(t.Objective.Required))
+                    .OrderBy(n => n).ToList();
+                Observe(pockets.SequenceEqual(new[] { 50, 130, 220, 310, 420 }),
+                    $"Deep pockets tasks ask for {string.Join("/", pockets)} boxed duplicates (approved 50/130/220/310/420)");
+            }
             else
                 Note("INFO", $"Everything sold in level 1 costs {total} SP in all");
 
