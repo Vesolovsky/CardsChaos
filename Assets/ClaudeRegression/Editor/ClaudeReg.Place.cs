@@ -94,10 +94,12 @@ namespace ClaudeRegression
             pad.HalfFov = 1f;
             int pickMask = GameLayers.WorldPick;
 
-            // How high a card lying on the floor sits above the floor itself, read off the room's own
-            // floor cards, so a moved card lies exactly as its neighbours do.
-            float offset = FloorCardOffset(all, grid.EyeY);
-            Note("INFO", $"Floor cards sit {offset * 1000f:0.00} mm above the floor they lie on");
+            // A card lying flat sits half its thickness above what it lies on: the room's own cards
+            // straight on the floor do (-0.6739455 over a collider top of -0.6756957 in level 2).
+            // The median read off the room's floor cards is logged beside it: stacks raise it.
+            float offset = HalfThickness(all);
+            Note("INFO", $"A flat card sits {offset * 1000f:0.00} mm above what it lies on (median of the room's floor cards: " +
+                         $"{FloorCardOffset(all, grid.EyeY) * 1000f:0.00} mm)");
 
             List<Card> targets = all.Where(c => c.transform.position.y > grid.EyeY - 0.05f).ToList();
             Note("INFO", $"{targets.Count} card(s) at or above eye height (eye y {grid.EyeY:0.###}): " +
@@ -573,6 +575,23 @@ namespace ClaudeRegression
             axis[ThinAxis(box.size)] = 1f;
             float angle = Vector3.Angle(card.transform.TransformDirection(axis), Vector3.up);
             return angle > 90f ? 180f - angle : angle;
+        }
+
+        /// <summary>Half the thickness of a card's box collider, from the first card that has one.</summary>
+        private static float HalfThickness(List<Card> cards)
+        {
+            foreach (Card card in cards)
+            {
+                var box = card.GetComponent<BoxCollider>();
+                if (box == null)
+                    continue;
+
+                Vector3 size = Vector3.Scale(box.size, card.transform.lossyScale);
+                size = new Vector3(Mathf.Abs(size.x), Mathf.Abs(size.y), Mathf.Abs(size.z));
+                return size[ThinAxis(size)] * 0.5f;
+            }
+
+            return 0.00175f;
         }
 
         /// <summary>The median height of a floor card above the floor right under it.</summary>
