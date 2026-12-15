@@ -588,9 +588,25 @@ namespace ClaudeRegression
             yield return Guarded(Pr29MirasHelp, "7b", "Mira's help with ten cards missing: two grids on the coffee table, or the rug");
         }
 
+        /// <summary>
+        /// The mira1 plan: a new game on level 1, ten cards missing, Mira's help in every language
+        /// the run names (one spot, on the coffee table by the TV).
+        /// </summary>
+        private static IEnumerator Mira1Session()
+        {
+            yield return BootStep("1");
+            yield return Guarded(() => NewGameStep("2", "mira1.slot"), "2", "New Game in an empty slot (Classic)");
+            yield return Guarded(Pr29MirasHelp, "3", "Mira's help on level 1 with ten cards missing: the coffee table by the TV");
+        }
+
         private static IEnumerator Pr29MirasHelp()
         {
-            BeginStep("7b", "Mira's help with ten cards missing: two grids on the coffee table, or the rug");
+            // Level 2 (pr29, mira): two grids on the coffee table or the rug, by the letters lying
+            // there. Level 1 (mira1, new game): the one spot on the coffee table by the TV.
+            bool level2 = RoomLevel == GameLevels.Second;
+            BeginStep(level2 ? "7b" : "3", level2
+                ? "Mira's help with ten cards missing: two grids on the coffee table, or the rug"
+                : "Mira's help on level 1 with ten cards missing: the coffee table by the TV");
 
             IMissingCardsHelp help = SceneResolve<IMissingCardsHelp>() ?? Resolve<IMissingCardsHelp>();
             ICardCatalog catalog = Resolve<ICardCatalog>();
@@ -615,14 +631,22 @@ namespace ClaudeRegression
             {
                 Note("INFO", "This build's Mira says the same in every room (no QuestionText; PR #37 is not in this tree)");
             }
-            else
+            else if (level2)
             {
                 Check(HasText(question, "coffee table") && !question.Contains("TV"), $"Level 2's question names the coffee table and no TV: '{question}'");
                 Check(HasText(found, "coffee table") && !found.Contains("TV"), $"Level 2's answer names the coffee table and no TV: '{found}'");
             }
+            else
+            {
+                Check(HasText(question, "next to the TV"), $"Level 1's question still names the coffee table next to the TV: '{question}'");
+                Check(HasText(found, "next to the TV"), $"Level 1's answer still names the coffee table next to the TV: '{found}'");
+            }
 
-            // Ten originals missing: one card from each of nine sets, and the last card of the last
-            // set, which step 8 files by hand. Everything else filed, every duplicate boxed.
+            // Ten originals missing. Level 2: one card from each of nine sets, and the last card of
+            // the last set, which pr29's step 8 files by hand. Level 1: one card from each of ten
+            // sets, each lying loose (a new game's last card can stand in a house of cards).
+            // Everything else filed, every duplicate boxed.
+            int keepCount = level2 ? 9 : 10;
             CardSetDefinition lastSet = catalog.Sets.LastOrDefault(s => s != null && s.CountsTowardCollection && s.CardCount > 0);
             Cheats cheats = AddCheats();
             if (!Check(cheats != null && lastSet != null, $"Cheats ready; last counting set {lastSet?.SetId}"))
@@ -634,9 +658,9 @@ namespace ClaudeRegression
             var keep = new List<CardRef>();
             foreach (CardSetDefinition set in catalog.Sets)
             {
-                if (keep.Count >= 9)
+                if (keep.Count >= keepCount)
                     break;
-                if (set == null || !set.CountsTowardCollection || set == lastSet)
+                if (set == null || !set.CountsTowardCollection || (level2 && set == lastSet))
                     continue;
 
                 for (int slot = 0; slot < set.CardCount; slot++)
@@ -654,7 +678,7 @@ namespace ClaudeRegression
                 }
             }
 
-            Check(keep.Count == 9, $"Nine cards left out, one from each of nine sets, each lying loose with its slot empty: {string.Join(", ", keep)}");
+            Check(keep.Count == keepCount, $"{keepCount} cards left out, one from each of {keepCount} sets, each lying loose with its slot empty: {string.Join(", ", keep)}");
 
             EpilogueCard epilogue = FinalCardInRoom();
             Vector3 epilogueBefore = epilogue != null ? epilogue.transform.position : Vector3.zero;
@@ -671,7 +695,7 @@ namespace ClaudeRegression
 
                     for (int slot = 0; slot < set.CardCount; slot++)
                     {
-                        if (set == lastSet && slot == lastSlot)
+                        if (level2 && set == lastSet && slot == lastSlot)
                         {
                             if (album.GetPlacement(set.SetId, slot).IsValid)
                                 album.Take(set.SetId, slot);
@@ -703,7 +727,8 @@ namespace ClaudeRegression
             List<Card> loose = FindAll<Card>().Where(IsLooseCard).ToList();
             Note("INFO", $"Stats {stats.CorrectlyPlacedCards} / {stats.TotalCards}: {missing} missing; {loose.Count} loose in the room: " +
                          string.Join(", ", loose.Select(c => CardRef.From(c.Identity).ToString())));
-            Check(missing == keep.Count + 1, $"{keep.Count + 1} cards missing ({missing})");
+            int wanted = level2 ? keep.Count + 1 : keep.Count;
+            Check(missing == wanted, $"{wanted} cards missing ({missing})");
             Check(loose.Count == missing, $"The cards lying loose are the missing ones ({loose.Count} loose, {missing} missing)");
             if (!Check(help.CanHelp, $"Mira offers her help with {missing} missing (up to 10)"))
             {
@@ -711,48 +736,63 @@ namespace ClaudeRegression
                 yield break;
             }
 
-            List<Letter> letters = FindAll<Letter>().Where(l => CoffeeTableLetters.Contains(l.Id.ToString())).ToList();
-            Note("INFO", "Coffee table letters: " + string.Join("; ", letters.Select(l => $"{l.name} ({l.Id}) active {l.gameObject.activeSelf} at {F(l.transform.position)}")));
-            Check(letters.Count == 2, $"Both coffee table letters are in the scene ({letters.Count})");
-            var wasActive = letters.ToDictionary(l => l, l => l.gameObject.activeSelf);
             string original = LocalizationSettings.SelectedLocale?.Identifier.Code;
-
-            // The mira plan asks her again in more languages: a second ask gathers the same cards
-            // from where the first one left them, and must lay them out the same way.
-            bool everyLanguage = MiraPlan;
-
-            // a) The two letters still unread on the coffee table: every card goes to the rug.
-            foreach (Letter letter in letters)
-                letter.gameObject.SetActive(true);
-            int[] toRug = spots.Select((s, i) => i == spots.Count - 1 ? loose.Count : 0).ToArray();
-            foreach (string lang in everyLanguage ? new[] { "en", "ru" } : new[] { "en" })
+            if (level2)
             {
-                yield return SetLanguage(lang);
-                yield return AskMira("unread", lang, loose, spots, toRug, question, found, full: lang == "en");
-            }
+                List<Letter> letters = FindAll<Letter>().Where(l => CoffeeTableLetters.Contains(l.Id.ToString())).ToList();
+                Note("INFO", "Coffee table letters: " + string.Join("; ", letters.Select(l => $"{l.name} ({l.Id}) active {l.gameObject.activeSelf} at {F(l.transform.position)}")));
+                Check(letters.Count == 2, $"Both coffee table letters are in the scene ({letters.Count})");
+                var wasActive = letters.ToDictionary(l => l, l => l.gameObject.activeSelf);
 
-            // b) Both letters read: two grids on the coffee table, filled in order, the rug left empty.
-            foreach (Letter letter in letters)
-                letter.gameObject.SetActive(false);
-            int[] fill = ExpectedFill(spots, loose.Count);
-            foreach (string lang in everyLanguage ? new[] { "pl", "es" } : new[] { "pl" })
-            {
-                yield return SetLanguage(lang);
-                yield return AskMira("read", lang, loose, spots, fill, question, found, full: lang == "pl");
-            }
+                // The mira plan asks her again in more languages: a second ask gathers the same cards
+                // from where the first one left them, and must lay them out the same way.
+                bool everyLanguage = MiraPlan;
 
-            // c) The mira plan: both popups in every other language, the cards laid out again each time.
-            if (everyLanguage)
-            {
-                foreach (string lang in LocalesArg(AllLocales).Where(c => c != "en" && c != "ru" && c != "pl" && c != "es"))
+                // a) The two letters still unread on the coffee table: every card goes to the rug.
+                foreach (Letter letter in letters)
+                    letter.gameObject.SetActive(true);
+                int[] toRug = spots.Select((s, i) => i == spots.Count - 1 ? loose.Count : 0).ToArray();
+                foreach (string lang in everyLanguage ? new[] { "en", "ru" } : new[] { "en" })
                 {
                     yield return SetLanguage(lang);
-                    yield return AskMira("read", lang, loose, spots, fill, question, found, full: false);
+                    yield return AskMira("unread", lang, loose, spots, toRug, question, found, full: lang == "en");
+                }
+
+                // b) Both letters read: two grids on the coffee table, filled in order, the rug left empty.
+                foreach (Letter letter in letters)
+                    letter.gameObject.SetActive(false);
+                int[] fill = ExpectedFill(spots, loose.Count);
+                foreach (string lang in everyLanguage ? new[] { "pl", "es" } : new[] { "pl" })
+                {
+                    yield return SetLanguage(lang);
+                    yield return AskMira("read", lang, loose, spots, fill, question, found, full: lang == "pl");
+                }
+
+                // c) The mira plan: both popups in every other language, the cards laid out again each time.
+                if (everyLanguage)
+                {
+                    foreach (string lang in LocalesArg(AllLocales).Where(c => c != "en" && c != "ru" && c != "pl" && c != "es"))
+                    {
+                        yield return SetLanguage(lang);
+                        yield return AskMira("read", lang, loose, spots, fill, question, found, full: false);
+                    }
+                }
+
+                foreach (KeyValuePair<Letter, bool> kv in wasActive)
+                    kv.Key.gameObject.SetActive(kv.Value);
+            }
+            else
+            {
+                // Level 1, one spot: every card on the coffee table by the TV, asked in every
+                // language the run names (en first, with the room shots).
+                int[] all = ExpectedFill(spots, loose.Count);
+                foreach (string lang in LocalesArg(AllLocales))
+                {
+                    yield return SetLanguage(lang);
+                    yield return AskMira("L1", lang, loose, spots, all, question, found, full: lang == "en");
                 }
             }
 
-            foreach (KeyValuePair<Letter, bool> kv in wasActive)
-                kv.Key.gameObject.SetActive(kv.Value);
             if (!string.IsNullOrEmpty(original))
                 yield return SetLanguage(original);
 
@@ -843,8 +883,47 @@ namespace ClaudeRegression
             string state = $"size {size:0.##} of {fullSize:0.##}{(body.enableAutoSizing ? " (auto-size)" : "")}, {lines} line(s), " +
                            $"{body.renderedHeight:0.#} px tall in {room:0.#} px of room (box {box.width:0.#}x{box.height:0.#}), " +
                            $"font {(body.font != null ? body.font.name : "none")}, cut {cut}";
-            Note("FIT", $"{what}: {state}");
+            Note("FIT", $"{what}: {state}; lines '{string.Join("' / '", RenderedLines(body))}'");
             Check(!cut && size >= fullSize - 0.05f, $"{what} is whole at its full size: {state}");
+        }
+
+        /// <summary>The message's lines as drawn, each from its first character to its last.</summary>
+        private static List<string> RenderedLines(TMP_Text body)
+        {
+            var lines = new List<string>();
+            TMP_TextInfo info = body != null ? body.textInfo : null;
+            if (info == null)
+                return lines;
+
+            for (int l = 0; l < info.lineCount && l < info.lineInfo.Length; l++)
+            {
+                TMP_LineInfo line = info.lineInfo[l];
+                int first = Mathf.Max(0, line.firstCharacterIndex);
+                int last = Mathf.Min(info.characterCount - 1, line.lastCharacterIndex);
+                var chars = new List<char>();
+                for (int c = first; c <= last; c++)
+                    chars.Add(info.characterInfo[c].character);
+                lines.Add(new string(chars.ToArray()).Trim());
+            }
+
+            return lines;
+        }
+
+        /// <summary>
+        /// A translation that puts the count after a line break of its own (ja and zh, PR #39) has
+        /// it drawn whole on the last line, not broken inside a word.
+        /// </summary>
+        private static void CheckCountLine(ConfirmationPopupView popup, string found, int count, string what)
+        {
+            string pattern = found != null ? LocalizedText.Get(found) : null;
+            if (string.IsNullOrEmpty(pattern) || pattern.IndexOf('\n') < 0)
+                return;
+
+            string text = LocalizedText.Format(found, count);
+            string tail = text.Substring(text.LastIndexOf('\n') + 1).Trim();
+            List<string> lines = RenderedLines(popup != null ? GetOr<TMP_Text>(popup, "descriptionText", null) : null);
+            string last = lines.Count > 0 ? lines[lines.Count - 1] : "(no lines)";
+            Check(last == tail, $"{what}: the count stands whole on its own last line ('{last}', expected '{tail}'; {lines.Count} line(s))");
         }
 
         /// <summary>
@@ -904,8 +983,10 @@ namespace ClaudeRegression
             string asked = PopupTexts(popup);
             if (question != null)
                 Check(asked.Contains(LocalizedText.Get(question)), $"{tag} The question is this room's own: {asked}");
-            if (lang == "en")
+            if (lang == "en" && RoomLevel == GameLevels.Second)
                 Check(asked.Contains("coffee table") && !asked.Contains("TV"), $"{tag} In English it names the coffee table and no TV");
+            else if (lang == "en")
+                Check(asked.Contains("coffee table next to the TV"), $"{tag} In English it names the coffee table next to the TV");
             CheckMiraNamesTheRug(asked, lang, $"{tag} The question");
             CheckPopupMessageSize(popup, $"{tag} The question's text");
             yield return Shot($"mira_question_{label}_{lang}", popupSizes);
@@ -927,6 +1008,7 @@ namespace ClaudeRegression
 
                 CheckMiraNamesTheRug(said, lang, $"{tag} The answer");
                 CheckPopupMessageSize(answer, $"{tag} The answer's text");
+                CheckCountLine(answer, found, cards.Count, $"{tag} The answer");
                 yield return Shot($"mira_found_{label}_{lang}", popupSizes);
                 Click(PopupButton(answer, "confirm"));
                 yield return Wait(() => !answer.IsShown || GetOr(answer, "_answered", false), 6, "answer closed", quiet: true);
@@ -1033,9 +1115,8 @@ namespace ClaudeRegression
             if (!full)
                 yield break;
 
-            // The room shots: each used spot from where the player stands, the whole layout from
-            // above at an angle, and the rug straight down from high up (least parallax with the
-            // tabletop, which stands 27 cm above the rug).
+            // The room shots: each used spot from where the player stands, and the whole layout
+            // from above at an angle.
             var used = new List<Vector3>();
             for (int i = 0; i < spots.Count; i++)
             {
@@ -1047,9 +1128,6 @@ namespace ClaudeRegression
                 Card middle = cards.Where(c => c != null).OrderBy(c => HorizontalDistance(c.transform.position, centre)).FirstOrDefault();
                 if (middle != null && mouseFrom.TryGetValue(middle, out Vector3 eye))
                     PlaceShot($"mira_{label}_{lang}_eye_{spots[i].name}", eye, centre);
-
-                if (i == spots.Count - 1)
-                    PlaceShot($"mira_{label}_{lang}_top_{spots[i].name}", centre + new Vector3(0f, 1.3f, -0.01f), centre, fov: 50f);
             }
 
             if (used.Count > 0)
