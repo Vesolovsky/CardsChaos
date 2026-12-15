@@ -186,7 +186,9 @@ namespace ClaudeRegression
             }
 
             wallet.AddRealCurrency(CurrencyType.SkillPoints, need);
-            yield return Sleep(0.5f);
+            // A VButton with antiSmasherEnabled ignores clicks for 500 ms after each one
+            // (clickBlockTimeMS), as a player's quick double click would be; wait it out.
+            yield return Sleep(0.7f);
 
             foreach (LeveledUpgradeDefinition def in sold)
             {
@@ -197,7 +199,7 @@ namespace ClaudeRegression
                     long before = wallet.GetRealCurrencyBalance(CurrencyType.SkillPoints);
                     int cost = def.GetCost(level);
                     bool clicked = Click(button);
-                    yield return Frames(2);
+                    yield return Sleep(0.6f);
                     if (!clicked)
                     {
                         Check(false, $"{def.Id}: the row's button refused the click for level {level} (button {(button == null ? "missing" : "interactable " + button.IsInteractable())})");
@@ -214,8 +216,9 @@ namespace ClaudeRegression
 
                 Check(upgrades.GetLevel(def) == def.MaxLevel && !upgrades.CanLevelUp(def), $"{def.Id} is maxed at {def.MaxLevel}");
                 long maxedBefore = wallet.GetRealCurrencyBalance(CurrencyType.SkillPoints);
+                yield return Sleep(0.6f);
                 Click(button);
-                yield return Frames(1);
+                yield return Frames(2);
                 Check(wallet.GetRealCurrencyBalance(CurrencyType.SkillPoints) == maxedBefore, $"A click on maxed {def.Id} costs nothing");
             }
 
@@ -426,6 +429,15 @@ namespace ClaudeRegression
             if (hand.Layout != CardHandLayout.Fan)
                 hand.ToggleLayout();
 
+            Camera heldCam = FindAll<Camera>().FirstOrDefault(c => c.name == "HeldCardsCamera");
+            Transform fanAnchor = GetOr<Transform>(hand, "fanAnchor", null);
+            Note("INFO", $"Room camera fov {cam.fieldOfView:0.#}, near {cam.nearClipPlane:0.###}; HeldCardsCamera " +
+                         (heldCam == null ? "not found" : $"fov {heldCam.fieldOfView:0.#}, near {heldCam.nearClipPlane:0.###}, parent {(heldCam.transform.parent != null ? heldCam.transform.parent.name : "none")}, local {F(heldCam.transform.localPosition)}") +
+                         (fanAnchor == null ? "; fan anchor not found" : $"; fan anchor in camera space {F(cam.transform.InverseTransformPoint(fanAnchor.position))}"));
+
+            // A normal hand first (5 cards), to compare the full one with what players see every day.
+            int small = Mathf.Min(5, hand.SlotCount);
+            bool smallShot = small >= hand.SlotCount;
             foreach (Card card in FloorCards().OrderBy(c => (c.transform.position - cam.transform.position).sqrMagnitude))
             {
                 if (hand.IsFull)
@@ -433,6 +445,18 @@ namespace ClaudeRegression
 
                 hand.PickUp(card);
                 yield return null;
+                if (!smallShot && hand.Cards.Count == small)
+                {
+                    smallShot = true;
+                    yield return Sleep(1.2f);
+                    foreach (Vector2Int size in ShotSizes())
+                    {
+                        int offSmall = CardsOffScreen(hand.Cards, cam, size.x / (float)size.y);
+                        Note("INFO", $"Fan at {small} cards, {size.x}x{size.y}: {offSmall} card(s) reach past the screen edge");
+                    }
+
+                    ShootHand(hand, cam, $"hand_fan_{small}_cards");
+                }
             }
 
             yield return Sleep(1.2f);
@@ -451,9 +475,22 @@ namespace ClaudeRegression
                 Observe(off == 0, $"Fan at {count} cards, {size.x}x{size.y}: {off} card(s) reach past the screen edge");
             }
 
-            // The held cards are drawn by an overlay camera that a manual render of the room camera
-            // leaves out, so the room camera draws their layer for these shots (same position, same
-            // field of view, so the fan sits where the player sees it).
+            ShootHand(hand, cam, $"hand_fan_{count}_cards");
+
+            if (hand.Layout != layoutBefore)
+                hand.ToggleLayout();
+            EmptyHand(hand);
+            yield return Frames(2);
+            EndStep();
+        }
+
+        /// <summary>
+        /// The held cards are drawn by an overlay camera that a manual render of the room camera
+        /// leaves out, so the room camera draws their layer for these shots (same position, same
+        /// field of view, so the fan sits where the player sees it).
+        /// </summary>
+        private static void ShootHand(CardHand hand, Camera cam, string name)
+        {
             int layer = LayerMask.NameToLayer("HeldCard");
             if (layer < 0 && hand.Cards.Count > 0)
                 layer = hand.Cards[0].gameObject.layer;
@@ -465,7 +502,7 @@ namespace ClaudeRegression
                     cam.cullingMask = mask | (1 << layer);
                 cam.nearClipPlane = Mathf.Min(near, 0.01f);
                 foreach (Vector2Int size in ShotSizes())
-                    ShootNow($"hand_fan_{count}_cards", size.x, size.y, cam);
+                    ShootNow(name, size.x, size.y, cam);
             }
             catch (Exception e)
             {
@@ -476,12 +513,6 @@ namespace ClaudeRegression
                 cam.cullingMask = mask;
                 cam.nearClipPlane = near;
             }
-
-            if (hand.Layout != layoutBefore)
-                hand.ToggleLayout();
-            EmptyHand(hand);
-            yield return Frames(2);
-            EndStep();
         }
 
         /// <summary>Cards whose bounds reach past the edge of a picture of the given aspect.</summary>
