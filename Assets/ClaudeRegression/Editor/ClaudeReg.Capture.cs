@@ -392,6 +392,19 @@ namespace ClaudeRegression
                         }
                     }
 
+                    // The Steam Deck legibility floor: 26 reference pixels (about 17 px on the Deck's
+                    // 800p), set on every UI prefab for Valve's text check. Measured where the label is
+                    // drawn, every scale on the way included; only in Deck-sized shots.
+                    if (height <= 800 && text.fontSize > 0f)
+                    {
+                        Vector2 o = RectTransformUtility.WorldToScreenPoint(cam, text.rectTransform.TransformPoint(Vector3.zero));
+                        Vector2 up = RectTransformUtility.WorldToScreenPoint(cam, text.rectTransform.TransformPoint(new Vector3(0f, text.fontSize, 0f)));
+                        float em = Vector2.Distance(o, up);
+                        float reference = root.scaleFactor > 0f ? em / root.scaleFactor : em;
+                        if (reference < 25.5f)
+                            problems.Add($"small text ({reference:0.#} reference px, {em:0.#} px in this shot)");
+                    }
+
                     if (problems.Count > 0)
                     {
                         string shown = (text.text ?? string.Empty).Replace("\n", "\\n");

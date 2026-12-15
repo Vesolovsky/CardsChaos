@@ -4,7 +4,7 @@ namespace ClaudeRegression
 {
     public static partial class ClaudeReg
     {
-        /// <summary>The plans beyond the PR checks: sweep (cards), skills (level 2 shop and skills), ui (languages).</summary>
+        /// <summary>The plans beyond the PR checks: sweep (cards), skills (level 2 shop and skills), ui (languages), pad (gamepad and Steam Deck).</summary>
         private static Plan BuildExtraPlan(string name)
         {
             switch ((name ?? string.Empty).Trim().ToLowerInvariant())
@@ -21,6 +21,10 @@ namespace ClaudeRegression
                 case "ui":
                     return new Plan { Name = "ui" }
                         .Add("menu and level 2 screens in every language and resolution", UiSession);
+
+                case "pad":
+                    return new Plan { Name = "pad" }
+                        .Add("new game on level 1 played with a pad, the mouse and keyboard alongside, then as on a Steam Deck", PadSession);
             }
 
             return null;
