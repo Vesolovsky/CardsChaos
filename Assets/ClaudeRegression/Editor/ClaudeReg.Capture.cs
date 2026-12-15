@@ -218,6 +218,7 @@ namespace ClaudeRegression
                         Relayout(roots);
                         MeasureLabels(roots, width, height, fit);
                         FindOverlappingLabels(roots, fit);
+                        FindCoveredMenuText(uiCam, fit);
 
                         uiCam.backgroundColor = new Color(0f, 0f, 0f, 0f);
                         uiCam.Render();

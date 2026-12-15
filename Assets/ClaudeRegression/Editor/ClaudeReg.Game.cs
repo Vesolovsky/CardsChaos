@@ -201,6 +201,8 @@ namespace ClaudeRegression
                 yield break;
             }
 
+            ReportCoveredMenuText("boot");
+
             GameSave save = CurrentSave;
             Note("INFO", $"Loaded save: slot {Slots?.ActiveSlot}, level {GameLevels.Of(save)} (CurrentLevel {save.CurrentLevel}), " +
                          $"mode {save.Mode}, album {save.Album?.Count}, levels stashed [{(save.Levels == null ? "" : string.Join(",", save.Levels.Keys))}], " +
@@ -253,9 +255,25 @@ namespace ClaudeRegression
                 bool clicked = Click(button);
                 Note("INFO", $"Clicked menu card {action} (attempt {attempt}, accepted={clicked})");
 
-                yield return Wait(appeared, 8, $"result of clicking {action}", quiet: attempt < 3);
-                if (_lastWaitOk)
+                yield return Wait(() => appeared() || MenuBusy(), 8, $"result of clicking {action}", quiet: true);
+                if (!appeared() && MenuBusy())
+                {
+                    // The menu took the click and is busy with it - writing the last-played note,
+                    // bringing a panel up, dealing itself off for a scene load. It ignores every
+                    // card meanwhile, so a second click would only muddle the log: wait instead.
+                    Note("INFO", $"The menu is busy with the {action} click; waiting for its result");
+                    yield return Wait(appeared, 240, $"result of clicking {action} (menu busy)", quiet: attempt < 3);
+                }
+                else if (!appeared())
+                {
+                    yield return Wait(appeared, 1, $"result of clicking {action}", quiet: attempt < 3);
+                }
+
+                if (appeared())
+                {
+                    _lastWaitOk = true;
                     yield break;
+                }
             }
         }
 
@@ -284,6 +302,16 @@ namespace ClaudeRegression
             yield return Sleep(1f);
         }
 
+        /// <summary>
+        /// The menu is on its way out to a scene. Read off every MainMenuView, not only the shown
+        /// one: the view hides itself the moment it starts leaving.
+        /// </summary>
+        private static bool MenuLeaving() => FindAll<MainMenuView>().Any(v => GetOr(v, "_isLeaving", false));
+
+        /// <summary>The menu ignores clicks: leaving, writing the last-played note, or bringing a panel up.</summary>
+        private static bool MenuBusy() => FindAll<MainMenuView>().Any(v =>
+            GetOr(v, "_isLeaving", false) || GetOr(v, "_isContinuing", false) || GetOr(v, "_isOpeningPanel", false));
+
         private static IEnumerator ContinueFromMenu(string label)
         {
             int level = GameLevels.Of(CurrentSave);
@@ -291,7 +319,7 @@ namespace ClaudeRegression
             Note("INFO", $"Continue: the save is on level {level}, expecting {expected}.");
 
             double t0 = Now;
-            yield return ClickMenuCard(MainMenuAction.Continue, () => !SceneLoaded(MainMenuSceneName) || GetOr(MenuView(), "_isLeaving", false));
+            yield return ClickMenuCard(MainMenuAction.Continue, () => !SceneLoaded(MainMenuSceneName) || MenuLeaving());
             yield return WaitForRoom(expected, t0, label);
         }
 
@@ -321,7 +349,7 @@ namespace ClaudeRegression
 
             double t0 = Now;
             Check(Click(card.Button), $"Clicked slot {slot}");
-            yield return Wait(() => Slots.ActiveSlot == slot && !SceneLoaded(MainMenuSceneName) || GetOr(MenuView(), "_isLeaving", false), 60, "leaving the menu");
+            yield return Wait(() => Slots.ActiveSlot == slot && !SceneLoaded(MainMenuSceneName) || MenuLeaving(), 60, "leaving the menu");
 
             int level = GameLevels.Of(CurrentSave);
             string expected = GameLevels.SceneName(level);

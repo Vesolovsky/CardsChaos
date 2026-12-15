@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
@@ -583,14 +584,72 @@ namespace ClaudeRegression
         /// Logged at every step so a run that starves the machine (two Unity instances on 32 GB)
         /// shows where it grew.
         /// </summary>
+        // Process.PrivateMemorySize64 reads 0 in the Windows editor (seen 12-15), so the counters
+        // come straight from the OS there.
+        [StructLayout(LayoutKind.Sequential)]
+        private struct ProcessMemoryCountersEx
+        {
+            public uint cb;
+            public uint PageFaultCount;
+            public UIntPtr PeakWorkingSetSize;
+            public UIntPtr WorkingSetSize;
+            public UIntPtr QuotaPeakPagedPoolUsage;
+            public UIntPtr QuotaPagedPoolUsage;
+            public UIntPtr QuotaPeakNonPagedPoolUsage;
+            public UIntPtr QuotaNonPagedPoolUsage;
+            public UIntPtr PagefileUsage;
+            public UIntPtr PeakPagefileUsage;
+            public UIntPtr PrivateUsage;
+        }
+
+        [DllImport("kernel32.dll", EntryPoint = "K32GetProcessMemoryInfo")]
+        private static extern bool GetProcessMemoryInfo(IntPtr process, ref ProcessMemoryCountersEx counters, uint size);
+
+        [DllImport("kernel32.dll", EntryPoint = "GetCurrentProcess")]
+        private static extern IntPtr CurrentProcessHandle();
+
+        private static bool TryWindowsMemory(out long privateMb, out long workingSetMb, out long peakWorkingSetMb)
+        {
+            privateMb = workingSetMb = peakWorkingSetMb = -1;
+            if (Application.platform != RuntimePlatform.WindowsEditor)
+                return false;
+
+            try
+            {
+                var counters = new ProcessMemoryCountersEx { cb = (uint)Marshal.SizeOf(typeof(ProcessMemoryCountersEx)) };
+                if (!GetProcessMemoryInfo(CurrentProcessHandle(), ref counters, counters.cb))
+                    return false;
+
+                privateMb = (long)(counters.PrivateUsage.ToUInt64() >> 20);
+                workingSetMb = (long)(counters.WorkingSetSize.ToUInt64() >> 20);
+                peakWorkingSetMb = (long)(counters.PeakWorkingSetSize.ToUInt64() >> 20);
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
         private static string MemoryLine()
         {
             try
             {
-                long priv = System.Diagnostics.Process.GetCurrentProcess().PrivateMemorySize64 >> 20;
+                string workingSet = string.Empty;
+                long priv;
+                if (TryWindowsMemory(out long windowsPrivate, out long ws, out long peakWs))
+                {
+                    priv = windowsPrivate;
+                    workingSet = $", working set {ws} MB (peak {peakWs} MB)";
+                }
+                else
+                {
+                    priv = System.Diagnostics.Process.GetCurrentProcess().PrivateMemorySize64 >> 20;
+                }
+
                 int peak = Math.Max(SessionState.GetInt(KeyPeakMemory, 0), (int)priv);
                 SessionState.SetInt(KeyPeakMemory, peak);
-                return $"process private {priv} MB (peak {peak} MB), Unity allocated {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong() >> 20} MB, " +
+                return $"process private {priv} MB (peak {peak} MB){workingSet}, Unity allocated {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong() >> 20} MB, " +
                        $"reserved {UnityEngine.Profiling.Profiler.GetTotalReservedMemoryLong() >> 20} MB, managed {UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong() >> 20} MB, " +
                        $"textures {Texture.currentTextureMemory >> 20} MB of {Texture.totalTextureMemory >> 20} MB";
             }
