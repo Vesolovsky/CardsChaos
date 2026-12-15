@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CardsChaos.Cards;
+using UnityEngine;
 using UnityEngine.Localization.Settings;
 using Vesolovsky.Core.Services.Settings;
 using Zenject;
@@ -24,6 +25,10 @@ namespace Vesolovsky.Game.Services.Upgrades
     {
         private readonly ICardCatalog _catalog;
         private readonly IGameSettingsService _gameSettings;
+
+        // Sets already reported as missing from the bake, keyed "locale:setId", so the warning is
+        // said once rather than on every rebuild of the order.
+        private static readonly HashSet<string> ReportedUnbaked = new HashSet<string>();
 
         private List<CardSetDefinition> _current;
 
@@ -162,9 +167,36 @@ namespace Vesolovsky.Game.Services.Upgrades
                 var leftovers = new List<CardSetDefinition>(bySetId.Values);
                 leftovers.Sort((a, b) => string.CompareOrdinal(a.SetId, b.SetId));
                 ordered.AddRange(leftovers);
+
+                ReportUnbaked(leftovers, code);
             }
 
             return ordered;
+        }
+
+        /// <summary>
+        /// Says which sets the bake has never seen, once per set and language, so a newly added
+        /// set is noticed in the Console rather than quietly sitting at the end of the album.
+        /// </summary>
+        private static void ReportUnbaked(List<CardSetDefinition> leftovers, string code)
+        {
+            var fresh = new List<string>();
+
+            foreach (CardSetDefinition set in leftovers)
+            {
+                if (ReportedUnbaked.Add(code + ":" + set.SetId))
+                    fresh.Add(set.SetId);
+            }
+
+            if (fresh.Count == 0)
+                return;
+
+            Debug.LogWarning(
+                $"[AlbumSetOrder] {fresh.Count} set(s) missing from the baked album order for " +
+                $"'{code}', listed at the end instead of A to Z: {string.Join(", ", fresh)}. Add " +
+                "their Japanese reading to Docs/AlbumSetSortKeys.csv and their translations to " +
+                "Docs/LocalizationTranslations.csv, then run Tools/Localization/13 - Bake Album " +
+                "Set Order.");
         }
 
         private void OnLocaleChanged(UnityEngine.Localization.Locale locale) => Reconsider();

@@ -50,6 +50,51 @@ ID_Set_UniqueWands,Unique wands,珍奇魔杖,特別な杖,Unikatowe różdżki,E
 ID_Set_Universe,Universe,宇宙,宇宙,Wszechświat,Universum,Univers,Universo,Universo,Heelal,Evren,Universo,Universo,Вселенная
 ID_Set_Vegetables,Vegetables,蔬菜,野菜,Warzywa,Gemüse,Légumes,Verduras,Verdure,Groenten,Sebzeler,Legumes,Legumes,Овощи
 ID_Set_Winterland,Winterland,冬日之境,ウィンターランド,Kraina zimy,Winterland,Pays d'hiver,Tierra de invierno,Terra d'inverno,Winterland,Kış diyarı,Terra do inverno,Terra do inverno,Зимняя страна
+ID_Set_AnimeGirls,Anime girls,动漫女孩,アニメの女の子,Dziewczyny z anime,Anime-Mädchen,Filles d'anime,Chicas de anime,Ragazze anime,Animemeisjes,Anime kızları,Raparigas de anime,Garotas de anime,Аниме-девушки
+ID_Set_AnimeHeroes,Anime heroes,动漫英雄,アニメのヒーロー,Bohaterowie anime,Anime-Helden,Héros d'anime,Héroes de anime,Eroi anime,Animehelden,Anime kahramanları,Heróis de anime,Heróis de anime,Аниме-герои
+ID_Set_Autumn,Autumn,秋天,秋,Jesień,Herbst,Automne,Otoño,Autunno,Herfst,Sonbahar,Outono,Outono,Осень
+ID_Set_BeneathTheIce,Beneath the ice,冰层之下,氷の下,Pod lodem,Unter dem Eis,Sous la glace,Bajo el hielo,Sotto il ghiaccio,Onder het ijs,Buzun altında,Sob o gelo,Sob o gelo,Подо льдом
+ID_Set_BottledWonders,Bottled wonders,瓶中奇观,瓶の中の不思議,Cuda w butelkach,Wunder in Flaschen,Merveilles en bouteille,Maravillas embotelladas,Meraviglie in bottiglia,Wonderen in een fles,Şişedeki harikalar,Maravilhas engarrafadas,Maravilhas engarrafadas,Чудеса в бутылках
+ID_Set_CelestialVoyagers,Celestial voyagers,星际旅人,星界の旅人,Niebiańscy podróżnicy,Himmlische Reisende,Voyageurs célestes,Viajeros celestiales,Viaggiatori celesti,Hemelse reizigers,Göksel gezginler,Viajantes celestiais,Viajantes celestiais,Небесные странники
+ID_Set_ChristmasInThe90s,Christmas in the 90s,90年代的圣诞节,90年代のクリスマス,Święta w latach 90.,Weihnachten in den 90ern,Noël dans les années 90,Navidad en los 90,Natale negli anni '90,Kerst in de jaren 90,90'larda Noel,Natal nos anos 90,Natal nos anos 90,Рождество в 90-е
+ID_Set_ClockworkMenagerie,Clockwork menagerie,发条动物园,ぜんまい仕掛けの動物園,Mechaniczna menażeria,Uhrwerk-Menagerie,Ménagerie mécanique,Bestiario de relojería,Serraglio meccanico,Mechanische menagerie,Kurmalı hayvanlar,Bestiário mecânico,Bestiário mecânico,Заводной зверинец
+ID_Set_Doorways,Doorways,门扉,扉,Drzwi,Türen,Portes,Umbrales,Soglie,Deuropeningen,Kapılar,Portais,Portais,Двери
+ID_Set_Dubai,Dubai,迪拜,ドバイ,Dubaj,Dubai,Dubaï,Dubái,Dubai,Dubai,Dubai,Dubai,Dubai,Дубай
+ID_Set_FastFood,Fast food,快餐,ファストフード,Fast food,Fast Food,Restauration rapide,Comida rápida,Fast food,Fastfood,Fast food,Fast food,Fast food,Фастфуд
+ID_Set_FightingAnimals,Fighting animals,战斗动物,戦う動物たち,Walczące zwierzęta,Kämpfende Tiere,Animaux combattants,Animales luchadores,Animali combattenti,Vechtende dieren,Savaşçı hayvanlar,Animais lutadores,Animais lutadores,Боевые звери
+ID_Set_FossilWhispers,Fossil whispers,化石低语,化石のささやき,Szepty skamielin,Flüsternde Fossilien,Murmures fossiles,Susurros fósiles,Sussurri fossili,Fluisterende fossielen,Fosil fısıltıları,Sussurros fósseis,Sussurros fósseis,Шёпот окаменелостей
+ID_Set_GermanCuisine,German cuisine,德国美食,ドイツ料理,Kuchnia niemiecka,Deutsche Küche,Cuisine allemande,Cocina alemana,Cucina tedesca,Duitse keuken,Alman mutfağı,Cozinha alemã,Culinária alemã,Немецкая кухня
+ID_Set_Germany,Germany,德国,ドイツ,Niemcy,Deutschland,Allemagne,Alemania,Germania,Duitsland,Almanya,Alemanha,Alemanha,Германия
+ID_Set_Harborcraft,Harborcraft,港湾小船,港の小舟,Portowe łodzie,Hafenboote,Bateaux du port,Barcos del puerto,Barche del porto,Havenbootjes,Liman Tekneleri,Barcos do porto,Barcos do porto,Портовые судёнышки
+ID_Set_HeirloomsOfTheElderwood,Heirlooms of the Elderwood,古木林的传家宝,エルダーウッドの家宝,Pamiątki Prastarego Lasu,Erbstücke des Ältestenwalds,Héritages de la Forêt Ancienne,Reliquias del Bosque Ancestral,Cimeli del Bosco Antico,Erfstukken van het Oeroude Woud,Kadim Orman'ın yadigârları,Relíquias da Floresta Ancestral,Relíquias da Floresta Ancestral,Реликвии Древнего леса
+ID_Set_Helmets,Helmets,头盔,ヘルメット,Hełmy,Helme,Casques,Cascos,Elmi,Helmen,Kasklar,Capacetes,Capacetes,Шлемы
+ID_Set_HerbariumOfWonders,Herbarium of wonders,奇幻植物志,不思議の植物標本,Zielnik cudów,Herbarium der Wunder,Herbier des merveilles,Herbario de maravillas,Erbario delle meraviglie,Herbarium der wonderen,Harikalar herbaryumu,Herbário de maravilhas,Herbário de maravilhas,Гербарий чудес
+ID_Set_HomeInteriors,Home interiors,家居室内,住まいのインテリア,Wnętrza domów,Wohnräume,Intérieurs,Interiores,Interni di casa,Interieurs,Ev içleri,Interiores,Interiores,Интерьеры
+ID_Set_Horror,Horror,恐怖,ホラー,Horror,Horror,Horreur,Terror,Horror,Horror,Korku,Terror,Terror,Ужасы
+ID_Set_India,India,印度,インド,Indie,Indien,Inde,India,India,India,Hindistan,Índia,Índia,Индия
+ID_Set_Love,Love,爱,愛,Miłość,Liebe,Amour,Amor,Amore,Liefde,Aşk,Amor,Amor,Любовь
+ID_Set_Malta,Malta,马耳他,マルタ,Malta,Malta,Malte,Malta,Malta,Malta,Malta,Malta,Malta,Мальта
+ID_Set_MidnightMarket,Midnight market,午夜集市,真夜中の市場,Nocny targ,Mitternachtsmarkt,Marché de minuit,Mercado de medianoche,Mercato di mezzanotte,Middernachtmarkt,Gece yarısı pazarı,Mercado da meia-noite,Mercado da meia-noite,Полуночный рынок
+ID_Set_Motorcyclists,Motorcyclists,摩托车手,バイク乗り,Motocykliści,Motorradfahrer,Motards,Motociclistas,Motociclisti,Motorrijders,Motosikletçiler,Motociclistas,Motociclistas,Мотоциклисты
+ID_Set_Mushrooms,Mushrooms,蘑菇,キノコ,Grzyby,Pilze,Champignons,Setas,Funghi,Paddenstoelen,Mantarlar,Cogumelos,Cogumelos,Грибы
+ID_Set_Nightmares,Nightmares,梦魇,悪夢,Koszmary,Albträume,Cauchemars,Pesadillas,Incubi,Nachtmerries,Kâbuslar,Pesadelos,Pesadelos,Кошмары
+ID_Set_Norway,Norway,挪威,ノルウェー,Norwegia,Norwegen,Norvège,Noruega,Norvegia,Noorwegen,Norveç,Noruega,Noruega,Норвегия
+ID_Set_OathboundRelics,Oathbound relics,誓约遗物,誓いの聖遺物,Relikwie przysięgi,Eidgebundene Reliquien,Reliques du serment,Reliquias juramentadas,Reliquie del giuramento,Relikwieën van de eed,Yemin kalıntıları,Relíquias juramentadas,Relíquias juramentadas,Реликвии клятвы
+ID_Set_PastelGoth,Pastel goth,粉彩哥特,パステルゴス,Pastelowy gotyk,Pastell-Goth,Gothique pastel,Gótico pastel,Gotico pastello,Pastelgothic,Pastel gotik,Gótico pastel,Gótico pastel,Пастельная готика
+ID_Set_PocketWorlds,Pocket worlds,口袋世界,ポケットの世界,Kieszonkowe światy,Taschenwelten,Mondes de poche,Mundos de bolsillo,Mondi tascabili,Zakwerelden,Cep Dünyaları,Mundos de bolso,Mundos de bolso,Карманные миры
+ID_Set_Reclaimed,Reclaimed,自然重归,自然に還る,Odzyskane przez naturę,Von der Natur zurückerobert,Repris par la nature,Reconquistado por la naturaleza,Riconquistato dalla natura,Heroverd door de natuur,Doğanın Geri Aldıkları,Retomado pela natureza,Retomado pela natureza,Возвращённое природой
+ID_Set_SoleSorcery,Sole sorcery,魔法鞋履,魔法の靴,Czarodziejskie buty,Zauberschuhe,Chaussures enchantées,Zapatos mágicos,Scarpe incantate,Toverschoenen,Büyülü Ayakkabılar,Sapatos mágicos,Sapatos mágicos,Волшебная обувь
+ID_Set_SprayPainted,Spray painted,喷漆涂鸦,スプレーアート,Malowane sprayem,Gesprüht,Peint à la bombe,Pintado con espray,Dipinto a spray,Gespoten,Sprey boyalı,Pintado com spray,Pintado com spray,Аэрозольная роспись
+ID_Set_Spring,Spring,春天,春,Wiosna,Frühling,Printemps,Primavera,Primavera,Lente,İlkbahar,Primavera,Primavera,Весна
+ID_Set_SugarSorcery,Sugar sorcery,糖果魔法,砂糖の魔法,Cukrowe czary,Zuckerzauber,Sortilèges sucrés,Hechizos de azúcar,Incantesimi di zucchero,Suikertoverij,Şeker Büyüsü,Feitiços de açúcar,Feitiços de açúcar,Сахарное волшебство
+ID_Set_SunburnBoulevard,Sunburn boulevard,烈日大道,サンバーン大通り,Słoneczny bulwar,Sonnenbrand-Boulevard,Boulevard Coup-de-Soleil,Bulevar del sol abrasador,Viale del solleone,Zonnebrandboulevard,Güneş Yanığı Bulvarı,Avenida do Escaldão,Bulevar do Sol Escaldante,Бульвар палящего солнца
+ID_Set_TamedTitans,Tamed titans,驯服的巨兽,手なずけた巨獣,Oswojeni tytani,Gezähmte Titanen,Titans apprivoisés,Titanes domados,Titani addomesticati,Getemde titanen,Evcilleşmiş Titanlar,Titãs domados,Titãs domados,Укрощённые титаны
+ID_Set_TheFurnaceBelow,The furnace below,地底熔炉,地底の炉,Piec w głębinach,Der Ofen in der Tiefe,La fournaise des profondeurs,El horno de las profundidades,La fornace degli abissi,De oven in de diepte,Derinlerdeki fırın,A fornalha das profundezas,A fornalha das profundezas,Горнило глубин
+ID_Set_TheUnseen,The unseen,隐匿之灵,見えざるもの,Niewidzialni,Die Unsichtbaren,Les Invisibles,Los invisibles,Gli invisibili,De onzichtbaren,Görünmeyenler,Os invisíveis,Os invisíveis,Незримые
+ID_Set_UnitedStatesOfAmerica,United States of America,美国,アメリカ合衆国,Stany Zjednoczone Ameryki,Vereinigte Staaten von Amerika,États-Unis d'Amérique,Estados Unidos de América,Stati Uniti d'America,Verenigde Staten van Amerika,Amerika Birleşik Devletleri,Estados Unidos da América,Estados Unidos da América,Соединённые Штаты Америки
+ID_Set_ValentinesDay,Valentine's Day,情人节,バレンタインデー,Walentynki,Valentinstag,Saint-Valentin,San Valentín,San Valentino,Valentijnsdag,Sevgililer Günü,Dia dos Namorados,Dia dos Namorados,День святого Валентина
+ID_Set_Village,Village,乡村,村,Wieś,Dorf,Village,Aldea,Villaggio,Dorp,Köy,Aldeia,Vilarejo,Деревня
+ID_Set_Wedding,Wedding,婚礼,結婚式,Ślub,Hochzeit,Mariage,Boda,Matrimonio,Bruiloft,Düğün,Casamento,Casamento,Свадьба
 ID_AnalyticsConsentView_Decline,Decline,拒绝,拒否する,Odrzuć,Ablehnen,Refuser,Rechazar,Rifiuta,Weigeren,Reddet,Recusar,Recusar,Отказаться
 ID_AnalyticsConsentView_OK,OK,确定,OK,OK,OK,OK,Aceptar,OK,OK,Tamam,OK,OK,ОК
 ID_OK,OK,确定,OK,OK,OK,OK,Aceptar,OK,OK,Tamam,OK,OK,ОК
