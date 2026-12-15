@@ -49469,6 +49469,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3164410182499887968, guid: 30cc0411e4825a4498a77b1555869b37,
+        type: 3}
+      propertyPath: containerId
+      value: duplicate-container-02
+      objectReference: {fileID: 0}
     - target: {fileID: 3486799981630477648, guid: 30cc0411e4825a4498a77b1555869b37,
         type: 3}
       propertyPath: m_Name
