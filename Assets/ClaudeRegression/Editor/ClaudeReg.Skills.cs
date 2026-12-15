@@ -35,6 +35,7 @@ namespace ClaudeRegression
             yield return Guarded(EnterLevel2, "2", "Into level 2");
             yield return Guarded(SkillsShop, "3", "Level 2 shop: what is sold, buying every level through the screen");
             yield return Guarded(SkillsTasks, "4", "Level 2 tasks: every reward takes effect");
+            yield return Guarded(SkillsHandFan, "4b", "Hand fan at full capacity");
             yield return Guarded(SkillsInUse, "5", "Every skill in use, with its cooldown");
             yield return Guarded(SkillsAfterMenu, "6", "Menu and Continue: purchases and rewards kept");
         }
@@ -356,6 +357,123 @@ namespace ClaudeRegression
             }
 
             EndStep();
+        }
+
+        // =========================================================================================
+        // 4b. The hand fan with every slot the tasks gave (Deep pockets V: 15 cards)
+        // =========================================================================================
+
+        private static IEnumerator SkillsHandFan()
+        {
+            BeginStep("4b", "Hand fan at full capacity");
+
+            CardHand hand = FindAny<CardHand>();
+            Camera cam = MainCamera();
+            if (!Check(hand != null && cam != null, "Hand and room camera found"))
+            {
+                EndStep();
+                yield break;
+            }
+
+            yield return DismissLetters();
+            yield return Wait(() => WorldInteractionLock.RoomIsLive, 20, "room live", quiet: true);
+            EmptyHand(hand);
+            yield return Frames(2);
+
+            CardHandLayout layoutBefore = hand.Layout;
+            if (hand.Layout != CardHandLayout.Fan)
+                hand.ToggleLayout();
+
+            foreach (Card card in FloorCards().OrderBy(c => (c.transform.position - cam.transform.position).sqrMagnitude))
+            {
+                if (hand.IsFull)
+                    break;
+
+                hand.PickUp(card);
+                yield return null;
+            }
+
+            yield return Sleep(1.2f);
+
+            int count = hand.Cards.Count;
+            float maxFan = GetOr(hand, "maxFanAngle", 40f);
+            float perCard = GetOr(hand, "anglePerCard", 9f);
+            float total = count > 1 ? Mathf.Min(maxFan, perCard * (count - 1)) : 0f;
+            Check(count == hand.SlotCount && hand.Layout == CardHandLayout.Fan, $"Fan holds {count} of {hand.SlotCount} slots");
+            Note("INFO", $"Fan at {count} cards: {total:0.#} degrees in all, {(count > 1 ? total / (count - 1) : 0f):0.##} between cards " +
+                         $"(at 10 cards: {Mathf.Min(maxFan, perCard * 9f) / 9f:0.##})");
+
+            foreach (Vector2Int size in ShotSizes())
+            {
+                int off = CardsOffScreen(hand.Cards, cam, size.x / (float)size.y);
+                Observe(off == 0, $"Fan at {count} cards, {size.x}x{size.y}: {off} card(s) reach past the screen edge");
+            }
+
+            // The held cards are drawn by an overlay camera that a manual render of the room camera
+            // leaves out, so the room camera draws their layer for these shots (same position, same
+            // field of view, so the fan sits where the player sees it).
+            int layer = LayerMask.NameToLayer("HeldCard");
+            if (layer < 0 && hand.Cards.Count > 0)
+                layer = hand.Cards[0].gameObject.layer;
+            int mask = cam.cullingMask;
+            float near = cam.nearClipPlane;
+            try
+            {
+                if (layer >= 0)
+                    cam.cullingMask = mask | (1 << layer);
+                cam.nearClipPlane = Mathf.Min(near, 0.01f);
+                foreach (Vector2Int size in ShotSizes())
+                    ShootNow($"hand_fan_{count}_cards", size.x, size.y, cam);
+            }
+            catch (Exception e)
+            {
+                Note("INFO", $"(hand fan shot failed: {e.GetType().Name}: {e.Message})");
+            }
+            finally
+            {
+                cam.cullingMask = mask;
+                cam.nearClipPlane = near;
+            }
+
+            if (hand.Layout != layoutBefore)
+                hand.ToggleLayout();
+            EmptyHand(hand);
+            yield return Frames(2);
+            EndStep();
+        }
+
+        /// <summary>Cards whose bounds reach past the edge of a picture of the given aspect.</summary>
+        private static int CardsOffScreen(IEnumerable<Card> cards, Camera view, float aspect)
+        {
+            Matrix4x4 viewProjection = Matrix4x4.Perspective(view.fieldOfView, aspect, Mathf.Min(view.nearClipPlane, 0.01f), view.farClipPlane)
+                                       * view.worldToCameraMatrix;
+            int off = 0;
+            foreach (Card card in cards)
+            {
+                if (card == null)
+                    continue;
+
+                MeshRenderer renderer = GetOr<MeshRenderer>(card, "_renderer", null);
+                if (renderer == null)
+                    renderer = card.GetComponentInChildren<MeshRenderer>();
+                if (renderer == null)
+                    continue;
+
+                Bounds b = renderer.bounds;
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector3 corner = b.center + Vector3.Scale(b.extents,
+                        new Vector3((i & 1) == 0 ? -1f : 1f, (i & 2) == 0 ? -1f : 1f, (i & 4) == 0 ? -1f : 1f));
+                    Vector4 clip = viewProjection * new Vector4(corner.x, corner.y, corner.z, 1f);
+                    if (clip.w <= 0f || Mathf.Abs(clip.x / clip.w) > 1f || Mathf.Abs(clip.y / clip.w) > 1f)
+                    {
+                        off++;
+                        break;
+                    }
+                }
+            }
+
+            return off;
         }
 
         // =========================================================================================
