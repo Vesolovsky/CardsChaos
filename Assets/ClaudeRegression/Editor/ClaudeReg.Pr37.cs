@@ -887,6 +887,9 @@ namespace ClaudeRegression
             Check(!cut && size >= fullSize - 0.05f, $"{what} is whole at its full size: {state}");
         }
 
+        /// <summary>A text as PopupTexts lists it: line breaks written out as \n.</summary>
+        private static string AsListed(string text) => (text ?? string.Empty).Replace("\n", "\\n");
+
         /// <summary>The message's lines as drawn, each from its first character to its last.</summary>
         private static List<string> RenderedLines(TMP_Text body)
         {
@@ -982,7 +985,7 @@ namespace ClaudeRegression
             yield return Sleep(0.6f);
             string asked = PopupTexts(popup);
             if (question != null)
-                Check(asked.Contains(LocalizedText.Get(question)), $"{tag} The question is this room's own: {asked}");
+                Check(asked.Contains(AsListed(LocalizedText.Get(question))), $"{tag} The question is this room's own: {asked}");
             if (lang == "en" && RoomLevel == GameLevels.Second)
                 Check(asked.Contains("coffee table") && !asked.Contains("TV"), $"{tag} In English it names the coffee table and no TV");
             else if (lang == "en")
@@ -1002,7 +1005,7 @@ namespace ClaudeRegression
                 string said = PopupTexts(answer);
                 if (found != null)
                 {
-                    string expectedFound = LocalizedText.Format(found, cards.Count);
+                    string expectedFound = AsListed(LocalizedText.Format(found, cards.Count));
                     Check(said.Contains(expectedFound), $"{tag} The answer is this room's own with the count: {said} (expected '{expectedFound}')");
                 }
 
