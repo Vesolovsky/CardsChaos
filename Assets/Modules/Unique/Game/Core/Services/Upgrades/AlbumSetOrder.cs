@@ -43,6 +43,11 @@ namespace Vesolovsky.Game.Services.Upgrades
         // from two different moments.
         private string _currentKey;
 
+        // The catalog's set list the cached order was built from. The game's catalog never changes
+        // under it, but the main menu's follows the loaded game's level (LoadedLevelCardCatalog),
+        // and an order of one level's sets must not be handed out for another level's album.
+        private IReadOnlyList<CardSetDefinition> _builtFrom;
+
         [Inject]
         public AlbumSetOrder(ICardCatalog catalog, [InjectOptional] IGameSettingsService gameSettings)
         {
@@ -83,9 +88,10 @@ namespace Vesolovsky.Game.Services.Upgrades
         /// </summary>
         public IReadOnlyList<CardSetDefinition> GetOrderedSets()
         {
-            if (_current != null)
+            if (_current != null && ReferenceEquals(_builtFrom, _catalog.Sets))
                 return _current;
 
+            _builtFrom = _catalog.Sets;
             _cachedLocale = CurrentLocale;
 
             bool translateNames = TranslateNames;

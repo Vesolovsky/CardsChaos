@@ -2,7 +2,6 @@ using CardsChaos.Cards;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Vesolovsky.Core.Services.Input;
-using Vesolovsky.Core.Services.Save;
 using Vesolovsky.Game.Services.Achievements;
 using Vesolovsky.Game.Services.Save;
 using Vesolovsky.Game.Services.Stats;
@@ -45,31 +44,15 @@ namespace Vesolovsky.Game.MainMenu
                  "left empty the Settings screen simply offers nothing to rebind.")]
         [SerializeField] private InputActionAsset inputActions;
 
-        /// <summary>
-        /// The catalog of the level the loaded game is on. The menu is built after boot has loaded
-        /// the save, so the level is known here; a slot switched in the menu goes straight into
-        /// its room, which binds its own catalog.
-        /// </summary>
-        private CardCatalog CatalogForLoadedLevel()
-        {
-            var save = Container.Resolve<ISaveService<GameSave>>().CurrentSave;
-            int index = GameLevels.Of(save) - GameLevels.Second;
-
-            if (index >= 0 && index < laterLevelCatalogs.Length && laterLevelCatalogs[index] != null)
-                return laterLevelCatalogs[index];
-
-            return catalog;
-        }
-
         public override void InstallBindings()
         {
             if (catalog != null)
             {
-                // Worked out before the bind starts: it resolves the save service, and a resolve
-                // in the middle of a binding statement finalizes that binding while it still has
-                // no scope, which Zenject rejects - the whole menu context then fails to build.
-                CardCatalog levelCatalog = CatalogForLoadedLevel();
-                Container.Bind<ICardCatalog>().FromInstance(levelCatalog).AsSingle();
+                // The loaded game's level, read on every ask rather than once here: the save may
+                // not have finished loading when the menu is built (it then reads as level 1), and
+                // a slot switched in the menu can be on another level.
+                Container.Bind<ICardCatalog>().To<LoadedLevelCardCatalog>().AsSingle()
+                    .WithArguments(catalog, laterLevelCatalogs ?? new CardCatalog[0]);
 
                 // The album's set order, so the menu's album lists its sets in the same order the
                 // game's does. Without it the view model falls back to catalog order, and the one
