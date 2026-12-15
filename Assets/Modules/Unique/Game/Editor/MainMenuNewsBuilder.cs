@@ -222,7 +222,11 @@ namespace Vesolovsky.Game.Views.Editor
                 SetRef(tileSo, "line", line);
                 tileSo.ApplyModifiedPropertiesWithoutUndo();
 
-                GetOrAdd<HoverScaleEffect>(tileRect.gameObject);
+                // The tile scales itself; HoverScaleEffect logs an error when its target is left empty.
+                var hover = GetOrAdd<HoverScaleEffect>(tileRect.gameObject);
+                var hoverSo = new SerializedObject(hover);
+                SetRef(hoverSo, "scaleTarget", tileRect);
+                hoverSo.ApplyModifiedPropertiesWithoutUndo();
 
                 // ---- the arrows ---------------------------------------------------------------
                 VButton previous = Arrow(panel, "PrevArrow", "<", 4f);
