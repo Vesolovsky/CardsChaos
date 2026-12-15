@@ -1960,6 +1960,10 @@ MonoBehaviour:
     m_Localized: "L\u00e4dt"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228272410320
+    m_Localized: "Der Sammler"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

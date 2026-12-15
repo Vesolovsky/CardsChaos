@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e54d33d0ddb1b4b8633d1daba68138, type: 3}
+  m_Name: Level2FinalCard
+  m_EditorClassIdentifier: 
+  setId: Level2FinalCard
+  setName: The collector
+  icon: {fileID: 21300000, guid: f209d2078455486a831154514fd3ab23, type: 3}
+  iconInnerShadow: {fileID: 21300000, guid: b55883e85c74415b87032ced3a9e0713, type: 3}
+  backArtwork: {fileID: 2800000, guid: b6824e685e114a3786809399397fb61c, type: 3}
+  countsTowardCollection: 0
+  cards:
+  - {fileID: 4224534073558788389, guid: b3662005bb7942b5921a78747f9e9aaa, type: 3}

@@ -1957,6 +1957,10 @@ MonoBehaviour:
     m_Localized: "A carregar"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228272410320
+    m_Localized: "O colecionador"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

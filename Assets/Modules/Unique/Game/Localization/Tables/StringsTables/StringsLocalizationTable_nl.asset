@@ -2024,6 +2024,10 @@ MonoBehaviour:
     m_Localized: "Laden"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228272410320
+    m_Localized: "De verzamelaar"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

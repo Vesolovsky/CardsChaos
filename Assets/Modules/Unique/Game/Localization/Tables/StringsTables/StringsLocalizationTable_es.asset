@@ -1951,6 +1951,10 @@ MonoBehaviour:
     m_Localized: "Cargando"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228272410320
+    m_Localized: "El Coleccionista"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

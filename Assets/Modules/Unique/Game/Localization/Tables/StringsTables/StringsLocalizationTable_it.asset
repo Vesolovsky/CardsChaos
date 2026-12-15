@@ -1976,6 +1976,10 @@ MonoBehaviour:
     m_Localized: "Caricamento"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228272410320
+    m_Localized: "Il collezionista"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
