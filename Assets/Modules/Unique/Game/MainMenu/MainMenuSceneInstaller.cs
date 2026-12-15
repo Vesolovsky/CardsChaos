@@ -65,7 +65,11 @@ namespace Vesolovsky.Game.MainMenu
         {
             if (catalog != null)
             {
-                Container.Bind<ICardCatalog>().FromInstance(CatalogForLoadedLevel()).AsSingle();
+                // Worked out before the bind starts: it resolves the save service, and a resolve
+                // in the middle of a binding statement finalizes that binding while it still has
+                // no scope, which Zenject rejects - the whole menu context then fails to build.
+                CardCatalog levelCatalog = CatalogForLoadedLevel();
+                Container.Bind<ICardCatalog>().FromInstance(levelCatalog).AsSingle();
 
                 // The album's set order, so the menu's album lists its sets in the same order the
                 // game's does. Without it the view model falls back to catalog order, and the one
