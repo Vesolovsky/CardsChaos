@@ -114,6 +114,52 @@ namespace ClaudeRegression
             Hook();
         }
 
+        /// <summary>
+        /// Steamworks.NET's RedistInstall writes steam_appid.txt (480, Valve's Spacewar test app) into
+        /// the project root on every domain load, entering play mode included, and the game's
+        /// SteamService then starts Steam with it whenever the Steam client is running. In a run's
+        /// process that copy is taken away again at once: Unity calls [InitializeOnLoadMethod] methods
+        /// after the [InitializeOnLoad] class constructors, RedistInstall's among them, and before play
+        /// mode loads its first scene. Any other content is left alone: the preflight refuses to start
+        /// on it, and the Steam check in the first step stops a run that got that far.
+        /// </summary>
+        [InitializeOnLoadMethod]
+        private static void RemoveRedistAppId()
+        {
+            if (!SessionState.GetBool(KeyActive, false)
+                && !Environment.GetCommandLineArgs().Any(a => a == "ClaudeRegression.ClaudeReg.Run"))
+                return;
+
+            // The working directory is where both RedistInstall and the Steam API look; it is the
+            // project root in the editor, which is checked as well in case it ever is not.
+            var folders = new List<string> { Directory.GetCurrentDirectory() };
+            try
+            {
+                folders.Add(Directory.GetParent(Application.dataPath).FullName);
+            }
+            catch (Exception)
+            {
+                // No data path this early: the working directory is the one that counts.
+            }
+
+            foreach (string folder in folders.Distinct(StringComparer.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    string path = Path.Combine(folder, "steam_appid.txt");
+                    if (!File.Exists(path) || File.ReadAllText(path).Trim() != "480")
+                        continue;
+
+                    File.Delete(path);
+                    Debug.Log($"{Prefix} Removed the steam_appid.txt (480) Steamworks.NET wrote in {folder}, so Steam cannot start in this run.");
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning($"{Prefix} Could not remove steam_appid.txt from {folder}: {e.Message}");
+                }
+            }
+        }
+
         // =========================================================================================
         // Plans
         // =========================================================================================
