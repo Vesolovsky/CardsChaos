@@ -28,7 +28,23 @@ namespace CardsChaos.Cards
         // list computed in edit mode leaks into every play session.
         [System.NonSerialized] private List<Card> _cards;
 
-        public IReadOnlyList<Card> Cards => _cards ??= Flatten();
+        public IReadOnlyList<Card> Cards
+        {
+            get
+            {
+#if UNITY_EDITOR
+                // In the editor the sets list and each set's cards can change while the cached
+                // list lives on (a set added in the Inspector, a set rebuilt by the builder), and
+                // only a domain reload used to clear it. A stale list hid new sets from the Card
+                // Placer while their duplicate quota still counted. Rebuild when the shape moved.
+                int signature = EditorSignature();
+                if (_cards != null && signature != _editorSignature)
+                    _cards = null;
+                _editorSignature = signature;
+#endif
+                return _cards ??= Flatten();
+            }
+        }
 
         public IReadOnlyList<CardSetDefinition> Sets => sets;
 
@@ -50,6 +66,28 @@ namespace CardsChaos.Cards
         }
 
         private void OnDisable() => _cards = null;
+
+#if UNITY_EDITOR
+        [System.NonSerialized] private int _editorSignature;
+
+        private void OnValidate() => _cards = null;
+
+        /// <summary>Cheap fingerprint of which sets are listed and how many cards each holds.</summary>
+        private int EditorSignature()
+        {
+            unchecked
+            {
+                int hash = sets.Count;
+                foreach (CardSetDefinition set in sets)
+                {
+                    hash = hash * 31 + (set == null ? 0 : set.GetInstanceID());
+                    hash = hash * 31 + (set == null ? 0 : set.CardCount);
+                }
+
+                return hash;
+            }
+        }
+#endif
 
 #if UNITY_EDITOR
         /// <summary>Temporary deep-state dump for the empty-catalog investigation.</summary>
