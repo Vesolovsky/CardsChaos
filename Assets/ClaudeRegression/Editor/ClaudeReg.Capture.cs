@@ -257,6 +257,22 @@ namespace ClaudeRegression
             rtWorld.Release();
             Object.DestroyImmediate(rtWorld);
 
+            // A render that could not get its textures (out of memory) leaves one flat colour.
+            // Say so, rather than letting the shot read as "fit ok".
+            bool flat = result.Length > 0;
+            for (int i = 0; i < result.Length && flat; i += 97)
+            {
+                Color32 c = result[i];
+                if (c.r != result[0].r || c.g != result[0].g || c.b != result[0].b)
+                    flat = false;
+            }
+
+            if (flat)
+            {
+                fit.Insert(0, "BLANK SHOT: one flat colour, the render probably failed (out of memory?)");
+                Note("NOTE", $"Shot {file} is one flat colour; the render probably failed");
+            }
+
             var texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
             texture.SetPixels32(result);
             texture.Apply();
