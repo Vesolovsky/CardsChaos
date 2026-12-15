@@ -2118,6 +2118,14 @@ MonoBehaviour:
     m_Localized: "Novas cartas chegaram ao apartamento."
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228275948092
+    m_Localized: "N\u00E3o salvar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273407717
+    m_Localized: "O salvamento autom\u00E1tico est\u00E1 desativado. Quer salvar seu progresso antes de sair?"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

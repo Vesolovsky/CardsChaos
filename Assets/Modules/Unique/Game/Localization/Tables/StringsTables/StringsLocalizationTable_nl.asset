@@ -2180,6 +2180,14 @@ MonoBehaviour:
     m_Localized: "Er zijn nieuwe brieven opgedoken in het appartement."
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228275948092
+    m_Localized: "Niet opslaan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273407717
+    m_Localized: "Automatisch opslaan staat uit. Wil je je voortgang opslaan voordat je weggaat?"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

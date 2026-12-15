@@ -2235,6 +2235,14 @@ MonoBehaviour:
     m_Localized: "Kolekcjoner"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228275948092
+    m_Localized: "Nie zapisuj"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273407717
+    m_Localized: "Autozapis jest wy\u0142\u0105czony. Czy chcesz zapisa\u0107 post\u0119p przed wyj\u015Bciem?"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

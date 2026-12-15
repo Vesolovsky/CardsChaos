@@ -2125,6 +2125,14 @@ MonoBehaviour:
     m_Localized: "De nouvelles lettres sont apparues dans l'appartement."
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228275948092
+    m_Localized: "Ne pas sauvegarder"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273407717
+    m_Localized: "La sauvegarde auto est d\u00E9sactiv\u00E9e. Veux-tu sauvegarder ta progression avant de partir\u00A0?"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

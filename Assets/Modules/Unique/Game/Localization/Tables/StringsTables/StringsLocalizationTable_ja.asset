@@ -2043,6 +2043,14 @@ MonoBehaviour:
     m_Localized: "\u90E8\u5C4B\u306B\u65B0\u3057\u3044\u624B\u7D19\u304C\u5C4A\u3044\u3066\u3044\u308B\u3002"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228275948092
+    m_Localized: "\u30BB\u30FC\u30D6\u3057\u306A\u3044"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273407717
+    m_Localized: "\u30AA\u30FC\u30C8\u30BB\u30FC\u30D6\u306F\u30AA\u30D5\u3067\u3059\u3002\u9032\u884C\u72B6\u6CC1\u3092\u30BB\u30FC\u30D6\u3057\u307E\u3059\u304B\uFF1F"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

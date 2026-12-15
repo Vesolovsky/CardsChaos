@@ -2079,6 +2079,14 @@ MonoBehaviour:
     m_Key: ID_Set_Level2FinalCard
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228275948092
+    m_Key: ID_Pause_DontSave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273407717
+    m_Key: ID_Pause_AutoSaveOffSaveBeforeLeaving
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

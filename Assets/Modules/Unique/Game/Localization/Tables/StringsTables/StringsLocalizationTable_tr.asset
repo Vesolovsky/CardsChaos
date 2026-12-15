@@ -2125,6 +2125,14 @@ MonoBehaviour:
     m_Localized: "Dairede yeni mektuplar belirdi."
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228275948092
+    m_Localized: "Kaydetme"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273407717
+    m_Localized: "Otomatik kay\u0131t kapal\u0131. \u00C7\u0131kmadan \u00F6nce ilerlemeni kaydetmek ister misin?"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

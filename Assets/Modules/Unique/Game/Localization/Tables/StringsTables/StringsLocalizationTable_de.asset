@@ -2116,6 +2116,14 @@ MonoBehaviour:
     m_Localized: "In der Wohnung sind neue Briefe aufgetaucht."
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228275948092
+    m_Localized: "Nicht speichern"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273407717
+    m_Localized: "Autospeichern ist aus. M\u00F6chtest du deinen Fortschritt vor dem Verlassen speichern?"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -2113,6 +2113,14 @@ MonoBehaviour:
     m_Localized: "Chegaram novas cartas ao apartamento."
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228275948092
+    m_Localized: "N\u00E3o guardar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273407717
+    m_Localized: "A grava\u00E7\u00E3o autom\u00E1tica est\u00E1 desativada. Queres guardar o teu progresso antes de sa\u00EDres?"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

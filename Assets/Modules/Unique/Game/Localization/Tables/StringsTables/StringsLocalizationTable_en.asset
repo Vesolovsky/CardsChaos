@@ -1819,6 +1819,14 @@ MonoBehaviour:
     m_Localized: "Loading"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228275948092
+    m_Localized: "Don't save"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273407717
+    m_Localized: "Auto-save is off. Do you want to save your progress before leaving?"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
