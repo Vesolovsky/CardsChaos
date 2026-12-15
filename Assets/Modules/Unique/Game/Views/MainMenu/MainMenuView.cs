@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using UnityEngine.SceneManagement;
 using Vesolovsky.Core;
 using Vesolovsky.Core.Audio;
 using Vesolovsky.Core.Localization;
@@ -223,7 +224,7 @@ namespace Vesolovsky.Game.Views
                     break;
 
                 case MainMenuAction.Credits:
-                    LoadScene(creditsScene).Forget();
+                    LoadScene(creditsScene?.SceneName).Forget();
                     break;
 
                 case MainMenuAction.Discord:
@@ -285,7 +286,7 @@ namespace Vesolovsky.Game.Views
                                  "may open the slot the last-played note still names.", this);
             }
 
-            LoadScene(RoomScene()).Forget();
+            LoadScene(RoomSceneName()).Forget();
         }
 
         /// <summary>
@@ -326,7 +327,7 @@ namespace Vesolovsky.Game.Views
                     OnReadyToPlay = () =>
                     {
                         popupStartedTheGame = true;
-                        LoadScene(RoomScene()).Forget();
+                        LoadScene(RoomSceneName()).Forget();
                     },
                     OnClosed = () => FocusCard(openedFrom),
                 }
@@ -402,22 +403,28 @@ namespace Vesolovsky.Game.Views
         /// The room of the level the loaded game is on: the house for level 1, the scene of a later
         /// level for a game that has gone through a portal. Asked at the moment of loading, after
         /// the save-slot popup has switched to the slot being played.
+        ///
+        /// A scene name, not a SceneReference. A SceneReference only knows it is in the build list
+        /// because the editor writes that into it when it is serialized; one made here in code has
+        /// none of that, so it always claimed "not in the build settings" - which is what kept a
+        /// game on level 2 from being continued or loaded. Level 1 keeps its reference on the
+        /// prefab, and falls back to the level's own scene name if that is ever left empty.
         /// </summary>
-        private SceneReference RoomScene()
+        private string RoomSceneName()
         {
             int level = ViewModel.CurrentLevel;
-            if (level == GameLevels.First)
-                return gameplayScene;
+            if (level == GameLevels.First && !string.IsNullOrEmpty(gameplayScene?.SceneName))
+                return gameplayScene.SceneName;
 
-            return new SceneReference { SceneName = GameLevels.SceneName(level) };
+            return GameLevels.SceneName(level);
         }
 
-        private async UniTask LoadScene(SceneReference scene)
+        private async UniTask LoadScene(string sceneName)
         {
             if (_isLeaving)
                 return;
 
-            if (scene == null || string.IsNullOrEmpty(scene.SceneName))
+            if (string.IsNullOrEmpty(sceneName))
             {
                 Debug.LogError($"[{nameof(MainMenuView)}] No scene assigned for that card.", this);
                 return;
@@ -433,8 +440,14 @@ namespace Vesolovsky.Game.Views
             AsyncOperation operation;
             try
             {
-                operation = scene.LoadSceneAsync();
-                Core.Utils.LoadTiming.Track($"Main menu -> {scene.SceneName}", operation);
+                // By name, straight from the live build list - the same call the portal makes - so
+                // there is no baked copy of the build list to go stale. Null is Unity's answer for
+                // a scene that is not in the build (it logs why itself).
+                operation = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
+                if (operation == null)
+                    throw new InvalidOperationException($"Scene '{sceneName}' is not in the build settings.");
+
+                Core.Utils.LoadTiming.Track($"Main menu -> {sceneName}", operation);
 
                 // The wipe is closed by now, so the load can have the whole frame.
                 Core.Utils.LoadingBoost.During(operation);
@@ -446,7 +459,7 @@ namespace Vesolovsky.Game.Views
                 // in a screen that no longer answers - it is brought back instead, and the reason
                 // said out loud.
                 Debug.LogError($"[{nameof(MainMenuView)}] Could not load scene " +
-                               $"'{scene.SceneName}'; returning to the menu.", this);
+                               $"'{sceneName}'; returning to the menu.", this);
 
                 Debug.LogException(exception, this);
 

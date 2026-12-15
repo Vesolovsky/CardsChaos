@@ -16,7 +16,7 @@ MonoBehaviour:
   - Image: {fileID: 21300000, guid: 07643a8c96061c84a8a8f2ae16c6d1eb, type: 3}
     Url: https://store.steampowered.com/news/app/5063140/view/702155125711437860?l=english
     HoverLine: A new level with new cards is coming soon
-    Shown: 1
+    Shown: 0
   - Image: {fileID: 21300000, guid: bf08f5c57c30ba84b94a5d81ab85a5ff, type: 3}
     Url: https://store.steampowered.com/app/4137830/Must_be_Feng_Shui/
     HoverLine: See our cozy, relaxing game about arranging furniture
