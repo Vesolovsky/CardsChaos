@@ -1148,7 +1148,7 @@ PrefabInstance:
     - target: {fileID: 830094803451168469, guid: d25243391961e3c44afdcc396ab2a001,
         type: 3}
       propertyPath: m_margin.x
-      value: 10
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 830094803451168469, guid: d25243391961e3c44afdcc396ab2a001,
         type: 3}
@@ -1158,7 +1158,7 @@ PrefabInstance:
     - target: {fileID: 830094803451168469, guid: d25243391961e3c44afdcc396ab2a001,
         type: 3}
       propertyPath: m_margin.z
-      value: 30
+      value: 36
       objectReference: {fileID: 0}
     - target: {fileID: 830094803451168469, guid: d25243391961e3c44afdcc396ab2a001,
         type: 3}
@@ -1524,7 +1524,7 @@ PrefabInstance:
     - target: {fileID: 4787155504149500372, guid: d25243391961e3c44afdcc396ab2a001,
         type: 3}
       propertyPath: m_margin.z
-      value: 20
+      value: 36
       objectReference: {fileID: 0}
     - target: {fileID: 4787155504149500372, guid: d25243391961e3c44afdcc396ab2a001,
         type: 3}

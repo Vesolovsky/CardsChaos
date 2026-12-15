@@ -1224,7 +1224,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 78246479958331392
-    m_Localized: 'Progresso della collezione: {0}/{1}'
+    m_Localized: 'Collezione: {0}/{1}'
     m_Metadata:
       m_Items: []
   - m_Id: 78246479970914304
