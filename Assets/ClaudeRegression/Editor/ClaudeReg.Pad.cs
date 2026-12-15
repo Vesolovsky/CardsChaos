@@ -118,9 +118,10 @@ namespace ClaudeRegression
         /// <summary>Mouse travel well past the 6 px the game takes as "the hand moved to the mouse".</summary>
         private static IEnumerator MouseTravel(Vector2 from, Vector2 to, int steps = 4)
         {
+            Vector2 step = (to - from) / Mathf.Max(1, steps);
             for (int i = 0; i <= steps; i++)
             {
-                QueueMouse(Vector2.Lerp(from, to, i / (float)steps), false);
+                QueueMouse(Vector2.Lerp(from, to, i / (float)steps), false, i == 0 ? Vector2.zero : step);
                 yield return Frames(1);
             }
 
@@ -659,22 +660,31 @@ namespace ClaudeRegression
             }
             else
             {
+                // The wheel is up for exactly as long as Y is held (HudWheel.TickOpen), so Y stays
+                // down through the checks; B while it is still down cancels, letting go closes.
                 yield return Sleep(0.4f);
-                yield return PadPress(GamepadButton.North);
+                QueuePad(Vector2.zero, Vector2.zero, 0f, 0f, GamepadButton.North);
                 yield return Wait(() => wheel.IsOpen, 3, "wheel open");
-                if (Check(wheel.IsOpen, "Y opens the HUD wheel"))
+                if (Check(wheel.IsOpen, "Holding Y opens the HUD wheel"))
                 {
                     yield return Sleep(0.8f);
                     CheckGlyphLabels("Wheel on the pad");
                     yield return Shot("pad_wheel", new Vector2Int(1280, 800));
-                    yield return PadPress(GamepadButton.East);
+                    QueuePad(Vector2.zero, Vector2.zero, 0f, 0f, GamepadButton.North, GamepadButton.East);
+                    yield return Frames(3);
+                    QueuePad(Vector2.zero, Vector2.zero, 0f, 0f, GamepadButton.North);
                     yield return Wait(() => !wheel.IsOpen, 3, "wheel closed");
-                    Check(!wheel.IsOpen, "B closes the wheel");
-                    yield return Sleep(0.6f);
-                    Check(!vm.IsOpen.Value, "The B that closed the wheel did not also open the album");
-                    if (vm.IsOpen.Value)
-                        yield return CloseAlbum(album);
+                    Check(!wheel.IsOpen, "B closes the wheel while Y is still held");
                 }
+
+                ReleasePad();
+                yield return Frames(3);
+                yield return Wait(() => !wheel.IsOpen, 3, "wheel closed on letting go", quiet: true);
+                Check(!wheel.IsOpen, "Letting go of Y leaves the wheel closed");
+                yield return Sleep(0.6f);
+                Check(!vm.IsOpen.Value, "The B that closed the wheel did not also open the album");
+                if (vm.IsOpen.Value)
+                    yield return CloseAlbum(album);
             }
 
             // Pause: Start opens it with something focused, the d-pad moves the focus, Start closes it.

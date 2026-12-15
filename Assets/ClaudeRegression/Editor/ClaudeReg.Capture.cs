@@ -142,6 +142,33 @@ namespace ClaudeRegression
             {
                 RenderTexture before = world.targetTexture;
                 world.targetTexture = rtWorld;
+
+                // An overlay camera stacked on the room camera (HeldCardsCamera: the hand and the
+                // close-up card) takes its projection from the batchmode screen, not from this
+                // texture, so at any other size it draws them shifted and enlarged. Where it sits
+                // where the room camera does and sees as wide, the room camera draws its layers for
+                // the shot instead - the picture the player gets, minus the overlay's depth clear.
+                int maskBefore = world.cullingMask;
+                var overlays = new List<Camera>();
+                var stackData = world.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
+                if (stackData != null && stackData.cameraStack != null)
+                {
+                    foreach (Camera overlay in stackData.cameraStack)
+                    {
+                        if (overlay == null || !overlay.enabled || !overlay.gameObject.activeInHierarchy)
+                            continue;
+
+                        if (Mathf.Abs(overlay.fieldOfView - world.fieldOfView) > 0.01f
+                            || (overlay.transform.position - world.transform.position).sqrMagnitude > 1e-6f
+                            || Quaternion.Angle(overlay.transform.rotation, world.transform.rotation) > 0.01f)
+                            continue;
+
+                        world.cullingMask |= overlay.cullingMask;
+                        overlay.enabled = false;
+                        overlays.Add(overlay);
+                    }
+                }
+
                 try
                 {
                     world.Render();
@@ -149,6 +176,9 @@ namespace ClaudeRegression
                 }
                 finally
                 {
+                    foreach (Camera overlay in overlays)
+                        overlay.enabled = true;
+                    world.cullingMask = maskBefore;
                     world.targetTexture = before;
                 }
             }

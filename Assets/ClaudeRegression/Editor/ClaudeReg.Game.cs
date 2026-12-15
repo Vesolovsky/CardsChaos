@@ -748,10 +748,15 @@ namespace ClaudeRegression
             return _mouse;
         }
 
-        private static void QueueMouse(Vector2 position, bool leftDown)
+        /// <summary>
+        /// A mouse state. The delta has to be given: a device fed by state events never works it out
+        /// from the position, and the game reads the delta to tell a hand reaching for the mouse
+        /// (ActiveInputScheme: 6 px of travel in one go).
+        /// </summary>
+        private static void QueueMouse(Vector2 position, bool leftDown, Vector2 delta = default)
         {
             Mouse mouse = TestMouse();
-            var state = new MouseState { position = position };
+            var state = new MouseState { position = position, delta = delta };
             if (leftDown)
                 state = state.WithButton(MouseButton.Left);
             InputSystem.QueueStateEvent(mouse, state);
