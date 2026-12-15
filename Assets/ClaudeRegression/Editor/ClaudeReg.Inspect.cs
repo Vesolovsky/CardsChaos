@@ -252,6 +252,55 @@ namespace ClaudeRegression
                         Call(lamps, "Apply", lampsNow);
                 }
 
+                // Where the card is on the render: every pixel that changed when only the face was
+                // swapped for grey. Read straight off the pixels, so it holds whichever camera of the
+                // stack drew the card and wherever the close-up put it. A projected box is only the
+                // fallback, for a card that is too dark for the swap to show (the black card itself).
+                int faceMinX = ProbeWidth, faceMaxX = -1, faceMinY = ProbeHeight, faceMaxY = -1;
+                double maskArt = 0, maskGreyAsLit = 0, maskGrey = 0;
+                int maskCount = 0;
+                for (int y = 0; y < ProbeHeight; y++)
+                {
+                    int row = y * ProbeWidth;
+                    for (int x = 0; x < ProbeWidth; x++)
+                    {
+                        int i = row + x;
+                        Color32 a = art[i];
+                        Color32 g = greyAsLit[i];
+                        if (Math.Abs(a.r - g.r) + Math.Abs(a.g - g.g) + Math.Abs(a.b - g.b) < 24)
+                            continue;
+
+                        maskArt += Luma(a);
+                        maskGreyAsLit += Luma(g);
+                        maskGrey += Luma(grey[i]);
+                        maskCount++;
+                        if (x < faceMinX) faceMinX = x;
+                        if (x > faceMaxX) faceMaxX = x;
+                        if (y < faceMinY) faceMinY = y;
+                        if (y > faceMaxY) faceMaxY = y;
+                    }
+                }
+
+                const int MinFacePixels = 4000;
+                if (maskCount >= MinFacePixels)
+                {
+                    var faceBox = new RectInt(faceMinX, faceMinY, faceMaxX - faceMinX + 1, faceMaxY - faceMinY + 1);
+                    reading.Area = faceBox;
+                    reading.Art = (float)(maskArt / maskCount);
+                    reading.GreyAsLit = (float)(maskGreyAsLit / maskCount);
+                    reading.Grey = (float)(maskGrey / maskCount);
+                    reading.FaceShare = 1f;
+                    reading.Ok = true;
+
+                    Note("INFO", $"Close-up [{label}]: face found on the render at x {faceBox.xMin}-{faceBox.xMax}, y {faceBox.yMin}-{faceBox.yMax} " +
+                                 $"of {ProbeWidth}x{ProbeHeight} ({maskCount} px; projected box was x {area.xMin}-{area.xMax}, y {area.yMin}-{area.yMax}); " +
+                                 $"art {reading.Art:0.0}, grey as lit {reading.GreyAsLit:0.0}, grey under fixed lamps {reading.Grey:0.0}");
+
+                    SaveProbeImage($"closeup_level{level}_{label}", art, faceBox);
+                    SaveProbeImage($"closeup_level{level}_{label}_grey", grey, faceBox);
+                    return reading;
+                }
+
                 double sumArt = 0, sumGreyAsLit = 0, sumGrey = 0;
                 int count = 0, face = 0;
                 for (int y = area.yMin; y < area.yMax; y++)
@@ -283,7 +332,8 @@ namespace ClaudeRegression
                 reading.FaceShare = face / (float)count;
                 reading.Ok = true;
 
-                Note("INFO", $"Close-up [{label}]: area x {area.xMin}-{area.xMax}, y {area.yMin}-{area.yMax} of {ProbeWidth}x{ProbeHeight}; " +
+                Note("INFO", $"Close-up [{label}]: only {maskCount} px changed with the face; projected area x {area.xMin}-{area.xMax}, " +
+                             $"y {area.yMin}-{area.yMax} of {ProbeWidth}x{ProbeHeight}; " +
                              $"art {reading.Art:0.0}, grey as lit {reading.GreyAsLit:0.0}, grey under fixed lamps {reading.Grey:0.0}");
 
                 SaveProbeImage($"closeup_level{level}_{label}", art, area);

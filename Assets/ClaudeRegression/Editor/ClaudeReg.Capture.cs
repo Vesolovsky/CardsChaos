@@ -188,6 +188,18 @@ namespace ClaudeRegression
                     rtUi.Create();
                     uiCam.targetTexture = rtUi;
 
+                    // The capture camera with nothing on it yet: what black and white come out as.
+                    // A renderer feature that runs for every camera (the fog-of-war pass, say) tints
+                    // or darkens this empty frame; the matte divides that back out, or every shot
+                    // with UI would read darker than the game.
+                    uiCam.backgroundColor = new Color(0f, 0f, 0f, 0f);
+                    uiCam.Render();
+                    Color32[] black0 = ReadBack(rtUi);
+                    uiCam.backgroundColor = new Color(1f, 1f, 1f, 0f);
+                    uiCam.Render();
+                    Color32[] white0 = ReadBack(rtUi);
+                    NoteCaptureBase(black0, white0);
+
                     var states = new List<CanvasState>();
                     try
                     {
@@ -231,7 +243,7 @@ namespace ClaudeRegression
                         uiCam.Render();
                         Color32[] white = ReadBack(rtUi);
 
-                        result = Matte(worldPixels, black, white);
+                        result = Matte(worldPixels, black, white, black0, white0);
                     }
                     finally
                     {
@@ -714,7 +726,7 @@ namespace ClaudeRegression
         /// shot minus the black one is how much of the room shows through, and the black shot is
         /// the UI's own (premultiplied) colour. Worked in linear when the project renders in linear.
         /// </summary>
-        private static Color32[] Matte(Color32[] world, Color32[] black, Color32[] white)
+        private static Color32[] Matte(Color32[] world, Color32[] black, Color32[] white, Color32[] black0, Color32[] white0)
         {
             bool linear = PlayerSettings.colorSpace == ColorSpace.Linear;
             if (_toLinear == null)
@@ -728,30 +740,72 @@ namespace ClaudeRegression
             for (int i = 0; i < world.Length; i++)
             {
                 result[i] = new Color32(
-                    Channel(world[i].r, black[i].r, white[i].r, linear),
-                    Channel(world[i].g, black[i].g, white[i].g, linear),
-                    Channel(world[i].b, black[i].b, white[i].b, linear),
+                    Channel(world[i].r, black[i].r, white[i].r, black0[i].r, white0[i].r, linear),
+                    Channel(world[i].g, black[i].g, white[i].g, black0[i].g, white0[i].g, linear),
+                    Channel(world[i].b, black[i].b, white[i].b, black0[i].b, white0[i].b, linear),
                     255);
             }
 
             return result;
         }
 
-        private static byte Channel(byte w, byte b, byte wh, bool linear)
+        /// <summary>
+        /// One channel of the UI over the world. b/wh: the UI rendered over black/white; b0/wh0: the
+        /// same camera with no UI, so whatever the pipeline does to an empty frame is divided out
+        /// (with a clean camera b0 = 0 and wh0 = 255, and this is the plain two-background matte).
+        /// </summary>
+        private static byte Channel(byte w, byte b, byte wh, byte b0, byte wh0, bool linear)
         {
             if (b == wh)
                 return b; // fully covered by UI
 
             if (!linear)
             {
-                int through = Mathf.Clamp(wh - b, 0, 255);
-                return (byte)Mathf.Clamp(b + w * through / 255, 0, 255);
+                int span = wh0 - b0;
+                if (span < 8)
+                    return b;
+
+                int through = Mathf.Clamp((wh - b) * 255 / span, 0, 255);
+                int colour = Mathf.Max(0, b - b0 * through / 255);
+                return (byte)Mathf.Clamp(colour + w * through / 255, 0, 255);
             }
 
             float bl = _toLinear[b];
-            float transmit = Mathf.Clamp01(_toLinear[wh] - bl);
-            float value = bl + _toLinear[w] * transmit;
+            float bl0 = _toLinear[b0];
+            float k = _toLinear[wh0] - bl0;
+            if (k < 0.02f)
+                return b;
+
+            float transmit = Mathf.Clamp01((_toLinear[wh] - bl) / k);
+            float colourLinear = Mathf.Max(0f, bl - bl0 * transmit);
+            float value = colourLinear + _toLinear[w] * transmit;
             return (byte)Mathf.Clamp(Mathf.RoundToInt(Mathf.LinearToGammaSpace(Mathf.Clamp01(value)) * 255f), 0, 255);
+        }
+
+        /// <summary>Says once per run when the capture camera does not see an empty frame as black and white.</summary>
+        private static void NoteCaptureBase(Color32[] black0, Color32[] white0)
+        {
+            if (SessionState.GetBool(K + "CaptureBaseNoted", false))
+                return;
+
+            double sumB = 0, sumW = 0;
+            int step = Math.Max(1, black0.Length / 4096);
+            int n = 0;
+            for (int i = 0; i < black0.Length; i += step)
+            {
+                sumB += (black0[i].r + black0[i].g + black0[i].b) / 3.0;
+                sumW += (white0[i].r + white0[i].g + white0[i].b) / 3.0;
+                n++;
+            }
+
+            double meanB = sumB / Math.Max(1, n);
+            double meanW = sumW / Math.Max(1, n);
+            if (meanB > 2.0 || meanW < 253.0)
+            {
+                SessionState.SetBool(K + "CaptureBaseNoted", true);
+                Note("INFO", $"The UI capture camera turns an empty frame into black {meanB:0.0} / white {meanW:0.0} of 255 " +
+                             "(a renderer feature runs on it); shots with UI are corrected for it.");
+            }
         }
 
         private static string Sanitize(string name)
