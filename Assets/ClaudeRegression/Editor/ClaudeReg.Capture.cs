@@ -366,11 +366,12 @@ namespace ClaudeRegression
                 Camera cam = root.worldCamera;
                 foreach (TMP_Text text in root.GetComponentsInChildren<TMP_Text>(false))
                 {
-                    if (string.IsNullOrEmpty(text.text) || !IsVisible(text) || !IsUnmasked(text))
-                        continue;
+                    // The credits roll up through the screen on purpose: every line of the roll passes
+                    // the middle of it sooner or later, so each is measured wherever it is now, and
+                    // only a line wider than the screen counts as running off it.
+                    bool rolling = text.GetComponentInParent<Vesolovsky.Game.Credits.CreditsController>() != null;
 
-                    // The credits roll through the screen on purpose.
-                    if (text.GetComponentInParent<Vesolovsky.Game.Credits.CreditsController>() != null)
+                    if (string.IsNullOrEmpty(text.text) || !IsVisible(text) || (!rolling && !IsUnmasked(text)))
                         continue;
 
                     Vector2 size = text.rectTransform.rect.size;
@@ -411,7 +412,14 @@ namespace ClaudeRegression
                             Vector3 min = text.rectTransform.TransformPoint(b.min);
                             Vector3 max = text.rectTransform.TransformPoint(b.max);
                             var drawn = Rect.MinMaxRect(Mathf.Min(min.x, max.x), Mathf.Min(min.y, max.y), Mathf.Max(min.x, max.x), Mathf.Max(min.y, max.y));
-                            if (ClipToMasks(text, ref drawn))
+                            if (rolling)
+                            {
+                                float left = Mathf.Min(RectTransformUtility.WorldToScreenPoint(cam, min).x, RectTransformUtility.WorldToScreenPoint(cam, max).x);
+                                float right = Mathf.Max(RectTransformUtility.WorldToScreenPoint(cam, min).x, RectTransformUtility.WorldToScreenPoint(cam, max).x);
+                                if (left < screen.xMin || right > screen.xMax)
+                                    problems.Add($"wider than the screen ({left:0}..{right:0} of {width} px)");
+                            }
+                            else if (ClipToMasks(text, ref drawn))
                             {
                                 Vector2 sMin = RectTransformUtility.WorldToScreenPoint(cam, new Vector3(drawn.xMin, drawn.yMin, min.z));
                                 Vector2 sMax = RectTransformUtility.WorldToScreenPoint(cam, new Vector3(drawn.xMax, drawn.yMax, max.z));
