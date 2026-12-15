@@ -75,6 +75,15 @@ namespace Vesolovsky.Game.Views.Album
                  "their finale hands the album back and the portal leads on.")]
         [SerializeField] private SceneReference creditsScene;
 
+        [Header("Cover")]
+        [Tooltip("The closing spread's cover image. Its sprite is swapped for the current level's " +
+                 "own from the list below.")]
+        [SerializeField] private Image cover;
+
+        [Tooltip("One cover per level, first level first. A level past the end of the list shows " +
+                 "the last one; an empty entry leaves the image as it is.")]
+        [SerializeField] private Sprite[] coversByLevel;
+
         [Header("Looking back")]
         [Tooltip("Only present when the album is opened from the main menu after the game has " +
                  "been finished: it shuts this closing spread and hands the player through to the " +
@@ -140,6 +149,8 @@ namespace Vesolovsky.Game.Views.Album
             AlbumDragController drag, IAlbumCardInspector inspector, CardSetDefinition endgameSet,
             IPlayerStats stats, Action seeCollection = null)
         {
+            ApplyCover();
+
             if (_initialized)
                 return;
 
@@ -197,6 +208,8 @@ namespace Vesolovsky.Game.Views.Album
             // up owns it for the life of the album.
             _initialized = true;
             _stats = stats;
+
+            ApplyCover();
 
             // Deliberately not subscribed to CardFiledCorrectly. There is no card to file here,
             // and the finale must not be able to fire a second time from a menu.
@@ -322,6 +335,23 @@ namespace Vesolovsky.Game.Views.Album
                 GameSave save = _saveService?.CurrentSave;
                 return save != null && GameLevels.Of(save) >= GameLevels.Last;
             }
+        }
+
+        /// <summary>
+        /// Each level's album closes on a cover of its own: the one for the save's level, read the
+        /// same way as <see cref="EndsTheGame"/>. With no save behind the album (an isolated UI
+        /// test) that is the first level's.
+        /// </summary>
+        private void ApplyCover()
+        {
+            if (cover == null || coversByLevel == null || coversByLevel.Length == 0)
+                return;
+
+            int level = GameLevels.Of(_saveService?.CurrentSave);
+            int index = Mathf.Clamp(level - GameLevels.First, 0, coversByLevel.Length - 1);
+
+            if (coversByLevel[index] != null)
+                cover.sprite = coversByLevel[index];
         }
 
         /// <summary>
