@@ -591,6 +591,23 @@ namespace ClaudeRegression
                 LetterArchiveRow last = rows.OrderBy(r => r.transform.position.y).First();
                 Check(FullyInside((RectTransform)last.transform, scroll.viewport), "The last row is fully visible at the end of the scroll");
                 yield return Shot("archive_bottom_pl");
+
+                // The rows past the authored fourteen are clones: press the very last one as the
+                // mouse does and its letter must open, then hand the shelf back.
+                LetterArchiveRow lastRow = rows[rows.Count - 1];
+                if (Check(Click(lastRow.Button), $"Clicked the last row ({lastRow.name}) at the end of the scroll"))
+                {
+                    LetterView opened = null;
+                    yield return Wait(() => (opened = FindAll<LetterView>().FirstOrDefault(v => v.IsShown)) != null, 8, "letter from the last row");
+                    if (Check(opened != null, $"The last row opens its letter ({lastRow.name})"))
+                    {
+                        yield return Sleep(0.8f);
+                        yield return Shot("archive_last_letter_pl");
+                        yield return DismissLetters();
+                        yield return Sleep(0.5f);
+                        Check(view != null && view.IsShown, "The archive is still open after that letter closes");
+                    }
+                }
             }
 
             CheckNoRawText(view.gameObject, "letter archive");
@@ -752,6 +769,10 @@ namespace ClaudeRegression
             yield return Sleep(2f);
 
             Note("INFO", $"Stats after F3: correctly placed {stats.CorrectlyPlacedCards} / total {stats.TotalCards}");
+            Dictionary<string, int> boxes = BoxCounts(out int boxCount);
+            Note("INFO", $"Duplicate boxes after F3: {FormatCounts(boxes)}");
+            Check(boxes.Count == boxCount, $"Every duplicate box has its own id ({boxCount} box(es), {boxes.Count} id(s))");
+            SetBag("pr29.boxes", FormatCounts(boxes));
             Check(stats.CorrectlyPlacedCards == stats.TotalCards - 1,
                 $"One card short of complete after F3 ({stats.CorrectlyPlacedCards} / {stats.TotalCards})");
 
@@ -817,6 +838,47 @@ namespace ClaudeRegression
         }
 
         private static EpilogueCard FinalCardInRoom() => FindAll<EpilogueCard>().FirstOrDefault();
+
+        /// <summary>Stored cards per duplicate box id in the loaded room; boxCount is how many boxes there are.</summary>
+        private static Dictionary<string, int> BoxCounts(out int boxCount)
+        {
+            var counts = new Dictionary<string, int>();
+            List<CardStackContainer> boxes = CardStackContainer.All
+                .Where(b => b != null && b.gameObject.scene.IsValid() && b.gameObject.scene.isLoaded).ToList();
+            boxCount = boxes.Count;
+            foreach (CardStackContainer box in boxes)
+            {
+                string id = string.IsNullOrEmpty(box.ContainerId) ? "(no id)" : box.ContainerId;
+                int stored = box.GetComponentsInChildren<Card>(false).Count(c => c != null && CardStackContainer.IsStored(c));
+                counts.TryGetValue(id, out int before);
+                counts[id] = before + stored;
+            }
+
+            return counts;
+        }
+
+        private static string FormatCounts(Dictionary<string, int> counts) =>
+            string.Join(";", counts.OrderBy(k => k.Key, StringComparer.Ordinal).Select(k => $"{k.Key}={k.Value}"));
+
+        /// <summary>
+        /// After a load: every box keeps its own id, holds what it held when the game was saved
+        /// (as counted after F3), and the load neither refused an id nor dropped a boxed card in the room.
+        /// </summary>
+        private static IEnumerator CheckBoxesRestored(string when, int clashesBefore, int missesBefore)
+        {
+            yield return Sleep(1f);
+            Dictionary<string, int> now = BoxCounts(out int boxCount);
+            string actual = FormatCounts(now);
+            Check(now.Count == boxCount, $"Every duplicate box has its own id {when} ({boxCount} box(es), {now.Count} id(s))");
+            string expected = Bag("pr29.boxes", string.Empty);
+            if (!string.IsNullOrEmpty(expected))
+                Check(actual == expected, $"Boxed duplicates restored {when}: {actual} (saved: {expected})");
+            else
+                Note("INFO", $"Duplicate boxes {when}: {actual}");
+
+            Check(_boxIdClashes == clashesBefore, $"No 'more than one container uses id' error {when} ({_boxIdClashes - clashesBefore})");
+            Check(_boxRestoreMisses == missesBefore, $"No boxed card put back in the room {when} ({_boxRestoreMisses - missesBefore})");
+        }
 
         private static IEnumerator Pr29FinalCardInRoom()
         {
@@ -1033,9 +1095,11 @@ namespace ClaudeRegression
 
             yield return MenuAlbumMemento("menu_album_after_level2");
 
+            int clashes = _boxIdClashes, misses = _boxRestoreMisses;
             yield return ContinueFromMenu("Continue after the ending");
             if (!_fatal)
             {
+                yield return CheckBoxesRestored("after Continue", clashes, misses);
                 EpilogueCard epilogue = FinalCardInRoom();
                 Card finalCard = epilogue != null ? epilogue.GetComponent<Card>() : null;
                 bool lyingAbout = finalCard != null && finalCard.gameObject.activeInHierarchy && !finalCard.IsHeld;
@@ -1107,9 +1171,11 @@ namespace ClaudeRegression
             BeginStep("14", "Fresh start after the ending: Continue, album");
             Check(GameLevels.Of(CurrentSave) == 2 && CurrentSave.Endgame != null, "Boot: level 2 save with its ending");
             yield return MenuAlbumMemento("menu_album_after_restart");
+            int clashes = _boxIdClashes, misses = _boxRestoreMisses;
             yield return ContinueFromMenu("Continue after a restart");
             if (!_fatal)
             {
+                yield return CheckBoxesRestored("after a restart", clashes, misses);
                 CardAlbumView album = RoomAlbum();
                 yield return OpenAlbum(album);
                 yield return Shot("room_album_after_restart");

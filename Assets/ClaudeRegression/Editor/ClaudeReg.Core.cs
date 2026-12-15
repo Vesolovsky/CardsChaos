@@ -94,6 +94,11 @@ namespace ClaudeRegression
         private static bool _fatal;
         private static int _errorCount;
 
+        // Duplicate-box save trouble, counted as the game logs it: two containers sharing an id
+        // (TryFindById refuses both) and a boxed card that could not go back into its box on load.
+        private static int _boxIdClashes;
+        private static int _boxRestoreMisses;
+
         private static string _stepId;
         private static string _stepName;
         private static int _stepFailures;
@@ -816,6 +821,14 @@ namespace ClaudeRegression
         {
             if (condition != null && condition.StartsWith(Prefix, StringComparison.Ordinal))
                 return;
+
+            if (condition != null)
+            {
+                if (condition.Contains("More than one container uses id"))
+                    Interlocked.Increment(ref _boxIdClashes);
+                else if (condition.Contains("Could not restore") && condition.Contains("into container"))
+                    Interlocked.Increment(ref _boxRestoreMisses);
+            }
 
             string ctx = _context;
 

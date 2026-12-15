@@ -258,6 +258,8 @@ namespace ClaudeRegression
             int capacity = boxes.Sum(b => b.Capacity);
             int quota = counting.Sum(s => s.DuplicateCount);
             Check(boxes.Count > 0 && capacity >= quota, $"Duplicate boxes: {boxes.Count}, capacity {capacity} >= every duplicate {quota}");
+            int boxIds = boxes.Select(b => b.ContainerId).Distinct().Count();
+            Check(boxIds == boxes.Count, $"Each duplicate box has its own save id ({string.Join(", ", boxes.Select(b => b.ContainerId))})");
 
             // ---- 2. Where the player can stand ------------------------------------------------------
             Vector3 start = cam.transform.position;
