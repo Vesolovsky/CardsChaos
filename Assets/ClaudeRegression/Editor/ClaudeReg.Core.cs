@@ -130,6 +130,19 @@ namespace ClaudeRegression
             if (!InRunProcess())
                 return;
 
+            DeleteRedistAppId();
+
+            // Steamworks.NET 2025 writes the file from EditorApplication.delayCall, which runs after
+            // this method, on the first editor update after the domain load. A delayCall added here
+            // runs right after it in the same batch and takes it away again. The driver also looks
+            // every second, so nothing else that writes it goes unnoticed for long.
+            EditorApplication.delayCall += DeleteRedistAppId;
+        }
+
+        private static double _nextAppIdCheck;
+
+        private static void DeleteRedistAppId()
+        {
             // The working directory is where both RedistInstall and the Steam API look; it is the
             // project root in the editor, which is checked as well in case it ever is not.
             var folders = new List<string> { Directory.GetCurrentDirectory() };
@@ -376,6 +389,12 @@ namespace ClaudeRegression
             }
 
             HoldMute();
+
+            if (Now >= _nextAppIdCheck)
+            {
+                _nextAppIdCheck = Now + 1.0;
+                DeleteRedistAppId();
+            }
 
             try
             {
