@@ -665,8 +665,37 @@ namespace ClaudeRegression
                         hints.Add(new KeyValuePair<TMP_Text, Vector2>(text, span));
                 }
 
+                // The roll may be clipped above the hint (a RectMask2D on the roll with bottom
+                // padding): then no line is ever drawn where the hint is, whatever its columns.
+                RectMask2D rollMask = content.GetComponent<RectMask2D>();
+                if (rollMask == null && content.parent != null)
+                    rollMask = content.parent.GetComponentInParent<RectMask2D>();
+                float clipBottom = float.NaN;
+                if (rollMask != null && rollMask.isActiveAndEnabled)
+                {
+                    var mc = new Vector3[4];
+                    RectTransform maskRect = rollMask.rectTransform;
+                    maskRect.GetWorldCorners(mc);
+                    Vector3 bottom = mc[0] + maskRect.up * (rollMask.padding.y * maskRect.lossyScale.y);
+                    clipBottom = RectTransformUtility.WorldToScreenPoint(cam, bottom).y;
+                }
+
                 foreach (KeyValuePair<TMP_Text, Vector2> hint in hints)
                 {
+                    if (!float.IsNaN(clipBottom) && !hint.Key.transform.IsChildOf(content))
+                    {
+                        Bounds hb = hint.Key.textBounds;
+                        float top = Mathf.Max(
+                            RectTransformUtility.WorldToScreenPoint(cam, hint.Key.rectTransform.TransformPoint(hb.max)).y,
+                            RectTransformUtility.WorldToScreenPoint(cam, hint.Key.rectTransform.TransformPoint(hb.min)).y);
+                        if (top <= clipBottom + 0.5f)
+                        {
+                            Note("OK", $"Credits at {width} px: the roll is clipped at y {clipBottom:0} (from the bottom), above " +
+                                       $"'{Short(hint.Key.text)}' (top y {top:0}, {hint.Key.textInfo.lineCount} line(s)); no line can cross it");
+                            continue;
+                        }
+                    }
+
                     int crossing = 0;
                     var examples = new List<string>();
                     foreach (KeyValuePair<TMP_Text, Vector2> line in lines)
