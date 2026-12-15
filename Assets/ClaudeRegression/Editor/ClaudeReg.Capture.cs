@@ -113,6 +113,13 @@ namespace ClaudeRegression
             }
         }
 
+        private sealed class ScrollState
+        {
+            public ScrollRect Scroll;
+            public Vector2 Normalized;
+            public Vector2 Anchored;
+        }
+
         private sealed class CanvasState
         {
             public Canvas Canvas;
@@ -231,6 +238,22 @@ namespace ClaudeRegression
                     NoteCaptureBase(black0, white0);
 
                     var states = new List<CanvasState>();
+
+                    // A scroll list keeps its offset in canvas units, and the batchmode screen has
+                    // another aspect than most shot sizes, so a list scrolled to its end there stops
+                    // short of its last rows in a 16:10 shot. Each list goes back to the same
+                    // normalized place at the shot's size, and to its own offset afterwards.
+                    List<ScrollState> scrolls = roots
+                        .SelectMany(c => c.GetComponentsInChildren<ScrollRect>(false))
+                        .Where(s => s.isActiveAndEnabled && s.content != null)
+                        .Select(s => new ScrollState
+                        {
+                            Scroll = s,
+                            Normalized = s.normalizedPosition,
+                            Anchored = s.content.anchoredPosition,
+                        })
+                        .ToList();
+
                     try
                     {
                         foreach (Canvas canvas in roots)
@@ -258,6 +281,23 @@ namespace ClaudeRegression
                         }
 
                         Relayout(roots);
+                        if (scrolls.Count > 0)
+                        {
+                            foreach (ScrollState s in scrolls)
+                            {
+                                if (s.Scroll == null)
+                                    continue;
+
+                                if (s.Scroll.vertical)
+                                    s.Scroll.verticalNormalizedPosition = s.Normalized.y;
+                                if (s.Scroll.horizontal)
+                                    s.Scroll.horizontalNormalizedPosition = s.Normalized.x;
+                                s.Scroll.velocity = Vector2.zero;
+                            }
+
+                            Canvas.ForceUpdateCanvases();
+                        }
+
                         MeasureLabels(roots, width, height, fit);
                         FindOverlappingLabels(roots, fit);
                         FindCoveredMenuText(uiCam, fit);
@@ -291,6 +331,18 @@ namespace ClaudeRegression
                         }
 
                         Relayout(roots.Where(c => c != null).ToList());
+
+                        foreach (ScrollState s in scrolls)
+                        {
+                            if (s.Scroll == null || s.Scroll.content == null)
+                                continue;
+
+                            s.Scroll.content.anchoredPosition = s.Anchored;
+                            s.Scroll.velocity = Vector2.zero;
+                        }
+
+                        if (scrolls.Count > 0)
+                            Canvas.ForceUpdateCanvases();
 
                         uiCam.targetTexture = null;
                         rtUi.Release();

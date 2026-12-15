@@ -5,8 +5,10 @@ using System.Linq;
 using CardsChaos.Cards;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
+using Vesolovsky.Core.Localization;
 using Vesolovsky.Core.Services;
 using Vesolovsky.Core.UISystem.UIComponents;
 using Vesolovsky.Game.Letters;
@@ -192,6 +194,77 @@ namespace ClaudeRegression
         }
 
         private static readonly string[] SettingsTabs = { "generalTab", "videoTab", "inputTab", "audioTab", "gamepadTab" };
+
+        /// <summary>
+        /// In the game the language can only change in Settings, which opens over the pause menu, so
+        /// the pause's own lines must follow the switch while the menu is up under it. The loop above
+        /// switches between visits instead, so this walks the player's path: pause, Settings, the
+        /// locale set the way the language picker sets it, and the lines read back at once.
+        /// </summary>
+        private static IEnumerator PauseFollowsLanguageUnderSettings(List<string> codes)
+        {
+            string[] order = { "pl", "ja", "de", "zh", "en" };
+            List<string> targets = order.Where(codes.Contains).ToList();
+            if (targets.Count == 0)
+                yield break;
+
+            yield return OpenPause();
+            PauseView pause = FindAny<PauseView>();
+            if (!Check(pause != null && pause.IsShown, "Pause menu open for the language switch under Settings"))
+                yield break;
+
+            Click(GetOr<VButton>(pause, "settingsButton", null));
+            SettingsView settings = null;
+            yield return Wait(() => (settings = FindAll<SettingsView>().FirstOrDefault(v => v.IsShown)) != null, 8, "settings shown");
+            if (!Check(settings != null, "Settings opened over the pause menu for the language switch"))
+                yield break;
+
+            yield return Sleep(0.6f);
+            var autoSave = GetOr<TMP_Text>(pause, "autoSaveStatusText", null);
+            var collection = GetOr<TMP_Text>(pause, "collectionProgressText", null);
+
+            foreach (string code in targets)
+            {
+                Locale locale = FindLocale(code);
+                if (locale == null)
+                    continue;
+
+                // What the picker does once it has its locale (SettingsView.OnLanguageChanged).
+                LocalizationSettings.SelectedLocale = locale;
+                yield return Wait(() => LocalizationSettings.SelectedLocaleAsync.IsDone, 30, "locale loaded", quiet: true);
+                yield return Frames(3);
+
+                string on = LocalizedText.Get("Your progress is saved automatically.");
+                string off = LocalizedText.Get("Your progress is NOT saved automatically!");
+                string shown = autoSave != null ? autoSave.text : null;
+                Check(shown == on || shown == off,
+                    $"[{code}] Pause autosave line follows a language switch made in Settings: '{shown}' (expected '{on}')");
+
+                string collectionWord = LocalizedText.Get("Collection progress: {0}/{1}");
+                string prefix = collectionWord.Split('{')[0];
+                string collectionShown = collection != null ? collection.text : null;
+                Check(collectionShown != null && collectionShown.StartsWith(prefix, StringComparison.Ordinal),
+                    $"[{code}] Pause collection line follows the switch: '{collectionShown}' (expected to start '{prefix}')");
+            }
+
+            yield return Shot("pause_after_switch_under_settings", UiSizes("en").Take(1).ToArray());
+
+            Click(GetOr<VButton>(settings, "closeButton", null));
+            yield return Sleep(0.6f);
+            ConfirmationPopupView popup = ShownPopup();
+            if (popup != null)
+            {
+                Check(false, $"Closing settings after the language switch asked: {PopupTexts(popup)}");
+                Click(PopupButton(popup, "confirm"));
+            }
+
+            yield return Wait(() => !settings.IsShown, 6, "settings closed", quiet: true);
+            yield return Wait(() => pause.IsShown, 5, "pause menu back", quiet: true);
+            if (pause.IsShown)
+                pause.Close();
+            yield return Wait(() => !pause.IsShown, 5, "pause closed", quiet: true);
+            yield return Sleep(0.4f);
+        }
 
         /// <summary>Settings, every tab (the room: the General tab, which has the room-only rows).</summary>
         private static IEnumerator UiSettings(string code, Vector2Int[] sizes, bool inRoom)
@@ -454,6 +527,8 @@ namespace ClaudeRegression
                     }
                 }
             }
+
+            yield return PauseFollowsLanguageUnderSettings(codes);
 
             foreach (KeyValuePair<string, int> kv in SameAsEnglish.OrderBy(k => k.Key))
                 Note("INFO", $"[{kv.Key}] texts identical to English in all: {kv.Value} (see untranslated.txt)");
