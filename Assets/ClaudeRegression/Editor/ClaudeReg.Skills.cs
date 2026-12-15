@@ -29,8 +29,12 @@ namespace ClaudeRegression
     /// </summary>
     public static partial class ClaudeReg
     {
+        /// <summary>The level the skills plan is checking: 2 for "skills", 1 for "skills1" (kept across the restart).</summary>
+        private static int SkillsLevel => BagInt("skills.level", 2);
+
         private static IEnumerator SkillsSession1()
         {
+            SetBag("skills.level", 2);
             yield return BootStep("1");
             yield return Guarded(EnterLevel2, "2", "Into level 2");
             yield return Guarded(SkillsShop, "3", "Level 2 shop: what is sold, buying every level through the screen");
@@ -44,6 +48,22 @@ namespace ClaudeRegression
         {
             yield return BootStep("7");
             yield return Guarded(SkillsAfterRestart, "8", "After quitting: purchases and rewards kept");
+        }
+
+        /// <summary>
+        /// "skills1": the same checks on a new game's level 1 - its own catalog since the per-level
+        /// progress of PR #18, Move Speed and Extra Card Slot for sale, Muscle Memory's window.
+        /// </summary>
+        private static IEnumerator Skills1Session1()
+        {
+            SetBag("skills.level", 1);
+            yield return BootStep("1");
+            yield return Guarded(() => NewGameStep("2", "skills1.slot"), "2", "New Game in an empty slot (Classic)");
+            yield return Guarded(SkillsShop, "3", "Level 1 shop: what is sold, buying every level through the screen");
+            yield return Guarded(SkillsTasks, "4", "Level 1 tasks: every reward takes effect");
+            yield return Guarded(SkillsHandFan, "4b", "Hand fan at full capacity");
+            yield return Guarded(SkillsInUse, "5", "Every skill in use, with its cooldown");
+            yield return Guarded(SkillsAfterMenu, "6", "Menu and Continue: purchases and rewards kept");
         }
 
         // =========================================================================================
@@ -71,7 +91,9 @@ namespace ClaudeRegression
 
         private static IEnumerator SkillsShop()
         {
-            BeginStep("3", "Level 2 shop: what is sold, buying every level through the screen");
+            int L = SkillsLevel;
+            BeginStep("3", $"Level {L} shop: what is sold, buying every level through the screen");
+            yield return DismissLetters();
 
             UpgradeCatalog catalog = Resolve<UpgradeCatalog>();
             IUpgradeService upgrades = Resolve<IUpgradeService>();
@@ -85,7 +107,8 @@ namespace ClaudeRegression
                 yield break;
             }
 
-            Observe(catalog.name.IndexOf("Level2", StringComparison.OrdinalIgnoreCase) >= 0, $"Level 2 plays with its own upgrade catalog ('{catalog.name}')");
+            bool level2Catalog = catalog.name.IndexOf("Level2", StringComparison.OrdinalIgnoreCase) >= 0;
+            Observe(L == 2 ? level2Catalog : !level2Catalog, $"Level {L} plays with {(L == 2 ? "its own" : "the level 1")} upgrade catalog ('{catalog.name}')");
 
             foreach (PermanentUpgradeDefinition p in catalog.Permanents.Where(p => p != null))
                 Note("INFO", $"Sold permanent {p.Id} ({p.Kind}) level {upgrades.GetLevel(p)}/{p.MaxLevel}: {Levels(p)}{(p.IsTaskUnlocked ? " task-unlocked" : "")}");
@@ -99,20 +122,34 @@ namespace ClaudeRegression
                              $"{t.Objective?.Kind} {t.Objective?.Required} [{string.Join(",", t.Objective?.Sets?.Where(x => x != null).Select(x => x.SetId) ?? Enumerable.Empty<string>())}], " +
                              $"available {upgrades.IsAvailable(t)}, claimed {upgrades.IsUnlocked(t)}, claimable {upgrades.CanClaim(t)} '{t.DisplayName}'");
 
-            Check(catalog.Permanents.All(p => p == null || (p.Kind != PermanentUpgradeKind.MoveSpeed && p.Kind != PermanentUpgradeKind.ExtraCardSlot)),
-                "Move Speed and Extra Card Slot are not sold in level 2");
-            Check(catalog.CarriedOver.Any(p => p != null && p.Kind == PermanentUpgradeKind.MoveSpeed)
-                  && catalog.CarriedOver.Any(p => p != null && p.Kind == PermanentUpgradeKind.ExtraCardSlot),
-                "Move Speed and Extra Card Slot are carried over from level 1");
             SkillDefinition sweep = catalog.FindSkill(SkillId.MuscleMemory);
-            Check(sweep != null && sweep.FiresInstantly, $"Clean Sweep is on the Muscle Memory button and fires at once ({sweep?.Id}, instant {sweep?.FiresInstantly})");
+            if (L == 2)
+            {
+                Check(catalog.Permanents.All(p => p == null || (p.Kind != PermanentUpgradeKind.MoveSpeed && p.Kind != PermanentUpgradeKind.ExtraCardSlot)),
+                    "Move Speed and Extra Card Slot are not sold in level 2");
+                Check(catalog.CarriedOver.Any(p => p != null && p.Kind == PermanentUpgradeKind.MoveSpeed)
+                      && catalog.CarriedOver.Any(p => p != null && p.Kind == PermanentUpgradeKind.ExtraCardSlot),
+                    "Move Speed and Extra Card Slot are carried over from level 1");
+                Check(sweep != null && sweep.FiresInstantly, $"Clean Sweep is on the Muscle Memory button and fires at once ({sweep?.Id}, instant {sweep?.FiresInstantly})");
+            }
+            else
+            {
+                Check(catalog.Permanents.Any(p => p != null && p.Kind == PermanentUpgradeKind.MoveSpeed)
+                      && catalog.Permanents.Any(p => p != null && p.Kind == PermanentUpgradeKind.ExtraCardSlot),
+                    "Move Speed and Extra Card Slot are sold in level 1");
+                Check(!catalog.CarriedOver.Any(p => p != null), "Nothing is carried over into level 1");
+                Check(sweep != null && !sweep.FiresInstantly, $"Muscle Memory is on its button and opens a window ({sweep?.Id}, instant {sweep?.FiresInstantly})");
+            }
 
             List<LeveledUpgradeDefinition> sold = SoldUpgrades(catalog);
             int total = sold.Sum(d => Enumerable.Range(1, d.MaxLevel).Sum(l => d.GetCost(l)));
-            Observe(total == 139, $"Everything sold in level 2 costs {total} SP in all (the design notes say 139)");
+            if (L == 2)
+                Observe(total == 139, $"Everything sold in level 2 costs {total} SP in all (the design notes say 139)");
+            else
+                Note("INFO", $"Everything sold in level 1 costs {total} SP in all");
 
             // Clean Sweep is bought to level 1 only here: step 5 tries its level 1 limit first.
-            int Target(LeveledUpgradeDefinition d) => d == sweep ? Math.Max(1, upgrades.GetLevel(d)) : d.MaxLevel;
+            int Target(LeveledUpgradeDefinition d) => d == sweep && L == 2 ? Math.Max(1, upgrades.GetLevel(d)) : d.MaxLevel;
             int need = sold.Sum(d => Enumerable.Range(upgrades.GetLevel(d) + 1, Math.Max(0, Target(d) - upgrades.GetLevel(d))).Sum(l => d.GetCost(l)));
             long balance0 = wallet.GetRealCurrencyBalance(CurrencyType.SkillPoints);
             Note("INFO", $"Balance {balance0} SP; buying the rest here costs {need} SP");
@@ -129,7 +166,7 @@ namespace ClaudeRegression
 
             yield return Sleep(1f);
             CheckNoRawText(view.gameObject, "upgrades screen");
-            yield return Shot("upgrades_level2_start");
+            yield return Shot($"upgrades_level{L}_start");
 
             List<UpgradeSkillItem> items = view.GetComponentsInChildren<UpgradeSkillItem>(true).ToList();
             UpgradeSkillItem RowOf(LeveledUpgradeDefinition d) => items.FirstOrDefault(i => ReferenceEquals(GetOr<object>(i, "_definition", null), d));
@@ -172,7 +209,7 @@ namespace ClaudeRegression
                         $"Bought {def.Id} level {level} for {cost} SP (now level {upgrades.GetLevel(def)}, paid {before - after})");
                 }
 
-                if (def == sweep)
+                if (def == sweep && L == 2)
                     continue;
 
                 Check(upgrades.GetLevel(def) == def.MaxLevel && !upgrades.CanLevelUp(def), $"{def.Id} is maxed at {def.MaxLevel}");
@@ -188,14 +225,14 @@ namespace ClaudeRegression
             Check(new string(header.Where(char.IsDigit).ToArray()) == end.ToString(CultureInfo.InvariantCulture), $"The header shows {end} SP ('{header}')");
 
             yield return Sleep(0.6f);
-            yield return Shot("upgrades_level2_bought");
+            yield return Shot($"upgrades_level{L}_bought");
             ScrollRect scroll = view.GetComponentInChildren<ScrollRect>(true);
             if (scroll != null)
             {
                 scroll.verticalNormalizedPosition = 0f;
                 Canvas.ForceUpdateCanvases();
                 yield return Sleep(0.4f);
-                yield return Shot("upgrades_level2_bought_bottom");
+                yield return Shot($"upgrades_level{L}_bought_bottom");
                 scroll.verticalNormalizedPosition = 1f;
             }
 
@@ -251,7 +288,8 @@ namespace ClaudeRegression
 
         private static IEnumerator SkillsTasks()
         {
-            BeginStep("4", "Level 2 tasks: every reward takes effect");
+            int L = SkillsLevel;
+            BeginStep("4", $"Level {L} tasks: every reward takes effect");
 
             UpgradeCatalog catalog = Resolve<UpgradeCatalog>();
             IUpgradeService upgrades = Resolve<IUpgradeService>();
@@ -259,7 +297,7 @@ namespace ClaudeRegression
 
             foreach (OneTimeUpgradeDefinition task in catalog.OneTimes.Where(t => t != null))
             {
-                Check(upgrades.IsAvailable(task), $"Task {task.Id} can be done in level 2");
+                Check(upgrades.IsAvailable(task), $"Task {task.Id} can be done in level {L}");
                 if (upgrades.IsUnlocked(task))
                 {
                     Note("INFO", $"Task {task.Id} was already claimed in this save");
@@ -287,7 +325,8 @@ namespace ClaudeRegression
                     case OneTimeUpgradeKind.Sprint:
                         Check(after.Sprint && Mathf.Abs(after.SprintMultiplier - upgrades.MaxUnlocked(catalog, OneTimeUpgradeKind.Sprint)) < 0.001f,
                             $"{task.Id}: sprint on, x{after.SprintMultiplier:0.##} (value {v:0.##})");
-                        Observe(Mathf.Abs(v - 1.8f) < 0.001f, $"{task.Id}: level 2 sprint multiplier {v:0.##} (design: 1.8)");
+                        float design = L == 2 ? 1.8f : 1.5f;
+                        Observe(Mathf.Abs(v - design) < 0.001f, $"{task.Id}: level {L} sprint multiplier {v:0.##} (design: {design:0.#})");
                         break;
 
                     case OneTimeUpgradeKind.UnlockLevitate:
@@ -330,7 +369,10 @@ namespace ClaudeRegression
 
             CardHand hand = FindAny<CardHand>();
             Observe(hand != null && hand.SlotCount <= 15, $"Hand holds {hand?.SlotCount} cards after every reward (design: up to 15)");
-            Check(skills.IsUnlocked(SkillId.Levitate), "Levitate is usable in level 2");
+            if (L == 2 || catalog.OneTimes.Any(t => t != null && t.Kind == OneTimeUpgradeKind.UnlockLevitate))
+                Check(skills.IsUnlocked(SkillId.Levitate), $"Levitate is usable in level {L}");
+            else
+                Note("INFO", $"No level {L} task unlocks Levitate (usable: {skills.IsUnlocked(SkillId.Levitate)})");
 
             IGameplayPanels panels = SceneResolve<IGameplayPanels>();
             panels.ToggleUpgrades();
@@ -348,7 +390,7 @@ namespace ClaudeRegression
                     yield return Sleep(0.4f);
                 }
 
-                yield return Shot("upgrades_level2_tasks_claimed");
+                yield return Shot($"upgrades_level{L}_tasks_claimed");
                 if (scroll != null)
                     scroll.verticalNormalizedPosition = 1f;
                 panels.ToggleUpgrades();
@@ -602,12 +644,20 @@ namespace ClaudeRegression
 
             // ---- Levitate ----
             SkillDefinition levitate = catalog.FindSkill(SkillId.Levitate);
-            if (Check(levitate != null && skills.IsUnlocked(SkillId.Levitate), "Levitate defined in level 2 and unlocked"))
+            bool levitateUsable = levitate != null && skills.IsUnlocked(SkillId.Levitate);
+            if (SkillsLevel == 2 ? Check(levitateUsable, "Levitate defined in level 2 and unlocked") : levitateUsable)
                 yield return LevitateTry(levitate, upgrades, skills, hand, cam);
+            else if (SkillsLevel != 2)
+                Note("INFO", $"Levitate not usable in level {SkillsLevel} (defined {levitate != null}); not cast");
 
-            // ---- Clean Sweep ----
+            // ---- Clean Sweep (level 2) / Muscle Memory (level 1) ----
             SkillDefinition sweep = catalog.FindSkill(SkillId.MuscleMemory);
-            if (Check(sweep != null && sweep.FiresInstantly, "Clean Sweep defined"))
+            if (SkillsLevel != 2)
+            {
+                if (Check(sweep != null && !sweep.FiresInstantly, "Muscle Memory defined (a timed window)"))
+                    yield return MuscleMemoryTry(sweep, upgrades, skills, album, hand);
+            }
+            else if (Check(sweep != null && sweep.FiresInstantly, "Clean Sweep defined"))
             {
                 yield return CleanSweepTry(sweep, upgrades, skills, album, hand, "level 1");
 
@@ -726,6 +776,61 @@ namespace ClaudeRegression
             a.y = 0f;
             b.y = 0f;
             return Vector3.Distance(a, b);
+        }
+
+        /// <summary>
+        /// Level 1's Muscle Memory: while its window is open a spare thrown with nothing aimed at
+        /// flies into the duplicate box (the input controller asks the duplicate service first,
+        /// as done here); once it closes, throws land on the floor again and the cooldown runs.
+        /// </summary>
+        private static IEnumerator MuscleMemoryTry(SkillDefinition memory, IUpgradeService upgrades, ISkillService skills, ICardAlbum album, CardHand hand)
+        {
+            EmptyHand(hand);
+            yield return Frames(2);
+
+            int level = upgrades.GetLevel(memory);
+            float window = memory.GetValue(level);
+            IDuplicateCards duplicates = Resolve<IDuplicateCards>();
+
+            List<Card> pair = FloorCards().GroupBy(c => CardRef.From(c.Identity))
+                .Where(g => g.Count() == 2 && !album.Contains(g.Key))
+                .Select(g => g.ToList())
+                .FirstOrDefault();
+            if (!Check(pair != null && duplicates != null, "Muscle Memory: a duplicated card lies on the floor"))
+                yield break;
+
+            hand.PickUp(pair[0]);
+            hand.PickUp(pair[1]);
+            yield return Frames(3);
+
+            Card spare = pair.FirstOrDefault(c => c != null && duplicates.IsSpare(c));
+            if (!Check(spare != null, $"Muscle Memory: one of the two copies of {CardRef.From(pair[0].Identity)} in hand is the spare"))
+            {
+                EmptyHand(hand);
+                yield break;
+            }
+
+            Check(!duplicates.AutoStoresThrownDuplicates, "Before the cast a free throw would land on the floor");
+            hand.Select(spare);
+            skills.DebugResetCooldowns();
+            bool ok = skills.TryActivate(SkillId.MuscleMemory);
+            Check(ok && skills.IsActive(SkillId.MuscleMemory) && duplicates.AutoStoresThrownDuplicates,
+                $"Muscle Memory level {level}: cast, window open ({skills.GetActiveRemaining(SkillId.MuscleMemory):0.#} of {window:0.#} s)");
+            CheckCooldown(SkillId.MuscleMemory, memory, level);
+
+            int stored0 = CardStackContainer.StoredCards.Values.Sum();
+            if (!duplicates.TryAutoStore(hand, hand.SelectedCard))
+                hand.ThrowSelected();
+            yield return Sleep(2.5f);
+            Check(CardStackContainer.IsStored(spare) && CardStackContainer.StoredCards.Values.Sum() == stored0 + 1,
+                "Muscle Memory: the spare thrown during the window flew into the box");
+            yield return Shot("muscle_memory_level1", new Vector2Int(1920, 1080));
+
+            yield return Wait(() => !skills.IsActive(SkillId.MuscleMemory), window + 3f, "Muscle Memory window closed");
+            Check(!skills.IsActive(SkillId.MuscleMemory) && !duplicates.AutoStoresThrownDuplicates && skills.GetCooldownRemaining(SkillId.MuscleMemory) > 0f,
+                $"Muscle Memory: the window closed after about {window:0.#} s, free throws land on the floor again, the cooldown runs");
+            EmptyHand(hand);
+            yield return Frames(2);
         }
 
         private static IEnumerator CleanSweepTry(SkillDefinition sweep, IUpgradeService upgrades, ISkillService skills, ICardAlbum album, CardHand hand, string label)

@@ -18,6 +18,11 @@ namespace ClaudeRegression
                         .Add("level 2: shop, task rewards, every skill, kept through the menu", SkillsSession1)
                         .Add("fresh start: purchases and rewards kept", SkillsSession2);
 
+                case "skills1":
+                    return new Plan { Name = "skills1" }
+                        .Add("level 1 (new game): shop, task rewards, every skill, kept through the menu", Skills1Session1)
+                        .Add("fresh start: purchases and rewards kept", SkillsSession2);
+
                 case "ui":
                     return new Plan { Name = "ui" }
                         .Add("menu and level 2 screens in every language and resolution", UiSession);
