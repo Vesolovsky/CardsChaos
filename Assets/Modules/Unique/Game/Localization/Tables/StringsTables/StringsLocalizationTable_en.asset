@@ -806,7 +806,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807662
-    m_Localized: Muscle Memory
+    m_Localized: "Muscle memory / Clean sweep"
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807663
@@ -1837,6 +1837,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228278139072
     m_Localized: "Theo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228274492168
+    m_Localized: "Click to go back to the future"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278607516
+    m_Localized: "Press <b>{0}</b> to go back to the future"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278800868
+    m_Localized: "Mira will gather every card still lying loose in the room and leave them on the coffee table or right in front of it. Cards in your hand, in the album and in the duplicates box stay where they are."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228275528438
+    m_Localized: "Mira left the cards she found on the coffee table or right in front of it. Cards found: {0}"
     m_Metadata:
       m_Items: []
   references:

@@ -17,6 +17,18 @@ namespace Vesolovsky.Core.Services.Settings
         bool CanHelp { get; }
 
         /// <summary>
+        /// What the screen asks before the cards are gathered, in English: what Mira will do and
+        /// where in this room she leaves them. The screen translates it.
+        /// </summary>
+        string QuestionText { get; }
+
+        /// <summary>
+        /// What the screen says once she has, in English, with {0} for how many cards she found.
+        /// The screen translates it.
+        /// </summary>
+        string FoundText { get; }
+
+        /// <summary>
         /// Gathers every card still lying loose in the room onto the drop spot and returns how many
         /// were moved. Cards in the hand, in a box, standing in a house of cards or mid-levitation are
         /// left alone - none of them is lost.

@@ -1211,14 +1211,16 @@ namespace Vesolovsky.Game.Views
             int? gathered = null;
             IView question;
 
+            // In the room's own words, since each room leaves the cards somewhere else. Read once,
+            // up front, so the answer names the same place as the question.
+            string questionText = _missingCards.QuestionText;
+            string foundText = _missingCards.FoundText;
+
             try
             {
                 question = await ShowPopup(
                     LocalizedText.Get("Ask Mira for help?"),
-                    LocalizedText.Get(
-                        "Mira will gather every card still lying loose in the room and leave them " +
-                        "on the coffee table next to the TV. Cards in your hand, in the album and in " +
-                        "the duplicates box stay where they are."),
+                    LocalizedText.Get(questionText),
                     ConfirmationPopupButtons.ConfirmAndDecline,
                     confirmAction: () =>
                     {
@@ -1256,9 +1258,7 @@ namespace Vesolovsky.Game.Views
             await ShowPopup(
                 LocalizedText.Get("Mira searched the room"),
                 gathered.Value > 0
-                    ? LocalizedText.Format(
-                        "Mira left the cards she found on the coffee table next to the TV. Cards found: {0}",
-                        gathered.Value)
+                    ? LocalizedText.Format(foundText, gathered.Value)
                     : LocalizedText.Get(
                         "Mira found no cards lying around the room. If your collection is still " +
                         "incomplete, check the cards in your hand and look for gray cards in the " +

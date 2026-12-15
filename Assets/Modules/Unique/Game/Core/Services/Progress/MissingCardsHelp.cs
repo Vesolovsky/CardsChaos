@@ -35,10 +35,14 @@ namespace Vesolovsky.Game.Services.Progress
 
         private const string LogPrefix = "[" + nameof(MissingCardsHelp) + "]";
 
+        // How far above a drop spot's surface a letter still counts as lying on it: letters rest on
+        // the surface, or a little above it.
+        private const float LetterClearance = 0.05f;
+
         private readonly IPlayerStats _stats;
         private readonly ISaveCoordinator _saveCoordinator;
 
-        private MissingCardsDropSpot _spot;
+        private readonly List<MissingCardsDropSpot> _spots = new List<MissingCardsDropSpot>();
         private bool _warnedNoSpot;
 
         [Inject]
@@ -51,37 +55,60 @@ namespace Vesolovsky.Game.Services.Progress
         // TotalCards is zero until the stats have been read from the save - nothing is known to be
         // missing yet, so there is nothing to offer. The count is checked before the drop spot so a
         // room without one is only searched for it once the row could actually appear.
-        public bool CanHelp => _stats.TotalCards > 0 && MissingCards <= Threshold && Spot != null;
+        public bool CanHelp => _stats.TotalCards > 0 && MissingCards <= Threshold && Spots.Count > 0;
+
+        // The first spot names the place for the whole room - with several spots they share one
+        // surface. The defaults are only for the moment no spot is found, when no row is shown.
+        public string QuestionText =>
+            Spots.Count > 0 ? Spots[0].QuestionText : MissingCardsDropSpot.DefaultQuestionText;
+
+        public string FoundText =>
+            Spots.Count > 0 ? Spots[0].FoundText : MissingCardsDropSpot.DefaultFoundText;
 
         // The same numbers the pause screen puts in front of the player, so "10 left" here and there
         // always agree. TotalCards counts every original and its duplicate but not the epilogue set.
         private int MissingCards => Mathf.Max(0, _stats.TotalCards - _stats.CorrectlyPlacedCards);
 
-        private MissingCardsDropSpot Spot
+        /// <summary>
+        /// Every drop spot in the room, in the order they are filled. Looked up once and again only
+        /// if one of them has gone, so the search does not run every time the settings screen asks.
+        /// </summary>
+        private List<MissingCardsDropSpot> Spots
         {
             get
             {
-                if (_spot != null)
-                    return _spot;
+                if (_spots.Count > 0 && _spots.TrueForAll(spot => spot != null))
+                    return _spots;
 
-                _spot = Object.FindFirstObjectByType<MissingCardsDropSpot>();
+                _spots.Clear();
+                _spots.AddRange(Object.FindObjectsByType<MissingCardsDropSpot>(
+                    FindObjectsInactive.Exclude,
+                    FindObjectsSortMode.None));
 
-                if (_spot == null && !_warnedNoSpot)
+                // By their authored order, then by name, so the same room always fills the same way.
+                _spots.Sort((a, b) =>
+                {
+                    int byOrder = a.Order.CompareTo(b.Order);
+                    return byOrder != 0 ? byOrder : string.CompareOrdinal(a.name, b.name);
+                });
+
+                if (_spots.Count == 0 && !_warnedNoSpot)
                 {
                     _warnedNoSpot = true;
                     Debug.LogWarning($"{LogPrefix} No {nameof(MissingCardsDropSpot)} in the scene; " +
                                      "the settings screen will not offer Mira's help.");
                 }
 
-                return _spot;
+                return _spots;
             }
         }
 
         public int GatherLooseCards()
         {
-            MissingCardsDropSpot spot = Spot;
-            if (spot == null || !CanHelp)
+            if (!CanHelp)
                 return 0;
+
+            List<MissingCardsDropSpot> spots = Spots;
 
             var lost = new List<Card>();
             foreach (Card card in Object.FindObjectsByType<Card>(
@@ -114,8 +141,31 @@ namespace Vesolovsky.Game.Services.Progress
             foreach (Card card in lost)
                 size = Vector3.Max(size, CardSize(card));
 
-            for (int i = 0; i < lost.Count; i++)
-                PlaceOnSpot(lost[i], spot.GetSlot(i, lost.Count, size));
+            // Each spot in turn takes as many as it holds; the last takes the rest, so no card is
+            // ever left out. A room with one spot lays everything out on it, as it always has.
+            // A spot with an unread letter lying on it is passed over - cards laid there would sink
+            // into the letter or hide under it - except the last, which is never skipped.
+            List<Bounds> letters = UnreadLetterBounds();
+
+            int placed = 0;
+            for (int s = 0; s < spots.Count && placed < lost.Count; s++)
+            {
+                MissingCardsDropSpot spot = spots[s];
+                int left = lost.Count - placed;
+                bool last = s == spots.Count - 1;
+                int take = last || spot.Capacity <= 0 ? left : Mathf.Min(spot.Capacity, left);
+
+                if (!last && IsCovered(spot.GetLayoutBounds(take, size, LetterClearance), letters))
+                {
+                    Debug.Log($"{LogPrefix} An unread letter is lying on {spot.name}; using the next spot.");
+                    continue;
+                }
+
+                for (int i = 0; i < take; i++)
+                    PlaceOnSpot(lost[placed + i], spot.GetSlot(i, take, size));
+
+                placed += take;
+            }
 
             // Written straight away rather than left to the next auto-save: auto-save can be switched
             // off, and a player who asked for help should not lose it to a crash before quitting.
@@ -172,6 +222,33 @@ namespace Vesolovsky.Game.Services.Progress
             card.transform.SetParent(null, worldPositionStays: true);
             card.transform.SetPositionAndRotation(pose.position, pose.rotation);
             card.FreezeInPlace();
+        }
+
+        // Every letter still lying in the room. One that has not arrived yet, or has been read, is
+        // switched off and so not found.
+        private static List<Bounds> UnreadLetterBounds()
+        {
+            var bounds = new List<Bounds>();
+            foreach (Letter letter in Object.FindObjectsByType<Letter>(
+                         FindObjectsInactive.Exclude,
+                         FindObjectsSortMode.None))
+            {
+                if (letter.TryGetComponent(out Collider collider) && collider.enabled)
+                    bounds.Add(collider.bounds);
+            }
+
+            return bounds;
+        }
+
+        private static bool IsCovered(Bounds layout, List<Bounds> letters)
+        {
+            foreach (Bounds letter in letters)
+            {
+                if (layout.Intersects(letter))
+                    return true;
+            }
+
+            return false;
         }
 
         private static Vector3 CardSize(Card card)

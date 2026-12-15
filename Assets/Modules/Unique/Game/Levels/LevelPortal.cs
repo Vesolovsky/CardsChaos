@@ -20,8 +20,9 @@ namespace Vesolovsky.Game.Levels
     /// under: once the level is finished and the player has closed the album, the door swings open
     /// on it. In a later level it simply stands open, the way back.
     ///
-    /// Looking at it from close by brings up the HUD hint ("Press E to go back in time"); Interact
-    /// while aiming at it starts the trip (see <see cref="ILevelTravel"/>), which saves the room, covers the screen
+    /// Looking at it from close by brings up the HUD hint ("Press E to go back in time" on the way
+    /// to the next level, "... back to the future" on the way back); Interact while aiming at it
+    /// starts the trip (see <see cref="ILevelTravel"/>), which saves the room, covers the screen
     /// and opens the other level's room.
     /// </summary>
     [AddComponentMenu("CardsChaos/Level Portal")]
@@ -76,6 +77,7 @@ namespace Vesolovsky.Game.Levels
         private bool _wasAimed;
         private float _nextHintAt;
         private Quaternion _doorClosed;
+        private HintId _hint = HintId.EnterPortal;
 
         public void Configure(int level, bool alwaysOpen, Transform doorToOpen, float openAngle,
             GameObject portalRoot, Collider aimCollider)
@@ -86,7 +88,13 @@ namespace Vesolovsky.Game.Levels
             doorOpenAngle = openAngle;
             portal = portalRoot;
             portalCollider = aimCollider;
+            _hint = HintFor(targetLevel);
         }
+
+        // The next level is the past, so the way back from it leads to the future. A scene that
+        // is not a level's room (0) keeps the forward wording.
+        private HintId HintFor(int level) =>
+            GameLevels.OfScene(gameObject.scene.name) > level ? HintId.EnterPortalToFuture : HintId.EnterPortal;
 
         [Inject]
         public void Construct(
@@ -109,6 +117,8 @@ namespace Vesolovsky.Game.Levels
 
         private void Awake()
         {
+            _hint = HintFor(targetLevel);
+
             if (door != null)
                 _doorClosed = door.localRotation;
 
@@ -162,7 +172,7 @@ namespace Vesolovsky.Game.Levels
             // seconds while they keep looking, so it is there whenever they are deciding.
             if (aimed && (!_wasAimed || Time.time >= _nextHintAt))
             {
-                _hints?.Raise(HintId.EnterPortal);
+                _hints?.Raise(_hint);
                 _nextHintAt = Time.time + hintRepeatSeconds;
             }
 

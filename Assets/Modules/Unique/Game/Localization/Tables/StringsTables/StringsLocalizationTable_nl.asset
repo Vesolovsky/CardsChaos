@@ -787,7 +787,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807662
-    m_Localized: Spiergeheugen
+    m_Localized: "Spiergeheugen / Grote schoonmaak"
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807663
@@ -2025,7 +2025,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228272410320
-    m_Localized: "De verzamelaar"
+    m_Localized: "Grote Verzamelaar"
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580400
@@ -2198,6 +2198,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228278139072
     m_Localized: "Theo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228274492168
+    m_Localized: "Klik om terug te gaan naar de toekomst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278607516
+    m_Localized: "Druk op <b>{0}</b> om terug te gaan naar de toekomst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278800868
+    m_Localized: "Mira verzamelt alle kaarten die nog los in de kamer liggen en legt ze op de salontafel of er vlak voor. Kaarten in je hand, in het album en in de doos met dubbele kaarten blijven waar ze zijn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228275528438
+    m_Localized: "Mira heeft de gevonden kaarten op de salontafel of er vlak voor gelegd. Gevonden kaarten: {0}"
     m_Metadata:
       m_Items: []
   references:

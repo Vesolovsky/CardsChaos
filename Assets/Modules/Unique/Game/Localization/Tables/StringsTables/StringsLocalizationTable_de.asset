@@ -787,7 +787,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807662
-    m_Localized: "Muskelged\xE4chtnis"
+    m_Localized: "Muskelged\xE4chtnis / Gro\xDFputz"
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807663
@@ -1961,7 +1961,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228272410320
-    m_Localized: "Der Sammler"
+    m_Localized: "Gro\xDFer Sammler"
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580400
@@ -2134,6 +2134,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228278139072
     m_Localized: "Theo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228274492168
+    m_Localized: "Klicke, um zur\xFCck in die Zukunft zu reisen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278607516
+    m_Localized: "Dr\xFCcke <b>{0}</b>, um zur\xFCck in die Zukunft zu reisen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278800868
+    m_Localized: "Mira sammelt alle Karten ein, die noch lose im Zimmer herumliegen, und legt sie auf den Couchtisch oder direkt davor. Karten in deiner Hand, im Album und in der Duplikate-Kiste bleiben, wo sie sind."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228275528438
+    m_Localized: "Mira hat die gefundenen Karten auf den Couchtisch oder direkt davor gelegt. Gefundene Karten: {0}"
     m_Metadata:
       m_Items: []
   references:

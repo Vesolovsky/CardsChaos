@@ -37368,7 +37368,7 @@ PrefabInstance:
     - target: {fileID: 7593101041960485855, guid: 619ba9c373a7d0a4189d6a320720deed,
         type: 3}
       propertyPath: m_text
-      value: Muscle Memory
+      value: Muscle memory / Clean sweep
       objectReference: {fileID: 0}
     - target: {fileID: 8768757834057339344, guid: 619ba9c373a7d0a4189d6a320720deed,
         type: 3}
@@ -41472,7 +41472,7 @@ PrefabInstance:
     - target: {fileID: 7593101041960485855, guid: 619ba9c373a7d0a4189d6a320720deed,
         type: 3}
       propertyPath: m_text
-      value: Muscle Memory
+      value: Muscle memory / Clean sweep
       objectReference: {fileID: 0}
     - target: {fileID: 8768757834057339344, guid: 619ba9c373a7d0a4189d6a320720deed,
         type: 3}

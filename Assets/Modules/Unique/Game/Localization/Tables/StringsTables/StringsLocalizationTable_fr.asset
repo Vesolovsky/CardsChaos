@@ -788,7 +788,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807662
-    m_Localized: "M\xE9moire musculaire"
+    m_Localized: "M\xE9moire musculaire / Grand m\xE9nage"
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807663
@@ -1970,7 +1970,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228272410320
-    m_Localized: "Le Collectionneur"
+    m_Localized: "Grand Collectionneur"
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580400
@@ -2143,6 +2143,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228278139072
     m_Localized: "Theo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228274492168
+    m_Localized: "Clique pour retourner vers le futur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278607516
+    m_Localized: "Appuie sur <b>{0}</b> pour retourner vers le futur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278800868
+    m_Localized: "Mira va rassembler toutes les cartes qui tra\xEEnent encore dans la pi\xE8ce et les laisser sur la table basse ou juste devant. Les cartes dans ta main, dans l'album et dans la bo\xEEte \xE0 doublons restent o\xF9 elles sont."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228275528438
+    m_Localized: "Mira a laiss\xE9 les cartes trouv\xE9es sur la table basse ou juste devant. Cartes trouv\xE9es\_: {0}"
     m_Metadata:
       m_Items: []
   references:

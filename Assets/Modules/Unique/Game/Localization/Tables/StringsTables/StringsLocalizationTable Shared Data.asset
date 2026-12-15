@@ -2099,6 +2099,22 @@ MonoBehaviour:
     m_Key: ID_Level2ApartmentScene_Theo
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228274492168
+    m_Key: ID_Hint_ClickToGoBackToTheFuture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278607516
+    m_Key: ID_Hint_PressToGoBackToTheFuture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278800868
+    m_Key: ID_Level2_MiraWillGatherOnCoffeeTable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228275528438
+    m_Key: ID_Level2_MiraLeftCardsOnCoffeeTable
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

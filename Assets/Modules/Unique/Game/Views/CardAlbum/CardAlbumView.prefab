@@ -1773,6 +1773,10 @@ MonoBehaviour:
     SceneName: Credits
     sceneIndex: 3
     sceneEnabled: 1
+  cover: {fileID: 7448540904977750697}
+  coversByLevel:
+  - {fileID: 21300000, guid: 450f8b829a84c2e4f8bfaf3976f31f6a, type: 3}
+  - {fileID: 21300000, guid: 9384cf2c921043be904384a081251eb3, type: 3}
   seeCollectionButton: {fileID: 6169714648609610676}
   finalCardButton: {fileID: 0}
 --- !u!1 &2483979586910424580

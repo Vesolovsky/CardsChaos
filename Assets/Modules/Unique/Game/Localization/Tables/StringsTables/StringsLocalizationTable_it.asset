@@ -787,7 +787,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807662
-    m_Localized: Memoria muscolare
+    m_Localized: "Memoria muscolare / Pulizia generale"
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807663
@@ -1977,7 +1977,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228272410320
-    m_Localized: "Il collezionista"
+    m_Localized: "Grande Collezionista"
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580400
@@ -2150,6 +2150,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228278139072
     m_Localized: "Theo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228274492168
+    m_Localized: "Clicca per tornare al futuro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278607516
+    m_Localized: "Premi <b>{0}</b> per tornare al futuro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278800868
+    m_Localized: "Mira raccoglier\xE0 tutte le carte ancora sparse nella stanza e le lascer\xE0 sul tavolino del salotto o proprio l\xEC davanti. Le carte che hai in mano, nell'album e nella scatola dei doppioni restano dove sono."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228275528438
+    m_Localized: "Mira ha lasciato le carte trovate sul tavolino del salotto o proprio l\xEC davanti. Carte trovate: {0}"
     m_Metadata:
       m_Items: []
   references:
