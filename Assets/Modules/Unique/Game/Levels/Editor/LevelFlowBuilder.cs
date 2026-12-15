@@ -104,6 +104,8 @@ namespace Vesolovsky.Game.Views.Editor
             ParticleSystem.VelocityOverLifetimeModule velocity = inward.velocityOverLifetime;
             velocity.enabled = true;
             velocity.space = ParticleSystemSimulationSpace.Local;
+            // All orbital axes must share one curve mode (Unity errors otherwise).
+            velocity.orbitalX = velocity.orbitalY = new ParticleSystem.MinMaxCurve(0f, 0f);
             velocity.orbitalZ = new ParticleSystem.MinMaxCurve(2.2f, 3.2f);
             velocity.radial = new ParticleSystem.MinMaxCurve(-0.32f, -0.22f);
             velocity.x = velocity.y = velocity.z = new ParticleSystem.MinMaxCurve(0f);
