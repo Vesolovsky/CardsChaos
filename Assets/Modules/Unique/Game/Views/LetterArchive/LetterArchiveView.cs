@@ -17,15 +17,16 @@ namespace Vesolovsky.Game.Views
     ///
     /// It exists because the letters had no readout of any kind. A note arrived, said so once, and
     /// after that there was nothing anywhere in the game that knew how many letters there were or
-    /// how many the player had. So the shelf is deliberately whole - fourteen rows, always - because
-    /// the question it answers is "how many am I missing", and a list of only what you have found
-    /// cannot answer it.
+    /// how many the player had. So the shelf is deliberately whole - one row per letter of the level,
+    /// always - because the question it answers is "how many am I missing", and a list of only what
+    /// you have found cannot answer it.
     ///
-    /// The rows are authored, not built: there are exactly as many letters as the LetterId enum has
-    /// entries, that number moves about once a year, and fourteen rows in the prefab are fourteen
-    /// rows a designer can look at. They are placed by a grid layout group on their parent, so where
-    /// they sit is something to drag in the Inspector rather than a number in this file. The view
-    /// writes them and nothing else.
+    /// The rows are authored: fourteen in the prefab, the house's count, which a designer can look
+    /// at. They are placed by a grid layout group on their parent, so where they sit is something to
+    /// drag in the Inspector rather than a number in this file. A level with more letters than that
+    /// (the apartment has sixteen) gets the missing rows cloned from the last authored one, and the
+    /// grid is put inside a scrolling viewport with a slim scrollbar in the panel's side margin -
+    /// see <see cref="FitShelfTo"/>. The house, which fits, is left exactly as authored.
     ///
     /// <code>
     /// LetterArchiveView     (GameObjectContext, Canvas, GraphicRaycaster, this, installer)
@@ -77,12 +78,33 @@ namespace Vesolovsky.Game.Views
 
         [SerializeField, TextArea] private string backLabel = "BACK";
 
+        [Header("Scrolling (only when a level has more letters than authored rows)")]
+        [Tooltip("Width of the scrollbar line, in the panel's side margin to the right of the rows.")]
+        [SerializeField, Min(1f)] private float scrollbarWidth = 4f;
+
+        [Tooltip("Gap between the right edge of the rows and the scrollbar.")]
+        [SerializeField, Min(0f)] private float scrollbarGap = 16f;
+
+        [Tooltip("Room left around the rows inside the scrolling mask, so a row growing under the " +
+                 "cursor is not clipped at the edge of the shelf.")]
+        [SerializeField, Min(0f)] private float scrollBleed = 8f;
+
+        [Tooltip("The scrollbar's track - the upgrades screen's gold, faint.")]
+        [SerializeField] private Color scrollbarTrackColor = new Color(0.7647059f, 0.57254905f, 0.34509805f, 0.25f);
+
+        [Tooltip("The scrollbar's handle - the upgrades screen's gold.")]
+        [SerializeField] private Color scrollbarHandleColor = new Color(0.7647059f, 0.57254905f, 0.34509805f, 1f);
+
+        // Set up only when the shelf needed it; null for a level whose letters all fit.
+        [System.NonSerialized] private ScrollRect _scroll;
+
         // The row a note was last opened from, so closing the note hands the pad's selection back
         // to where the player left it rather than to the top of the shelf.
         [System.NonSerialized] private LetterArchiveRow _lastOpened;
 
         protected override void InitialViewSetup(IViewInitData viewInitData)
         {
+            FitShelfTo(ViewModel.Entries.Count);
             WriteRows();
             WriteLabels();
 
@@ -108,6 +130,13 @@ namespace Vesolovsky.Game.Views
             // Claimed before the fade, as every screen that owns the pad outright does, so the HUD
             // and the room behind are never driveable for the frames this spends coming in.
             GamepadModalFocus.Claim(transform);
+
+            // Always opens at the top of the shelf, where the story starts.
+            if (_scroll != null)
+            {
+                _scroll.verticalNormalizedPosition = 1f;
+                _scroll.velocity = Vector2.zero;
+            }
 
             await base.Show(ct, immediately);
 
@@ -157,8 +186,188 @@ namespace Vesolovsky.Game.Views
             {
                 Debug.LogWarning(
                     $"[{nameof(LetterArchiveView)}] {entries.Count} letters but only {rows.Length} " +
-                    "rows in the prefab; the last ones cannot be shown. Re-run the archive builder.");
+                    "rows; the last ones cannot be shown.");
             }
+        }
+
+        /// <summary>
+        /// Makes the shelf hold <paramref name="letterCount"/> rows. Nothing happens when the
+        /// authored rows already cover it - the house is drawn exactly as it was designed.
+        ///
+        /// Otherwise the missing rows are cloned from the last authored one (same look, same hover
+        /// and press wiring - Instantiate re-points every reference inside the row at the copy), and
+        /// the grid, which was sized for the authored rows, is moved into a scrolling viewport:
+        ///
+        /// <code>
+        ///   Rows             (was the grid; now the scroll area, in the grid's old place and size)
+        ///     Viewport       (RectMask2D, a little bigger than the area so hovered rows are not clipped)
+        ///       Content      (the GridLayoutGroup + a ContentSizeFitter, grows with the rows)
+        ///     Scrollbar      (slim, in the panel's side margin, hidden while everything fits)
+        /// </code>
+        ///
+        /// The grid itself is not re-parented under a new object that takes its name, because the
+        /// rows' positions and the pad's navigation are all read off the grid component - moving the
+        /// rows to a new content object with a copy of its settings keeps every authored value.
+        /// The pad needs nothing extra: the gamepad navigator scrolls whatever list the selection
+        /// sits in so the selection stays on screen. The wheel scrolls smoothly; dragging is off, so
+        /// pressing a row never turns into a scroll.
+        /// </summary>
+        private void FitShelfTo(int letterCount)
+        {
+            if (rows == null || rows.Length == 0 || letterCount <= rows.Length)
+                return;
+
+            LetterArchiveRow template = rows[rows.Length - 1];
+            if (template == null || rowsGrid == null)
+                return;
+
+            var all = new List<LetterArchiveRow>(rows);
+            for (int i = rows.Length; i < letterCount; i++)
+            {
+                LetterArchiveRow copy = Instantiate(template, template.transform.parent);
+                copy.name = $"Row_{i + 1:00}";
+                all.Add(copy);
+            }
+
+            rows = all.ToArray();
+
+            var area = rowsGrid.transform as RectTransform;
+            if (area == null)
+                return;
+
+            // The content: a new child that takes over the grid, and with it the rows.
+            var contentObject = new GameObject("Content", typeof(RectTransform));
+            contentObject.layer = area.gameObject.layer;
+
+            var viewportObject = new GameObject("Viewport", typeof(RectTransform), typeof(RectMask2D),
+                typeof(Image));
+            viewportObject.layer = area.gameObject.layer;
+
+            var viewport = (RectTransform)viewportObject.transform;
+            viewport.SetParent(area, false);
+            viewport.anchorMin = Vector2.zero;
+            viewport.anchorMax = Vector2.one;
+            viewport.pivot = new Vector2(0.5f, 0.5f);
+            viewport.offsetMin = new Vector2(-scrollBleed, -scrollBleed);
+            viewport.offsetMax = new Vector2(scrollBleed, scrollBleed);
+
+            // Invisible, but it catches the wheel over the gaps between rows.
+            var catcher = viewportObject.GetComponent<Image>();
+            catcher.color = new Color(0f, 0f, 0f, 0f);
+            catcher.raycastTarget = true;
+
+            var content = (RectTransform)contentObject.transform;
+            content.SetParent(viewport, false);
+            content.anchorMin = new Vector2(0f, 1f);
+            content.anchorMax = new Vector2(1f, 1f);
+            content.pivot = new Vector2(0.5f, 1f);
+            content.offsetMin = new Vector2(scrollBleed, 0f);
+            content.offsetMax = new Vector2(-scrollBleed, 0f);
+            content.anchoredPosition = Vector2.zero;
+
+            GridLayoutGroup grid = contentObject.AddComponent<GridLayoutGroup>();
+            grid.cellSize = rowsGrid.cellSize;
+            grid.spacing = rowsGrid.spacing;
+            grid.startCorner = rowsGrid.startCorner;
+            grid.startAxis = rowsGrid.startAxis;
+            grid.childAlignment = rowsGrid.childAlignment;
+            grid.constraint = rowsGrid.constraint;
+            grid.constraintCount = rowsGrid.constraintCount;
+
+            // The bleed is room for the mask only: added to the top and bottom padding so the first
+            // row sits exactly where the authored grid put it.
+            RectOffset padding = rowsGrid.padding;
+            grid.padding = new RectOffset(padding.left, padding.right,
+                padding.top + Mathf.RoundToInt(scrollBleed), padding.bottom + Mathf.RoundToInt(scrollBleed));
+
+            var fitter = contentObject.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            // In order, so the grid lays them out in the story's order.
+            foreach (LetterArchiveRow row in rows)
+            {
+                if (row != null)
+                    row.transform.SetParent(content, false);
+            }
+
+            int columnCount = ColumnCount;
+            Destroy(rowsGrid);
+            rowsGrid = grid;
+            columns = columnCount;
+
+            Scrollbar scrollbar = BuildScrollbar(area);
+
+            // Added after the viewport and content exist: the scroll rect wants both on enable.
+            var scroll = area.gameObject.AddComponent<NoDragScrollRect>();
+            scroll.content = content;
+            scroll.viewport = viewport;
+            scroll.horizontal = false;
+            scroll.vertical = true;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.inertia = true;
+            scroll.decelerationRate = 0.135f;
+            scroll.verticalScrollbar = scrollbar;
+            scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
+            scroll.verticalScrollbarSpacing = 0f;
+
+            // The same wheel feel as every other long list in the game.
+            area.gameObject.AddComponent<SmoothScroll>();
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+            scroll.verticalNormalizedPosition = 1f;
+
+            _scroll = scroll;
+        }
+
+        /// <summary>
+        /// A slim line just right of the rows, in the panel's side margin: a faint track with a gold
+        /// handle, the same as the upgrades screen's. Not a stop for the pad - the stick moves
+        /// between letters and the list follows - but the mouse can drag it.
+        /// </summary>
+        private Scrollbar BuildScrollbar(RectTransform area)
+        {
+            var barObject = new GameObject("Scrollbar", typeof(RectTransform), typeof(Image),
+                typeof(Scrollbar));
+            barObject.layer = area.gameObject.layer;
+
+            var bar = (RectTransform)barObject.transform;
+            bar.SetParent(area, false);
+            bar.anchorMin = new Vector2(1f, 0f);
+            bar.anchorMax = new Vector2(1f, 1f);
+            bar.pivot = new Vector2(0f, 0.5f);
+            bar.anchoredPosition = new Vector2(scrollbarGap, 0f);
+            bar.sizeDelta = new Vector2(scrollbarWidth, 0f);
+
+            var track = barObject.GetComponent<Image>();
+            track.color = scrollbarTrackColor;
+
+            var slidingObject = new GameObject("Sliding Area", typeof(RectTransform));
+            slidingObject.layer = barObject.layer;
+            var sliding = (RectTransform)slidingObject.transform;
+            sliding.SetParent(bar, false);
+            sliding.anchorMin = Vector2.zero;
+            sliding.anchorMax = Vector2.one;
+            sliding.offsetMin = Vector2.zero;
+            sliding.offsetMax = Vector2.zero;
+
+            var handleObject = new GameObject("Handle", typeof(RectTransform), typeof(Image));
+            handleObject.layer = barObject.layer;
+            var handle = (RectTransform)handleObject.transform;
+            handle.SetParent(sliding, false);
+            handle.offsetMin = Vector2.zero;
+            handle.offsetMax = Vector2.zero;
+
+            var handleImage = handleObject.GetComponent<Image>();
+            handleImage.color = scrollbarHandleColor;
+
+            var scrollbar = barObject.GetComponent<Scrollbar>();
+            scrollbar.handleRect = handle;
+            scrollbar.targetGraphic = handleImage;
+            scrollbar.direction = Scrollbar.Direction.BottomToTop;
+            scrollbar.navigation = new Navigation { mode = Navigation.Mode.None };
+
+            return scrollbar;
         }
 
         private void WriteLabels()
