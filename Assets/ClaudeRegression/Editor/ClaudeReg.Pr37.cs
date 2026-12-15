@@ -727,8 +727,8 @@ namespace ClaudeRegression
             List<Card> loose = FindAll<Card>().Where(IsLooseCard).ToList();
             Note("INFO", $"Stats {stats.CorrectlyPlacedCards} / {stats.TotalCards}: {missing} missing; {loose.Count} loose in the room: " +
                          string.Join(", ", loose.Select(c => CardRef.From(c.Identity).ToString())));
-            int wanted = level2 ? keep.Count + 1 : keep.Count;
-            Check(missing == wanted, $"{wanted} cards missing ({missing})");
+            int wantedMissing = level2 ? keep.Count + 1 : keep.Count;
+            Check(missing == wantedMissing, $"{wantedMissing} cards missing ({missing})");
             Check(loose.Count == missing, $"The cards lying loose are the missing ones ({loose.Count} loose, {missing} missing)");
             if (!Check(help.CanHelp, $"Mira offers her help with {missing} missing (up to 10)"))
             {
