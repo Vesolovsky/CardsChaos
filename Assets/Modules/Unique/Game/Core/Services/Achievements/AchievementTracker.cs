@@ -106,7 +106,15 @@ namespace Vesolovsky.Game.Services.Achievements
             if (canceled)
                 return;
 
-            GameAchievements.Validate(setId => _cardCatalog?.FindSet(setId) != null);
+            // The set groups and the endgame set are level 1's. Level 2 plays from a catalog of its
+            // own that holds none of them, so checking them there would report every one as missing
+            // on each load of the apartment. The API names are still checked on every level.
+            bool firstLevel = GameLevels.Of(_saveService.CurrentSave) == GameLevels.First;
+            Func<string, bool> setExists = null;
+            if (firstLevel)
+                setExists = setId => _cardCatalog?.FindSet(setId) != null;
+
+            GameAchievements.Validate(setExists);
 
             _progress.SetCompleted += OnSetCompleted;
             _stats.Changed += OnStatsChanged;

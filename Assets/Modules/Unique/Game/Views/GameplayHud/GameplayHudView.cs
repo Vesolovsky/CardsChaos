@@ -1,8 +1,10 @@
 using CardsChaos.Cards;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.UISystem;
+using Vesolovsky.Game.Services.Save;
 using Vesolovsky.Game.Views.GameplayHud;
 
 namespace Vesolovsky.Game.Views
@@ -90,6 +92,12 @@ namespace Vesolovsky.Game.Views
                 // off never sees even the first nudge.
                 hint.SetEnabled(ViewModel.HintsEnabled);
 
+                // The controls are taught in the first level only. By the second the player has
+                // turned the camera, opened the album and filed duplicates for hours, so those
+                // nudges would only be noise; news about the room (a letter, a finished task)
+                // still shows. Set before the two start-of-session hints below, which it drops.
+                hint.SetTeachingEnabled(CurrentLevel() <= GameLevels.First);
+
                 // First nudge of the session: how to turn the camera. Its own start delay (authored
                 // on the hint) lets the scene settle before it drops in, so this only queues it.
                 //
@@ -139,6 +147,20 @@ namespace Vesolovsky.Game.Views
             ViewModel.LettersAttentionRequested += OnLettersAttentionRequested;
 
             _wired = true;
+        }
+
+        /// <summary>
+        /// The level this HUD is drawn over. Read off the scene the HUD sits in, or the active scene
+        /// when it was spawned somewhere that is not a level's room. Anything unrecognised counts as
+        /// the first level, so a test scene still teaches.
+        /// </summary>
+        private int CurrentLevel()
+        {
+            int level = GameLevels.OfScene(gameObject.scene.name);
+            if (level == 0)
+                level = GameLevels.OfScene(SceneManager.GetActiveScene().name);
+
+            return level == 0 ? GameLevels.First : level;
         }
 
         // A scene service (e.g. a letter arriving) asked for a hint; put it on the shared queue.
