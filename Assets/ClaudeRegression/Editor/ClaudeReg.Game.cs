@@ -723,18 +723,29 @@ namespace ClaudeRegression
                 if (current == null)
                     return;
 
-                if (current.editorInputBehaviorInPlayMode == InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView
-                    && current.backgroundBehavior == InputSettings.BackgroundBehavior.IgnoreFocus)
-                    return;
+                if (current.editorInputBehaviorInPlayMode != InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView
+                    || current.backgroundBehavior != InputSettings.BackgroundBehavior.IgnoreFocus)
+                {
+                    InputSettings copy = Object.Instantiate(current);
+                    copy.name = "ClaudeRegInputSettings (in memory only)";
+                    copy.hideFlags = HideFlags.DontSave;
+                    copy.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+                    copy.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+                    InputSystem.settings = copy;
+                    Note("INFO", $"Input routed to the game without a focused game view (was {current.editorInputBehaviorInPlayMode}, {current.backgroundBehavior}); " +
+                                 $"devices: {string.Join(", ", InputSystem.devices.Select(d => $"{d.layout} #{d.deviceId}{(d.enabled ? "" : " (disabled)")}"))}");
+                }
 
-                InputSettings copy = Object.Instantiate(current);
-                copy.name = "ClaudeRegInputSettings (in memory only)";
-                copy.hideFlags = HideFlags.DontSave;
-                copy.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
-                copy.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
-                InputSystem.settings = copy;
-                Note("INFO", $"Input routed to the game without a focused game view (was {current.editorInputBehaviorInPlayMode}, {current.backgroundBehavior}); " +
-                             $"devices: {string.Join(", ", InputSystem.devices.Select(d => d.layout))}");
+                // A play session after the first finds the previous one's virtual mouse still there,
+                // but switched off: under the project's own background setting an editor without
+                // focus (always, in batchmode) disables keyboards and pointers as the domain comes
+                // back, before the setting above takes over. Events queued to a disabled device are
+                // dropped, so the pointer never moves. A player's mouse is never in that state.
+                foreach (InputDevice device in InputSystem.devices.Where(d => !d.enabled).ToList())
+                {
+                    InputSystem.EnableDevice(device);
+                    Note("INFO", $"Input device {device.layout} #{device.deviceId} was disabled (no editor focus); enabled it for the run");
+                }
             }
             catch (Exception e)
             {
@@ -747,6 +758,9 @@ namespace ClaudeRegression
         {
             if (_mouse == null || !_mouse.added)
                 _mouse = Mouse.current ?? InputSystem.AddDevice<Mouse>();
+
+            if (!_mouse.enabled)
+                InputSystem.EnableDevice(_mouse);
 
             if (Mouse.current != _mouse)
                 _mouse.MakeCurrent();
@@ -772,6 +786,9 @@ namespace ClaudeRegression
         {
             if (_keyboard == null || !_keyboard.added)
                 _keyboard = Keyboard.current ?? InputSystem.AddDevice<Keyboard>();
+
+            if (!_keyboard.enabled)
+                InputSystem.EnableDevice(_keyboard);
 
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(key));
             yield return Frames(3);

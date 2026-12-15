@@ -106,7 +106,21 @@ namespace ClaudeRegression
             // Hints play one after another, so a few raised just before (a task finished, say) go first.
             string expected = NoTags(LocalizedText.Get(authored));
             yield return Wait(() => group.alpha > 0.9f && HasText(NoTags(text.text), expected), 25f, "portal hint shown");
-            Check(_lastWaitOk, $"{label}: looking at the portal brings up '{NoTags(text.text)}' (expected '{expected}', alpha {group.alpha:0.00})");
+            bool shown = _lastWaitOk;
+            if (!shown)
+            {
+                // Say what the portal and the HUD saw, then do what a player does anyway: move the
+                // mouse onto the portal. Whether the hint comes then tells a still pointer from a
+                // portal or a HUD that never answers.
+                Note("INFO", $"{label}: no hint with the pointer put on the portal - {PortalHintState(portal, aim, cam, hud)}");
+                Vector2 middle = AimPoint.ScreenCentre;
+                yield return MouseTravel(middle + new Vector2(-60f, -30f), middle);
+                yield return Wait(() => group.alpha > 0.9f && HasText(NoTags(text.text), expected), 12f, "portal hint after the mouse moved");
+                Note("INFO", $"{label}: after moving the mouse onto the portal the hint {(_lastWaitOk ? "came up" : "still did not come up")} - " +
+                             PortalHintState(portal, aim, cam, hud));
+            }
+
+            Check(shown, $"{label}: looking at the portal brings up '{NoTags(text.text)}' (expected '{expected}', alpha {group.alpha:0.00})");
             yield return Shot($"portal_hint_L{here}_to_L{target}", new Vector2Int(1280, 800));
 
             if (!withPad)
@@ -132,6 +146,64 @@ namespace ClaudeRegression
             yield return MouseTravel(mid + new Vector2(-60f, -30f), mid);
             yield return Wait(() => ActiveInputScheme.IsKeyboardMouse, 3f, "scheme back on the mouse", quiet: true);
             Check(ActiveInputScheme.IsKeyboardMouse, $"{label}: back on the mouse and keyboard after the pad");
+        }
+
+        /// <summary>Everything the portal's hint depends on, for a check that has to say why it failed.</summary>
+        private static string PortalHintState(LevelPortal portal, Collider aim, Camera cam, HudHint hud)
+        {
+            var parts = new List<string>();
+            try
+            {
+                Mouse mouse = Mouse.current;
+                parts.Add(mouse == null
+                    ? "Mouse.current none"
+                    : $"Mouse.current #{mouse.deviceId} added {mouse.added} enabled {mouse.enabled} at {mouse.position.ReadValue()}");
+                parts.Add($"mice {InputSystem.devices.Count(d => d is Mouse)}, scheme {ActiveInputScheme.Current}, " +
+                          $"mouse look {AimPoint.MouseLookActive}, pointer {AimPoint.HasPointer}");
+                parts.Add($"aim {AimPoint.Screen} (middle {AimPoint.ScreenCentre}, screen {Screen.width}x{Screen.height})");
+                parts.Add($"room live {WorldInteractionLock.RoomIsLive}");
+
+                IWorldInteractionLock worldLock = SceneResolve<IWorldInteractionLock>();
+                if (worldLock != null)
+                {
+                    string holders = GetOr<IEnumerable>(worldLock, "_holders", null) is IEnumerable held
+                        ? string.Join(", ", held.Cast<object>().Select(h => GetOr<object>(h, "Owner", null)?.ToString() ?? "?"))
+                        : "?";
+                    parts.Add($"locked {worldLock.IsLocked} ({holders})");
+                }
+
+                if (cam != null && portal != null)
+                {
+                    Vector3 offset = portal.transform.position - cam.transform.position;
+                    offset.y = 0f;
+                    float reach = GetOr(portal, "promptDistance", 1.8f) * portal.transform.lossyScale.x;
+                    parts.Add($"portal open {GetOr(portal, "_open", false)}, leaving {GetOr(portal, "_leaving", false)}, " +
+                              $"aimed {GetOr(portal, "_wasAimed", false)}, next hint in {GetOr(portal, "_nextHintAt", 0f) - Time.time:0.0} s, " +
+                              $"{offset.magnitude:0.00} m of {reach:0.00}");
+                    Ray ray = cam.ScreenPointToRay(AimPoint.Screen);
+                    parts.Add(Physics.Raycast(ray, out RaycastHit hit, 6f, GameLayers.WorldPick, QueryTriggerInteraction.Collide)
+                        ? $"pointer ray hits '{hit.collider.name}'{(hit.collider == aim ? " (the portal)" : "")} at {hit.distance:0.00} m"
+                        : "pointer ray hits nothing");
+                    parts.Add($"camera {F(cam.transform.position)} looking {F(cam.transform.forward)}");
+                }
+
+                if (hud != null)
+                {
+                    int queued = GetOr<ICollection>(hud, "_queue", null)?.Count ?? -1;
+                    string pending = GetOr<IEnumerable>(hud, "_pending", null) is IEnumerable waiting
+                        ? string.Join("+", waiting.Cast<object>())
+                        : "?";
+                    parts.Add($"HUD hint active {hud.isActiveAndEnabled}, running {GetOr(hud, "_running", false)}, queued {queued}, " +
+                              $"pending [{pending}], settled {GetOr(hud, "_settled", false)}, enabled {GetOr(hud, "_enabled", true)}, " +
+                              $"teaching {GetOr(hud, "_teachingEnabled", true)}, suppressed {GetOr(hud, "_suppressed", false)}");
+                }
+            }
+            catch (Exception e)
+            {
+                parts.Add($"({e.GetType().Name}: {e.Message})");
+            }
+
+            return string.Join("; ", parts);
         }
 
         private static object HintDefinitionFor(HudHint hud, string id)
