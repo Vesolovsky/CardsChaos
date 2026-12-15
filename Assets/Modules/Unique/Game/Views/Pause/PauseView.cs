@@ -254,6 +254,10 @@ namespace Vesolovsky.Game.Views
             RefreshCollectionProgress();
             RefreshPlaytime();
 
+            // Written again on every open, like the two lines above, so it is in the current
+            // language whatever changed it while the menu was closed.
+            RefreshSaveUi(StatusLineAutoSave());
+
             // These lines and the autosave line under the buttons are written in code, so nothing
             // else refreshes them when the language changes - the language picker in Settings sets
             // the locale straight away, not through the settings' Apply, so OnSettingsApplied never
