@@ -102,6 +102,9 @@ namespace CardsChaos.Cards
         // one decides which lights are allowed to reach it.
         private uint _defaultRenderingLayerMask;
 
+        // How the card picks up reflections, restored when the close-up ends. See ApplyLightLayer.
+        private UnityEngine.Rendering.ReflectionProbeUsage _defaultReflectionProbeUsage;
+
         // How a card in the player's hands is lit. One shared set of numbers for the whole room
         // rather than a copy on each of 1,500 prefabs, and optional like everything else injected
         // here: without it a card simply lights the way it did before any of this existed.
@@ -206,6 +209,9 @@ namespace CardsChaos.Cards
             Identity = GetComponent<CardIdentity>();
             _defaultLayer = gameObject.layer;
             _defaultRenderingLayerMask = _renderer != null ? _renderer.renderingLayerMask : 1u;
+            _defaultReflectionProbeUsage = _renderer != null
+                ? _renderer.reflectionProbeUsage
+                : UnityEngine.Rendering.ReflectionProbeUsage.BlendProbes;
             _authoredMaterial = _renderer != null ? _renderer.sharedMaterial : null;
 
             // Joined here, left in OnDestroy: the registry is how the room answers "does this card
@@ -881,12 +887,28 @@ namespace CardsChaos.Cards
             if (_renderer == null)
                 return;
 
-            uint target = (IsHeld || IsInspected) && _closeUp != null
+            bool closeUp = (IsHeld || IsInspected) && _closeUp != null;
+
+            uint target = closeUp
                 ? 1u << _closeUp.RenderingLayer
                 : _defaultRenderingLayerMask;
 
             if (_renderer.renderingLayerMask != target)
                 _renderer.renderingLayerMask = target;
+
+            // Rendering layers keep the room's lamps off a card in hand, but not the room's
+            // reflection probes, which are picked by where the card is rather than by its layers.
+            // A room with baked, box-projected probes - level 2 has one per room - then decided
+            // how bright the close-up was by where the player stood: a card held up in a dark
+            // corner, or outside a probe's box, reflected a black cubemap and read black. Off
+            // hands it the scene's default reflection instead, the same one everywhere and the
+            // same one a room without probes (level 1) always gave it.
+            UnityEngine.Rendering.ReflectionProbeUsage usage = closeUp
+                ? UnityEngine.Rendering.ReflectionProbeUsage.Off
+                : _defaultReflectionProbeUsage;
+
+            if (_renderer.reflectionProbeUsage != usage)
+                _renderer.reflectionProbeUsage = usage;
         }
 
         /// <summary>
@@ -1146,7 +1168,10 @@ namespace CardsChaos.Cards
             if (_renderer != null)
             {
                 foreach (Renderer part in _burn.GetComponentsInChildren<Renderer>(true))
+                {
                     part.renderingLayerMask = _renderer.renderingLayerMask;
+                    part.reflectionProbeUsage = _renderer.reflectionProbeUsage;
+                }
             }
 
             _burn.Begin(_hiddenLook);
