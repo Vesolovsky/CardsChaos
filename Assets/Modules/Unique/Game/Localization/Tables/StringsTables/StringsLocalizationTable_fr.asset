@@ -1969,6 +1969,182 @@ MonoBehaviour:
     m_Localized: "Chargement"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228272410320
+    m_Localized: "Le Collectionneur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580400
+    m_Localized: "Doublons mis de c\u00F4t\u00E9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580401
+    m_Localized: "Le bon vieux temps"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580402
+    m_Localized: "Montre-leur l'album"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580403
+    m_Localized: "Cette carte-l\u00E0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580404
+    m_Localized: "De Theo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580405
+    m_Localized: "Au retour"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580406
+    m_Localized: "\u00C7a peut attendre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580407
+    m_Localized: "Les premi\u00E8res pages"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580408
+    m_Localized: "Encore une question"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580409
+    m_Localized: "Je dois te le dire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580410
+    m_Localized: "Il savait depuis le d\u00E9but"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580411
+    m_Localized: "Je me souviens"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580412
+    m_Localized: "La r\u00E9ponse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580413
+    m_Localized: "La derni\u00E8re lettre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580414
+    m_Localized: "Tout est \u00E0 sa place"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580415
+    m_Localized: "Grand Collectionneur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580416
+    m_Localized: "Theo,\n\nJ'ai parcouru ta liste et mis de c\u00F4t\u00E9 trois des cartes qui te manquent. Je les apporterai \u00E0 la prochaine r\u00E9union.\n\nMira aura aussi son enveloppe. Ces temps-ci, je crois que je passe plus de temps \u00E0 compl\u00E9ter vos s\u00E9ries que les miennes.\n\nTu te souviens de notre premier \u00E9change\u00A0? Tu as pass\u00E9 la moiti\u00E9 de la soir\u00E9e \u00E0 me convaincre que ton doublon corn\u00E9 \u00E9tait plus rare, parce que personne d'autre n'en avait un corn\u00E9 exactement comme \u00E7a.\n\nJe l'ai toujours. Il a l'air plut\u00F4t fier dans l'album."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580417
+    m_Localized: "Merci pour les doublons. Tu t'es encore souvenu de ce qui me manquait.\n\nL'autre jour, j'ai ressorti notre premi\u00E8re liste de cartes. \u00C0 l'\u00E9poque, on en avait presque autant l'un que l'autre. Maintenant, \u00E0 chaque r\u00E9union, tout le monde parle de ta collection, et on me demande de te transmettre des choses.\n\nCes soir\u00E9es o\u00F9 on avait tous les deux des albums \u00E0 moiti\u00E9 vides me manquent un peu.\n\nJe t'apporterai quelque chose \u00E0 la prochaine r\u00E9union. Pour une fois, ce serait \u00E0 moi de me souvenir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580418
+    m_Localized: "\u00C0 la derni\u00E8re r\u00E9union, ton nom a \u00E9t\u00E9 propos\u00E9 pour le titre de Grand Collectionneur.\n\nOui, le tien. Apporte enfin ce nouvel album et montre-nous ce sur quoi tu travailles. Plusieurs se souviennent encore d'avoir compl\u00E9t\u00E9 leurs s\u00E9ries gr\u00E2ce \u00E0 toi. Maintenant, ils veulent voir les tiennes.\n\nJe sais que tu vas me r\u00E9pondre en \u00E9num\u00E9rant toutes les cartes qui te manquent encore. Je connais cette liste. Je connais aussi un homme capable de parler une heure d'une seule illustration.\n\nViens. Nous serions ravis de l'\u00E9couter \u00E0 nouveau."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580419
+    m_Localized: "Theo,\n\nJe sais \u00E0 quel point tu aimerais avoir cette carte unique, mais je veux la garder. Je l'ai attendue pendant des ann\u00E9es. Maintenant, chaque fois que j'ouvre le nouvel album, je l'ouvre \u00E0 cette page pr\u00E9cise.\n\nJ'esp\u00E8re que tu comprends.\n\nJ'ai d\u00E9j\u00E0 emball\u00E9 tes doublons. J'ai aussi ajout\u00E9 \u00E0 ma liste la s\u00E9rie que tu cherches. Je me renseignerai \u00E0 la r\u00E9union de samedi.\n\nJ'esp\u00E8re que tu pourras enfin remplir cette derni\u00E8re rang\u00E9e vide."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580420
+    m_Localized: "Je suis vraiment d\u00E9sol\u00E9. Je n'arrive pas \u00E0 croire que quelqu'un t'ait cambriol\u00E9 et ait \u00E9parpill\u00E9 tes cartes dans tout l'appartement.\n\nTu m'as montr\u00E9 ce nouvel album pas plus tard que la semaine derni\u00E8re. S'il te manque quelque chose, dis-le-moi. Je fouillerai dans mes doublons.\n\nJe sais combien de temps tu as consacr\u00E9 \u00E0 cette collection. \u00C9cris-moi quand tu t'en sentiras capable."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580421
+    m_Localized: "Mira,\n\nQuand je suis rentr\u00E9 de la r\u00E9union, il y avait des cartes partout. Quelqu'un avait vid\u00E9 l'album et fouill\u00E9 les bo\u00EEtes dans toutes les pi\u00E8ces.\n\nJe les reconnais d'un bout \u00E0 l'autre de la pi\u00E8ce. Celle-ci, je la tiens de toi. Celle-l\u00E0, je l'ai cherch\u00E9e pendant deux ans. Pour l'instant, j'ai du mal \u00E0 les regarder.\n\nS'il te pla\u00EEt, pr\u00E9viens les autres que je renonce \u00E0 pr\u00E9senter ma collection.\n\nTheo m'a d\u00E9j\u00E0 \u00E9crit. Je suis content de vous avoir tous les deux. Seul, je crois que je fermerais simplement la porte et laisserais tout en l'\u00E9tat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580422
+    m_Localized: "J'ai lu ta lettre sur le cambriolage. Je suis vraiment d\u00E9sol\u00E9e.\n\nJ'ai dit aux autres que tu avais besoin de temps. Le titre et la pr\u00E9sentation de ta collection peuvent attendre.\n\nJe me souviens combien de temps tu t'es r\u00E9joui de ta premi\u00E8re s\u00E9rie compl\u00E8te. Pendant toute une semaine, j'ai re\u00E7u de toi de nouvelles descriptions de la m\u00EAme page d'album.\n\nSi tu d\u00E9cides de recommencer ta collection, \u00E9cris-moi pour me dire quelle carte tu retrouves en premier. Je relirais volontiers son histoire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580423
+    m_Localized: "Theo,\n\nJ'ai d\u00E9j\u00E0 quelques pages compl\u00E8tes. Aujourd'hui, j'ai m\u00EAme retrouv\u00E9 ton fameux doublon corn\u00E9. Il s'ins\u00E8re toujours au m\u00EAme endroit.\n\nLes cartes que je t'avais mises de c\u00F4t\u00E9 ont refait surface aussi. Je te les laisserai dans une enveloppe, comme d'habitude.\n\nJ'essaie d'arr\u00EAter de penser \u00E0 celui qui a fait \u00E7a. \u00C0 chaque message, il m'est plus facile de revenir \u00E0 l'album.\n\nMerci de m'\u00E9crire. \u00C0 toi, je peux parler d'une seule carte ramass\u00E9e en sachant que tu comprendras."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580424
+    m_Localized: "Je suis content que tu aies repris ta collection.\n\nAs-tu d\u00E9j\u00E0 retrouv\u00E9 cette carte unique\u00A0? Je sais combien elle compte pour toi. Je n'arr\u00EAte pas d'y penser.\n\nElle tra\u00EEne peut-\u00EAtre encore quelque part parmi les autres. J'aimerais que tu sois s\u00FBr que rien ne t'a \u00E9t\u00E9 pris.\n\nJ'ai commenc\u00E9 plusieurs fois \u00E0 r\u00E9pondre \u00E0 ton dernier message. Tu me remercies de mon soutien, et moi, je reste assis devant une page blanche.\n\nJe t'\u00E9crirai encore."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580425
+    m_Localized: "C'est moi qui t'ai cambriol\u00E9.\n\nJe savais que tu serais \u00E0 la r\u00E9union samedi. Je voulais voler cette carte unique. J'ai vid\u00E9 l'album, puis fouill\u00E9 bo\u00EEte apr\u00E8s bo\u00EEte, pi\u00E8ce apr\u00E8s pi\u00E8ce. Je ne l'ai pas trouv\u00E9e.\n\nJe t'enviais ta collection, la reconnaissance, m\u00EAme la fa\u00E7on dont tout le monde te demande conseil. Je me suis dit qu'avec autant de cartes, tu remarquerais \u00E0 peine qu'il en manquait une.\n\nEnsuite, je t'ai \u00E9crit combien j'\u00E9tais d\u00E9sol\u00E9.\n\nApr\u00E8s ta derni\u00E8re lettre, o\u00F9 tu m'avais encore mis des doublons de c\u00F4t\u00E9, je ne peux plus faire semblant."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580426
+    m_Localized: "Mira,\n\nTheo a avou\u00E9 le cambriolage. Il voulait me prendre cette carte-l\u00E0.\n\nJe relis son premier message et je ne comprends pas comment il a pu l'\u00E9crire. Je lui ai racont\u00E9 ce que j'avais trouv\u00E9 en rentrant. Je l'ai remerci\u00E9 de m'avoir \u00E9crit. Il savait depuis le d\u00E9but.\n\nHier, j'ai trouv\u00E9 d'autres doublons et, sans r\u00E9fl\u00E9chir, je me suis dit que l'un d'eux serait pour lui.\n\nJ'ai remis la carte \u00E0 sa place. L'album reste ferm\u00E9.\n\nJe ne sais plus combien de mes amis venaient me voir seulement pour les cartes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580427
+    m_Localized: "J'ai lu que c'\u00E9tait Theo qui \u00E9tait entr\u00E9 chez toi par effraction. Je le connais depuis des ann\u00E9es, et moi aussi, j'ai du mal \u00E0 y croire.\n\nTu as \u00E9crit que nous venions peut-\u00EAtre te voir seulement pour les cartes.\n\nJe me souviens de la soir\u00E9e o\u00F9 tu as pass\u00E9 deux heures \u00E0 me parler d'une s\u00E9rie qu'aucun de nous deux n'avait m\u00EAme jamais vue. Je me souviens aussi de tes lettres du temps o\u00F9 tu avais plus d'emplacements vides que de doublons.\n\nJ'aimais les recevoir \u00E0 l'\u00E9poque. J'aime les recevoir aujourd'hui.\n\n\u00C9cris-moi quand tu en as envie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580428
+    m_Localized: "Theo,\n\nJ'ai commenc\u00E9 cette lettre plusieurs fois.\n\nDepuis que tu as avou\u00E9 le cambriolage, je repense sans cesse \u00E0 nos conversations. J'aimerais m'en souvenir comme avant. Maintenant, je me demande quand tu as commenc\u00E9 \u00E0 compter combien j'en avais de plus que toi.\n\nJ'essaie de terminer la collection. Pour l'instant, s'il te pla\u00EEt, arr\u00EAte de m'\u00E9crire et de passer me voir.\n\nJ'ai rang\u00E9 l'enveloppe avec tes doublons. Je ne sais pas encore ce que j'en ferai."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580429
+    m_Localized: "Je respecterai ta volont\u00E9. C'est ma derni\u00E8re lettre.\n\nQuand tu me mettais des cartes de c\u00F4t\u00E9, j'ai commenc\u00E9 \u00E0 me sentir comme quelqu'un qui est toujours \u00E0 la tra\u00EEne. J'en avais honte, alors je tournais tout en plaisanterie. Et toi, tu continuais \u00E0 te souvenir des s\u00E9ries qui me manquaient.\n\nJ'ai bris\u00E9 quelque chose que je ne sais pas r\u00E9parer.\n\nJ'esp\u00E8re que tu termineras l'album. Je me souviens \u00E0 quel point tu voulais le montrer \u00E0 tout le monde.\n\nTu n'es pas oblig\u00E9 de me r\u00E9pondre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580430
+    m_Localized: "Mira,\n\nToutes les cartes ont retrouv\u00E9 leur place. La carte unique aussi. Elle \u00E9tait parmi les autres, comme tant de fois quand je ne trouvais pas quelque chose.\n\nJe viendrai \u00E0 la prochaine r\u00E9union. Je veux montrer la collection avant de trouver une nouvelle raison de la cacher.\n\nJ'ai mis ton doublon dans une enveloppe \u00E0 part. Je m'en suis souvenu.\n\nJuste une chose\u00A0: pr\u00E9viens les autres que, cette fois, je tournerai moi-m\u00EAme les pages de l'album. Pour l'instant, ce sera plus facile pour moi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580431
+    m_Localized: "Grand Collectionneur,\n\nIl va falloir t'y habituer. \u00C0 la r\u00E9union d'hier, nous t'avons d\u00E9cern\u00E9 le titre \u00E0 l'unanimit\u00E9.\n\nTon album termin\u00E9 a d\u00E9pass\u00E9 toutes les attentes. Et quand tu t'es mis \u00E0 parler des cartes, quelques personnes ont sorti leurs propres s\u00E9ries en se rappelant combien d'entre elles avaient \u00E9t\u00E9 compl\u00E9t\u00E9es gr\u00E2ce \u00E0 toi.\n\nJe me souviens de ta lettre apr\u00E8s le cambriolage. Je suis d'autant plus heureuse d'avoir pu \u00E9couter hier, une fois encore, l'histoire de ta collection.\n\nJe suis fi\u00E8re de toi.\n\nP.-S.\u00A0: Merci pour le doublon. Il est d\u00E9j\u00E0 dans mon album."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580432
+    m_Localized: "Regarde autour de toi \u2013 il y a d'autres lettres dans l'appartement."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580433
+    m_Localized: "Une semaine s'est \u00E9coul\u00E9e\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580434
+    m_Localized: "Une autre semaine s'est \u00E9coul\u00E9e\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580435
+    m_Localized: "Quelques jours se sont \u00E9coul\u00E9s\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580436
+    m_Localized: "Quelques semaines se sont \u00E9coul\u00E9es\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580437
+    m_Localized: "De nouvelles lettres sont apparues dans l'appartement."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228275948092
+    m_Localized: "Ne pas sauvegarder"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273407717
+    m_Localized: "La sauvegarde auto est d\u00E9sactiv\u00E9e. Veux-tu sauvegarder ta progression avant de partir\u00A0?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228275979209
+    m_Localized: "Mira Finch\n<i><size=28>~La Collectionneuse errante</size></i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228272017740
+    m_Localized: "L\u00E9gende de la collection"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278139072
+    m_Localized: "Theo"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

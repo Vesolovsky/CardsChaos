@@ -34,6 +34,11 @@ namespace Vesolovsky.Core.Services.Wallet
 
             _saveLifecycle.Cleared += ReseedDisplayedCurrencies;
             _saveLifecycle.SlotChanged += ReseedDisplayedCurrencies;
+
+            // "Don't save" on the way out with auto-save off puts the copy on disk back in place;
+            // the points earned since the last write are gone from the save and must go from the
+            // display too, or the next game shows them and every later delta lands on top.
+            _saveLifecycle.Reloaded += ReseedDisplayedCurrencies;
         }
 
         public void Dispose()
@@ -43,6 +48,7 @@ namespace Vesolovsky.Core.Services.Wallet
 
             _saveLifecycle.Cleared -= ReseedDisplayedCurrencies;
             _saveLifecycle.SlotChanged -= ReseedDisplayedCurrencies;
+            _saveLifecycle.Reloaded -= ReseedDisplayedCurrencies;
         }
 
         /// <summary>
@@ -63,8 +69,8 @@ namespace Vesolovsky.Core.Services.Wallet
         }
 
         /// <summary>
-        /// Takes the displayed balances from the wallet again, after a new game or a change of save
-        /// slot.
+        /// Takes the displayed balances from the wallet again, after a new game, a change of save
+        /// slot or the save being read back from disk.
         ///
         /// The displayed balances are a copy, taken once at boot, that the real ones are then kept
         /// in step with by delta - <see cref="AddRealCurrency"/> adds the same amount to both. That

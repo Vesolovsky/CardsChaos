@@ -4,6 +4,8 @@ using System.Threading;
 using CardsChaos.Cards;
 using CardsChaos.Cards.Album;
 using Cysharp.Threading.Tasks;
+using PrimeTween;
+using RoboRyanTron.SceneReference;
 using UnityEngine;
 using UnityEngine.UI;
 using Vesolovsky.Core.Localization;
@@ -21,6 +23,10 @@ namespace Vesolovsky.Game.Views.Album
     /// album while the lines play; once the last one is down and the room saved, the album is the
     /// player's again - they can close it, or go on into the collection - and the level's portal
     /// opens in the room behind it.
+    ///
+    /// The last level is the exception: its finale is the end of the game, so instead of handing
+    /// the album back it fades the screen out and rolls the credits, the way the game ended before
+    /// it had a second level.
     ///
     /// It reuses the album's shared drag controller and card inspector, so the final card is dragged
     /// out of the hand and filed exactly like any other; only the layout around it differs.
@@ -57,9 +63,17 @@ namespace Vesolovsky.Game.Views.Album
         [SerializeField] private GameObject sealBlocker;
 
         [Header("Ending")]
-        [Tooltip("The full-screen image the finale used to fade to the credits through. Kept hidden: " +
-                 "the finale now hands the album back instead of leaving the room.")]
+        [Tooltip("Full-screen image faded up at the end of the last level's finale; the Credits " +
+                 "scene loads once it is fully opaque. Its alpha is driven from here. Kept hidden " +
+                 "on every other level, whose finale hands the album back instead.")]
         [SerializeField] private Image fader;
+
+        [Tooltip("Seconds the fade to the Credits scene takes.")]
+        [SerializeField] private float fadeDuration = 1.5f;
+
+        [Tooltip("Rolled at the end of the last level's finale. Earlier levels never load it: " +
+                 "their finale hands the album back and the portal leads on.")]
+        [SerializeField] private SceneReference creditsScene;
 
         [Header("Looking back")]
         [Tooltip("Only present when the album is opened from the main menu after the game has " +
@@ -77,6 +91,7 @@ namespace Vesolovsky.Game.Views.Album
         private IPlayerStats _stats;
         private IEndgameRecord _endgameRecord;
         private ISaveCoordinator _saveCoordinator;
+        private ISaveService<GameSave> _saveService;
         private AlbumDragController _drag;
         private IAlbumCardInspector _inspector;
         private Action _seeCollection;
@@ -88,10 +103,12 @@ namespace Vesolovsky.Game.Views.Album
         [Inject]
         private void Inject(
             [InjectOptional] IEndgameRecord endgameRecord,
-            [InjectOptional] ISaveCoordinator saveCoordinator)
+            [InjectOptional] ISaveCoordinator saveCoordinator,
+            [InjectOptional] ISaveService<GameSave> saveService)
         {
             _endgameRecord = endgameRecord;
             _saveCoordinator = saveCoordinator;
+            _saveService = saveService;
         }
 
         /// <summary>True from the moment the final card is filed - the album may no longer be closed.</summary>
@@ -265,21 +282,107 @@ namespace Vesolovsky.Game.Views.Album
                     return;
             }
 
-            // The finished room, settled on disk before the album is handed back. The earlier
-            // write made by LocalEndgameRecord protects a quit during the reveal; this one closes
-            // the finale. A failed write is reported but does not keep the player sealed in.
+            // The finished room, settled on disk before the album is handed back - or, on the last
+            // level, before Credits replaces the room and takes its save contributors with it. The
+            // earlier write made by LocalEndgameRecord protects a quit during the reveal; this one
+            // closes the finale. A failed write is reported but does not keep the player sealed in.
+            bool saved = true;
             if (_saveCoordinator != null && !await _saveCoordinator.SaveNow(force: true))
             {
+                saved = false;
                 Debug.LogError(
                     $"[{nameof(AlbumFinalCardLayout)}] Could not save the completed room; the " +
-                    "album is handed back anyway and the next save will try again.",
+                    "album is handed back rather than leaving for the credits, and the next save " +
+                    "will try again.",
                     this);
             }
 
             if (token.IsCancellationRequested)
                 return;
 
+            // The last level's finale ends the game: fade out and roll the credits. Only with the
+            // room safely on disk - leaving for Credits after a failed write would throw away the
+            // last stretch of play, so the album is handed back instead and the room stays.
+            if (saved && EndsTheGame && TryFadeToCredits())
+                return;
+
             OnSequenceComplete();
+        }
+
+        /// <summary>
+        /// Whether this finale is the end of the game rather than of one level: true on the last
+        /// level, whose finale rolls the credits. Earlier levels hand the album back and their
+        /// portal leads on. Read off the save's level, so it holds in whichever room the album was
+        /// built in; with no save behind the album (an isolated UI test) it is handed back.
+        /// </summary>
+        private bool EndsTheGame
+        {
+            get
+            {
+                GameSave save = _saveService?.CurrentSave;
+                return save != null && GameLevels.Of(save) >= GameLevels.Last;
+            }
+        }
+
+        /// <summary>
+        /// Fades the screen out and loads the Credits scene, the album staying sealed throughout.
+        /// False, with nothing started, when there is no Credits scene to go to - the caller then
+        /// hands the album back, which leaves the player in a working room rather than sealed in.
+        /// </summary>
+        private bool TryFadeToCredits()
+        {
+            if (creditsScene == null || string.IsNullOrEmpty(creditsScene.SceneName))
+            {
+                Debug.LogError(
+                    $"[{nameof(AlbumFinalCardLayout)}] No Credits scene assigned; handing the " +
+                    "album back instead of ending the game.",
+                    this);
+
+                return false;
+            }
+
+            if (fader == null)
+            {
+                Debug.LogWarning(
+                    $"[{nameof(AlbumFinalCardLayout)}] No fader assigned; loading Credits directly.",
+                    this);
+
+                return LoadCredits();
+            }
+
+            fader.gameObject.SetActive(true);
+
+            // Start clear whatever the authored alpha, so the fade always runs from transparent.
+            Color color = fader.color;
+            color.a = 0f;
+            fader.color = color;
+
+            Tween.Alpha(fader, 1f, fadeDuration)
+                .OnComplete(() =>
+                {
+                    if (LoadCredits())
+                        return;
+
+                    // Nowhere to go after all: lift the black and give the album back.
+                    fader.gameObject.SetActive(false);
+                    OnSequenceComplete();
+                });
+
+            return true;
+        }
+
+        private bool LoadCredits()
+        {
+            try
+            {
+                creditsScene.LoadScene();
+                return true;
+            }
+            catch (SceneReference.SceneLoadException exception)
+            {
+                Debug.LogException(exception, this);
+                return false;
+            }
         }
 
         /// <summary>

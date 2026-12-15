@@ -185,8 +185,25 @@ namespace Vesolovsky.Game.Letters
             if (save == null || !save.EpilogueCardReleased)
                 return;
 
+            // Only a certificate this level actually has. Queued anyway, a letter the room does not
+            // hold would stand at the head of the queue for good - never shown, so never read - and
+            // every letter after it would wait behind it.
+            if (!IsOnThisLevelsShelf(save, _settings.CertificateLetter))
+                return;
+
             Enqueue(_settings.CertificateLetter);
             ShowHead(announce: true);
+        }
+
+        private static bool IsOnThisLevelsShelf(GameSave save, LetterId id)
+        {
+            foreach (LetterId onShelf in LetterShelf.For(save))
+            {
+                if (onShelf == id)
+                    return true;
+            }
+
+            return false;
         }
 
         private void OnLetterCollected(LetterId id)

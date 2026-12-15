@@ -1951,6 +1951,182 @@ MonoBehaviour:
     m_Localized: "Cargando"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228272410320
+    m_Localized: "El Coleccionista"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580400
+    m_Localized: "Repetidas apartadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580401
+    m_Localized: "Viejos tiempos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580402
+    m_Localized: "Ens\u00E9\u00F1ales el \u00E1lbum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580403
+    m_Localized: "Aquella carta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580404
+    m_Localized: "De Theo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580405
+    m_Localized: "Al volver"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580406
+    m_Localized: "Puede esperar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580407
+    m_Localized: "Las primeras p\u00E1ginas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580408
+    m_Localized: "Una pregunta m\u00E1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580409
+    m_Localized: "Tengo que dec\u00EDrtelo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580410
+    m_Localized: "Lo sab\u00EDa desde el principio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580411
+    m_Localized: "Recuerdo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580412
+    m_Localized: "La respuesta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580413
+    m_Localized: "La \u00FAltima carta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580414
+    m_Localized: "Todo en su sitio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580415
+    m_Localized: "Gran Coleccionista"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580416
+    m_Localized: "Theo,\n\nHe revisado tu lista y te he apartado tres de las cartas que te faltan. Te las llevar\u00E9 a la pr\u00F3xima reuni\u00F3n.\n\nMira tambi\u00E9n recibir\u00E1 su sobre. \u00DAltimamente creo que paso m\u00E1s tiempo completando vuestras series que las m\u00EDas.\n\n\u00BFTe acuerdas de nuestro primer intercambio? Te pasaste media tarde convenci\u00E9ndome de que tu repetida doblada era m\u00E1s rara, porque nadie m\u00E1s ten\u00EDa una doblada exactamente as\u00ED.\n\nTodav\u00EDa la tengo. En el \u00E1lbum luce bastante orgullosa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580417
+    m_Localized: "Gracias por las repetidas. Otra vez te acordaste de lo que me faltaba.\n\nEl otro d\u00EDa desenterr\u00E9 nuestra primera lista de cartas. Por entonces ten\u00EDamos casi las mismas. Ahora, en cada reuni\u00F3n, todos preguntan por tu colecci\u00F3n y a m\u00ED me piden que te haga llegar cosas.\n\nEcho un poco de menos aquellas tardes en que los dos ten\u00EDamos los \u00E1lbumes medio vac\u00EDos.\n\nTe llevar\u00E9 algo a la pr\u00F3xima reuni\u00F3n. Ya va siendo hora de que yo tambi\u00E9n me acuerde de algo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580418
+    m_Localized: "En la \u00FAltima reuni\u00F3n sali\u00F3 tu nombre para el t\u00EDtulo de Gran Coleccionista.\n\nS\u00ED, el tuyo. Trae por fin ese \u00E1lbum nuevo y ens\u00E9\u00F1anos en qu\u00E9 has estado trabajando. Algunos a\u00FAn recuerdan que completaron sus series gracias a ti. Ahora quieren ver las tuyas.\n\nS\u00E9 que est\u00E1s a punto de contestarme con todas las cartas que a\u00FAn te faltan. Conozco esa lista. Tambi\u00E9n conozco a un hombre capaz de hablar una hora entera sobre una sola ilustraci\u00F3n.\n\nVen. Nos encantar\u00EDa volver a escucharlo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580419
+    m_Localized: "Theo,\n\nS\u00E9 cu\u00E1nto te gustar\u00EDa tener esa carta \u00FAnica, pero quiero qued\u00E1rmela. La esper\u00E9 durante a\u00F1os. Ahora, cada vez que abro el \u00E1lbum nuevo, lo abro justo por esa p\u00E1gina.\n\nEspero que lo entiendas.\n\nYa te he empaquetado las repetidas. Tambi\u00E9n he apuntado en mi lista la serie que buscas. Preguntar\u00E9 por ella en la reuni\u00F3n del s\u00E1bado.\n\nOjal\u00E1 por fin puedas llenar esa \u00FAltima fila vac\u00EDa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580420
+    m_Localized: "Lo siento much\u00EDsimo. No puedo creer que alguien entrara a robar en tu piso y desperdigara tus cartas por todas partes.\n\nRecuerdo que me ense\u00F1aste ese \u00E1lbum nuevo la semana pasada. Si falta algo, d\u00EDmelo. Revisar\u00E9 mis repetidas.\n\nS\u00E9 cu\u00E1nto tiempo has dedicado a esa colecci\u00F3n. Escr\u00EDbeme cuando te veas con \u00E1nimo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580421
+    m_Localized: "Mira,\n\nCuando volv\u00ED de la reuni\u00F3n, hab\u00EDa cartas por todas partes. Alguien hab\u00EDa vaciado el \u00E1lbum y hab\u00EDa registrado las cajas de todas las habitaciones.\n\nLas reconozco desde el otro lado de la habitaci\u00F3n. Esa me la diste t\u00FA. Aquella la busqu\u00E9 durante dos a\u00F1os. Por ahora me cuesta mirarlas.\n\nPor favor, avisa a los dem\u00E1s de que me retiro de la presentaci\u00F3n de mi colecci\u00F3n.\n\nTheo ya me ha escrito. Me alegro de teneros a los dos. Si estuviera solo, creo que cerrar\u00EDa la puerta y lo dejar\u00EDa todo tal cual."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580422
+    m_Localized: "He le\u00EDdo tu carta sobre el robo. Lo siento much\u00EDsimo.\n\nLes he dicho a los dem\u00E1s que necesitas tiempo. El t\u00EDtulo y la presentaci\u00F3n de tu colecci\u00F3n pueden esperar.\n\nRecuerdo cu\u00E1nto tiempo estuviste feliz con tu primera serie completa. Durante una semana entera no par\u00E9 de recibir nuevas descripciones de la misma p\u00E1gina del \u00E1lbum.\n\nSi decides volver a coleccionar, escr\u00EDbeme y dime qu\u00E9 carta encuentras primero. Me encantar\u00EDa volver a leer su historia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580423
+    m_Localized: "Theo,\n\nYa tengo unas cuantas p\u00E1ginas completas. Hoy incluso he encontrado aquella repetida doblada tuya. Sigue encajando en el mismo hueco.\n\nTambi\u00E9n han aparecido las cartas que te hab\u00EDa apartado. Te las dejar\u00E9 en un sobre, como siempre.\n\nIntento dejar de pensar en quien hizo esto. Con cada mensaje me resulta m\u00E1s f\u00E1cil volver al \u00E1lbum.\n\nGracias por escribirme. Contigo puedo hablar hasta de una sola carta que he recogido del suelo y s\u00E9 que lo entender\u00E1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580424
+    m_Localized: "Me alegra que vuelvas a coleccionar.\n\n\u00BFYa has encontrado esa carta \u00FAnica? S\u00E9 cu\u00E1nto significa para ti. No dejo de pensar en ella.\n\nQuiz\u00E1 siga por ah\u00ED, entre las dem\u00E1s. Me gustar\u00EDa que supieras con certeza que no te han quitado nada.\n\nHe empezado a contestar tu \u00FAltimo mensaje varias veces. T\u00FA me das las gracias por mi apoyo y yo me quedo aqu\u00ED, delante de una hoja en blanco.\n\nTe volver\u00E9 a escribir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580425
+    m_Localized: "Fui yo quien se col\u00F3 en tu piso.\n\nSab\u00EDa que el s\u00E1bado estar\u00EDas en la reuni\u00F3n. Quer\u00EDa robar esa carta \u00FAnica. Vaci\u00E9 el \u00E1lbum y luego registr\u00E9 caja tras caja, habitaci\u00F3n tras habitaci\u00F3n. No la encontr\u00E9.\n\nTe envidiaba tu colecci\u00F3n, el reconocimiento, incluso que todos te pidan consejo. Me convenc\u00ED de que, con tantas cartas, apenas notar\u00EDas que faltaba una.\n\nDespu\u00E9s te escrib\u00ED para decirte cu\u00E1nto lo sent\u00EDa.\n\nTras tu \u00FAltima carta, en la que otra vez me apartabas repetidas, ya no puedo seguir fingiendo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580426
+    m_Localized: "Mira,\n\nTheo ha confesado el robo. Quer\u00EDa quitarme aquella carta.\n\nLeo su primer mensaje y no entiendo c\u00F3mo pudo escribirlo. Le cont\u00E9 lo que me encontr\u00E9 al llegar a casa. Le di las gracias por escribirme. Lo sab\u00EDa desde el principio.\n\nAyer encontr\u00E9 m\u00E1s repetidas y, sin pensarlo, decid\u00ED que una ser\u00EDa para \u00E9l.\n\nVolv\u00ED a dejar la carta en su sitio. El \u00E1lbum sigue cerrado.\n\nYa no s\u00E9 cu\u00E1ntos de mis amigos ven\u00EDan a verme solo por las cartas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580427
+    m_Localized: "He le\u00EDdo que fue Theo quien entr\u00F3 a robar en tu piso. Lo conozco desde hace a\u00F1os y a m\u00ED tambi\u00E9n me cuesta creerlo.\n\nEscribiste que a lo mejor solo \u00EDbamos a verte por las cartas.\n\nRecuerdo la tarde en que pasaste dos horas habl\u00E1ndome de una serie que ninguno de los dos hab\u00EDa visto siquiera. Tambi\u00E9n recuerdo lo que me escrib\u00EDas cuando ten\u00EDas m\u00E1s huecos vac\u00EDos que repetidas.\n\nMe gustaba leerte entonces. Me gusta leerte ahora.\n\nEscr\u00EDbeme cuando te apetezca."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580428
+    m_Localized: "Theo,\n\nHe empezado esta carta varias veces.\n\nDesde que confesaste el robo, no dejo de repasar nuestras conversaciones. Me gustar\u00EDa recordarlas como antes. Ahora me pregunto cu\u00E1ndo empezaste a contar cu\u00E1ntas m\u00E1s ten\u00EDa yo que t\u00FA.\n\nEstoy intentando terminar la colecci\u00F3n. Por ahora, te pido que dejes de escribirme y de venir a verme.\n\nHe guardado el sobre con tus repetidas. Todav\u00EDa no s\u00E9 qu\u00E9 har\u00E9 con \u00E9l."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580429
+    m_Localized: "Respetar\u00E9 tu deseo. Esta es mi \u00FAltima carta.\n\nCuando me apartabas repetidas, empec\u00E9 a sentirme como alguien que siempre se queda atr\u00E1s. Me avergonzaba, as\u00ED que lo convert\u00EDa todo en una broma. Y t\u00FA segu\u00EDas acord\u00E1ndote de las series que me faltaban.\n\nHe roto algo que no s\u00E9 c\u00F3mo arreglar.\n\nEspero que termines el \u00E1lbum. Recuerdo cu\u00E1nto quer\u00EDas ense\u00F1\u00E1rselo a todos.\n\nNo hace falta que me contestes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580430
+    m_Localized: "Mira,\n\nTodas las cartas han vuelto a su sitio. Tambi\u00E9n la carta \u00FAnica. Estaba entre las dem\u00E1s, como tantas otras veces en que no encontraba algo.\n\nIr\u00E9 a la pr\u00F3xima reuni\u00F3n. Quiero ense\u00F1ar la colecci\u00F3n antes de encontrar otro motivo para esconderla.\n\nHe puesto tu repetida en un sobre aparte. Me acord\u00E9.\n\nSolo una cosa: avisa a los dem\u00E1s de que esta vez pasar\u00E9 yo mismo las p\u00E1ginas del \u00E1lbum. Por ahora, me resultar\u00E1 m\u00E1s f\u00E1cil as\u00ED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580431
+    m_Localized: "Gran Coleccionista,\n\nVete acostumbrando. En la reuni\u00F3n de ayer te concedimos el t\u00EDtulo por unanimidad.\n\nTu \u00E1lbum terminado super\u00F3 todas las expectativas. Y cuando empezaste a hablar de las cartas, algunos sacaron sus propias series y recordaron cu\u00E1ntas hab\u00EDan completado gracias a ti.\n\nRecuerdo tu carta despu\u00E9s del robo. Por eso me alegra todav\u00EDa m\u00E1s haber podido escuchar ayer otra vez la historia de tu colecci\u00F3n.\n\nEstoy orgullosa de ti.\n\nP. D.: Gracias por la repetida. Ya est\u00E1 en mi \u00E1lbum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580432
+    m_Localized: "Echa un vistazo: en el piso hay m\u00E1s cartas por leer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580433
+    m_Localized: "Pas\u00F3 una semana\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580434
+    m_Localized: "Pas\u00F3 otra semana\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580435
+    m_Localized: "Pasaron unos d\u00EDas\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580436
+    m_Localized: "Pasaron unas semanas\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580437
+    m_Localized: "Han llegado nuevas cartas al piso."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228275948092
+    m_Localized: "No guardar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273407717
+    m_Localized: "El guardado autom\u00E1tico est\u00E1 desactivado. \u00BFQuieres guardar tu progreso antes de salir?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228275979209
+    m_Localized: "Mira Finch\n<i><size=28>~La Coleccionista errante</size></i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228272017740
+    m_Localized: "Leyenda del Coleccionismo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278139072
+    m_Localized: "Theo"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

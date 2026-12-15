@@ -92,6 +92,11 @@ namespace Vesolovsky.Game.Views
         // A leave question is being put up. Only guards the building of it - see ConfirmLeave.
         private bool _isConfirmingLeave;
 
+        // The titles of the two leave questions, shared by the "leave?" popup and the save question
+        // that replaces it while auto-save is off. English, looked up in the string table on use.
+        private const string MainMenuQuestion = "Return to main menu?";
+        private const string QuitQuestion = "Quit the game?";
+
         // Set the moment the player commits to leaving for the menu, and only cleared if that
         // turns out to be impossible. Escape stands down while it is set: the room is on its way
         // out and there is nothing left here to pause.
@@ -140,15 +145,15 @@ namespace Vesolovsky.Game.Views
 
             // Both of these end the session, and both sit a few pixels from Resume. A slipped
             // click should not be able to take the room away, so each asks first.
-            mainMenuButton?.Bind(() => ConfirmLeave(
-                "Return to main menu?",
+            mainMenuButton?.Bind(() => RequestLeave(
+                MainMenuQuestion,
                 "Your progress will be saved before you leave.",
-                () => OpenMainMenu().Forget()).Forget());
+                () => OpenMainMenu().Forget()));
 
-            quitButton?.Bind(() => ConfirmLeave(
-                "Quit the game?",
+            quitButton?.Bind(() => RequestLeave(
+                QuitQuestion,
                 "Your progress will be saved before the game closes.",
-                QuitGame).Forget());
+                QuitGame));
 
             // Covers the window's close button and Alt+F4 as well as the Quit button: with
             // auto-save off the player is asked before anything is written or thrown away.
@@ -256,7 +261,10 @@ namespace Vesolovsky.Game.Views
 
             // Both lines are formatted in code, so nothing refreshes them when the language
             // changes. The autosave line beside them already answered at once because the settings
-            // service raises its own event; these two had no such prompt.
+            // service raises its own event; these two had no such prompt. Held only while the menu
+            // is up (Close lets go): subscribing on every open without that piled up one more
+            // handler per pause, each keeping this view alive after its scene was gone.
+            LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
             LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
 
             AudioService.Play(AudioSFXKey.PauseOpen);
@@ -276,6 +284,8 @@ namespace Vesolovsky.Game.Views
 
             _isOpen = false;
             ReleaseRoom();
+
+            LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
 
             // Open the filters back up, so music and ambient swell back to full behind the closing menu.
             AudioService.SetMuffled(false);
@@ -323,7 +333,7 @@ namespace Vesolovsky.Game.Views
             }
 
             AskToSave(
-                "Quit game",
+                QuitQuestion,
                 onSave: () => QuitAfterAnswer(save: true),
                 onDontSave: () => QuitAfterAnswer(save: false)).Forget();
         }
@@ -377,6 +387,9 @@ namespace Vesolovsky.Game.Views
         /// <summary>
         /// "Save before leaving?" with Save / Don't save / Cancel. Cancel just closes the popup
         /// and leaves the pause menu where it was.
+        ///
+        /// Everything on it goes through the string table: the popup shows its text and button
+        /// labels as given, so English handed in is English on screen in every language.
         /// </summary>
         private async UniTask AskToSave(string title, Action onSave, Action onDontSave)
         {
@@ -390,15 +403,15 @@ namespace Vesolovsky.Game.Views
             var definition = new ConfirmationPopupViewDefinition
             {
                 ViewModelInitData = new ConfirmationPopupViewModelInitData(
-                    title,
-                    "Auto-save is off. Do you want to save your progress before leaving?",
+                    LocalizedText.Get(title),
+                    LocalizedText.Get("Auto-save is off. Do you want to save your progress before leaving?"),
                     ConfirmationPopupButtons.ConfirmAndDecline | ConfirmationPopupButtons.Alternate,
                     confirmAction: onSave,
                     declineAction: null)
                 {
-                    ConfirmLabel = "Save",
-                    AlternateLabel = "Don't save",
-                    DeclineLabel = "Cancel",
+                    ConfirmLabel = LocalizedText.Get("Save"),
+                    AlternateLabel = LocalizedText.Get("Don't save"),
+                    DeclineLabel = LocalizedText.Get("Cancel"),
                     AlternateAction = onDontSave,
                 }
             };
@@ -439,7 +452,7 @@ namespace Vesolovsky.Game.Views
             }
 
             await AskToSave(
-                "Back to main menu",
+                MainMenuQuestion,
                 onSave: () => LeaveForMainMenu(save: true).Forget(),
                 onDontSave: () => LeaveForMainMenu(save: false).Forget());
         }
@@ -532,6 +545,28 @@ namespace Vesolovsky.Game.Views
             {
                 _isSaving = false;
             }
+        }
+
+        /// <summary>
+        /// The Main Menu and Quit buttons: one question before the session ends.
+        ///
+        /// With auto-save on that is "leave?" - the room is saved on the way out, as its text says.
+        /// With auto-save off the save question is the confirmation: it already has a Cancel, and
+        /// putting "leave?" in front of it would be two popups in a row, the first one promising a
+        /// save the second then asks about.
+        /// </summary>
+        private void RequestLeave(string question, string savedOnLeaveText, Action leave)
+        {
+            if (_isLeaving || HasSettingsOverlay())
+                return;
+
+            if (!IsAutoSaveEnabled() && CanAskToSave())
+            {
+                leave?.Invoke();
+                return;
+            }
+
+            ConfirmLeave(question, savedOnLeaveText, leave).Forget();
         }
 
         /// <summary>

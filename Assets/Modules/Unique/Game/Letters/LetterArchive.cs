@@ -514,7 +514,11 @@ namespace Vesolovsky.Game.Letters
             }
 
             LetterAuthorInfo authorInfo = _settings?.GetAuthor(letter.Author);
-            string signature = authorInfo != null && !letter.IsUnsigned ? authorInfo.DisplayName : string.Empty;
+
+            // Translated, as in the room and on the shelf's own rows (see Signature).
+            string signature = authorInfo != null && !letter.IsUnsigned
+                ? LocalizedText.Get(authorInfo.DisplayName)
+                : string.Empty;
             TMP_FontAsset font = authorInfo != null ? authorInfo.Font : null;
 
             // The author's hand, unless the language cannot be written in it - the same swap the

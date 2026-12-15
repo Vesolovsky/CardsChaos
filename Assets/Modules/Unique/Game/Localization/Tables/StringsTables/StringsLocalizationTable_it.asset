@@ -1976,6 +1976,182 @@ MonoBehaviour:
     m_Localized: "Caricamento"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228272410320
+    m_Localized: "Il collezionista"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580400
+    m_Localized: "Doppioni messi da parte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580401
+    m_Localized: "Vecchi tempi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580402
+    m_Localized: "Fagli vedere l'album"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580403
+    m_Localized: "Quella carta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580404
+    m_Localized: "Da Theo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580405
+    m_Localized: "Al ritorno"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580406
+    m_Localized: "Pu\u00F2 aspettare"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580407
+    m_Localized: "Le prime pagine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580408
+    m_Localized: "Un'altra domanda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580409
+    m_Localized: "Devo dirtelo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580410
+    m_Localized: "Lo sapeva fin dall'inizio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580411
+    m_Localized: "Ricordo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580412
+    m_Localized: "La risposta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580413
+    m_Localized: "L'ultima lettera"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580414
+    m_Localized: "Tutto al suo posto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580415
+    m_Localized: "Grande Collezionista"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580416
+    m_Localized: "Theo,\n\nho guardato la tua lista e ho messo da parte tre delle carte che ti mancano. Te le porto al prossimo incontro.\n\nAnche Mira avr\u00E0 la sua busta. Ultimamente credo di passare pi\u00F9 tempo a completare le vostre serie che le mie.\n\nTi ricordi il nostro primo scambio? Hai passato mezza serata a convincermi che il tuo doppione piegato era pi\u00F9 raro, perch\u00E9 nessun altro ne aveva uno piegato proprio cos\u00EC.\n\nCe l'ho ancora. Nell'album sembra piuttosto fiero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580417
+    m_Localized: "Grazie per i doppioni. Ti sei ricordato di nuovo di cosa mi mancava.\n\nL'altro giorno ho tirato fuori la nostra prima lista di carte. Allora ne avevamo quasi lo stesso numero. Adesso, a ogni incontro, tutti chiedono della tua collezione e a me chiedono di passarti qualcosa.\n\nUn po' mi mancano quelle serate in cui avevamo entrambi gli album mezzi vuoti.\n\nAl prossimo incontro ti porto qualcosa. Una volta tanto dovrei ricordarmi anch'io."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580418
+    m_Localized: "All'ultimo incontro \u00E8 venuto fuori il tuo nome per il titolo di Grande Collezionista.\n\nS\u00EC, il tuo. Porta finalmente quel nuovo album e facci vedere a cosa stai lavorando. Alcuni ricordano ancora di aver completato le loro serie grazie a te. Ora vogliono vedere le tue.\n\nSo che stai per rispondermi elencando tutte le carte che ti mancano ancora. La conosco, quella lista. Conosco anche un uomo capace di parlare per un'ora di una sola illustrazione.\n\nVieni. Ci piacerebbe ascoltarlo di nuovo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580419
+    m_Localized: "Theo,\n\nso quanto vorresti quella carta unica, ma voglio tenerla. L'ho aspettata per anni. Adesso, ogni volta che apro il nuovo album, lo apro proprio su quella pagina.\n\nSpero che tu capisca.\n\nHo gi\u00E0 impacchettato i tuoi doppioni. Ho anche aggiunto alla mia lista la serie che cerchi. Chieder\u00F2 in giro all'incontro di sabato.\n\nSpero che tu riesca finalmente a riempire quell'ultima fila vuota."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580420
+    m_Localized: "Mi dispiace tantissimo. Non riesco a credere che qualcuno si sia introdotto in casa tua e abbia sparso le tue carte per tutto l'appartamento.\n\nMi ricordo che solo la settimana scorsa mi hai mostrato quel nuovo album. Se manca qualcosa, fammelo sapere. Controller\u00F2 i miei doppioni.\n\nSo quanto tempo hai dedicato a quella collezione. Scrivimi quando te la senti."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580421
+    m_Localized: "Mira,\n\nquando sono tornato dall'incontro, c'erano carte dappertutto. Qualcuno aveva svuotato l'album e frugato nelle scatole di ogni stanza.\n\nLe riconosco anche dall'altra parte della stanza. Questa me l'hai data tu. Quella l'ho cercata per due anni. Per ora \u00E8 difficile guardarle.\n\nPer favore, avvisa gli altri che rinuncio a presentare la mia collezione.\n\nTheo mi ha gi\u00E0 scritto. Sono contento di avervi tutti e due. Da solo, credo che chiuderei semplicemente la porta e lascerei tutto cos\u00EC com'\u00E8."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580422
+    m_Localized: "Ho letto la tua lettera sul furto. Mi dispiace tantissimo.\n\nHo detto agli altri che hai bisogno di tempo. Il titolo e la presentazione della tua collezione possono aspettare.\n\nMi ricordo quanto a lungo sei stato felice per la tua prima serie completa. Per una settimana intera ho continuato a ricevere da te nuove descrizioni della stessa pagina dell'album.\n\nSe decidi di ricominciare a collezionare, scrivimi quale carta trovi per prima. Leggerei volentieri ancora una volta la sua storia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580423
+    m_Localized: "Theo,\n\nho gi\u00E0 qualche pagina completa. Oggi ho persino ritrovato quel tuo doppione piegato. Entra ancora nello stesso posto.\n\nSono saltate fuori anche le carte che avevo messo da parte per te. Te le lascio in una busta, come al solito.\n\nCerco di smettere di pensare a chi ha fatto tutto questo. A ogni messaggio mi \u00E8 pi\u00F9 facile tornare all'album.\n\nGrazie per avermi scritto. A te posso raccontare anche di una sola carta raccolta da terra, sapendo che capirai."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580424
+    m_Localized: "Sono contento che tu abbia ricominciato a collezionare.\n\nHai gi\u00E0 ritrovato quella carta unica? So quanto significa per te. Continuo a pensarci.\n\nForse \u00E8 ancora da qualche parte tra le altre. Vorrei che tu sapessi con certezza che non ti \u00E8 stato portato via niente.\n\nHo cominciato a rispondere al tuo ultimo messaggio diverse volte. Tu mi ringrazi per il mio sostegno, e io sto qui davanti a una pagina bianca.\n\nTi scriver\u00F2 ancora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580425
+    m_Localized: "Sono stato io a entrare in casa tua.\n\nSapevo che sabato saresti stato all'incontro. Volevo rubare quella carta unica. Ho svuotato l'album, poi ho frugato scatola dopo scatola, stanza dopo stanza. Non l'ho trovata.\n\nTi invidiavo la collezione, il riconoscimento, perfino il modo in cui tutti ti chiedono consiglio. Mi sono detto che, con tante carte, ti saresti accorto a malapena che ne mancava una.\n\nPoi ti ho scritto per dirti quanto mi dispiaceva.\n\nDopo la tua ultima lettera, in cui mi avevi messo da parte dei doppioni ancora una volta, non riesco pi\u00F9 a fingere."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580426
+    m_Localized: "Mira,\n\nTheo ha confessato il furto. Voleva portarmi via quella carta.\n\nRileggo il suo primo messaggio e non capisco come abbia potuto scriverlo. Gli ho raccontato cosa avevo trovato tornando a casa. L'ho ringraziato per avermi scritto. Lo sapeva fin dall'inizio.\n\nIeri ho trovato altri doppioni e, senza pensarci, ho deciso che uno sarebbe stato per lui.\n\nHo rimesso a posto la carta. L'album resta chiuso.\n\nNon so pi\u00F9 quanti dei miei amici venissero da me solo per le carte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580427
+    m_Localized: "Ho letto che \u00E8 stato Theo a entrare in casa tua. Lo conosco da anni e anch'io faccio fatica a crederci.\n\nHai scritto che forse venivamo da te solo per le carte.\n\nMi ricordo la sera in cui hai passato due ore a parlarmi di una serie che nessuno dei due aveva nemmeno visto. Mi ricordo anche le tue lettere di quando avevi pi\u00F9 spazi vuoti che doppioni.\n\nMi piaceva riceverle allora. Mi piace riceverle adesso.\n\nScrivimi quando ne hai voglia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580428
+    m_Localized: "Theo,\n\nho cominciato questa lettera diverse volte.\n\nDa quando hai confessato il furto, continuo a ripensare alle nostre conversazioni. Vorrei ricordarle come prima. Adesso mi chiedo quando hai cominciato a contare quante ne avevo pi\u00F9 di te.\n\nSto cercando di finire la collezione. Per ora, ti prego, smetti di scrivermi e di passare da me.\n\nHo messo via la busta con i tuoi doppioni. Non so ancora cosa ne far\u00F2."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580429
+    m_Localized: "Rispetter\u00F2 il tuo desiderio. Questa \u00E8 la mia ultima lettera.\n\nQuando mettevi da parte delle carte per me, ho cominciato a sentirmi come uno che resta sempre indietro. Me ne vergognavo, cos\u00EC trasformavo tutto in uno scherzo. E tu continuavi a ricordarti delle serie che mi mancavano.\n\nHo rotto qualcosa che non so come riparare.\n\nSpero che finirai l'album. Mi ricordo quanto volevi mostrarlo a tutti.\n\nNon devi rispondermi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580430
+    m_Localized: "Mira,\n\nogni carta \u00E8 tornata al suo posto. Anche quella unica. Era tra le altre, come tante volte prima, quando non riuscivo a trovare qualcosa.\n\nVerr\u00F2 al prossimo incontro. Voglio mostrare la collezione prima di trovare un altro motivo per nasconderla.\n\nHo messo il tuo doppione in una busta a parte. Me ne sono ricordato.\n\nSolo una cosa: avvisa gli altri che stavolta girer\u00F2 io le pagine dell'album. Per ora mi sar\u00E0 pi\u00F9 facile cos\u00EC."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580431
+    m_Localized: "Grande Collezionista,\n\ndovrai farci l'abitudine. All'incontro di ieri ti abbiamo assegnato il titolo all'unanimit\u00E0.\n\nIl tuo album completo ha superato ogni aspettativa. E quando hai cominciato a parlare delle carte, alcuni hanno tirato fuori le proprie serie e si sono ricordati di quante ne avevano completate grazie a te.\n\nMi ricordo la tua lettera dopo il furto. Per questo sono ancora pi\u00F9 felice di aver potuto ascoltare di nuovo, ieri, la storia della tua collezione.\n\nSono fiera di te.\n\nP.S. Grazie per il doppione. \u00C8 gi\u00E0 nel mio album."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580432
+    m_Localized: "Guardati intorno: nell'appartamento ci sono altre lettere."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580433
+    m_Localized: "\u00C8 passata una settimana\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580434
+    m_Localized: "\u00C8 passata un'altra settimana\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580435
+    m_Localized: "Sono passati alcuni giorni\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580436
+    m_Localized: "Sono passate alcune settimane\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580437
+    m_Localized: "Nell'appartamento sono comparse nuove lettere."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228275948092
+    m_Localized: "Non salvare"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273407717
+    m_Localized: "Il salvataggio automatico \u00E8 disattivato. Vuoi salvare i tuoi progressi prima di uscire?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228275979209
+    m_Localized: "Mira Finch\n<i><size=28>~La collezionista errante</size></i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228272017740
+    m_Localized: "Collezionista"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278139072
+    m_Localized: "Theo"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
