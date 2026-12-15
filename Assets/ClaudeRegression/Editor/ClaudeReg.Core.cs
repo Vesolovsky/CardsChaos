@@ -59,6 +59,7 @@ namespace ClaudeRegression
         private const string KeyAbort = K + "Abort";
         private const string KeyPrefs = K + "Prefs";
         private const string KeyShotCounter = K + "ShotCounter";
+        private const string KeyPeakMemory = K + "PeakMemoryMb";
         private const string KeyBag = K + "Bag.";
 
         private const int StagePrep = 1;
@@ -190,6 +191,7 @@ namespace ClaudeRegression
             SessionState.SetInt(KeyFailures, 0);
             SessionState.SetInt(KeyErrors, 0);
             SessionState.SetInt(KeyShotCounter, 0);
+            SessionState.SetInt(KeyPeakMemory, 0);
             SessionState.SetString(KeySteps, string.Empty);
             SessionState.SetString(KeyAbort, string.Empty);
             SessionState.SetInt(KeySession, 0);
@@ -575,9 +577,33 @@ namespace ClaudeRegression
             }
         }
 
+        /// <summary>
+        /// How much memory the editor holds right now, and the most this run has held. The game's own
+        /// share is the textures and Unity's allocations; the process figure includes the editor.
+        /// Logged at every step so a run that starves the machine (two Unity instances on 32 GB)
+        /// shows where it grew.
+        /// </summary>
+        private static string MemoryLine()
+        {
+            try
+            {
+                long priv = System.Diagnostics.Process.GetCurrentProcess().PrivateMemorySize64 >> 20;
+                int peak = Math.Max(SessionState.GetInt(KeyPeakMemory, 0), (int)priv);
+                SessionState.SetInt(KeyPeakMemory, peak);
+                return $"process private {priv} MB (peak {peak} MB), Unity allocated {UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong() >> 20} MB, " +
+                       $"reserved {UnityEngine.Profiling.Profiler.GetTotalReservedMemoryLong() >> 20} MB, managed {UnityEngine.Profiling.Profiler.GetMonoUsedSizeLong() >> 20} MB, " +
+                       $"textures {Texture.currentTextureMemory >> 20} MB of {Texture.totalTextureMemory >> 20} MB";
+            }
+            catch (Exception e)
+            {
+                return "memory unreadable: " + e.GetType().Name + ": " + e.Message;
+            }
+        }
+
         private static void Finish()
         {
             _context = "finish";
+            Note("MEM", "At the end: " + MemoryLine());
 
             RestorePrefs();
 
@@ -834,6 +860,7 @@ namespace ClaudeRegression
             string verdict = _stepFailures == 0 ? "PASS" : $"FAIL({_stepFailures})";
             if (errors > 0)
                 verdict += $"+{errors}err";
+            Note("MEM", MemoryLine());
             Note("STEP", $"=== {_stepId}. {_stepName}: {verdict}{(extra == null ? "" : " - " + extra)} ===");
             SessionState.SetString(KeySteps, SessionState.GetString(KeySteps, string.Empty) + $"{_stepId}={verdict}; ");
         }
