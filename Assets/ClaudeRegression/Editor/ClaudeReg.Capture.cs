@@ -1,0 +1,487 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using TMPro;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UI;
+using Vesolovsky.Core.UISystem.UIComponents;
+using Object = UnityEngine.Object;
+
+namespace ClaudeRegression
+{
+    /// <summary>
+    /// Screenshots of the running game at any resolution, from batchmode (no game view).
+    ///
+    /// The room is rendered by its own camera into a render texture. The screen-space overlay UI
+    /// is then rendered on its own by a capture camera - every root overlay canvas is switched to
+    /// that camera for the moment of the shot, with its Canvas Scaler's scale worked out for the
+    /// shot's size - twice, over black and over white. The two give each pixel's colour and
+    /// coverage exactly (difference matting), so the UI is laid over the room the way the overlay
+    /// would draw it, with no post-processing on it. Everything is put back before the next frame.
+    ///
+    /// While the canvases are at the shot's size, every visible label is measured: text that does
+    /// not fit its box, runs off the screen, or is drawn with a missing glyph is listed as FIT.
+    /// </summary>
+    public static partial class ClaudeReg
+    {
+        private static readonly MethodInfo FrameInvalidate =
+            typeof(AspectFrame).GetMethod("Invalidate", BindingFlags.Instance | BindingFlags.NonPublic);
+
+        private static readonly MethodInfo FrameFit =
+            typeof(AspectFrame).GetMethod("Fit", BindingFlags.Instance | BindingFlags.NonPublic);
+
+        private static Vector2Int[] ShotSizes()
+        {
+            string arg = Arg("-claudeRes");
+            var sizes = new List<Vector2Int>();
+            if (!string.IsNullOrWhiteSpace(arg))
+            {
+                foreach (string part in arg.Split(new[] { ',', ';', ' ' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    string[] wh = part.ToLowerInvariant().Split('x');
+                    if (wh.Length == 2 && int.TryParse(wh[0], out int w) && int.TryParse(wh[1], out int h) && w > 0 && h > 0)
+                        sizes.Add(new Vector2Int(w, h));
+                }
+            }
+
+            if (sizes.Count == 0)
+            {
+                sizes.Add(new Vector2Int(1920, 1080));
+                sizes.Add(new Vector2Int(1280, 800));
+            }
+
+            return sizes.ToArray();
+        }
+
+        /// <summary>The current frame at every requested resolution (one editor tick between shots).</summary>
+        private static IEnumerator Shot(string name, params Vector2Int[] sizes)
+        {
+            if (sizes == null || sizes.Length == 0)
+                sizes = ShotSizes();
+
+            foreach (Vector2Int size in sizes)
+            {
+                try
+                {
+                    ShootNow(name, size.x, size.y, MainCamera(), null);
+                }
+                catch (Exception e)
+                {
+                    Note("INFO", $"(screenshot '{name}' {size.x}x{size.y} failed: {e.GetType().Name}: {e.Message})");
+                }
+
+                yield return null;
+            }
+        }
+
+        /// <summary>The room seen from a given eye position, without the UI (for things lying in the room).</summary>
+        private static void ShootFrom(string name, Vector3 eye, Vector3 lookAt, int width = 1280, int height = 800, float fov = -1f)
+        {
+            Camera main = MainCamera();
+            if (main == null)
+            {
+                Note("INFO", $"(no camera for '{name}')");
+                return;
+            }
+
+            Transform t = main.transform;
+            Vector3 position = t.position;
+            Quaternion rotation = t.rotation;
+            float oldFov = main.fieldOfView;
+            try
+            {
+                t.position = eye;
+                t.rotation = Quaternion.LookRotation(lookAt - eye, Vector3.up);
+                if (fov > 0f)
+                    main.fieldOfView = fov;
+                ShootNow(name, width, height, main, withUi: false);
+            }
+            catch (Exception e)
+            {
+                Note("INFO", $"(screenshot '{name}' failed: {e.GetType().Name}: {e.Message})");
+            }
+            finally
+            {
+                t.position = position;
+                t.rotation = rotation;
+                main.fieldOfView = oldFov;
+            }
+        }
+
+        private sealed class CanvasState
+        {
+            public Canvas Canvas;
+            public RenderMode Mode;
+            public Camera Camera;
+            public float PlaneDistance;
+            public CanvasScaler Scaler;
+            public bool ScalerEnabled;
+            public float ScaleFactor;
+        }
+
+        private static string ShootNow(string name, int width, int height, Camera world, bool? withUi = true)
+        {
+            bool ui = withUi ?? true;
+            int counter = SessionState.GetInt(KeyShotCounter, 0) + 1;
+            SessionState.SetInt(KeyShotCounter, counter);
+
+            string file = $"{counter:000}_{Sanitize(name)}_{width}x{height}.png";
+            string path = Path.Combine(OutDir, "shots", file);
+
+            var rtWorld = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            rtWorld.Create();
+
+            // 1. The room through its own camera, post-processing and all.
+            bool hasWorld = false;
+            if (world != null && world.isActiveAndEnabled)
+            {
+                RenderTexture before = world.targetTexture;
+                world.targetTexture = rtWorld;
+                try
+                {
+                    world.Render();
+                    hasWorld = true;
+                }
+                finally
+                {
+                    world.targetTexture = before;
+                }
+            }
+
+            Color32[] worldPixels = ReadBack(rtWorld);
+            if (!hasWorld)
+            {
+                for (int i = 0; i < worldPixels.Length; i++)
+                    worldPixels[i] = new Color32(0, 0, 0, 255);
+            }
+
+            Color32[] result = worldPixels;
+            var fit = new List<string>();
+
+            // 2. The overlay UI on its own, over black and over white.
+            if (ui)
+            {
+                List<Canvas> roots = FindAll<Canvas>()
+                    .Where(c => c.isActiveAndEnabled && c.isRootCanvas && c.renderMode == RenderMode.ScreenSpaceOverlay)
+                    .ToList();
+
+                if (roots.Count > 0)
+                {
+                    var camGo = new GameObject("ClaudeRegUiCapture") { hideFlags = HideFlags.HideAndDontSave };
+                    camGo.transform.position = new Vector3(0f, -50000f, 0f);
+                    var uiCam = camGo.AddComponent<Camera>();
+                    uiCam.orthographic = true;
+                    uiCam.nearClipPlane = 0.01f;
+                    uiCam.farClipPlane = 3f;
+                    uiCam.clearFlags = CameraClearFlags.SolidColor;
+                    uiCam.allowHDR = false;
+                    uiCam.allowMSAA = false;
+                    uiCam.cullingMask = ~0;
+                    uiCam.enabled = false;
+
+                    var rtUi = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+                    rtUi.Create();
+                    uiCam.targetTexture = rtUi;
+
+                    var states = new List<CanvasState>();
+                    try
+                    {
+                        foreach (Canvas canvas in roots)
+                        {
+                            var scaler = canvas.GetComponent<CanvasScaler>();
+                            states.Add(new CanvasState
+                            {
+                                Canvas = canvas,
+                                Mode = canvas.renderMode,
+                                Camera = canvas.worldCamera,
+                                PlaneDistance = canvas.planeDistance,
+                                Scaler = scaler,
+                                ScalerEnabled = scaler != null && scaler.enabled,
+                                ScaleFactor = canvas.scaleFactor,
+                            });
+
+                            float scale = ScaleFor(scaler, width, height, canvas.scaleFactor);
+                            if (scaler != null)
+                                scaler.enabled = false;
+
+                            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                            canvas.worldCamera = uiCam;
+                            canvas.planeDistance = 1f;
+                            canvas.scaleFactor = scale;
+                        }
+
+                        Relayout(roots);
+                        MeasureLabels(roots, width, height, fit);
+
+                        uiCam.backgroundColor = new Color(0f, 0f, 0f, 0f);
+                        uiCam.Render();
+                        Color32[] black = ReadBack(rtUi);
+
+                        uiCam.backgroundColor = new Color(1f, 1f, 1f, 0f);
+                        uiCam.Render();
+                        Color32[] white = ReadBack(rtUi);
+
+                        result = Matte(worldPixels, black, white);
+                    }
+                    finally
+                    {
+                        foreach (CanvasState s in states)
+                        {
+                            if (s.Canvas == null)
+                                continue;
+
+                            s.Canvas.renderMode = s.Mode;
+                            s.Canvas.worldCamera = s.Camera;
+                            s.Canvas.planeDistance = s.PlaneDistance;
+                            s.Canvas.scaleFactor = s.ScaleFactor;
+                            if (s.Scaler != null)
+                                s.Scaler.enabled = s.ScalerEnabled;
+                        }
+
+                        Relayout(roots.Where(c => c != null).ToList());
+
+                        uiCam.targetTexture = null;
+                        rtUi.Release();
+                        Object.DestroyImmediate(rtUi);
+                        Object.DestroyImmediate(camGo);
+                    }
+                }
+            }
+
+            rtWorld.Release();
+            Object.DestroyImmediate(rtWorld);
+
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+            texture.SetPixels32(result);
+            texture.Apply();
+            File.WriteAllBytes(path, texture.EncodeToPNG());
+            Object.DestroyImmediate(texture);
+
+            Append("shots.txt", $"{file}\tstep {_stepId}\t{_context}\t{(fit.Count == 0 ? "fit ok" : fit.Count + " FIT issue(s)")}");
+            Note("SHOT", $"{file}{(fit.Count == 0 ? "" : $" ({fit.Count} label(s) do not fit)")}");
+            foreach (string line in fit.Take(40))
+                Note("FIT", $"[{file}] {line}");
+
+            return path;
+        }
+
+        private static float ScaleFor(CanvasScaler scaler, int width, int height, float current)
+        {
+            if (scaler == null)
+                return 1f;
+
+            switch (scaler.uiScaleMode)
+            {
+                case CanvasScaler.ScaleMode.ScaleWithScreenSize:
+                {
+                    Vector2 reference = scaler.referenceResolution;
+                    float wr = width / reference.x;
+                    float hr = height / reference.y;
+                    switch (scaler.screenMatchMode)
+                    {
+                        case CanvasScaler.ScreenMatchMode.Expand:
+                            return Mathf.Min(wr, hr);
+                        case CanvasScaler.ScreenMatchMode.Shrink:
+                            return Mathf.Max(wr, hr);
+                        default:
+                        {
+                            float logW = Mathf.Log(wr, 2f);
+                            float logH = Mathf.Log(hr, 2f);
+                            return Mathf.Pow(2f, Mathf.Lerp(logW, logH, scaler.matchWidthOrHeight));
+                        }
+                    }
+                }
+
+                case CanvasScaler.ScaleMode.ConstantPixelSize:
+                    return scaler.scaleFactor;
+
+                default:
+                    return current > 0f ? current : 1f;
+            }
+        }
+
+        private static void Relayout(List<Canvas> roots)
+        {
+            for (int pass = 0; pass < 3; pass++)
+            {
+                Canvas.ForceUpdateCanvases();
+
+                foreach (Canvas root in roots)
+                {
+                    if (root == null)
+                        continue;
+
+                    foreach (AspectFrame frame in root.GetComponentsInChildren<AspectFrame>(true))
+                    {
+                        FrameInvalidate?.Invoke(frame, null);
+                        FrameFit?.Invoke(frame, null);
+                    }
+
+                    foreach (RectTransform rect in root.GetComponentsInChildren<RectTransform>(false))
+                    {
+                        if (rect.GetComponent<LayoutGroup>() != null || rect.GetComponent<ContentSizeFitter>() != null)
+                            LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
+                    }
+
+                    foreach (TMP_Text text in root.GetComponentsInChildren<TMP_Text>(false))
+                        text.ForceMeshUpdate(false, true);
+                }
+            }
+
+            Canvas.ForceUpdateCanvases();
+        }
+
+        /// <summary>Lists visible labels that do not fit their box, leave the screen, or miss glyphs.</summary>
+        private static void MeasureLabels(List<Canvas> roots, int width, int height, List<string> fit)
+        {
+            var screen = new Rect(-2f, -2f, width + 4f, height + 4f);
+
+            foreach (Canvas root in roots)
+            {
+                Camera cam = root.worldCamera;
+                foreach (TMP_Text text in root.GetComponentsInChildren<TMP_Text>(false))
+                {
+                    if (string.IsNullOrEmpty(text.text) || !IsVisible(text) || !IsUnmasked(text))
+                        continue;
+
+                    Vector2 size = text.rectTransform.rect.size;
+                    var problems = new List<string>();
+
+                    if (text.isTextTruncated)
+                        problems.Add("truncated");
+
+                    if (text.isTextOverflowing && text.overflowMode != TextOverflowModes.Overflow)
+                        problems.Add($"overflowing ({text.overflowMode})");
+
+                    if (text.textInfo != null && text.textInfo.lineCount > 0)
+                    {
+                        if (text.renderedHeight > size.y + 2f && text.overflowMode == TextOverflowModes.Overflow)
+                            problems.Add($"taller than its box ({text.renderedHeight:0} > {size.y:0})");
+
+                        if (!text.enableWordWrapping && text.renderedWidth > size.x + 2f)
+                            problems.Add($"wider than its box ({text.renderedWidth:0} > {size.x:0})");
+
+                        // Drawn with TMP's stand-in for a character the font and its fallbacks lack.
+                        int missing = 0;
+                        for (int i = 0; i < text.textInfo.characterCount && i < text.textInfo.characterInfo.Length; i++)
+                        {
+                            TMP_CharacterInfo info = text.textInfo.characterInfo[i];
+                            if (info.character == '□' && text.text.IndexOf('□') < 0)
+                                missing++;
+                        }
+
+                        if (missing > 0)
+                            problems.Add($"{missing} missing glyph(s) in {text.font?.name}");
+
+                        // On screen? The drawn text's corners, in shot pixels.
+                        Bounds b = text.textBounds;
+                        if (b.size.sqrMagnitude > 0.0001f)
+                        {
+                            Vector3 min = text.rectTransform.TransformPoint(b.min);
+                            Vector3 max = text.rectTransform.TransformPoint(b.max);
+                            Vector2 sMin = RectTransformUtility.WorldToScreenPoint(cam, min);
+                            Vector2 sMax = RectTransformUtility.WorldToScreenPoint(cam, max);
+                            if (!screen.Contains(sMin) || !screen.Contains(sMax))
+                                problems.Add($"runs off the screen ({sMin.x:0},{sMin.y:0})-({sMax.x:0},{sMax.y:0})");
+                        }
+                    }
+
+                    if (problems.Count > 0)
+                    {
+                        string shown = (text.text ?? string.Empty).Replace("\n", "\\n");
+                        if (shown.Length > 90)
+                            shown = shown.Substring(0, 90) + "...";
+                        fit.Add($"{PathOf(text.transform)} '{shown}' box {size.x:0}x{size.y:0} font {text.fontSize:0.#}{(text.enableAutoSizing ? " (auto)" : "")}: {string.Join(", ", problems)}");
+                    }
+                }
+            }
+        }
+
+        // A label inside a scroll view that is scrolled out of sight is not on the screen.
+        private static bool IsUnmasked(TMP_Text text)
+        {
+            RectMask2D mask = text.GetComponentInParent<RectMask2D>();
+            if (mask == null)
+                return true;
+
+            Vector3[] corners = new Vector3[4];
+            text.rectTransform.GetWorldCorners(corners);
+            Vector3[] maskCorners = new Vector3[4];
+            mask.rectTransform.GetWorldCorners(maskCorners);
+            var maskRect = Rect.MinMaxRect(maskCorners[0].x, maskCorners[0].y, maskCorners[2].x, maskCorners[2].y);
+            var textRect = Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y);
+            return maskRect.Overlaps(textRect);
+        }
+
+        private static Color32[] ReadBack(RenderTexture rt)
+        {
+            RenderTexture previous = RenderTexture.active;
+            RenderTexture.active = rt;
+            var texture = new Texture2D(rt.width, rt.height, TextureFormat.RGBA32, false);
+            texture.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+            texture.Apply();
+            RenderTexture.active = previous;
+            Color32[] pixels = texture.GetPixels32();
+            Object.DestroyImmediate(texture);
+            return pixels;
+        }
+
+        private static float[] _toLinear;
+
+        /// <summary>
+        /// UI over the room from the UI drawn over black and over white: per channel, the white
+        /// shot minus the black one is how much of the room shows through, and the black shot is
+        /// the UI's own (premultiplied) colour. Worked in linear when the project renders in linear.
+        /// </summary>
+        private static Color32[] Matte(Color32[] world, Color32[] black, Color32[] white)
+        {
+            bool linear = PlayerSettings.colorSpace == ColorSpace.Linear;
+            if (_toLinear == null)
+            {
+                _toLinear = new float[256];
+                for (int i = 0; i < 256; i++)
+                    _toLinear[i] = Mathf.GammaToLinearSpace(i / 255f);
+            }
+
+            var result = new Color32[world.Length];
+            for (int i = 0; i < world.Length; i++)
+            {
+                result[i] = new Color32(
+                    Channel(world[i].r, black[i].r, white[i].r, linear),
+                    Channel(world[i].g, black[i].g, white[i].g, linear),
+                    Channel(world[i].b, black[i].b, white[i].b, linear),
+                    255);
+            }
+
+            return result;
+        }
+
+        private static byte Channel(byte w, byte b, byte wh, bool linear)
+        {
+            if (b == wh)
+                return b; // fully covered by UI
+
+            if (!linear)
+            {
+                int through = Mathf.Clamp(wh - b, 0, 255);
+                return (byte)Mathf.Clamp(b + w * through / 255, 0, 255);
+            }
+
+            float bl = _toLinear[b];
+            float transmit = Mathf.Clamp01(_toLinear[wh] - bl);
+            float value = bl + _toLinear[w] * transmit;
+            return (byte)Mathf.Clamp(Mathf.RoundToInt(Mathf.LinearToGammaSpace(Mathf.Clamp01(value)) * 255f), 0, 255);
+        }
+
+        private static string Sanitize(string name)
+        {
+            var chars = (name ?? "shot").Select(c => char.IsLetterOrDigit(c) || c == '-' || c == '_' ? c : '_').ToArray();
+            return new string(chars);
+        }
+    }
+}
