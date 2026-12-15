@@ -13178,7 +13178,7 @@ GameObject:
   - component: {fileID: 136372043}
   - component: {fileID: 136372042}
   m_Layer: 0
-  m_Name: MissingCardDropSpot
+  m_Name: MissingCardDropSpot_CoffeeTableLeft
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13196,10 +13196,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8de19e01a77ded34ab58e557a7e3e74b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  columns: 5
+  columns: 3
   gap: 0.012
   lift: 0.001
-  previewCount: 10
+  previewCount: 6
+  capacity: 6
+  order: 0
+  questionText: Mira will gather every card still lying loose in the room and leave them on the coffee table. Cards in your hand, in the album and in the duplicates box stay where they are.
+  foundText: 'Mira left the cards she found on the coffee table. Cards found: {0}'
 --- !u!4 &136372043
 Transform:
   m_ObjectHideFlags: 0
@@ -13208,13 +13212,117 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 136372041}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: -0.38, z: 2.4}
+  m_LocalRotation: {x: 0, y: 0.2500711, z: 0, w: 0.9682275}
+  m_LocalPosition: {x: -0.7323652, y: -0.3807457, z: 3.356462}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 28.963, z: 0}
+--- !u!1 &136372044
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 136372046}
+  - component: {fileID: 136372045}
+  m_Layer: 0
+  m_Name: MissingCardDropSpot_CoffeeTableRight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &136372045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136372044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8de19e01a77ded34ab58e557a7e3e74b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  columns: 3
+  gap: 0.012
+  lift: 0.001
+  previewCount: 6
+  capacity: 6
+  order: 1
+  questionText: Mira will gather every card still lying loose in the room and leave them on the coffee table. Cards in your hand, in the album and in the duplicates box stay where they are.
+  foundText: 'Mira left the cards she found on the coffee table. Cards found: {0}'
+--- !u!4 &136372046
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136372044}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.2500711, z: 0, w: 0.9682275}
+  m_LocalPosition: {x: -0.242405, y: -0.3807457, z: 3.0852813}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 28.963, z: 0}
+--- !u!1 &136372047
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 136372049}
+  - component: {fileID: 136372048}
+  m_Layer: 0
+  m_Name: MissingCardDropSpot_FloorByCoffeeTable
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &136372048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136372047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8de19e01a77ded34ab58e557a7e3e74b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  columns: 6
+  gap: 0.012
+  lift: 0.001
+  previewCount: 11
+  capacity: 0
+  order: 2
+  questionText: Mira will gather every card still lying loose in the room and leave them on the coffee table. Cards in your hand, in the album and in the duplicates box stay where they are.
+  foundText: 'Mira left the cards she found on the coffee table. Cards found: {0}'
+--- !u!4 &136372049
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136372047}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.2500711, z: 0, w: 0.9682275}
+  m_LocalPosition: {x: -0.6520305, y: -0.6541546, z: 2.9233958}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 28.963, z: 0}
 --- !u!1001 &136697912
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -128510,37 +128618,37 @@ PrefabInstance:
     - target: {fileID: 5636976486367808126, guid: b3662005bb7942b5921a78747f9e9aaa,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.25
+      value: 0.273
       objectReference: {fileID: 0}
     - target: {fileID: 5636976486367808126, guid: b3662005bb7942b5921a78747f9e9aaa,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.735
+      value: -0.67025
       objectReference: {fileID: 0}
     - target: {fileID: 5636976486367808126, guid: b3662005bb7942b5921a78747f9e9aaa,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.675
+      value: -3.103
       objectReference: {fileID: 0}
     - target: {fileID: 5636976486367808126, guid: b3662005bb7942b5921a78747f9e9aaa,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.46289825
+      value: -0.7052902
       objectReference: {fileID: 0}
     - target: {fileID: 5636976486367808126, guid: b3662005bb7942b5921a78747f9e9aaa,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.46289825
+      value: 0.7052902
       objectReference: {fileID: 0}
     - target: {fileID: 5636976486367808126, guid: b3662005bb7942b5921a78747f9e9aaa,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.5345327
+      value: 0.0506532
       objectReference: {fileID: 0}
     - target: {fileID: 5636976486367808126, guid: b3662005bb7942b5921a78747f9e9aaa,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.5345327
+      value: 0.0506532
       objectReference: {fileID: 0}
     - target: {fileID: 5636976486367808126, guid: b3662005bb7942b5921a78747f9e9aaa,
         type: 3}
@@ -128550,7 +128658,7 @@ PrefabInstance:
     - target: {fileID: 5636976486367808126, guid: b3662005bb7942b5921a78747f9e9aaa,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 5636976486367808126, guid: b3662005bb7942b5921a78747f9e9aaa,
         type: 3}
@@ -128590,8 +128698,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3d63493e43471f4da76e9cbd030698c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  slideOffset: {x: 0, y: 0.0610542, z: 0}
-  slideDuration: 0
+  slideOffset: {x: 0, y: 0, z: 0.4}
+  slideDuration: 1
   slideEase: 15
   onRelease:
     m_PersistentCalls:
@@ -132165,7 +132273,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1030991676, guid: abc00000000004441990146785070499, type: 3}
       propertyPath: m_Name
-      value: L2_07 Stolik zaczeka (It Can Wait)
+      value: "L2_07 To mo\u017Ce zaczeka\u0107 (It Can Wait)"
       objectReference: {fileID: 0}
     - target: {fileID: 1030991676, guid: abc00000000004441990146785070499, type: 3}
       propertyPath: m_IsActive
@@ -212836,6 +212944,8 @@ SceneRoots:
   - {fileID: 538215810}
   - {fileID: 1166287365}
   - {fileID: 136372043}
+  - {fileID: 136372046}
+  - {fileID: 136372049}
   - {fileID: 938783859}
   - {fileID: 465582348}
   - {fileID: 910278418}
