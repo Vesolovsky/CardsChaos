@@ -1153,7 +1153,7 @@ namespace ClaudeRegression
                 Check((int?)save["CurrentLevel"] == 2, $"CurrentLevel 2 ({save["CurrentLevel"]})");
                 Check(save["Endgame"] != null && save["Endgame"].Type != JTokenType.Null, "Level 2 Endgame recorded on disk");
                 Check((bool?)save["EpilogueCardReleased"] == true, "EpilogueCardReleased on disk");
-                var level1 = save["Levels"]?["1"];
+                var level1 = (save["Levels"] as JObject)?["1"] as JObject;
                 Check(level1 != null && level1["Endgame"] != null && level1["Endgame"].Type != JTokenType.Null, "Level 1's ending still stashed");
             }
 
@@ -1235,6 +1235,10 @@ namespace ClaudeRegression
             GameModeTile classic = ((GameModeTile[])Get(view, "modeTiles")).FirstOrDefault(t => t.Mode == GameMode.Classic);
             double t0 = Now;
             Check(Click(classic != null ? classic.Button : null), "Clicked Classic");
+            // The new save is written first; only then does the menu start to leave. Until it does,
+            // the menu is still up and not leaving, which WaitForRoom would read as "nothing happened".
+            yield return Wait(() => MenuLeaving() || !SceneLoaded(MainMenuSceneName) || SceneLoaded(GameLevels.SceneName(GameLevels.First)),
+                60, "new game leaving the menu");
             yield return WaitForRoom(GameLevels.SceneName(GameLevels.First), t0, "New Game");
             if (!_fatal)
             {
@@ -1329,7 +1333,7 @@ namespace ClaudeRegression
             if (Check(save != null, $"Slot {slot} save parses"))
             {
                 Check((int?)save["CurrentLevel"] == 2, $"CurrentLevel 2 ({save["CurrentLevel"]})");
-                var level1 = save["Levels"]?["1"];
+                var level1 = (save["Levels"] as JObject)?["1"] as JObject;
                 Check(level1 != null && level1["Endgame"] != null && level1["Endgame"].Type != JTokenType.Null, "Level 1 ending stashed");
             }
 
