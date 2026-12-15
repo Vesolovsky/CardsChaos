@@ -20,5 +20,5 @@ MonoBehaviour:
   objective:
     kind: 3
     sets: []
-    count: 40
+    count: 50
   value: 1
