@@ -103,8 +103,9 @@ namespace ClaudeRegression
             QueueMouse(AimPoint.ScreenCentre, false);
             yield return Frames(3);
 
+            // Hints play one after another, so a few raised just before (a task finished, say) go first.
             string expected = NoTags(LocalizedText.Get(authored));
-            yield return Wait(() => group.alpha > 0.9f && HasText(NoTags(text.text), expected), 12f, "portal hint shown");
+            yield return Wait(() => group.alpha > 0.9f && HasText(NoTags(text.text), expected), 25f, "portal hint shown");
             Check(_lastWaitOk, $"{label}: looking at the portal brings up '{NoTags(text.text)}' (expected '{expected}', alpha {group.alpha:0.00})");
             yield return Shot($"portal_hint_L{here}_to_L{target}", new Vector2Int(1280, 800));
 
@@ -118,7 +119,7 @@ namespace ClaudeRegression
                 .Split(new[] { "{0}" }, StringSplitOptions.None)
                 .Select(NoTags).Where(p => p.Length > 0).ToArray();
             yield return Wait(() => ActiveInputScheme.IsGamepad && group.alpha > 0.9f && parts.All(p => HasText(NoTags(text.text), p)),
-                14f, "pad portal hint shown");
+                20f, "pad portal hint shown");
             Check(_lastWaitOk, $"{label}: on a pad the hint reads '{text.text}' (expected '{string.Join(" [button] ", parts)}'; button drawn {text.text.Contains("<sprite")})");
             yield return Shot($"portal_hint_pad_L{here}_to_L{target}", new Vector2Int(1280, 800));
 
@@ -758,9 +759,11 @@ namespace ClaudeRegression
             {
                 int best = -1;
                 float bestDistance = float.MaxValue;
+                // In 3D: the rug lies right in front of the table, so along the floor a rug card in
+                // the row nearest the table can be as close to a table spot as to the rug's own.
                 for (int i = 0; i < spots.Count; i++)
                 {
-                    float d = HorizontalDistance(card.transform.position, spots[i].transform.position);
+                    float d = Vector3.Distance(card.transform.position, spots[i].transform.position);
                     if (d < bestDistance)
                     {
                         bestDistance = d;
