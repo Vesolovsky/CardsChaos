@@ -221,6 +221,7 @@ namespace ClaudeRegression
                         FindCoveredMenuText(uiCam, fit);
                         if (name.StartsWith("room", StringComparison.OrdinalIgnoreCase))
                             ReportScreenCovers(roots, width, height, file);
+                        ReportCreditsCrossings(roots, width, fit);
 
                         uiCam.backgroundColor = new Color(0f, 0f, 0f, 0f);
                         uiCam.Render();
@@ -613,6 +614,66 @@ namespace ClaudeRegression
                                  $"{g.color.r:0.00}/{g.color.g:0.00}/{g.color.b:0.00}, alpha {alpha:0.00}{sprite})");
                     if (++listed >= 6)
                         return;
+                }
+            }
+        }
+
+        /// <summary>
+        /// The credits climb through the corner where the skip hint stands. A line whose drawn
+        /// width reaches into the hint's columns passes through the hint on its way up, at any
+        /// moment of the roll, so every line is judged wherever it is now.
+        /// </summary>
+        private static void ReportCreditsCrossings(List<Canvas> roots, int width, List<string> fit)
+        {
+            foreach (Canvas root in roots)
+            {
+                var credits = root.GetComponentInChildren<Vesolovsky.Game.Credits.CreditsController>(true);
+                if (credits == null)
+                    continue;
+
+                var content = GetOr<RectTransform>(credits, "content", null);
+                if (content == null)
+                    continue;
+
+                Camera cam = root.worldCamera;
+                var hints = new List<KeyValuePair<TMP_Text, Vector2>>();
+                var lines = new List<KeyValuePair<TMP_Text, Vector2>>();
+                foreach (TMP_Text text in root.GetComponentsInChildren<TMP_Text>(false))
+                {
+                    if (string.IsNullOrWhiteSpace(text.text) || !IsVisible(text) || text.textInfo == null || text.textInfo.characterCount == 0)
+                        continue;
+
+                    Bounds b = text.textBounds;
+                    float a = RectTransformUtility.WorldToScreenPoint(cam, text.rectTransform.TransformPoint(b.min)).x;
+                    float c = RectTransformUtility.WorldToScreenPoint(cam, text.rectTransform.TransformPoint(b.max)).x;
+                    var span = new Vector2(Mathf.Min(a, c), Mathf.Max(a, c));
+                    if (text.transform.IsChildOf(content))
+                        lines.Add(new KeyValuePair<TMP_Text, Vector2>(text, span));
+                    else
+                        hints.Add(new KeyValuePair<TMP_Text, Vector2>(text, span));
+                }
+
+                foreach (KeyValuePair<TMP_Text, Vector2> hint in hints)
+                {
+                    int crossing = 0;
+                    var examples = new List<string>();
+                    foreach (KeyValuePair<TMP_Text, Vector2> line in lines)
+                    {
+                        float overlap = Mathf.Min(hint.Value.y, line.Value.y) - Mathf.Max(hint.Value.x, line.Value.x);
+                        if (overlap <= 0f)
+                            continue;
+
+                        crossing++;
+                        if (examples.Count < 4)
+                            examples.Add($"'{Short(line.Key.text)}' ({overlap:0} px)");
+                    }
+
+                    string lineCount = $"{hint.Key.textInfo.lineCount} line(s)";
+                    if (crossing > 0)
+                        fit.Add($"{PathOf(hint.Key.transform)} '{Short(hint.Key.text)}' ({lineCount}, x {hint.Value.x:0}..{hint.Value.y:0} of {width}): " +
+                                $"{crossing} of {lines.Count} credits line(s) roll through it - {string.Join(", ", examples)}");
+                    else
+                        Note("OK", $"Credits at {width} px: no line of {lines.Count} reaches the columns of '{Short(hint.Key.text)}' ({lineCount}, x {hint.Value.x:0}..{hint.Value.y:0})");
                 }
             }
         }

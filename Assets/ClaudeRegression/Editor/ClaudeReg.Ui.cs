@@ -158,6 +158,16 @@ namespace ClaudeRegression
                     yield return Wait(MenuReady, 20, "menu ready", quiet: true);
                 }
 
+                // The credits: every line of the roll passes the skip hint's corner on its way up.
+                yield return ClickMenuCard(MainMenuAction.Credits, () => SceneLoaded(CreditsSceneName));
+                yield return Wait(() => SceneLoaded(CreditsSceneName), 60, "Credits scene loaded");
+                if (Check(_lastWaitOk, $"[{code}] Credits shown"))
+                {
+                    yield return Sleep(2.5f);
+                    yield return Shot($"credits_{code}", sizes);
+                    yield return LeaveCreditsWithAKey();
+                }
+
                 yield return Sleep(0.3f);
             }
 
