@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level2FinalCard
   m_EditorClassIdentifier: 
   setId: Level2FinalCard
-  setName: The collector
+  setName: Grand Collector
   icon: {fileID: 21300000, guid: f209d2078455486a831154514fd3ab23, type: 3}
   iconInnerShadow: {fileID: 21300000, guid: b55883e85c74415b87032ced3a9e0713, type: 3}
   backArtwork: {fileID: 2800000, guid: b6824e685e114a3786809399397fb61c, type: 3}

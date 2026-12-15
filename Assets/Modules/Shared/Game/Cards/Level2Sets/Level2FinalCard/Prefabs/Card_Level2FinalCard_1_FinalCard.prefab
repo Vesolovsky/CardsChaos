@@ -61,17 +61,17 @@ PrefabInstance:
     - target: {fileID: 2889948983044918408, guid: f8b75973dac7c5643815f055987c5279,
         type: 3}
       propertyPath: faceLuminance
-      value: 0.3984373
+      value: 0.38992915
       objectReference: {fileID: 0}
     - target: {fileID: 2889948983044918408, guid: f8b75973dac7c5643815f055987c5279,
         type: 3}
       propertyPath: inspectMetallic
-      value: 0.8216087
+      value: 0.82888865
       objectReference: {fileID: 0}
     - target: {fileID: 2889948983044918408, guid: f8b75973dac7c5643815f055987c5279,
         type: 3}
       propertyPath: inspectSmoothness
-      value: 0.49354723
+      value: 0.4955555
       objectReference: {fileID: 0}
     - target: {fileID: 3991159474994228441, guid: f8b75973dac7c5643815f055987c5279,
         type: 3}
