@@ -790,7 +790,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807662
-    m_Localized: "Kas haf\u0131zas\u0131"
+    m_Localized: "Kas haf\u0131zas\u0131 / B\xFCy\xFCk temizlik"
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807663
@@ -1970,7 +1970,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228272410320
-    m_Localized: "Koleksiyoncu"
+    m_Localized: "B\xFCy\xFCk Koleksiyoncu"
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580400
@@ -2143,6 +2143,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228278139072
     m_Localized: "Theo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228274492168
+    m_Localized: "Gelece\u011Fe d\xF6nmek i\xE7in t\u0131kla"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278607516
+    m_Localized: "Gelece\u011Fe d\xF6nmek i\xE7in <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278800868
+    m_Localized: "Mira odada h\xE2l\xE2 ortada duran t\xFCm kartlar\u0131 toplay\u0131p orta sehpan\u0131n \xFCst\xFCne b\u0131rakacak. Elindeki, alb\xFCmdeki ve kopyalar kutusundaki kartlar olduklar\u0131 yerde kal\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228275528438
+    m_Localized: "Mira buldu\u011Fu kartlar\u0131 orta sehpan\u0131n \xFCst\xFCne b\u0131rakt\u0131. Bulunan kartlar: {0}"
     m_Metadata:
       m_Items: []
   references:

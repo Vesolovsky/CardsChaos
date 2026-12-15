@@ -787,7 +787,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807662
-    m_Localized: "Mem\xF3ria muscular"
+    m_Localized: "Mem\xF3ria muscular / Limpeza geral"
     m_Metadata:
       m_Items: []
   - m_Id: 77965910271807663
@@ -1958,7 +1958,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228272410320
-    m_Localized: "O colecionador"
+    m_Localized: "Grande Colecionador"
     m_Metadata:
       m_Items: []
   - m_Id: 101266240564580400
@@ -2131,6 +2131,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228278139072
     m_Localized: "Theo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228274492168
+    m_Localized: "Clica para regressar ao futuro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278607516
+    m_Localized: "Prime <b>{0}</b> para regressar ao futuro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278800868
+    m_Localized: "A Mira vai juntar todas as cartas que ainda est\xE3o soltas pelo quarto e deix\xE1-las na mesa de centro. As cartas na tua m\xE3o, no \xE1lbum e na caixa das repetidas ficam onde est\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228275528438
+    m_Localized: "A Mira deixou as cartas que encontrou na mesa de centro. Cartas encontradas: {0}"
     m_Metadata:
       m_Items: []
   references:
