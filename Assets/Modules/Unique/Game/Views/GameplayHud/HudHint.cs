@@ -163,6 +163,7 @@ namespace Vesolovsky.Game.Views.GameplayHud
         private Func<string, string> _keyDisplayResolver;
         private bool _running;
         private bool _enabled = true;
+        private bool _teachingEnabled = true;
 
         // Whether something drawn over the HUD is asking the hint to stay out of sight. NonSerialized
         // for the same reason as the tween handles below: it is a moment, not a setting, and has no
@@ -213,6 +214,44 @@ namespace Vesolovsky.Game.Views.GameplayHud
         /// </summary>
         public void SetSuppressed(bool suppressed) => _suppressed = suppressed;
 
+        /// <summary>
+        /// Turns the teaching nudges on or off for this scene - the one-time, disable-able hints
+        /// that explain the controls: turning the camera, opening the album or the wheel, throwing,
+        /// cycling the hand, filing a duplicate. A later level turns them off, because the player
+        /// already learnt all of it in the first one.
+        ///
+        /// Everything else still plays: a letter arriving, a task finished, a card the box refuses
+        /// - those are news about this room, not lessons. Set before the first hint is raised; a
+        /// teaching hint already waiting is dropped too, so the order of the calls does not matter.
+        /// </summary>
+        public void SetTeachingEnabled(bool enabled)
+        {
+            _teachingEnabled = enabled;
+
+            if (_teachingEnabled)
+                return;
+
+            var kept = new Queue<HintDefinition>();
+            foreach (HintDefinition definition in _queue)
+            {
+                if (IsTeaching(definition))
+                    _pending.Remove(definition.Id);
+                else
+                    kept.Enqueue(definition);
+            }
+
+            _queue.Clear();
+            foreach (HintDefinition definition in kept)
+                _queue.Enqueue(definition);
+        }
+
+        /// <summary>
+        /// A hint that teaches a control: shown once, and silenced by "Show hints". The recurring
+        /// and always-on hints are the room telling the player something has happened.
+        /// </summary>
+        private static bool IsTeaching(HintDefinition definition) =>
+            definition.OneTime && definition.Disableable;
+
         // Held down here rather than by cancelling the fade, because the fade owns this alpha and two
         // things writing one value is the bug this avoids. The tween goes on running underneath and
         // takes the alpha back the moment the suppression lifts, at whatever point of its own it has
@@ -254,6 +293,12 @@ namespace Vesolovsky.Game.Views.GameplayHud
         /// </summary>
         public void Show(HintId id)
         {
+            // Raised while the scene is being torn down - the hand emptying as the room unloads,
+            // say - after this has already been destroyed. There is nothing left to show it on,
+            // and reaching for destroyCancellationToken below would throw.
+            if (this == null)
+                return;
+
             HintDefinition definition = Find(id);
             if (definition == null)
             {
@@ -264,6 +309,10 @@ namespace Vesolovsky.Game.Views.GameplayHud
             // A disable-able hint is silenced while "Show hints" is off; an always-on hint ignores
             // the setting and plays regardless.
             if (!_enabled && definition.Disableable)
+                return;
+
+            // A later level does not teach the controls again.
+            if (!_teachingEnabled && IsTeaching(definition))
                 return;
 
             if (definition.OneTime && _seen.Contains(id))
@@ -388,12 +437,22 @@ namespace Vesolovsky.Game.Views.GameplayHud
             if (_pulse.isAlive)
                 _pulse.Stop();
 
-            if (!_pulseRestCaptured)
+            // Also reached from PlayAsync's finally when the scene unloads mid-hint and the wait is
+            // cancelled. By then this object is destroyed, there is no scale left to put back, and
+            // reading its transform would throw - turning a quiet cancel into an error.
+            if (!_pulseRestCaptured || this == null)
                 return;
 
             Transform target = PulseTarget;
             if (target != null)
                 target.localScale = _pulseRestScale;
+        }
+
+        private void OnDestroy()
+        {
+            // The pulse loops forever; never leave it running on a hint that is gone.
+            if (_pulse.isAlive)
+                _pulse.Stop();
         }
 
         /// <summary>
