@@ -26,6 +26,7 @@ namespace ClaudeRegression
     /// Unity.exe -batchmode -projectPath D:\copy -logFile D:\out\unity.log
     ///           -executeMethod ClaudeRegression.ClaudeReg.Run -claudePlan pr28 -claudeOut D:\out
     ///           [-claudeTimeout 2400] [-claudeLocales en,de,ja] [-claudeRes 1920x1080,1280x800]
+    ///           [-claudeSound]   (runs are muted unless this is given)
     /// </code>
     ///
     /// No -quit: it exits by itself with 0 when every check passed, 1 when any failed, 2 when it
@@ -126,8 +127,7 @@ namespace ClaudeRegression
         [InitializeOnLoadMethod]
         private static void RemoveRedistAppId()
         {
-            if (!SessionState.GetBool(KeyActive, false)
-                && !Environment.GetCommandLineArgs().Any(a => a == "ClaudeRegression.ClaudeReg.Run"))
+            if (!InRunProcess())
                 return;
 
             // The working directory is where both RedistInstall and the Steam API look; it is the
@@ -159,6 +159,45 @@ namespace ClaudeRegression
                 }
             }
         }
+
+        /// <summary>
+        /// Runs are silent by default, because Piotr works at the same PC while they run. The
+        /// listener volume is held at zero from the first domain load of a run's process, so not even
+        /// the menu music of the first frames is heard, and the driver holds it there every tick.
+        /// Only the output is silenced: sources still play and clips still end, so nothing the game
+        /// times by its sounds changes. Nothing is saved: the volume lives in the editor process
+        /// only. -claudeSound leaves the sound on.
+        /// </summary>
+        [InitializeOnLoadMethod]
+        private static void MuteForRun()
+        {
+            if (InRunProcess())
+                HoldMute();
+        }
+
+        private static readonly bool KeepSound =
+            Environment.GetCommandLineArgs().Any(a => string.Equals(a, "-claudeSound", StringComparison.OrdinalIgnoreCase));
+
+        private static void HoldMute()
+        {
+            if (KeepSound)
+                return;
+
+            try
+            {
+                if (AudioListener.volume != 0f)
+                    AudioListener.volume = 0f;
+            }
+            catch (Exception)
+            {
+                // No audio system to silence.
+            }
+        }
+
+        /// <summary>This editor process was started for a run, or a run is under way in it.</summary>
+        private static bool InRunProcess() =>
+            SessionState.GetBool(KeyActive, false)
+            || Environment.GetCommandLineArgs().Any(a => a == "ClaudeRegression.ClaudeReg.Run");
 
         // =========================================================================================
         // Plans
@@ -252,6 +291,8 @@ namespace ClaudeRegression
 
             Note("INFO", $"Plan '{planName}': {plan.Sessions.Count} session(s): " +
                          string.Join(" | ", plan.Sessions.Select(s => s.Name)));
+            HoldMute();
+            Note("INFO", KeepSound ? "Sound on (-claudeSound)." : $"Sound muted (listener volume {AudioListener.volume}).");
 
             Application.logMessageReceivedThreaded -= OnLog;
             Hook();
@@ -333,6 +374,8 @@ namespace ClaudeRegression
                 EditorApplication.update -= Tick;
                 return;
             }
+
+            HoldMute();
 
             try
             {
