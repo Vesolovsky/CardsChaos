@@ -1966,6 +1966,158 @@ MonoBehaviour:
     m_Localized: "O colecionador"
     m_Metadata:
       m_Items: []
+  - m_Id: 101266240564580400
+    m_Localized: "Repetidas separadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580401
+    m_Localized: "Velhos tempos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580402
+    m_Localized: "Mostre o \u00E1lbum para eles"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580403
+    m_Localized: "Aquela carta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580404
+    m_Localized: "Do Theo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580405
+    m_Localized: "Ao voltar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580406
+    m_Localized: "Isso pode esperar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580407
+    m_Localized: "As primeiras p\u00E1ginas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580408
+    m_Localized: "Mais uma pergunta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580409
+    m_Localized: "Preciso te contar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580410
+    m_Localized: "Ele sabia desde o in\u00EDcio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580411
+    m_Localized: "Eu me lembro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580412
+    m_Localized: "A resposta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580413
+    m_Localized: "A \u00FAltima carta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580414
+    m_Localized: "Tudo no lugar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580415
+    m_Localized: "Grande Colecionador"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580416
+    m_Localized: "Theo,\n\nOlhei sua lista e separei tr\u00EAs das cartas que est\u00E3o faltando para voc\u00EA. Vou levar no pr\u00F3ximo encontro.\n\nA Mira tamb\u00E9m vai ganhar o envelope dela. Acho que ultimamente passo mais tempo completando as s\u00E9ries de voc\u00EAs do que as minhas.\n\nLembra da nossa primeira troca? Voc\u00EA passou metade da noite tentando me convencer de que a sua repetida dobrada era mais rara, porque ningu\u00E9m mais tinha uma dobrada daquele jeito.\n\nAinda est\u00E1 comigo. No \u00E1lbum, ela parece bem orgulhosa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580417
+    m_Localized: "Obrigado pelas repetidas. Voc\u00EA lembrou de novo do que estava me faltando.\n\nOutro dia desenterrei nossa primeira lista de cartas. Naquela \u00E9poca, a gente tinha quase a mesma quantidade. Agora, em todo encontro, todo mundo pergunta da sua cole\u00E7\u00E3o e me pede para passar coisas para voc\u00EA.\n\nSinto um pouco de falta daquelas noites em que n\u00F3s dois t\u00EDnhamos \u00E1lbuns pela metade.\n\nVou levar alguma coisa para voc\u00EA no pr\u00F3ximo encontro. Eu tamb\u00E9m devia lembrar das coisas, para variar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580418
+    m_Localized: "No \u00FAltimo encontro, seu nome foi indicado para o t\u00EDtulo de Grande Colecionador.\n\nSim, o seu. Traga finalmente aquele \u00E1lbum novo e mostre para n\u00F3s no que voc\u00EA anda trabalhando. Algumas pessoas ainda lembram que completaram as s\u00E9ries delas gra\u00E7as a voc\u00EA. Agora querem ver as suas.\n\nSei que voc\u00EA vai me responder listando todas as cartas que ainda faltam. Conhe\u00E7o essa lista. Tamb\u00E9m conhe\u00E7o um homem que consegue falar uma hora inteira sobre uma \u00FAnica ilustra\u00E7\u00E3o.\n\nVenha. Adorar\u00EDamos ouvi-lo de novo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580419
+    m_Localized: "Theo,\n\nSei o quanto voc\u00EA queria aquela carta \u00FAnica, mas quero ficar com ela. Esperei anos por ela. Agora, toda vez que abro o \u00E1lbum novo, abro justamente naquela p\u00E1gina.\n\nEspero que voc\u00EA entenda.\n\nJ\u00E1 embalei suas repetidas. Tamb\u00E9m coloquei na minha lista a s\u00E9rie que voc\u00EA est\u00E1 procurando. Vou perguntar por ela no encontro de s\u00E1bado.\n\nTomara que voc\u00EA finalmente consiga preencher aquela \u00FAltima fileira vazia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580420
+    m_Localized: "Sinto muito. N\u00E3o acredito que algu\u00E9m invadiu sua casa e espalhou suas cartas pelo apartamento inteiro.\n\nLembro de voc\u00EA me mostrando aquele \u00E1lbum novo semana passada. Se estiver faltando alguma coisa, me avise. Vou dar uma olhada nas minhas repetidas.\n\nSei quanto tempo voc\u00EA dedicou a essa cole\u00E7\u00E3o. Escreva quando se sentir pronto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580421
+    m_Localized: "Mira,\n\nQuando voltei do encontro, havia cartas por toda parte. Algu\u00E9m tinha esvaziado o \u00E1lbum e revirado as caixas de todos os c\u00F4modos.\n\nEu as reconhe\u00E7o do outro lado da sala. Aquela ganhei de voc\u00EA. Aquela outra eu cacei por dois anos. Por enquanto, \u00E9 dif\u00EDcil olhar para elas.\n\nPor favor, avise o pessoal que estou desistindo da apresenta\u00E7\u00E3o da minha cole\u00E7\u00E3o.\n\nO Theo j\u00E1 escreveu. Que bom que tenho voc\u00EAs dois. Sozinho, acho que eu simplesmente fecharia a porta e deixaria tudo como est\u00E1."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580422
+    m_Localized: "Li sua carta sobre o arrombamento. Sinto muito.\n\nAvisei o pessoal que voc\u00EA precisa de tempo. O t\u00EDtulo e a apresenta\u00E7\u00E3o da sua cole\u00E7\u00E3o podem esperar.\n\nLembro de quanto tempo voc\u00EA ficou feliz com sua primeira s\u00E9rie completa. Durante uma semana inteira, recebi de voc\u00EA novas descri\u00E7\u00F5es da mesma p\u00E1gina do \u00E1lbum.\n\nSe decidir voltar a colecionar, me escreva contando qual carta encontrou primeiro. Eu adoraria ler a hist\u00F3ria dela mais uma vez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580423
+    m_Localized: "Theo,\n\nJ\u00E1 tenho algumas p\u00E1ginas completas. Hoje at\u00E9 encontrei aquela sua repetida dobrada. Ela ainda se encaixa no mesmo lugar.\n\nAs cartas que eu tinha separado para voc\u00EA tamb\u00E9m apareceram. Vou deix\u00E1-las num envelope, como sempre.\n\nEstou tentando parar de pensar em quem fez isso. A cada mensagem, fica mais f\u00E1cil voltar ao \u00E1lbum.\n\nObrigado por escrever. Com voc\u00EA eu posso falar at\u00E9 de uma \u00FAnica carta que recolhi do ch\u00E3o, e sei que voc\u00EA vai entender."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580424
+    m_Localized: "Que bom que voc\u00EA voltou a colecionar.\n\nJ\u00E1 encontrou aquela carta \u00FAnica? Sei o quanto ela significa para voc\u00EA. N\u00E3o paro de pensar nela.\n\nTalvez ainda esteja em algum lugar no meio das outras. Eu queria que voc\u00EA tivesse certeza de que nada foi levado.\n\nComecei a responder sua \u00FAltima mensagem v\u00E1rias vezes. Voc\u00EA me agradece pelo apoio, e eu fico aqui diante de uma folha em branco.\n\nVou escrever de novo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580425
+    m_Localized: "Fui eu que invadi o seu apartamento.\n\nEu sabia que no s\u00E1bado voc\u00EA estaria no encontro. Queria roubar aquela carta \u00FAnica. Esvaziei o \u00E1lbum e depois revirei caixa por caixa, c\u00F4modo por c\u00F4modo. N\u00E3o a encontrei.\n\nEu invejava a sua cole\u00E7\u00E3o, o reconhecimento, at\u00E9 o jeito como todo mundo pede conselhos a voc\u00EA. Disse a mim mesmo que, com tantas cartas, voc\u00EA mal notaria que faltava uma.\n\nDepois, escrevi dizendo o quanto sentia muito.\n\nAp\u00F3s a sua \u00FAltima carta, em que voc\u00EA mais uma vez separou repetidas para mim, n\u00E3o consigo mais fingir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580426
+    m_Localized: "Mira,\n\nO Theo confessou o arrombamento. Ele queria tirar de mim aquela carta.\n\nLeio a primeira mensagem dele e n\u00E3o entendo como ele conseguiu escrev\u00EA-la. Contei a ele o que encontrei ao chegar em casa. Agradeci por ele ter escrito. Ele sabia desde o in\u00EDcio.\n\nOntem encontrei mais repetidas e, sem pensar, decidi que uma delas seria para ele.\n\nDevolvi a carta ao lugar. O \u00E1lbum continua fechado.\n\nJ\u00E1 n\u00E3o sei quantos dos meus amigos vinham at\u00E9 mim s\u00F3 pelas cartas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580427
+    m_Localized: "Li que foi o Theo quem invadiu o seu apartamento. Eu o conhe\u00E7o h\u00E1 anos e tamb\u00E9m mal consigo acreditar.\n\nVoc\u00EA escreveu que talvez a gente s\u00F3 te procurasse por causa das cartas.\n\nLembro da noite em que voc\u00EA passou duas horas me falando de uma s\u00E9rie que nenhum de n\u00F3s dois tinha visto. Tamb\u00E9m lembro das mensagens que voc\u00EA me mandava quando tinha mais espa\u00E7os vazios do que repetidas.\n\nEu gostava de receb\u00EA-las naquela \u00E9poca. Gosto de receb\u00EA-las agora.\n\nEscreva quando tiver vontade."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580428
+    m_Localized: "Theo,\n\nComecei esta carta v\u00E1rias vezes.\n\nDesde que voc\u00EA confessou o arrombamento, fico relembrando nossas conversas. Eu queria me lembrar delas como antes. Agora me pergunto quando voc\u00EA come\u00E7ou a contar quantas eu tinha a mais do que voc\u00EA.\n\nEstou tentando terminar a cole\u00E7\u00E3o. Por enquanto, pe\u00E7o que voc\u00EA pare de escrever e de vir aqui.\n\nGuardei o envelope com as suas repetidas. Ainda n\u00E3o sei o que vou fazer com ele."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580429
+    m_Localized: "Vou respeitar o seu pedido. Esta \u00E9 a minha \u00FAltima carta.\n\nQuando voc\u00EA separava repetidas para mim, comecei a me sentir como algu\u00E9m que sempre fica para tr\u00E1s. Tinha vergonha disso, ent\u00E3o transformava tudo em piada. E voc\u00EA continuava lembrando das s\u00E9ries que me faltavam.\n\nQuebrei algo que n\u00E3o sei como consertar.\n\nEspero que voc\u00EA termine o \u00E1lbum. Lembro o quanto voc\u00EA queria mostr\u00E1-lo a todo mundo.\n\nVoc\u00EA n\u00E3o precisa responder."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580430
+    m_Localized: "Mira,\n\nTodas as cartas voltaram para o lugar. A carta \u00FAnica tamb\u00E9m. Estava no meio das outras, como tantas vezes antes, quando eu n\u00E3o conseguia achar alguma coisa.\n\nVou ao pr\u00F3ximo encontro. Quero mostrar a cole\u00E7\u00E3o antes de encontrar outro motivo para escond\u00EA-la.\n\nColoquei a sua repetida num envelope separado. Eu lembrei.\n\nS\u00F3 uma coisa: por favor, avise o pessoal que desta vez eu mesmo vou virar as p\u00E1ginas do \u00E1lbum. Por enquanto, vai ser mais f\u00E1cil para mim."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580431
+    m_Localized: "Grande Colecionador,\n\nV\u00E1 se acostumando. No encontro de ontem, concedemos o t\u00EDtulo a voc\u00EA por unanimidade.\n\nSeu \u00E1lbum completo superou todas as expectativas. E quando voc\u00EA come\u00E7ou a falar das cartas, algumas pessoas pegaram as pr\u00F3prias s\u00E9ries e lembraram quantas delas tinham completado gra\u00E7as a voc\u00EA.\n\nLembro da sua carta depois do arrombamento. Por isso fiquei ainda mais feliz por poder ouvir de novo, ontem, a hist\u00F3ria da sua cole\u00E7\u00E3o.\n\nTenho orgulho de voc\u00EA.\n\nP.S.: Obrigada pela repetida. Ela j\u00E1 est\u00E1 no meu \u00E1lbum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580432
+    m_Localized: "Olhe em volta: h\u00E1 mais cartas para ler no apartamento."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580433
+    m_Localized: "Passou-se uma semana\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580434
+    m_Localized: "Passou-se mais uma semana\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580435
+    m_Localized: "Passaram-se alguns dias\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580436
+    m_Localized: "Passaram-se algumas semanas\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580437
+    m_Localized: "Novas cartas chegaram ao apartamento."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

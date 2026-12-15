@@ -2028,6 +2028,158 @@ MonoBehaviour:
     m_Localized: "De verzamelaar"
     m_Metadata:
       m_Items: []
+  - m_Id: 101266240564580400
+    m_Localized: "Apart gelegde dubbele"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580401
+    m_Localized: "Vroeger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580402
+    m_Localized: "Laat ze het album zien"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580403
+    m_Localized: "Die ene kaart"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580404
+    m_Localized: "Van Theo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580405
+    m_Localized: "Bij thuiskomst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580406
+    m_Localized: "Het kan wachten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580407
+    m_Localized: "De eerste pagina's"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580408
+    m_Localized: "Nog \u00E9\u00E9n vraag"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580409
+    m_Localized: "Ik moet je iets vertellen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580410
+    m_Localized: "Hij wist het al die tijd"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580411
+    m_Localized: "Ik weet het nog"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580412
+    m_Localized: "Het antwoord"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580413
+    m_Localized: "De laatste brief"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580414
+    m_Localized: "Alles op zijn plek"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580415
+    m_Localized: "Grote Verzamelaar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580416
+    m_Localized: "Theo,\n\nIk heb je lijst doorgenomen en drie van de kaarten die je mist apart gelegd. Ik neem ze mee naar de volgende bijeenkomst.\n\nMira krijgt ook haar envelop. Volgens mij ben ik de laatste tijd meer bezig met jullie series aanvullen dan met die van mezelf.\n\nWeet je nog, onze eerste ruil? Je hebt me een halve avond lang proberen te overtuigen dat jouw geknakte dubbele zeldzamer was, omdat niemand anders er een had die precies zo geknakt was.\n\nIk heb hem nog steeds. In het album ziet hij er nogal trots uit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580417
+    m_Localized: "Bedankt voor de dubbele. Je wist weer precies wat ik nog miste.\n\nLaatst heb ik onze eerste kaartenlijst opgediept. Toen hadden we er bijna evenveel. Nu vraagt iedereen op elke bijeenkomst naar jouw verzameling, en mij vragen ze om dingen aan jou door te geven.\n\nIk mis die avonden een beetje, toen we allebei nog halflege albums hadden.\n\nIk neem iets voor je mee naar de volgende bijeenkomst. Ik moet ook eens iets onthouden."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580418
+    m_Localized: "Op de laatste bijeenkomst viel jouw naam voor de titel van Grote Verzamelaar.\n\nJa, de jouwe. Neem nou eindelijk dat nieuwe album mee en laat ons zien waar je mee bezig bent. Een paar mensen weten nog dat ze dankzij jou hun series compleet kregen. Nu willen ze die van jou zien.\n\nIk weet dat je me zo gaat terugschrijven met elke kaart die je nog mist. Die lijst ken ik. Ik ken ook een man die een uur kan praten over \u00E9\u00E9n enkele illustratie.\n\nKom. We luisteren graag weer naar hem."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580419
+    m_Localized: "Theo,\n\nIk weet hoe graag je die unieke kaart zou willen hebben, maar ik wil hem houden. Ik heb er jaren op gewacht. Nu sla ik het nieuwe album elke keer precies op die pagina open.\n\nIk hoop dat je het begrijpt.\n\nJe dubbele heb ik al ingepakt. De serie die je zoekt heb ik ook op mijn lijst gezet. Zaterdag op de bijeenkomst hoor ik wat rond.\n\nIk hoop dat je die laatste lege rij eindelijk kunt vullen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580420
+    m_Localized: "Het spijt me zo. Ik kan niet geloven dat iemand bij je heeft ingebroken en je kaarten door het hele appartement heeft gestrooid.\n\nIk weet nog dat je me vorige week dat nieuwe album liet zien. Als er iets ontbreekt, laat het me weten. Dan zoek ik mijn dubbele door.\n\nIk weet hoeveel tijd je in die verzameling hebt gestoken. Schrijf maar als je eraan toe bent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580421
+    m_Localized: "Mira,\n\nToen ik terugkwam van de bijeenkomst, lagen er overal kaarten. Iemand had het album leeggehaald en in elke kamer de dozen doorzocht.\n\nIk herken ze van de andere kant van de kamer. Die heb ik van jou gekregen. Naar die daar heb ik twee jaar gezocht. Voorlopig vind ik het moeilijk om ernaar te kijken.\n\nWil je de anderen laten weten dat ik afzie van het tonen van mijn verzameling?\n\nTheo heeft al geschreven. Ik ben blij dat ik jullie allebei heb. In mijn eentje zou ik denk ik gewoon de deur dichtdoen en alles laten zoals het is."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580422
+    m_Localized: "Ik heb je brief over de inbraak gelezen. Het spijt me zo.\n\nIk heb de anderen verteld dat je tijd nodig hebt. De titel en het tonen van je verzameling kunnen wachten.\n\nIk weet nog hoe lang je blij was met je eerste volledige serie. Een hele week lang kreeg ik van jou steeds nieuwe beschrijvingen van dezelfde albumpagina.\n\nAls je weer gaat verzamelen, schrijf me dan welke kaart je als eerste vindt. Ik lees het verhaal ervan graag nog een keer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580423
+    m_Localized: "Theo,\n\nIk heb al een paar volle pagina's. Vandaag vond ik zelfs die geknakte dubbele van jou. Hij past nog steeds op dezelfde plek.\n\nDe kaarten die ik voor je apart had gelegd, zijn ook weer opgedoken. Ik stop ze zoals altijd in een envelop voor je.\n\nIk probeer niet meer te denken aan degene die dit heeft gedaan. Met elk bericht wordt het makkelijker om terug te gaan naar het album.\n\nBedankt dat je schrijft. Aan jou kan ik zelfs over \u00E9\u00E9n opgeraapte kaart vertellen, en ik weet dat je het begrijpt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580424
+    m_Localized: "Fijn dat je weer verzamelt.\n\nHeb je die unieke kaart al gevonden? Ik weet hoeveel hij voor je betekent. Ik moet er steeds aan denken.\n\nMisschien ligt hij nog ergens tussen de andere. Ik zou willen dat je zeker weet dat er niets van je is weggenomen.\n\nIk ben al een paar keer begonnen aan een antwoord op je laatste bericht. Jij bedankt me voor mijn steun, en ik zit hier voor een leeg vel.\n\nIk schrijf je nog."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580425
+    m_Localized: "Ik was het die bij je inbrak.\n\nIk wist dat je zaterdag op de bijeenkomst zou zijn. Ik wilde die unieke kaart stelen. Ik heb het album leeggehaald en daarna doos na doos, kamer na kamer doorzocht. Ik heb hem niet gevonden.\n\nIk benijdde je om je verzameling, om de erkenning, zelfs omdat iedereen jou om raad vraagt. Ik hield mezelf voor dat je met zoveel kaarten amper zou merken dat er \u00E9\u00E9n weg was.\n\nDaarna schreef ik je hoe erg ik het vond.\n\nNa je laatste brief, waarin je alweer dubbele voor me apart had gelegd, kan ik niet langer doen alsof."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580426
+    m_Localized: "Mira,\n\nTheo heeft de inbraak bekend. Hij wilde die ene kaart van me afpakken.\n\nIk lees zijn eerste bericht en begrijp niet hoe hij dat heeft kunnen schrijven. Ik heb hem verteld wat ik aantrof toen ik thuiskwam. Ik heb hem bedankt voor zijn brief. Hij wist het al die tijd.\n\nGisteren vond ik nog meer dubbele en besloot zonder nadenken dat er een voor hem zou zijn.\n\nIk heb de kaart teruggelegd. Het album ligt dicht.\n\nIk weet niet meer hoeveel van mijn vrienden alleen voor de kaarten bij me kwamen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580427
+    m_Localized: "Ik las dat Theo degene was die bij je heeft ingebroken. Ik ken hem al jaren en kan het ook nauwelijks geloven.\n\nJe schreef dat we misschien alleen voor de kaarten naar je toe kwamen.\n\nIk herinner me de avond waarop je me twee uur lang vertelde over een serie die geen van ons beiden ooit had gezien. Ik herinner me ook je brieven uit de tijd dat je meer lege plekken had dan dubbele.\n\nIk kreeg ze toen graag. Ik krijg ze nu nog steeds graag.\n\nSchrijf maar wanneer je zin hebt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580428
+    m_Localized: "Theo,\n\nIk ben een paar keer aan deze brief begonnen.\n\nSinds je de inbraak hebt bekend, ga ik steeds weer onze gesprekken na. Ik zou ze willen herinneren zoals vroeger. Nu vraag ik me af wanneer je bent begonnen te tellen hoeveel meer ik had dan jij.\n\nIk probeer de verzameling af te maken. Wil je voorlopig stoppen met schrijven en niet meer langskomen?\n\nDe envelop met je dubbele heb ik opgeborgen. Ik weet nog niet wat ik ermee ga doen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580429
+    m_Localized: "Ik respecteer je wens. Dit is mijn laatste brief.\n\nToen je kaarten voor me apart legde, begon ik me te voelen als iemand die altijd achterloopt. Ik schaamde me ervoor, dus maakte ik overal een grap van. En jij bleef onthouden welke series ik nog miste.\n\nIk heb iets kapotgemaakt waarvan ik niet weet hoe ik het moet herstellen.\n\nIk hoop dat je het album afmaakt. Ik weet nog hoe graag je het aan iedereen wilde laten zien.\n\nJe hoeft niet terug te schrijven."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580430
+    m_Localized: "Mira,\n\nAlle kaarten liggen weer op hun plek. De unieke ook. Hij lag tussen de andere, zoals al zo vaak als ik iets niet kon vinden.\n\nIk kom naar de volgende bijeenkomst. Ik wil de verzameling laten zien voordat ik een nieuwe reden vind om alles weer weg te stoppen.\n\nJouw dubbele heb ik in een aparte envelop gedaan. Ik heb eraan gedacht.\n\nNog \u00E9\u00E9n ding: wil je de anderen waarschuwen dat ik deze keer zelf de pagina's van het album omsla? Voorlopig is dat makkelijker voor me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580431
+    m_Localized: "Grote Verzamelaar,\n\nWen er maar aan. Op de bijeenkomst van gisteren hebben we je unaniem de titel toegekend.\n\nJe voltooide album overtrof alle verwachtingen. En toen je over de kaarten begon te vertellen, haalden een paar mensen hun eigen series tevoorschijn en herinnerden ze zich hoeveel daarvan ze dankzij jou hadden voltooid.\n\nIk herinner me je brief na de inbraak. Des te blijer ben ik dat ik gisteren weer naar het verhaal van je verzameling mocht luisteren.\n\nIk ben trots op je.\n\nPS Bedankt voor de dubbele. Hij zit al in mijn album."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580432
+    m_Localized: "Kijk om je heen \u2013 er liggen nog meer brieven in het appartement."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580433
+    m_Localized: "Er ging een week voorbij\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580434
+    m_Localized: "Er ging nog een week voorbij\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580435
+    m_Localized: "Er gingen een paar dagen voorbij\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580436
+    m_Localized: "Er gingen een paar weken voorbij\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580437
+    m_Localized: "Er zijn nieuwe brieven opgedoken in het appartement."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

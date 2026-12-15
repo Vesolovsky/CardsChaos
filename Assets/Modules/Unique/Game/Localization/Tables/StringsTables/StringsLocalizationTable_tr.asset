@@ -1973,6 +1973,158 @@ MonoBehaviour:
     m_Localized: "Koleksiyoncu"
     m_Metadata:
       m_Items: []
+  - m_Id: 101266240564580400
+    m_Localized: "Kenara ayr\u0131lan kopyalar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580401
+    m_Localized: "Eski g\u00FCnler"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580402
+    m_Localized: "Alb\u00FCm\u00FC onlara g\u00F6ster"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580403
+    m_Localized: "O kart"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580404
+    m_Localized: "Theo'dan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580405
+    m_Localized: "D\u00F6n\u00FCnce"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580406
+    m_Localized: "Bekleyebilir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580407
+    m_Localized: "\u0130lk sayfalar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580408
+    m_Localized: "Bir soru daha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580409
+    m_Localized: "Sana s\u00F6ylemem gerek"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580410
+    m_Localized: "Ba\u015Ftan beri biliyordu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580411
+    m_Localized: "Hat\u0131rl\u0131yorum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580412
+    m_Localized: "Cevap"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580413
+    m_Localized: "Son mektup"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580414
+    m_Localized: "Her \u015Fey yerli yerinde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580415
+    m_Localized: "B\u00FCy\u00FCk Koleksiyoncu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580416
+    m_Localized: "Theo,\n\nListene bakt\u0131m ve eksik kartlar\u0131ndan \u00FC\u00E7\u00FCn\u00FC senin i\u00E7in ay\u0131rd\u0131m. Bir sonraki bulu\u015Fmaya getiririm.\n\nMira da zarf\u0131n\u0131 alacak. Son zamanlarda kendi serilerimden \u00E7ok sizinkileri tamamlamakla u\u011Fra\u015F\u0131yorum galiba.\n\n\u0130lk takas\u0131m\u0131z\u0131 hat\u0131rl\u0131yor musun? Ak\u015Fam\u0131n yar\u0131s\u0131n\u0131, b\u00FCk\u00FClm\u00FC\u015F kopyan\u0131n daha nadir oldu\u011Funa beni ikna etmeye harcam\u0131\u015Ft\u0131n, \u00E7\u00FCnk\u00FC kimsede tam \u00F6yle b\u00FCk\u00FClm\u00FC\u015F bir tane yoktu.\n\nH\u00E2l\u00E2 bende. Alb\u00FCmde epey gururlu duruyor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580417
+    m_Localized: "Kopyalar i\u00E7in te\u015Fekk\u00FCrler. Neyin eksik oldu\u011Funu yine hat\u0131rlam\u0131\u015Fs\u0131n.\n\nGe\u00E7en g\u00FCn ilk kart listemizi buldum. O zamanlar neredeyse ayn\u0131 say\u0131da kart\u0131m\u0131z vard\u0131. \u015Eimdi her bulu\u015Fmada herkes senin koleksiyonunu soruyor, bana da sana bir \u015Feyler iletmemi rica ediyorlar.\n\n\u0130kimizin de alb\u00FCmlerinin yar\u0131 bo\u015F oldu\u011Fu o ak\u015Famlar\u0131 biraz \u00F6zl\u00FCyorum.\n\nBir sonraki bulu\u015Fmaya sana bir \u015Fey getirece\u011Fim. Bir kez de ben bir \u015Feyleri hat\u0131rlamal\u0131y\u0131m."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580418
+    m_Localized: "Son bulu\u015Fmada B\u00FCy\u00FCk Koleksiyoncu unvan\u0131 i\u00E7in senin ad\u0131n ge\u00E7ti.\n\nEvet, seninki. Art\u0131k \u015Fu yeni alb\u00FCm\u00FC getir de neyle u\u011Fra\u015Ft\u0131\u011F\u0131n\u0131 g\u00F6relim. Baz\u0131lar\u0131 serilerini senin sayende tamamlad\u0131klar\u0131n\u0131 h\u00E2l\u00E2 hat\u0131rl\u0131yor. \u015Eimdi de seninkileri g\u00F6rmek istiyorlar.\n\nBiliyorum, \u015Fimdi bana h\u00E2l\u00E2 eksik olan her kart\u0131 say\u0131p d\u00F6keceksin. O listeyi bilirim. Tek bir \u00E7izim hakk\u0131nda bir saat konu\u015Fabilen birini de bilirim.\n\nGel. Onu yeniden dinlemeyi \u00E7ok isteriz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580419
+    m_Localized: "Theo,\n\nO e\u015Fsiz kart\u0131 ne kadar istedi\u011Fini biliyorum ama onu kendimde tutmak istiyorum. Y\u0131llarca bekledim onu. Art\u0131k yeni alb\u00FCm\u00FC her a\u00E7\u0131\u015F\u0131mda tam o sayfadan a\u00E7\u0131yorum.\n\nUmar\u0131m anlars\u0131n.\n\nKopyalar\u0131n\u0131 \u00E7oktan paketledim. Arad\u0131\u011F\u0131n seriyi de listeme ekledim. Cumartesi bulu\u015Fmada sorup soru\u015Fturaca\u011F\u0131m.\n\nUmar\u0131m sonunda o son bo\u015F s\u0131ray\u0131 doldurabilirsin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580420
+    m_Localized: "\u00C7ok \u00FCzg\u00FCn\u00FCm. Birinin evine zorla girip kartlar\u0131n\u0131 b\u00FCt\u00FCn daireye sa\u00E7t\u0131\u011F\u0131na inanam\u0131yorum.\n\nDaha ge\u00E7en hafta bana o yeni alb\u00FCm\u00FC g\u00F6sterdi\u011Fini hat\u0131rl\u0131yorum. Bir \u015Fey eksikse haber ver. Kendi kopyalar\u0131ma bakar\u0131m.\n\nO koleksiyona ne kadar emek verdi\u011Fini biliyorum. Kendini haz\u0131r hissetti\u011Finde yaz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580421
+    m_Localized: "Mira,\n\nBulu\u015Fmadan d\u00F6nd\u00FC\u011F\u00FCmde kartlar her yerdeydi. Biri alb\u00FCm\u00FC bo\u015Faltm\u0131\u015F, b\u00FCt\u00FCn odalardaki kutular\u0131 kar\u0131\u015Ft\u0131rm\u0131\u015Ft\u0131.\n\nOnlar\u0131 odan\u0131n \u00F6b\u00FCr ucundan tan\u0131yorum. \u015Eunu senden alm\u0131\u015Ft\u0131m. \u015Eunun pe\u015Finde iki y\u0131l ko\u015Fmu\u015Ftum. \u015Eimdilik onlara bakmak zor geliyor.\n\nL\u00FCtfen di\u011Ferlerine koleksiyonumun g\u00F6steriminden \u00E7ekildi\u011Fimi haber ver.\n\nTheo \u00E7oktan yazd\u0131. \u0130kiniz oldu\u011Funuz i\u00E7in mutluyum. Yaln\u0131z olsam, san\u0131r\u0131m kap\u0131y\u0131 kapat\u0131p her \u015Feyi oldu\u011Fu gibi b\u0131rak\u0131rd\u0131m."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580422
+    m_Localized: "Evine h\u0131rs\u0131z girmesiyle ilgili mektubunu okudum. \u00C7ok \u00FCzg\u00FCn\u00FCm.\n\nDi\u011Ferlerine zamana ihtiyac\u0131n oldu\u011Funu s\u00F6yledim. Unvan da koleksiyonunun g\u00F6sterimi de bekleyebilir.\n\n\u0130lk tamamlad\u0131\u011F\u0131n seriye ne kadar uzun s\u00FCre sevindi\u011Fini hat\u0131rl\u0131yorum. Koca bir hafta boyunca senden ayn\u0131 alb\u00FCm sayfas\u0131n\u0131n yeni yeni tasvirlerini ald\u0131m.\n\nYeniden toplamaya karar verirsen, ilk hangi kart\u0131 buldu\u011Funu bana yaz. Onun hik\u00E2yesini bir kez daha seve seve okurum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580423
+    m_Localized: "Theo,\n\n\u015Eimdiden birka\u00E7 dolu sayfam var. Bug\u00FCn o b\u00FCk\u00FClm\u00FC\u015F kopyan\u0131 bile buldum. H\u00E2l\u00E2 ayn\u0131 yere tam oturuyor.\n\nSenin i\u00E7in ay\u0131rd\u0131\u011F\u0131m kartlar da ortaya \u00E7\u0131kt\u0131. Her zamanki gibi onlar\u0131 bir zarfa koyaca\u011F\u0131m.\n\nBunu yapan ki\u015Fiyi d\u00FC\u015F\u00FCnmeyi b\u0131rakmaya \u00E7al\u0131\u015F\u0131yorum. Her mektupla alb\u00FCme d\u00F6nmek biraz daha kolayla\u015F\u0131yor.\n\nYazd\u0131\u011F\u0131n i\u00E7in te\u015Fekk\u00FCrler. Sana yerden ald\u0131\u011F\u0131m tek bir kart\u0131 bile anlatabilirim ve anlayaca\u011F\u0131n\u0131 bilirim."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580424
+    m_Localized: "Yeniden toplamaya ba\u015Flamana sevindim.\n\nO e\u015Fsiz kart\u0131 buldun mu? Senin i\u00E7in ne kadar \u00F6nemli oldu\u011Funu biliyorum. Akl\u0131mdan \u00E7\u0131km\u0131yor.\n\nBelki h\u00E2l\u00E2 di\u011Ferlerinin aras\u0131nda bir yerdedir. Senden hi\u00E7bir \u015Feyin al\u0131nmad\u0131\u011F\u0131ndan emin olman\u0131 isterim.\n\nSon mektubuna birka\u00E7 kez cevap yazmaya ba\u015Flad\u0131m. Sen deste\u011Fim i\u00E7in te\u015Fekk\u00FCr ediyorsun, bense bo\u015F bir k\u00E2\u011F\u0131d\u0131n ba\u015F\u0131nda oturuyorum.\n\nYine yazar\u0131m."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580425
+    m_Localized: "Evine zorla giren bendim.\n\nCumartesi bulu\u015Fmada olaca\u011F\u0131n\u0131 biliyordum. O e\u015Fsiz kart\u0131 \u00E7almak istedim. Alb\u00FCm\u00FC bo\u015Faltt\u0131m, sonra kutu kutu, oda oda arad\u0131m. Bulamad\u0131m.\n\nKoleksiyonunu, g\u00F6rd\u00FC\u011F\u00FCn takdiri, hatta herkesin senden tavsiye istemesini k\u0131skand\u0131m. Bu kadar kart\u0131n aras\u0131nda birinin eksildi\u011Fini zor fark edersin diye kendimi kand\u0131rd\u0131m.\n\nSonra sana ne kadar \u00FCzg\u00FCn oldu\u011Fumu yazd\u0131m.\n\nYine benim i\u00E7in kopyalar ay\u0131rd\u0131\u011F\u0131n son mektubundan sonra art\u0131k rol yapamam."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580426
+    m_Localized: "Mira,\n\nTheo eve girdi\u011Fini itiraf etti. O tek kart\u0131 benden almak istemi\u015F.\n\n\u0130lk mektubunu okuyorum ve onu nas\u0131l yazabildi\u011Fini anlam\u0131yorum. Eve d\u00F6nd\u00FC\u011F\u00FCmde ne buldu\u011Fumu ona anlatt\u0131m. Yazd\u0131\u011F\u0131 i\u00E7in te\u015Fekk\u00FCr ettim. Ba\u015Ftan beri biliyormu\u015F.\n\nD\u00FCn ba\u015Fka kopyalar buldum ve hi\u00E7 d\u00FC\u015F\u00FCnmeden birini ona ay\u0131rmaya karar verdim.\n\nKart\u0131 geri koydum. Alb\u00FCm kapal\u0131 duruyor.\n\nArkada\u015Flar\u0131mdan ka\u00E7\u0131n\u0131n bana sadece kartlar i\u00E7in geldi\u011Fini art\u0131k bilmiyorum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580427
+    m_Localized: "Evine girenin Theo oldu\u011Funu okudum. Onu y\u0131llard\u0131r tan\u0131yorum, ben de inanmakta zorlan\u0131yorum.\n\nBelki de sana sadece kartlar i\u00E7in geldi\u011Fimizi yazm\u0131\u015Fs\u0131n.\n\n\u0130kimizin de g\u00F6rmedi\u011Fi bir seriyi bana iki saat boyunca anlatt\u0131\u011F\u0131n ak\u015Fam\u0131 hat\u0131rl\u0131yorum. Kopyalar\u0131ndan \u00E7ok bo\u015F yerin oldu\u011Fu g\u00FCnlerden kalma mektuplar\u0131n\u0131 da hat\u0131rl\u0131yorum.\n\nO zaman da onlar\u0131 almay\u0131 severdim. \u015Eimdi de seviyorum.\n\nCan\u0131n istedi\u011Finde yaz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580428
+    m_Localized: "Theo,\n\nBu mektuba birka\u00E7 kez ba\u015Flad\u0131m.\n\nEve girdi\u011Fini itiraf etti\u011Finden beri konu\u015Fmalar\u0131m\u0131z\u0131 tekrar tekrar d\u00FC\u015F\u00FCn\u00FCyorum. Onlar\u0131 eskisi gibi hat\u0131rlamak isterdim. \u015Eimdi, senden ka\u00E7 kart fazlam oldu\u011Funu ne zaman saymaya ba\u015Flad\u0131\u011F\u0131n\u0131 merak ediyorum.\n\nKoleksiyonu bitirmeye \u00E7al\u0131\u015F\u0131yorum. \u015Eimdilik l\u00FCtfen yazmay\u0131 ve gelmeyi b\u0131rak.\n\nKopyalar\u0131n\u0131n oldu\u011Fu zarf\u0131 kald\u0131rd\u0131m. Onunla ne yapaca\u011F\u0131m\u0131 hen\u00FCz bilmiyorum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580429
+    m_Localized: "\u0130ste\u011Fine sayg\u0131 duyaca\u011F\u0131m. Bu benim son mektubum.\n\nBenim i\u00E7in kart ay\u0131rd\u0131\u011F\u0131nda, kendimi hep geride kalan biri gibi hissetmeye ba\u015Flad\u0131m. Bundan utan\u0131yordum, o y\u00FCzden her \u015Feyi \u015Fakaya vurdum. Sen ise eksik serilerimi hat\u0131rlamaya devam ettin.\n\nNas\u0131l onaraca\u011F\u0131m\u0131 bilmedi\u011Fim bir \u015Feyi k\u0131rd\u0131m.\n\nUmar\u0131m alb\u00FCm\u00FC bitirirsin. Onu herkese ne kadar g\u00F6stermek istedi\u011Fini hat\u0131rl\u0131yorum.\n\nCevap yazmak zorunda de\u011Filsin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580430
+    m_Localized: "Mira,\n\nB\u00FCt\u00FCn kartlar yerine d\u00F6nd\u00FC. E\u015Fsiz olan da. Daha \u00F6nce bir \u015Feyi bulamad\u0131\u011F\u0131m pek \u00E7ok kez oldu\u011Fu gibi, di\u011Ferlerinin aras\u0131nda duruyordu.\n\nBir sonraki bulu\u015Fmaya gelece\u011Fim. Saklamak i\u00E7in yeni bir bahane bulmadan koleksiyonu g\u00F6stermek istiyorum.\n\nSenin kopyan\u0131 ayr\u0131 bir zarfa koydum. Unutmad\u0131m.\n\nSadece bir \u015Fey: l\u00FCtfen di\u011Ferlerine bu sefer alb\u00FCm\u00FCn sayfalar\u0131n\u0131 kendim \u00E7evirece\u011Fimi s\u00F6yle. \u015Eimdilik bu benim i\u00E7in daha kolay olacak."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580431
+    m_Localized: "B\u00FCy\u00FCk Koleksiyoncu,\n\nAl\u0131\u015F art\u0131k. D\u00FCnk\u00FC bulu\u015Fmada unvan\u0131 sana oy birli\u011Fiyle verdik.\n\nTamamlanm\u0131\u015F alb\u00FCm\u00FCn t\u00FCm beklentileri a\u015Ft\u0131. Kartlar\u0131 anlatmaya ba\u015Flad\u0131\u011F\u0131nda birka\u00E7 ki\u015Fi kendi serilerini \u00E7\u0131kard\u0131 ve onlar\u0131n ka\u00E7\u0131n\u0131 senin sayende tamamlad\u0131klar\u0131n\u0131 hat\u0131rlad\u0131.\n\nEvine h\u0131rs\u0131z girdikten sonra yazd\u0131\u011F\u0131n mektubu hat\u0131rl\u0131yorum. Bu y\u00FCzden d\u00FCn koleksiyonunun hik\u00E2yesini yeniden dinleyebildi\u011Fime daha da \u00E7ok sevindim.\n\nSeninle gurur duyuyorum.\n\nNot: Kopya i\u00E7in te\u015Fekk\u00FCrler. \u015Eimdiden alb\u00FCm\u00FCmde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580432
+    m_Localized: "Etraf\u0131na bak \u2013 dairede ba\u015Fka mektuplar da var."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580433
+    m_Localized: "Bir hafta ge\u00E7ti\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580434
+    m_Localized: "Bir hafta daha ge\u00E7ti\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580435
+    m_Localized: "Birka\u00E7 g\u00FCn ge\u00E7ti\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580436
+    m_Localized: "Birka\u00E7 hafta ge\u00E7ti\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 101266240564580437
+    m_Localized: "Dairede yeni mektuplar belirdi."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
