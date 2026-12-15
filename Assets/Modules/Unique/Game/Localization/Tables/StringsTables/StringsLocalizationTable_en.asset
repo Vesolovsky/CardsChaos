@@ -1827,6 +1827,18 @@ MonoBehaviour:
     m_Localized: "Auto-save is off. Do you want to save your progress before leaving?"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228275979209
+    m_Localized: "Mira Finch\n<i><size=28>~The Wandering Collector</size></i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228272017740
+    m_Localized: "The Collector"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278139072
+    m_Localized: "Theo"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

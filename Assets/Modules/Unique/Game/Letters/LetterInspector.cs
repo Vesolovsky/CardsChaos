@@ -104,7 +104,12 @@ namespace Vesolovsky.Game.Letters
             else
             {
                 LetterAuthorInfo authorInfo = _settings?.GetAuthor(letter.Author);
-                string signature = authorInfo != null && !letter.IsUnsigned ? authorInfo.DisplayName : string.Empty;
+
+                // The roster holds the English name; translated like the body, the same as the
+                // letters shelf already does with it - otherwise a translated note is signed in English.
+                string signature = authorInfo != null && !letter.IsUnsigned
+                    ? LocalizedText.Get(authorInfo.DisplayName)
+                    : string.Empty;
                 TMP_FontAsset font = authorInfo != null ? authorInfo.Font : null;
 
                 // The author's hand is the letter's character, so English keeps it. Another script

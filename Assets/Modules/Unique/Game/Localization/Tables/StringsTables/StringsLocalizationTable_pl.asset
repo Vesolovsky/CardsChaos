@@ -2243,6 +2243,18 @@ MonoBehaviour:
     m_Localized: "Autozapis jest wy\u0142\u0105czony. Czy chcesz zapisa\u0107 post\u0119p przed wyj\u015Bciem?"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228275979209
+    m_Localized: "Mira Finch\n<i><size=28>~W\u0119druj\u0105ca Kolekcjonerka</size></i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228272017740
+    m_Localized: "Kolekcjoner"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278139072
+    m_Localized: "Theo"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

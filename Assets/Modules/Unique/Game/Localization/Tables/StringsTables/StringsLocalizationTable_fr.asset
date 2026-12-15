@@ -2133,6 +2133,18 @@ MonoBehaviour:
     m_Localized: "La sauvegarde auto est d\u00E9sactiv\u00E9e. Veux-tu sauvegarder ta progression avant de partir\u00A0?"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228275979209
+    m_Localized: "Mira Finch\n<i><size=28>~La Collectionneuse errante</size></i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228272017740
+    m_Localized: "L\u00E9gende de la collection"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278139072
+    m_Localized: "Theo"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

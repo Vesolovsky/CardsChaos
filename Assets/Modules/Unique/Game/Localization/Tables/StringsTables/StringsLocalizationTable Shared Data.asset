@@ -2087,6 +2087,18 @@ MonoBehaviour:
     m_Key: ID_Pause_AutoSaveOffSaveBeforeLeaving
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228275979209
+    m_Key: ID_GameplayScene_MiraFinchTheWanderingCollector
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228272017740
+    m_Key: ID_Level2ApartmentScene_TheCollector
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278139072
+    m_Key: ID_Level2ApartmentScene_Theo
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -2051,6 +2051,18 @@ MonoBehaviour:
     m_Localized: "\u30AA\u30FC\u30C8\u30BB\u30FC\u30D6\u306F\u30AA\u30D5\u3067\u3059\u3002\u9032\u884C\u72B6\u6CC1\u3092\u30BB\u30FC\u30D6\u3057\u307E\u3059\u304B\uFF1F"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228275979209
+    m_Localized: "Mira Finch\n<i><size=28>~\u3055\u3059\u3089\u3044\u306E\u30B3\u30EC\u30AF\u30BF\u30FC</size></i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228272017740
+    m_Localized: "\u30B6\u30FB\u30B3\u30EC\u30AF\u30BF\u30FC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228278139072
+    m_Localized: "\u30C6\u30AA"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
