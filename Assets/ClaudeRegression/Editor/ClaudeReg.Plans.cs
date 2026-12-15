@@ -455,6 +455,16 @@ namespace ClaudeRegression
             IGameplayPanels panels = SceneResolve<IGameplayPanels>();
             panels?.ToggleUpgrades();
             yield return Sleep(1.5f);
+
+            UpgradesView upgrades = FindAll<UpgradesView>().FirstOrDefault(v => v.IsShown);
+            if (Check(upgrades != null, "Upgrades screen opened"))
+            {
+                string label = TextOf(GetOr<object>(upgrades, "skillPointsText", null)) ?? "(none)";
+                string digits = new string(label.Where(char.IsDigit).ToArray());
+                Check(digits == saved.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                    $"The upgrades screen shows the saved {saved} SP (label '{label}')");
+            }
+
             yield return Shot("upgrades_after_dont_save", new Vector2Int(1920, 1080));
             panels?.ToggleUpgrades();
             yield return Sleep(1f);
@@ -1099,9 +1109,12 @@ namespace ClaudeRegression
             yield return Guarded(Level1ToLevel2, "6", "Through the portal: first visit to level 2");
         }
 
-        private static IEnumerator Level1NewGame()
+        private static IEnumerator Level1NewGame() => NewGameStep("2", "level1.slot");
+
+        /// <summary>New Game in the first empty slot, Classic, into level 1; the slot goes into the bag.</summary>
+        private static IEnumerator NewGameStep(string id, string bagKey)
         {
-            BeginStep("2", "New Game in an empty slot (Classic)");
+            BeginStep(id, "New Game in an empty slot (Classic)");
             SetAutoSave(true);
 
             yield return ClickMenuCard(MainMenuAction.NewGame, () => SlotsView() != null);
@@ -1123,7 +1136,7 @@ namespace ClaudeRegression
                 yield break;
             }
 
-            SetBag("level1.slot", empty.Slot);
+            SetBag(bagKey, empty.Slot);
             Check(Click(empty.Button), $"Clicked empty slot {empty.Slot}");
             yield return Wait(() => Get(view, "_page").ToString() == "Modes" && !GetOr(view, "_pageTransition", true), 10, "modes page");
             yield return Shot("new_game_modes");

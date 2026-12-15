@@ -183,6 +183,8 @@ namespace ClaudeRegression
                 yield break;
             }
 
+            PrepareInputForTests();
+
             ISteamService steam = ProjectContainer.TryResolve<ISteamService>();
             bool steamUp = steam != null && steam.IsInitialized;
             if (!Check(!steamUp, $"Steam is NOT initialized (service {(steam == null ? "unbound" : "bound")})"))
@@ -671,6 +673,61 @@ namespace ClaudeRegression
         // =========================================================================================
 
         private static Keyboard _keyboard;
+        private static Mouse _mouse;
+
+        /// <summary>
+        /// Batchmode has no focused game view, and by default the Input System then keeps keyboard
+        /// and mouse events away from the game (and resets "background" devices). For the length of
+        /// this play session an in-memory copy of the settings routes every device to the game;
+        /// nothing is written to the project, and the next domain reload reads the asset again.
+        /// </summary>
+        private static void PrepareInputForTests()
+        {
+            try
+            {
+                InputSettings current = InputSystem.settings;
+                if (current == null)
+                    return;
+
+                if (current.editorInputBehaviorInPlayMode == InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView
+                    && current.backgroundBehavior == InputSettings.BackgroundBehavior.IgnoreFocus)
+                    return;
+
+                InputSettings copy = Object.Instantiate(current);
+                copy.name = "ClaudeRegInputSettings (in memory only)";
+                copy.hideFlags = HideFlags.DontSave;
+                copy.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+                copy.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+                InputSystem.settings = copy;
+                Note("INFO", $"Input routed to the game without a focused game view (was {current.editorInputBehaviorInPlayMode}, {current.backgroundBehavior}); " +
+                             $"devices: {string.Join(", ", InputSystem.devices.Select(d => d.layout))}");
+            }
+            catch (Exception e)
+            {
+                Note("INFO", $"(could not adjust the input settings: {e.GetType().Name}: {e.Message})");
+            }
+        }
+
+        /// <summary>The mouse the game reads (a virtual one is added when batchmode has none).</summary>
+        private static Mouse TestMouse()
+        {
+            if (_mouse == null || !_mouse.added)
+                _mouse = Mouse.current ?? InputSystem.AddDevice<Mouse>();
+
+            if (Mouse.current != _mouse)
+                _mouse.MakeCurrent();
+
+            return _mouse;
+        }
+
+        private static void QueueMouse(Vector2 position, bool leftDown)
+        {
+            Mouse mouse = TestMouse();
+            var state = new MouseState { position = position };
+            if (leftDown)
+                state = state.WithButton(MouseButton.Left);
+            InputSystem.QueueStateEvent(mouse, state);
+        }
 
         private static IEnumerator PressKey(Key key)
         {

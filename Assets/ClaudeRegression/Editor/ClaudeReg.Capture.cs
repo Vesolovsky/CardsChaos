@@ -217,6 +217,7 @@ namespace ClaudeRegression
 
                         Relayout(roots);
                         MeasureLabels(roots, width, height, fit);
+                        FindOverlappingLabels(roots, fit);
 
                         uiCam.backgroundColor = new Color(0f, 0f, 0f, 0f);
                         uiCam.Render();
@@ -400,6 +401,84 @@ namespace ClaudeRegression
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Lists pairs of visible labels whose drawn text overlaps on the screen ("teksty na siebie
+        /// nachodzą"). Measured on the glyphs actually drawn, not on the boxes, so two labels whose
+        /// boxes overlap by design but whose words do not are left alone. Rotated labels (the menu's
+        /// fanned cards lie over one another on purpose) and a label over its own copy (a shadow)
+        /// are skipped.
+        /// </summary>
+        private static void FindOverlappingLabels(List<Canvas> roots, List<string> fit)
+        {
+            foreach (Canvas root in roots)
+            {
+                Camera cam = root.worldCamera;
+                var drawn = new List<KeyValuePair<TMP_Text, Rect>>();
+
+                foreach (TMP_Text text in root.GetComponentsInChildren<TMP_Text>(false))
+                {
+                    if (string.IsNullOrWhiteSpace(text.text) || !IsVisible(text) || !IsUnmasked(text))
+                        continue;
+
+                    if (text.textInfo == null || text.textInfo.characterCount == 0)
+                        continue;
+
+                    float tilt = Mathf.Abs(Mathf.DeltaAngle(0f, text.rectTransform.eulerAngles.z));
+                    if (tilt > 2f)
+                        continue;
+
+                    Bounds b = text.textBounds;
+                    if (b.size.x <= 0.01f || b.size.y <= 0.01f)
+                        continue;
+
+                    Vector2 a = RectTransformUtility.WorldToScreenPoint(cam, text.rectTransform.TransformPoint(b.min));
+                    Vector2 c = RectTransformUtility.WorldToScreenPoint(cam, text.rectTransform.TransformPoint(b.max));
+                    Rect rect = Rect.MinMaxRect(Mathf.Min(a.x, c.x), Mathf.Min(a.y, c.y), Mathf.Max(a.x, c.x), Mathf.Max(a.y, c.y));
+                    if (rect.width * rect.height < 20f)
+                        continue;
+
+                    drawn.Add(new KeyValuePair<TMP_Text, Rect>(text, rect));
+                }
+
+                for (int i = 0; i < drawn.Count; i++)
+                {
+                    for (int j = i + 1; j < drawn.Count; j++)
+                    {
+                        TMP_Text t1 = drawn[i].Key;
+                        TMP_Text t2 = drawn[j].Key;
+                        Rect r1 = drawn[i].Value;
+                        Rect r2 = drawn[j].Value;
+
+                        if (!r1.Overlaps(r2))
+                            continue;
+
+                        if (t1.transform.IsChildOf(t2.transform) || t2.transform.IsChildOf(t1.transform))
+                            continue;
+
+                        float w = Mathf.Min(r1.xMax, r2.xMax) - Mathf.Max(r1.xMin, r2.xMin);
+                        float h = Mathf.Min(r1.yMax, r2.yMax) - Mathf.Max(r1.yMin, r2.yMin);
+                        float overlap = w * h;
+                        float smaller = Mathf.Min(r1.width * r1.height, r2.width * r2.height);
+                        if (overlap < 40f || overlap < 0.15f * smaller)
+                            continue;
+
+                        // The same words drawn twice in one place: a shadow or outline copy.
+                        if (t1.text == t2.text && Vector2.Distance(r1.center, r2.center) < 6f)
+                            continue;
+
+                        fit.Add($"OVERLAP {PathOf(t1.transform)} '{Short(t1.text)}' and {PathOf(t2.transform)} '{Short(t2.text)}' " +
+                                $"({overlap:0} px², {100f * overlap / Mathf.Max(1f, smaller):0}% of the smaller)");
+                    }
+                }
+            }
+        }
+
+        private static string Short(string s)
+        {
+            s = (s ?? string.Empty).Replace("\n", "\\n");
+            return s.Length > 50 ? s.Substring(0, 50) + "..." : s;
         }
 
         // A label inside a scroll view that is scrolled out of sight is not on the screen.
