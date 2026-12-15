@@ -20,5 +20,5 @@ MonoBehaviour:
   unlockedBy: {fileID: 0}
   kind: 4
   levels:
-  - cost: 13
+  - cost: 20
     value: 1
