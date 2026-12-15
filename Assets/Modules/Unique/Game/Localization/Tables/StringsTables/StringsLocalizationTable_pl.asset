@@ -2140,7 +2140,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012746
-    m_Localized: "Pami\u0119\u0107 mi\u0119\u015bniowa dzia\u0142a o 2 sekundy d\u0142u\u017cej"
+    m_Localized: "Czas odnowienia Wielkich porz\u0105dk\u00f3w kr\u00f3tszy o 20%"
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012747
@@ -2177,6 +2177,46 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228273012755
     m_Localized: "Kop g\u0142\u0119biej"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012756
+    m_Localized: "Wielkie porz\u0105dki"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012757
+    m_Localized: "Wysy\u0142a od razu do {0} duplikat\u00f3w z r\u0119ki do pude\u0142ka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012758
+    m_Localized: "Wielkie porz\u0105dki {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012759
+    m_Localized: "Wielkie porz\u0105dki gotowe <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012760
+    m_Localized: "G\u0142\u0119bokie kieszenie I"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012761
+    m_Localized: "G\u0142\u0119bokie kieszenie II"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012762
+    m_Localized: "G\u0142\u0119bokie kieszenie III"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012763
+    m_Localized: "G\u0142\u0119bokie kieszenie IV"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012764
+    m_Localized: "G\u0142\u0119bokie kieszenie V"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012765
+    m_Localized: "Mo\u017cesz trzyma\u0107 o jedn\u0105 kart\u0119 wi\u0119cej"
     m_Metadata:
       m_Items: []
   references:

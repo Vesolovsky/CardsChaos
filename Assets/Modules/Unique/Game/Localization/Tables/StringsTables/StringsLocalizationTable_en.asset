@@ -1728,7 +1728,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012746
-    m_Localized: "Muscle Memory lasts 2 seconds longer"
+    m_Localized: "Clean Sweep's cooldown is 20% shorter"
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012747
@@ -1765,6 +1765,46 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228273012755
     m_Localized: "Dig deeper"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012756
+    m_Localized: "Clean sweep"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012757
+    m_Localized: "Sends up to {0} duplicates from your hand to the box at once"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012758
+    m_Localized: "Clean sweep {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012759
+    m_Localized: "Clean Sweep is ready <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012760
+    m_Localized: "Deep pockets I"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012761
+    m_Localized: "Deep pockets II"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012762
+    m_Localized: "Deep pockets III"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012763
+    m_Localized: "Deep pockets IV"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012764
+    m_Localized: "Deep pockets V"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012765
+    m_Localized: "Hold one more card at once"
     m_Metadata:
       m_Items: []
   references:

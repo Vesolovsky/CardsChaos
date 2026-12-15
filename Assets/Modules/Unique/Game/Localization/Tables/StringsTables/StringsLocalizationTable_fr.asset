@@ -1878,7 +1878,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012746
-    m_Localized: "M\u00e9moire musculaire dure 2 secondes de plus"
+    m_Localized: "Le temps de recharge du grand m\u00e9nage est r\u00e9duit de 20 %"
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012747
@@ -1915,6 +1915,46 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228273012755
     m_Localized: "Creuser plus profond"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012756
+    m_Localized: "Grand m\u00e9nage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012757
+    m_Localized: "Envoie d'un coup jusqu'\u00e0 {0} doublons de ta main dans la bo\u00eete"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012758
+    m_Localized: "Grand m\u00e9nage {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012759
+    m_Localized: "Le grand m\u00e9nage est pr\u00eat <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012760
+    m_Localized: "Poches profondes I"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012761
+    m_Localized: "Poches profondes II"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012762
+    m_Localized: "Poches profondes III"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012763
+    m_Localized: "Poches profondes IV"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012764
+    m_Localized: "Poches profondes V"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012765
+    m_Localized: "Tu peux tenir une carte de plus \u00e0 la fois"
     m_Metadata:
       m_Items: []
   references:

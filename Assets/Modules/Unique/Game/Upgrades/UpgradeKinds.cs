@@ -120,15 +120,21 @@ namespace Vesolovsky.Game.Upgrades
         SmartAlbumOpenCooldownReduction,
 
         /// <summary>
-        /// Muscle Memory's spell lasts longer by the definition's value, in seconds. Read live
-        /// each time the spell is cast.
+        /// Muscle Memory's cooldown - Clean Sweep's, in level 2 - is cut by the definition's
+        /// value, a fraction.
         /// </summary>
-        MuscleMemoryDurationBonus,
+        MuscleMemoryCooldownReduction,
 
         /// <summary>
         /// The fog's clear circle grows by the definition's value, in world units, on top of
         /// whatever Wider Vision gives. Levitate's reach follows, since it ends where the fog does.
         /// </summary>
         SightRadiusBonus,
+
+        /// <summary>
+        /// The hand holds more cards by the definition's value, on top of Extra Card Slot. Level
+        /// 2's duplicate tasks hand these out one slot at a time.
+        /// </summary>
+        HandSlotBonus,
     }
 }

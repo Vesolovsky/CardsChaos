@@ -1878,7 +1878,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012746
-    m_Localized: "Kas haf\u0131zas\u0131 2 saniye daha uzun s\u00fcrer"
+    m_Localized: "B\u00fcy\u00fck temizli\u011fin bekleme s\u00fcresi %20 daha k\u0131sa"
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012747
@@ -1915,6 +1915,46 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228273012755
     m_Localized: "Daha derine kaz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012756
+    m_Localized: "B\u00fcy\u00fck temizlik"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012757
+    m_Localized: "Elindeki en fazla {0} kopyay\u0131 tek seferde kutuya g\u00f6nderir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012758
+    m_Localized: "B\u00fcy\u00fck temizlik {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012759
+    m_Localized: "B\u00fcy\u00fck temizlik haz\u0131r <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012760
+    m_Localized: "Derin cepler I"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012761
+    m_Localized: "Derin cepler II"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012762
+    m_Localized: "Derin cepler III"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012763
+    m_Localized: "Derin cepler IV"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012764
+    m_Localized: "Derin cepler V"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012765
+    m_Localized: "Ayn\u0131 anda bir kart daha tutabilirsin"
     m_Metadata:
       m_Items: []
   references:

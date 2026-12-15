@@ -1860,7 +1860,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012746
-    m_Localized: "Memoria muscular dura 2 segundos m\u00e1s"
+    m_Localized: "El tiempo de recarga de Limpieza a fondo es un 20 % menor"
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012747
@@ -1897,6 +1897,46 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228273012755
     m_Localized: "Cavar m\u00e1s hondo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012756
+    m_Localized: "Limpieza a fondo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012757
+    m_Localized: "Env\u00eda al instante hasta {0} duplicados de tu mano a la caja"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012758
+    m_Localized: "Limpieza a fondo {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012759
+    m_Localized: "La limpieza a fondo est\u00e1 lista <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012760
+    m_Localized: "Bolsillos profundos I"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012761
+    m_Localized: "Bolsillos profundos II"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012762
+    m_Localized: "Bolsillos profundos III"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012763
+    m_Localized: "Bolsillos profundos IV"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012764
+    m_Localized: "Bolsillos profundos V"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012765
+    m_Localized: "Puedes llevar una carta m\u00e1s a la vez"
     m_Metadata:
       m_Items: []
   references:

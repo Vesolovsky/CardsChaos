@@ -1869,7 +1869,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012746
-    m_Localized: "Muskelged\u00e4chtnis h\u00e4lt 2 Sekunden l\u00e4nger an"
+    m_Localized: "Abklingzeit des Gro\u00dfputzes um 20 % k\u00fcrzer"
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012747
@@ -1906,6 +1906,46 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228273012755
     m_Localized: "Tiefer graben"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012756
+    m_Localized: "Gro\u00dfputz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012757
+    m_Localized: "Schickt bis zu {0} Duplikate aus deiner Hand sofort in die Kiste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012758
+    m_Localized: "Gro\u00dfputz {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012759
+    m_Localized: "Gro\u00dfputz ist bereit <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012760
+    m_Localized: "Tiefe Taschen I"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012761
+    m_Localized: "Tiefe Taschen II"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012762
+    m_Localized: "Tiefe Taschen III"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012763
+    m_Localized: "Tiefe Taschen IV"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012764
+    m_Localized: "Tiefe Taschen V"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012765
+    m_Localized: "Du kannst eine Karte mehr gleichzeitig halten"
     m_Metadata:
       m_Items: []
   references:

@@ -1984,7 +1984,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012746
-    m_Key: ID_Seasoned_MuscleMemoryLasts2Seconds
+    m_Key: ID_Seasoned_CleanSweepSCooldownIs20
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012747
@@ -2021,6 +2021,46 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228273012755
     m_Key: ID_DigDeeper_DigDeeper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012756
+    m_Key: ID_CleanSweep_CleanSweep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012757
+    m_Key: ID_CleanSweep_SendsUpToDuplicatesFrom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012758
+    m_Key: ID_CleanSweep_CleanSweep1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012759
+    m_Key: ID_CleanSweep_CleanSweepIsReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012760
+    m_Key: ID_DeepPockets1_DeepPocketsI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012761
+    m_Key: ID_DeepPockets2_DeepPocketsII
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012762
+    m_Key: ID_DeepPockets3_DeepPocketsIII
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012763
+    m_Key: ID_DeepPockets4_DeepPocketsIV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012764
+    m_Key: ID_DeepPockets5_DeepPocketsV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012765
+    m_Key: ID_DeepPockets_HoldOneMoreCardAt
     m_Metadata:
       m_Items: []
   m_Metadata:

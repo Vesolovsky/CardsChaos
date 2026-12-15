@@ -45,6 +45,13 @@ namespace Vesolovsky.Game.Services.Upgrades
         {
             _upgrades = upgrades;
             _catalog = catalog;
+
+            // The level's own Wider Vision when its catalog has one - level 2 sells its own, at
+            // its own prices - and the one assigned here otherwise.
+            PermanentUpgradeDefinition fromCatalog =
+                catalog != null ? catalog.FindPermanent(PermanentUpgradeKind.WiderVision) : null;
+            if (fromCatalog != null)
+                definition = fromCatalog;
             _upgrades.Changed += OnChanged;
         }
 

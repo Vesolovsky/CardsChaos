@@ -52,6 +52,10 @@ namespace Vesolovsky.Game.Services.Skills
                 case SkillId.SmartAlbumOpen:
                     multiplier *= Reduction(OneTimeUpgradeKind.SmartAlbumOpenCooldownReduction);
                     break;
+
+                case SkillId.MuscleMemory:
+                    multiplier *= Reduction(OneTimeUpgradeKind.MuscleMemoryCooldownReduction);
+                    break;
             }
 
             return multiplier;

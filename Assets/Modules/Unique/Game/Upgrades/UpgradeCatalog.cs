@@ -16,6 +16,15 @@ namespace Vesolovsky.Game.Upgrades
         [SerializeField] private List<SkillDefinition> skills = new List<SkillDefinition>();
         [SerializeField] private List<OneTimeUpgradeDefinition> oneTimes = new List<OneTimeUpgradeDefinition>();
 
+        [Tooltip("Permanent upgrades this level does not sell but carries over, at the level the " +
+                 "player bought them to in the level before. Level 2 takes Move Speed and Extra " +
+                 "Card Slot this way. Not shown in the shop.")]
+        [SerializeField] private List<PermanentUpgradeDefinition> carriedOver = new List<PermanentUpgradeDefinition>();
+
+        [Tooltip("Level 1's catalog only: the catalog level 2 plays with. Empty means level 2 uses " +
+                 "this one as well.")]
+        [SerializeField] private UpgradeCatalog level2;
+
         // NonSerialized for the same reason CardCatalog guards its cache: Unity keeps private
         // serializable fields across domain reloads, so a lookup built in edit mode would leak
         // into play mode.
@@ -26,6 +35,20 @@ namespace Vesolovsky.Game.Upgrades
         public IReadOnlyList<SkillDefinition> Skills => skills;
 
         public IReadOnlyList<OneTimeUpgradeDefinition> OneTimes => oneTimes;
+
+        /// <summary>See the field's tooltip: permanents read from the level before, never sold here.</summary>
+        public IReadOnlyList<PermanentUpgradeDefinition> CarriedOver => carriedOver;
+
+        /// <summary>
+        /// The catalog a level plays with: level 2's own when one is set, this one otherwise - and
+        /// for anything that is not a level, such as the main menu.
+        /// </summary>
+        public UpgradeCatalog ForLevel(int level) =>
+            level == 2 && level2 != null ? level2 : this;
+
+        /// <summary>Whether <paramref name="definition"/> is carried over rather than sold here.</summary>
+        public bool IsCarriedOver(UpgradeDefinition definition) =>
+            definition is PermanentUpgradeDefinition permanent && carriedOver.Contains(permanent);
 
         /// <summary>The definition with the given save id, or null when nothing matches.</summary>
         public UpgradeDefinition FindById(string id)
@@ -40,6 +63,13 @@ namespace Vesolovsky.Game.Upgrades
         public PermanentUpgradeDefinition FindPermanent(PermanentUpgradeKind kind)
         {
             foreach (PermanentUpgradeDefinition def in permanents)
+            {
+                if (def != null && def.Kind == kind)
+                    return def;
+            }
+
+            // A carried-over permanent still drives its effect here; it is only not for sale.
+            foreach (PermanentUpgradeDefinition def in carriedOver)
             {
                 if (def != null && def.Kind == kind)
                     return def;
@@ -126,6 +156,7 @@ namespace Vesolovsky.Game.Upgrades
             var lookup = new Dictionary<string, UpgradeDefinition>();
 
             AddAll(lookup, permanents);
+            AddAll(lookup, carriedOver);
             AddAll(lookup, skills);
             AddAll(lookup, oneTimes);
 

@@ -107,6 +107,14 @@ namespace Vesolovsky.Game.Views
         string GetSkillKeyDisplay(SkillId id);
 
         /// <summary>
+        /// The HUD text this level's definition of the skill asks for in place of the button's own
+        /// - its hover text, or with <paramref name="ready"/> its ready announcement - or
+        /// <paramref name="fallback"/> when it asks for none. Lets level 2 put Clean Sweep on
+        /// Muscle Memory's button.
+        /// </summary>
+        string GetSkillHudFormat(SkillId id, bool ready, string fallback);
+
+        /// <summary>
         /// Whether the skill's HUD button should pulse to say now is a good moment to use it. Only
         /// Levitate does: it returns true while the skill is ready and set-mates of the selected
         /// card are nearby. Cheap to poll every frame.

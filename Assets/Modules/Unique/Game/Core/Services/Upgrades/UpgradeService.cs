@@ -59,6 +59,11 @@ namespace Vesolovsky.Game.Services.Upgrades
             if (definition.IsTaskUnlocked)
                 return IsUnlockedByTask(definition.UnlockedBy) ? 1 : 0;
 
+            // Carried over from the level before (level 2's Move Speed and Extra Card Slot): the
+            // level the player bought it to there, read from that level's part of the save.
+            if (_catalog != null && _catalog.IsCarriedOver(definition))
+                return CarriedLevel(definition);
+
             Dictionary<string, int> levels = Save?.UpgradeLevels;
             return levels != null && levels.TryGetValue(definition.Id, out int level) ? level : 0;
         }
@@ -71,6 +76,10 @@ namespace Vesolovsky.Game.Services.Upgrades
             // Earned, not bought: there is no level to buy at any price, and the shop does not list
             // it. Guarded here as well so a stale row or a cheat cannot spend points on nothing.
             if (definition.IsTaskUnlocked)
+                return false;
+
+            // Not sold in this level; it is bought in the level it is carried over from.
+            if (_catalog != null && _catalog.IsCarriedOver(definition))
                 return false;
 
             int level = GetLevel(definition);
@@ -136,6 +145,27 @@ namespace Vesolovsky.Game.Services.Upgrades
         }
 
         public void Refresh() => Changed?.Invoke(null);
+
+        /// <summary>
+        /// The level <paramref name="definition"/> was bought to in the level before this one,
+        /// clamped to what the definition has. 0 in level 1 or when that level never bought it.
+        /// </summary>
+        private int CarriedLevel(LeveledUpgradeDefinition definition)
+        {
+            GameSave save = Save;
+            if (save?.Levels == null)
+                return 0;
+
+            int previous = GameLevels.Of(save) - 1;
+            if (!save.Levels.TryGetValue(previous, out LevelProgress progress)
+                || progress?.UpgradeLevels == null
+                || !progress.UpgradeLevels.TryGetValue(definition.Id, out int level))
+            {
+                return 0;
+            }
+
+            return Mathf.Clamp(level, 0, definition.MaxLevel);
+        }
 
         /// <summary>
         /// Whether a task-unlocked upgrade's task - or another task handing out the same unlock -

@@ -1933,7 +1933,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012746
-    m_Localized: "Spiergeheugen duurt 2 seconden langer"
+    m_Localized: "De wachttijd van Grote schoonmaak is 20% korter"
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012747
@@ -1970,6 +1970,46 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228273012755
     m_Localized: "Dieper graven"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012756
+    m_Localized: "Grote schoonmaak"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012757
+    m_Localized: "Stuurt tot {0} dubbele kaarten uit je hand in \u00e9\u00e9n keer naar de doos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012758
+    m_Localized: "Grote schoonmaak {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012759
+    m_Localized: "Grote schoonmaak is klaar <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012760
+    m_Localized: "Diepe zakken I"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012761
+    m_Localized: "Diepe zakken II"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012762
+    m_Localized: "Diepe zakken III"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012763
+    m_Localized: "Diepe zakken IV"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012764
+    m_Localized: "Diepe zakken V"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012765
+    m_Localized: "Je kunt \u00e9\u00e9n kaart meer tegelijk vasthouden"
     m_Metadata:
       m_Items: []
   references:

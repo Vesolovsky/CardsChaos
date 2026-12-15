@@ -1,7 +1,7 @@
 using UnityEngine;
 using Vesolovsky.Core.Audio;
 using Vesolovsky.Core.Services;
-using Vesolovsky.Game.Services.Upgrades;
+using CardsChaos.Cards;
 using Vesolovsky.Game.Upgrades;
 using Zenject;
 
@@ -20,25 +20,32 @@ namespace Vesolovsky.Game.Services.Skills
     ///
     /// Every level lengthens the window and shortens the wait behind it, so the two numbers a level
     /// carries are its seconds active (the definition's value) and its cooldown.
+    ///
+    /// Level 2 puts Clean Sweep on the same button - a definition with
+    /// <see cref="SkillDefinition.FiresInstantly"/> set. It opens no window: it sends up to the
+    /// level's value of spares from the hand straight to the box.
     /// </summary>
     public class MuscleMemorySkill : ISkillHandler, ITimedSkill
     {
         private readonly IWorldInteractionLock _worldLock;
         private readonly IAudioService _audioService;
-        private readonly IUpgradeService _upgrades;
-        private readonly UpgradeCatalog _catalog;
+        private readonly CardHand _hand;
+
+        // Lazy because the duplicate service reads the skill service, which is built from the
+        // handlers - this one included. Only Clean Sweep needs it, and only once it is used.
+        private readonly LazyInject<IDuplicateCards> _duplicates;
 
         [Inject]
         public MuscleMemorySkill(
             IWorldInteractionLock worldLock,
             IAudioService audioService,
-            IUpgradeService upgrades,
-            UpgradeCatalog catalog)
+            CardHand hand,
+            LazyInject<IDuplicateCards> duplicates)
         {
             _worldLock = worldLock;
             _audioService = audioService;
-            _upgrades = upgrades;
-            _catalog = catalog;
+            _hand = hand;
+            _duplicates = duplicates;
         }
 
         public SkillId Id => SkillId.MuscleMemory;
@@ -50,6 +57,9 @@ namespace Vesolovsky.Game.Services.Skills
 
         public bool Activate(SkillDefinition definition, int level)
         {
+            if (definition != null && definition.FiresInstantly)
+                return SweepHand(definition, level);
+
             _audioService?.Play(AudioSFXKey.SkillMuscleMemory);
 
             // Always a real cast: the window opens whether or not the player is holding a spare
@@ -57,19 +67,32 @@ namespace Vesolovsky.Game.Services.Skills
             return true;
         }
 
-        /// <summary>
-        /// The level's seconds, plus whatever the claimed duration rewards ("Seasoned") add.
-        /// </summary>
         public float GetActiveDuration(SkillDefinition definition, int level)
         {
-            if (definition == null)
+            // Clean Sweep is over the moment it fires; there is no window to keep open.
+            if (definition == null || definition.FiresInstantly)
                 return 0f;
 
-            float bonus = _upgrades != null
-                ? _upgrades.SumUnlocked(_catalog, OneTimeUpgradeKind.MuscleMemoryDurationBonus)
-                : 0f;
+            return definition.GetValue(level);
+        }
 
-            return definition.GetValue(level) + Mathf.Max(0f, bonus);
+        /// <summary>
+        /// Level 2's Clean Sweep: up to the level's value of spares in hand go to the box at once.
+        /// A hand with no spare in it - or a box with no room - is not a cast, so no cooldown is
+        /// spent on nothing.
+        /// </summary>
+        private bool SweepHand(SkillDefinition definition, int level)
+        {
+            IDuplicateCards duplicates = _duplicates?.Value;
+            if (duplicates == null || _hand == null)
+                return false;
+
+            int max = Mathf.Max(1, Mathf.RoundToInt(definition.GetValue(level)));
+            if (duplicates.StoreSparesFromHand(_hand, max) <= 0)
+                return false;
+
+            _audioService?.Play(AudioSFXKey.SkillMuscleMemory);
+            return true;
         }
     }
 }

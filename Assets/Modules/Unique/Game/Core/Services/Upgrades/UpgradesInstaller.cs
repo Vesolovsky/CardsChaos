@@ -40,7 +40,14 @@ namespace Vesolovsky.Game.Services.Upgrades
             if (levitateSettings == null)
                 Debug.LogError($"[{nameof(UpgradesInstaller)}] No {nameof(LevitateSettings)} assigned.", this);
 
-            Container.Bind<UpgradeCatalog>().FromInstance(catalog).AsSingle();
+            // Each level sells its own upgrades: the catalog assigned here is level 1's, and it
+            // names level 2's. Picked by the scene this context lives in, so neither scene needs a
+            // reference of its own.
+            UpgradeCatalog levelCatalog = catalog != null
+                ? catalog.ForLevel(GameLevels.OfScene(gameObject.scene.name))
+                : null;
+
+            Container.Bind<UpgradeCatalog>().FromInstance(levelCatalog).AsSingle();
             Container.Bind<LevitateSettings>().FromInstance(levitateSettings).AsSingle();
 
             // Collection progress before the service that reads it - and NonLazy, because it has to

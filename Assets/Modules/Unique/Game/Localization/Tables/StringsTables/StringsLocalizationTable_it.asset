@@ -1885,7 +1885,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012746
-    m_Localized: "Memoria muscolare dura 2 secondi in pi\u00f9"
+    m_Localized: "Il tempo di ricarica di Pulizia generale \u00e8 pi\u00f9 corto del 20%"
     m_Metadata:
       m_Items: []
   - m_Id: 112265228273012747
@@ -1922,6 +1922,46 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 112265228273012755
     m_Localized: "Scavare pi\u00f9 a fondo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012756
+    m_Localized: "Pulizia generale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012757
+    m_Localized: "Manda subito fino a {0} doppioni dalla tua mano nella scatola"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012758
+    m_Localized: "Pulizia generale {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012759
+    m_Localized: "La pulizia generale \u00e8 pronta <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012760
+    m_Localized: "Tasche profonde I"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012761
+    m_Localized: "Tasche profonde II"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012762
+    m_Localized: "Tasche profonde III"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012763
+    m_Localized: "Tasche profonde IV"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012764
+    m_Localized: "Tasche profonde V"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012765
+    m_Localized: "Puoi tenere una carta in pi\u00f9 alla volta"
     m_Metadata:
       m_Items: []
   references:

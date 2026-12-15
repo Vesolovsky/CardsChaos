@@ -43,5 +43,12 @@ namespace CardsChaos.Cards
         /// the card is left in hand for the ordinary throw to deal with.
         /// </summary>
         bool TryAutoStore(CardHand hand, Card card);
+
+        /// <summary>
+        /// Sends up to <paramref name="max"/> spares in hand straight to the duplicate box, each the
+        /// long way in, as long as the box has room. Returns how many went. Used by level 2's
+        /// Clean Sweep, which files the spares on the spot rather than opening a throwing window.
+        /// </summary>
+        int StoreSparesFromHand(CardHand hand, int max);
     }
 }
