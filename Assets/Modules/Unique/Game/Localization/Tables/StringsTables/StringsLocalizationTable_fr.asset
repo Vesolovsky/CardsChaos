@@ -2154,11 +2154,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228278800868
-    m_Localized: "Mira va rassembler toutes les cartes qui tra\xEEnent encore dans la pi\xE8ce et les laisser sur la table basse. Les cartes dans ta main, dans l'album et dans la bo\xEEte \xE0 doublons restent o\xF9 elles sont."
+    m_Localized: "Mira va rassembler toutes les cartes qui tra\xEEnent encore dans la pi\xE8ce et les laisser sur la table basse ou juste devant. Les cartes dans ta main, dans l'album et dans la bo\xEEte \xE0 doublons restent o\xF9 elles sont."
     m_Metadata:
       m_Items: []
   - m_Id: 112265228275528438
-    m_Localized: "Mira a laiss\xE9 les cartes trouv\xE9es sur la table basse. Cartes trouv\xE9es\_: {0}"
+    m_Localized: "Mira a laiss\xE9 les cartes trouv\xE9es sur la table basse ou juste devant. Cartes trouv\xE9es\_: {0}"
     m_Metadata:
       m_Items: []
   references:

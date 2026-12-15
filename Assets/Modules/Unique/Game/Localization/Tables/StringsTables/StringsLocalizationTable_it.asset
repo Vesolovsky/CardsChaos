@@ -2161,11 +2161,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228278800868
-    m_Localized: "Mira raccoglier\xE0 tutte le carte ancora sparse nella stanza e le lascer\xE0 sul tavolino del salotto. Le carte che hai in mano, nell'album e nella scatola dei doppioni restano dove sono."
+    m_Localized: "Mira raccoglier\xE0 tutte le carte ancora sparse nella stanza e le lascer\xE0 sul tavolino del salotto o proprio l\xEC davanti. Le carte che hai in mano, nell'album e nella scatola dei doppioni restano dove sono."
     m_Metadata:
       m_Items: []
   - m_Id: 112265228275528438
-    m_Localized: "Mira ha lasciato le carte trovate sul tavolino del salotto. Carte trovate: {0}"
+    m_Localized: "Mira ha lasciato le carte trovate sul tavolino del salotto o proprio l\xEC davanti. Carte trovate: {0}"
     m_Metadata:
       m_Items: []
   references:

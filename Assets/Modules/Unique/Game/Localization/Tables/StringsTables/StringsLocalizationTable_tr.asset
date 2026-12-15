@@ -2154,11 +2154,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228278800868
-    m_Localized: "Mira odada h\xE2l\xE2 ortada duran t\xFCm kartlar\u0131 toplay\u0131p orta sehpan\u0131n \xFCst\xFCne b\u0131rakacak. Elindeki, alb\xFCmdeki ve kopyalar kutusundaki kartlar olduklar\u0131 yerde kal\u0131r."
+    m_Localized: "Mira odada h\xE2l\xE2 ortada duran t\xFCm kartlar\u0131 toplay\u0131p orta sehpan\u0131n \xFCst\xFCne ya da hemen \xF6n\xFCne b\u0131rakacak. Elindeki, alb\xFCmdeki ve kopyalar kutusundaki kartlar olduklar\u0131 yerde kal\u0131r."
     m_Metadata:
       m_Items: []
   - m_Id: 112265228275528438
-    m_Localized: "Mira buldu\u011Fu kartlar\u0131 orta sehpan\u0131n \xFCst\xFCne b\u0131rakt\u0131. Bulunan kartlar: {0}"
+    m_Localized: "Mira buldu\u011Fu kartlar\u0131 orta sehpan\u0131n \xFCst\xFCne ya da hemen \xF6n\xFCne b\u0131rakt\u0131. Bulunan kartlar: {0}"
     m_Metadata:
       m_Items: []
   references:

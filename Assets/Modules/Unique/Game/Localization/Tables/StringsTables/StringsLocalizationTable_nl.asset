@@ -2209,11 +2209,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228278800868
-    m_Localized: "Mira verzamelt alle kaarten die nog los in de kamer liggen en legt ze op de salontafel. Kaarten in je hand, in het album en in de doos met dubbele kaarten blijven waar ze zijn."
+    m_Localized: "Mira verzamelt alle kaarten die nog los in de kamer liggen en legt ze op de salontafel of er vlak voor. Kaarten in je hand, in het album en in de doos met dubbele kaarten blijven waar ze zijn."
     m_Metadata:
       m_Items: []
   - m_Id: 112265228275528438
-    m_Localized: "Mira heeft de gevonden kaarten op de salontafel gelegd. Gevonden kaarten: {0}"
+    m_Localized: "Mira heeft de gevonden kaarten op de salontafel of er vlak voor gelegd. Gevonden kaarten: {0}"
     m_Metadata:
       m_Items: []
   references:

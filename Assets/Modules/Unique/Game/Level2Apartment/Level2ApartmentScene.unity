@@ -13202,8 +13202,8 @@ MonoBehaviour:
   previewCount: 6
   capacity: 6
   order: 0
-  questionText: Mira will gather every card still lying loose in the room and leave them on the coffee table. Cards in your hand, in the album and in the duplicates box stay where they are.
-  foundText: 'Mira left the cards she found on the coffee table. Cards found: {0}'
+  questionText: Mira will gather every card still lying loose in the room and leave them on the coffee table or right in front of it. Cards in your hand, in the album and in the duplicates box stay where they are.
+  foundText: 'Mira left the cards she found on the coffee table or right in front of it. Cards found: {0}'
 --- !u!4 &136372043
 Transform:
   m_ObjectHideFlags: 0
@@ -13254,8 +13254,8 @@ MonoBehaviour:
   previewCount: 6
   capacity: 6
   order: 1
-  questionText: Mira will gather every card still lying loose in the room and leave them on the coffee table. Cards in your hand, in the album and in the duplicates box stay where they are.
-  foundText: 'Mira left the cards she found on the coffee table. Cards found: {0}'
+  questionText: Mira will gather every card still lying loose in the room and leave them on the coffee table or right in front of it. Cards in your hand, in the album and in the duplicates box stay where they are.
+  foundText: 'Mira left the cards she found on the coffee table or right in front of it. Cards found: {0}'
 --- !u!4 &136372046
 Transform:
   m_ObjectHideFlags: 0
@@ -13306,8 +13306,8 @@ MonoBehaviour:
   previewCount: 11
   capacity: 0
   order: 2
-  questionText: Mira will gather every card still lying loose in the room and leave them on the coffee table. Cards in your hand, in the album and in the duplicates box stay where they are.
-  foundText: 'Mira left the cards she found on the coffee table. Cards found: {0}'
+  questionText: Mira will gather every card still lying loose in the room and leave them on the coffee table or right in front of it. Cards in your hand, in the album and in the duplicates box stay where they are.
+  foundText: 'Mira left the cards she found on the coffee table or right in front of it. Cards found: {0}'
 --- !u!4 &136372049
 Transform:
   m_ObjectHideFlags: 0
@@ -13317,7 +13317,7 @@ Transform:
   m_GameObject: {fileID: 136372047}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.2500711, z: 0, w: 0.9682275}
-  m_LocalPosition: {x: -0.6520305, y: -0.6541546, z: 2.9233958}
+  m_LocalPosition: {x: -0.666558, y: -0.6541546, z: 2.8971479}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

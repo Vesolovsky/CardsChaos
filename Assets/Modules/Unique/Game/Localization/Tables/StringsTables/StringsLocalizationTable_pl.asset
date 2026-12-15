@@ -2264,11 +2264,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228278800868
-    m_Localized: "Mira zbierze wszystkie karty, kt\xF3re wci\u0105\u017C le\u017C\u0105 luzem w pokoju, i zostawi je na stoliku kawowym. Karty w r\u0119ce, w albumie i w pude\u0142ku na duplikaty zostan\u0105 na swoich miejscach."
+    m_Localized: "Mira zbierze wszystkie karty, kt\xF3re wci\u0105\u017C le\u017C\u0105 luzem w pokoju, i zostawi je na stoliku kawowym lub tu\u017C przed nim. Karty w r\u0119ce, w albumie i w pude\u0142ku na duplikaty zostan\u0105 na swoich miejscach."
     m_Metadata:
       m_Items: []
   - m_Id: 112265228275528438
-    m_Localized: "Mira zostawi\u0142a znalezione karty na stoliku kawowym. Znalezione karty: {0}"
+    m_Localized: "Mira zostawi\u0142a znalezione karty na stoliku kawowym lub tu\u017C przed nim. Znalezione karty: {0}"
     m_Metadata:
       m_Items: []
   references:

@@ -2142,11 +2142,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228278800868
-    m_Localized: "A Mira vai juntar todas as cartas que ainda est\xE3o soltas pelo quarto e deix\xE1-las na mesa de centro. As cartas na tua m\xE3o, no \xE1lbum e na caixa das repetidas ficam onde est\xE3o."
+    m_Localized: "A Mira vai juntar todas as cartas que ainda est\xE3o soltas pelo quarto e deix\xE1-las na mesa de centro ou mesmo \xE0 frente dela. As cartas na tua m\xE3o, no \xE1lbum e na caixa das repetidas ficam onde est\xE3o."
     m_Metadata:
       m_Items: []
   - m_Id: 112265228275528438
-    m_Localized: "A Mira deixou as cartas que encontrou na mesa de centro. Cartas encontradas: {0}"
+    m_Localized: "A Mira deixou as cartas que encontrou na mesa de centro ou mesmo \xE0 frente dela. Cartas encontradas: {0}"
     m_Metadata:
       m_Items: []
   references:

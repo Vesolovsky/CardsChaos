@@ -2136,11 +2136,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 112265228278800868
-    m_Localized: "Mira reunir\xE1 todas las cartas que siguen sueltas por la habitaci\xF3n y las dejar\xE1 en la mesita de centro. Las cartas de tu mano, del \xE1lbum y de la caja de duplicados se quedan donde est\xE1n."
+    m_Localized: "Mira reunir\xE1 todas las cartas que siguen sueltas por la habitaci\xF3n y las dejar\xE1 en la mesita de centro o delante de ella. Las cartas de tu mano, del \xE1lbum y de la caja de duplicados se quedan donde est\xE1n."
     m_Metadata:
       m_Items: []
   - m_Id: 112265228275528438
-    m_Localized: "Mira ha dejado las cartas que encontr\xF3 en la mesita de centro. Cartas encontradas: {0}"
+    m_Localized: "Mira ha dejado las cartas que encontr\xF3 en la mesita de centro o delante de ella. Cartas encontradas: {0}"
     m_Metadata:
       m_Items: []
   references:
