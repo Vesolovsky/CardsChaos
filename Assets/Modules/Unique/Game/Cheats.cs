@@ -364,6 +364,11 @@ namespace Vesolovsky.Game
             if (instance.IsHeld)
                 _hand?.TryRemove(instance);
 
+            // Destroy only takes effect at the end of the frame, and F3 boxes duplicates in this
+            // same frame: FindObjectsByType would still count this card as a loose copy and box it,
+            // so the box ended up holding cards that vanished a moment later. That search skips an
+            // inactive object.
+            instance.gameObject.SetActive(false);
             Destroy(instance.gameObject);
             sceneCards.Remove(card);
         }
