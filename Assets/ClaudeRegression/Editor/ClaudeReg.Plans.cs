@@ -149,6 +149,7 @@ namespace ClaudeRegression
             {
                 Check(RoomLevel == level, $"Room level {RoomLevel} == save level {level}");
                 yield return Shot($"room_level{level}_after_continue");
+                yield return InspectProbe("after Continue");
             }
 
             EndStep();
@@ -180,7 +181,11 @@ namespace ClaudeRegression
             int other = level == GameLevels.Second ? GameLevels.First : GameLevels.Second;
             yield return TravelThroughPortal(other, $"Portal {level} -> {other}");
             if (!_fatal)
+            {
                 yield return Shot($"room_level{other}_after_portal");
+                yield return InspectProbe("after the portal");
+            }
+
             EndStep();
         }
 
@@ -199,7 +204,11 @@ namespace ClaudeRegression
             Check(GameLevels.Of(CurrentSave) == other, $"The save is on level {other} in the menu (is {GameLevels.Of(CurrentSave)})");
             yield return ContinueFromMenu($"Continue (level {other})");
             if (!_fatal)
+            {
                 Check(RoomLevel == other, $"Room level {RoomLevel} == {other}");
+                yield return InspectProbe("after Continue");
+            }
+
             EndStep();
         }
 
@@ -208,6 +217,8 @@ namespace ClaudeRegression
             BeginStep("7", "Portal back");
             int level = BagInt("pr28.level");
             yield return TravelThroughPortal(level, $"Portal back to {level}");
+            if (!_fatal)
+                yield return InspectProbe("after the portal back");
             EndStep();
         }
 
@@ -277,6 +288,7 @@ namespace ClaudeRegression
         {
             yield return BootStep("10");
             yield return Guarded(Pr28Session2Continue, "11", "Fresh domain: Continue into the saved level");
+            yield return InspectCompare("12");
         }
 
         private static IEnumerator Pr28Session2Continue()
@@ -289,6 +301,7 @@ namespace ClaudeRegression
             {
                 Check(RoomLevel == level, $"Room level {RoomLevel} == {level}");
                 yield return Shot("room_after_restart");
+                yield return InspectProbe("after a restart");
                 yield return ReturnToMenuThroughPause();
             }
 
