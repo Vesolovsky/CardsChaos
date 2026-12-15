@@ -157,7 +157,7 @@ namespace ClaudeRegression
                 Mouse mouse = Mouse.current;
                 parts.Add(mouse == null
                     ? "Mouse.current none"
-                    : $"Mouse.current #{mouse.deviceId} added {mouse.added} enabled {mouse.enabled} at {mouse.position.ReadValue()}");
+                    : $"Mouse.current #{mouse.deviceId} added {mouse.added}, {(DeviceBlock(mouse).Length == 0 ? "takes events" : DeviceBlock(mouse))}, at {mouse.position.ReadValue()}");
                 parts.Add($"mice {InputSystem.devices.Count(d => d is Mouse)}, scheme {ActiveInputScheme.Current}, " +
                           $"mouse look {AimPoint.MouseLookActive}, pointer {AimPoint.HasPointer}");
                 parts.Add($"aim {AimPoint.Screen} (middle {AimPoint.ScreenCentre}, screen {Screen.width}x{Screen.height})");
@@ -576,6 +576,18 @@ namespace ClaudeRegression
             return epilogue == null || epilogue.IsReleased;
         }
 
+        /// <summary>
+        /// The mira plan, on Piotr's level 2 save: into level 2, then Mira's help with ten cards
+        /// missing - the rug in English and Russian, the coffee table in Polish and Spanish, and both
+        /// popups in every other language.
+        /// </summary>
+        private static IEnumerator MiraSession()
+        {
+            yield return BootStep("1");
+            yield return Guarded(EnterLevel2, "2", "Into level 2");
+            yield return Guarded(Pr29MirasHelp, "7b", "Mira's help with ten cards missing: two grids on the coffee table, or the rug");
+        }
+
         private static IEnumerator Pr29MirasHelp()
         {
             BeginStep("7b", "Mira's help with ten cards missing: two grids on the coffee table, or the rug");
@@ -705,18 +717,39 @@ namespace ClaudeRegression
             var wasActive = letters.ToDictionary(l => l, l => l.gameObject.activeSelf);
             string original = LocalizationSettings.SelectedLocale?.Identifier.Code;
 
+            // The mira plan asks her again in more languages: a second ask gathers the same cards
+            // from where the first one left them, and must lay them out the same way.
+            bool everyLanguage = MiraPlan;
+
             // a) The two letters still unread on the coffee table: every card goes to the rug.
             foreach (Letter letter in letters)
                 letter.gameObject.SetActive(true);
             int[] toRug = spots.Select((s, i) => i == spots.Count - 1 ? loose.Count : 0).ToArray();
-            yield return SetLanguage("en");
-            yield return AskMira("unread", "en", loose, spots, toRug, question, found);
+            foreach (string lang in everyLanguage ? new[] { "en", "ru" } : new[] { "en" })
+            {
+                yield return SetLanguage(lang);
+                yield return AskMira("unread", lang, loose, spots, toRug, question, found, full: lang == "en");
+            }
 
             // b) Both letters read: two grids on the coffee table, filled in order, the rug left empty.
             foreach (Letter letter in letters)
                 letter.gameObject.SetActive(false);
-            yield return SetLanguage("pl");
-            yield return AskMira("read", "pl", loose, spots, ExpectedFill(spots, loose.Count), question, found);
+            int[] fill = ExpectedFill(spots, loose.Count);
+            foreach (string lang in everyLanguage ? new[] { "pl", "es" } : new[] { "pl" })
+            {
+                yield return SetLanguage(lang);
+                yield return AskMira("read", lang, loose, spots, fill, question, found, full: lang == "pl");
+            }
+
+            // c) The mira plan: both popups in every other language, the cards laid out again each time.
+            if (everyLanguage)
+            {
+                foreach (string lang in LocalesArg(AllLocales).Where(c => c != "en" && c != "ru" && c != "pl" && c != "es"))
+                {
+                    yield return SetLanguage(lang);
+                    yield return AskMira("read", lang, loose, spots, fill, question, found, full: false);
+                }
+            }
 
             foreach (KeyValuePair<Letter, bool> kv in wasActive)
                 kv.Key.gameObject.SetActive(kv.Value);
@@ -746,19 +779,95 @@ namespace ClaudeRegression
             return fill;
         }
 
-        /// <summary>Pause, Settings, "Ask Mira", yes; then where the cards went, how they lie, and shots.</summary>
-        private static IEnumerator AskMira(string label, string lang, List<Card> cards, List<MissingCardsDropSpot> spots, int[] expected,
-            string question, string found)
+        /// <summary>The mira plan: Mira's help on its own, asked in every language.</summary>
+        private static bool MiraPlan =>
+            string.Equals(SessionState.GetString(KeyPlan, string.Empty).Trim(), "mira", StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// How each language says "or right in front of it" in level 2's two Mira texts (PR #37 at
+        /// 6796fb76): the cards can end up on the rug in front of the table, and the text says so.
+        /// </summary>
+        private static readonly Dictionary<string, string> MiraInFront = new Dictionary<string, string>
         {
+            { "en", "in front of it" },
+            { "pl", "przed nim" },
+            { "de", "direkt davor" },
+            { "es", "delante de ella" },
+            { "fr", "juste devant" },
+            { "it", "l\u00EC davanti" },
+            { "ja", "\u3059\u3050\u524D" },
+            { "nl", "vlak voor" },
+            { "pt-BR", "logo \u00E0 frente dela" },
+            { "pt-PT", "mesmo \u00E0 frente dela" },
+            { "ru", "\u043F\u0435\u0440\u0435\u0434 \u043D\u0438\u043C" },
+            { "tr", "hemen \u00F6n\u00FCne" },
+            { "zh", "\u8336\u51E0\u524D" },
+        };
+
+        /// <summary>
+        /// Level 2's text names the rug too ("or right in front of it"): a check in the mira plan,
+        /// which runs on a tree that has the wording, and a note elsewhere.
+        /// </summary>
+        private static void CheckMiraNamesTheRug(string shown, string lang, string what)
+        {
+            if (RoomLevel != GameLevels.Second || !MiraInFront.TryGetValue(lang, out string words))
+                return;
+
+            bool names = shown.Contains(words);
+            if (MiraPlan)
+                Check(names, $"{what} also names the place in front of the table ('{words}')");
+            else
+                Note("INFO", $"{what} {(names ? "names" : "does not name")} the place in front of the table ('{words}')");
+        }
+
+        /// <summary>
+        /// The popup's message as laid out: auto-size shrinks a text only when it does not fit, so a
+        /// message drawn smaller than its full size, or cut, did not fit its box.
+        /// </summary>
+        private static void CheckPopupMessageSize(ConfirmationPopupView popup, string what)
+        {
+            TMP_Text body = popup != null ? GetOr<TMP_Text>(popup, "descriptionText", null) : null;
+            if (body == null)
+            {
+                Note("INFO", $"{what}: the popup has no message text to measure");
+                return;
+            }
+
+            body.ForceMeshUpdate();
+            float fullSize = body.enableAutoSizing ? body.fontSizeMax : body.fontSize;
+            float size = body.fontSize;
+            int lines = body.textInfo != null ? body.textInfo.lineCount : -1;
+            bool cut = body.isTextOverflowing || body.isTextTruncated;
+            Rect box = body.rectTransform.rect;
+            float room = box.height - body.margin.y - body.margin.w;
+            string state = $"size {size:0.##} of {fullSize:0.##}{(body.enableAutoSizing ? " (auto-size)" : "")}, {lines} line(s), " +
+                           $"{body.renderedHeight:0.#} px tall in {room:0.#} px of room (box {box.width:0.#}x{box.height:0.#}), " +
+                           $"font {(body.font != null ? body.font.name : "none")}, cut {cut}";
+            Note("FIT", $"{what}: {state}");
+            Check(!cut && size >= fullSize - 0.05f, $"{what} is whole at its full size: {state}");
+        }
+
+        /// <summary>
+        /// Pause, Settings, "Ask Mira", yes; then where the cards went, how they lie, whether every
+        /// one of them can be aimed at, and shots (full: popups at two sizes and the room shots).
+        /// </summary>
+        private static IEnumerator AskMira(string label, string lang, List<Card> cards, List<MissingCardsDropSpot> spots, int[] expected,
+            string question, string found, bool full = true)
+        {
+            string tag = $"[{label}/{lang}]";
+            Vector2Int[] popupSizes = full
+                ? new[] { new Vector2Int(1280, 800), new Vector2Int(1920, 1080) }
+                : new[] { new Vector2Int(1280, 800) };
+
             yield return OpenPause();
             PauseView pause = FindAny<PauseView>();
-            if (!Check(pause != null && pause.IsShown, $"[{label}] Pause menu open"))
+            if (!Check(pause != null && pause.IsShown, $"{tag} Pause menu open"))
                 yield break;
 
             Click(GetOr<VButton>(pause, "settingsButton", null));
             SettingsView settings = null;
             yield return Wait(() => (settings = FindAll<SettingsView>().FirstOrDefault(v => v.IsShown)) != null, 8, "settings shown");
-            if (!Check(settings != null, $"[{label}] Settings open over the pause menu"))
+            if (!Check(settings != null, $"{tag} Settings open over the pause menu"))
             {
                 yield return LeaveSettingsAndPause(null, pause);
                 yield break;
@@ -766,7 +875,7 @@ namespace ClaudeRegression
 
             yield return Sleep(0.8f);
             VButton ask = GetOr<VButton>(settings, "missingCardsButton", null);
-            if (!Check(ask != null && ask.gameObject.activeInHierarchy && ask.interactable, $"[{label}] Settings offer Mira's help"))
+            if (!Check(ask != null && ask.gameObject.activeInHierarchy && ask.interactable, $"{tag} Settings offer Mira's help"))
             {
                 yield return LeaveSettingsAndPause(settings, pause);
                 yield break;
@@ -782,10 +891,10 @@ namespace ClaudeRegression
             yield return Sleep(0.4f);
             yield return Shot($"mira_row_{lang}", new Vector2Int(1280, 800));
 
-            Check(Click(ask), $"[{label}] Clicked 'Ask Mira'");
+            Check(Click(ask), $"{tag} Clicked 'Ask Mira'");
             ConfirmationPopupView popup = null;
             yield return Wait(() => (popup = ShownPopup()) != null, 8, "Mira's question");
-            if (!Check(popup != null, $"[{label}] Mira asks first"))
+            if (!Check(popup != null, $"{tag} Mira asks first"))
             {
                 yield return LeaveSettingsAndPause(settings, pause);
                 yield break;
@@ -794,27 +903,31 @@ namespace ClaudeRegression
             yield return Sleep(0.6f);
             string asked = PopupTexts(popup);
             if (question != null)
-                Check(asked.Contains(LocalizedText.Get(question)), $"[{label}/{lang}] The question is this room's own: {asked}");
+                Check(asked.Contains(LocalizedText.Get(question)), $"{tag} The question is this room's own: {asked}");
             if (lang == "en")
-                Check(asked.Contains("coffee table") && !asked.Contains("TV"), $"[{label}] In English it names the coffee table and no TV");
-            yield return Shot($"mira_question_{label}_{lang}", new Vector2Int(1280, 800), new Vector2Int(1920, 1080));
+                Check(asked.Contains("coffee table") && !asked.Contains("TV"), $"{tag} In English it names the coffee table and no TV");
+            CheckMiraNamesTheRug(asked, lang, $"{tag} The question");
+            CheckPopupMessageSize(popup, $"{tag} The question's text");
+            yield return Shot($"mira_question_{label}_{lang}", popupSizes);
 
             var before = cards.Where(c => c != null).ToDictionary(c => c, c => c.transform.position);
-            Check(Click(PopupButton(popup, "confirm")), $"[{label}] Answered yes");
+            Check(Click(PopupButton(popup, "confirm")), $"{tag} Answered yes");
             string title = LocalizedText.Get("Mira searched the room");
             ConfirmationPopupView answer = null;
             yield return Wait(() => (answer = ShownPopup()) != null && PopupTexts(answer).Contains(title), 10, "Mira's answer");
-            if (Check(_lastWaitOk && answer != null, $"[{label}] Mira answers"))
+            if (Check(_lastWaitOk && answer != null, $"{tag} Mira answers"))
             {
                 yield return Sleep(0.6f);
                 string said = PopupTexts(answer);
                 if (found != null)
                 {
                     string expectedFound = LocalizedText.Format(found, cards.Count);
-                    Check(said.Contains(expectedFound), $"[{label}/{lang}] The answer is this room's own with the count: {said} (expected '{expectedFound}')");
+                    Check(said.Contains(expectedFound), $"{tag} The answer is this room's own with the count: {said} (expected '{expectedFound}')");
                 }
 
-                yield return Shot($"mira_found_{label}_{lang}", new Vector2Int(1280, 800), new Vector2Int(1920, 1080));
+                CheckMiraNamesTheRug(said, lang, $"{tag} The answer");
+                CheckPopupMessageSize(answer, $"{tag} The answer's text");
+                yield return Shot($"mira_found_{label}_{lang}", popupSizes);
                 Click(PopupButton(answer, "confirm"));
                 yield return Wait(() => !answer.IsShown || GetOr(answer, "_answered", false), 6, "answer closed", quiet: true);
             }
@@ -823,7 +936,7 @@ namespace ClaudeRegression
             yield return Sleep(1f);
 
             int moved = before.Count(kv => kv.Key != null && (kv.Key.transform.position - kv.Value).magnitude > 0.002f);
-            Note("INFO", $"[{label}] {moved} of {before.Count} cards moved");
+            Note("INFO", $"{tag} {moved} of {before.Count} cards moved");
 
             var counts = new int[spots.Count];
             var elsewhere = new List<string>();
@@ -851,10 +964,10 @@ namespace ClaudeRegression
 
             string per = string.Join(", ", spots.Select((s, i) => $"{s.name} {counts[i]}"));
             Check(counts.SequenceEqual(expected) && elsewhere.Count == 0,
-                $"[{label}] Cards per spot: {per} (expected {string.Join("/", expected)}){(elsewhere.Count == 0 ? "" : "; elsewhere: " + string.Join("; ", elsewhere))}");
+                $"{tag} Cards per spot: {per} (expected {string.Join("/", expected)}){(elsewhere.Count == 0 ? "" : "; elsewhere: " + string.Join("; ", elsewhere))}");
 
             int notFlat = cards.Count(c => c != null && Vector3.Dot(c.transform.forward, Vector3.up) < 0.95f);
-            Check(notFlat == 0, $"[{label}] Every gathered card lies flat, face up ({notFlat} not)");
+            Check(notFlat == 0, $"{tag} Every gathered card lies flat, face up ({notFlat} not)");
 
             var gaps = new List<string>();
             foreach (Card card in cards.Where(c => c != null))
@@ -878,11 +991,51 @@ namespace ClaudeRegression
                     gaps.Add($"{CardRef.From(card.Identity)} {gap * 1000f:0} mm above '{floor.collider.name}'");
             }
 
-            Check(gaps.Count == 0, $"[{label}] Every gathered card rests on the surface under it{(gaps.Count == 0 ? "" : ": " + string.Join("; ", gaps))}");
+            Check(gaps.Count == 0, $"{tag} Every gathered card rests on the surface under it{(gaps.Count == 0 ? "" : ": " + string.Join("; ", gaps))}");
 
-            // Each spot that got cards: one of them can be seen and picked up from where the player stands.
+            // Every gathered card, not one per spot: the player has to be able to pick up each of
+            // them, with the mouse (a pick ray from a free spot at eye height reaches it; another
+            // card in the way only means that one comes first) and with a pad (within the
+            // camera's tilt, the card itself the first thing on the ray).
             Camera cam = MainCamera();
             float eyeY = cam != null ? cam.transform.position.y : 0f;
+            var mouseFrom = new Dictionary<Card, Vector3>();
+            var noMouse = new List<string>();
+            var noPad = new List<string>();
+            var padReach = new List<float>();
+            foreach (Card card in cards.Where(c => c != null))
+            {
+                Collider[] own = card.GetComponentsInChildren<Collider>(true);
+                Vector3? seen = FindViewpoint(card.transform.position, eyeY, own, out string why);
+                if (seen.HasValue)
+                    mouseFrom[card] = seen.Value;
+                else
+                    noMouse.Add($"{CardRef.From(card.Identity)} at {F(card.transform.position)} ({why})");
+
+                if (cam == null)
+                    continue;
+
+                Vector3? pad = PadSpotFor(card, cam, out Vector3 padPoint, out string padWhy);
+                if (pad.HasValue)
+                    padReach.Add(HorizontalDistance(pad.Value, padPoint));
+                else
+                    noPad.Add($"{CardRef.From(card.Identity)} at {F(card.transform.position)} ({padWhy})");
+            }
+
+            int total = cards.Count(c => c != null);
+            Check(noMouse.Count == 0, $"{tag} The mouse can aim at all {total} gathered cards from a free spot at eye height" +
+                                      (noMouse.Count == 0 ? "" : $"; {noMouse.Count} not: " + string.Join("; ", noMouse)));
+            if (cam != null)
+                Check(noPad.Count == 0, $"{tag} A pad can aim at all {total} gathered cards" +
+                                        (padReach.Count == 0 ? "" : $" (from {padReach.Min():0.00}..{padReach.Max():0.00} m away)") +
+                                        (noPad.Count == 0 ? "" : $"; {noPad.Count} not: " + string.Join("; ", noPad)));
+
+            if (!full)
+                yield break;
+
+            // The room shots: each used spot from where the player stands, the whole layout from
+            // above at an angle, and the rug straight down from high up (least parallax with the
+            // tabletop, which stands 27 cm above the rug).
             var used = new List<Vector3>();
             for (int i = 0; i < spots.Count; i++)
             {
@@ -892,20 +1045,11 @@ namespace ClaudeRegression
                 Vector3 centre = spots[i].transform.position;
                 used.Add(centre);
                 Card middle = cards.Where(c => c != null).OrderBy(c => HorizontalDistance(c.transform.position, centre)).FirstOrDefault();
-                if (middle == null)
-                    continue;
+                if (middle != null && mouseFrom.TryGetValue(middle, out Vector3 eye))
+                    PlaceShot($"mira_{label}_{lang}_eye_{spots[i].name}", eye, centre);
 
-                Collider[] own = middle.GetComponentsInChildren<Collider>(true);
-                Vector3? seen = FindViewpoint(middle.transform.position, eyeY, own, out string why);
-                Check(seen.HasValue, $"[{label}] A card on {spots[i].name} can be aimed at from where the player stands ({why})");
-                if (cam != null)
-                {
-                    Vector3? pad = PadSpotFor(middle, cam, out _, out string padWhy);
-                    Check(pad.HasValue, $"[{label}] A pad can aim at a card on {spots[i].name}: {padWhy}");
-                }
-
-                if (seen.HasValue)
-                    PlaceShot($"mira_{label}_eye_{spots[i].name}", seen.Value, centre);
+                if (i == spots.Count - 1)
+                    PlaceShot($"mira_{label}_{lang}_top_{spots[i].name}", centre + new Vector3(0f, 1.3f, -0.01f), centre, fov: 50f);
             }
 
             if (used.Count > 0)
@@ -913,7 +1057,7 @@ namespace ClaudeRegression
                 Vector3 mid = used.Aggregate(Vector3.zero, (a, b) => a + b) / used.Count;
                 Vector3 table = spots.Take(Mathf.Max(1, spots.Count - 1)).Select(s => s.transform.position).Aggregate(Vector3.zero, (a, b) => a + b) / Mathf.Max(1, spots.Count - 1);
                 Vector3 look = (mid + table) * 0.5f;
-                PlaceShot($"mira_{label}_from_above", look + new Vector3(0.15f, 0.95f, -0.15f), look);
+                PlaceShot($"mira_{label}_{lang}_from_above", look + new Vector3(0.15f, 0.95f, -0.15f), look);
             }
         }
 

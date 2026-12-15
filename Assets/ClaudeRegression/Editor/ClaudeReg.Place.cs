@@ -623,8 +623,9 @@ namespace ClaudeRegression
         /// <summary>
         /// The room from an eye, without the UI and without the fog of war (which greys what the player
         /// has not seen from where they stand, not from where this camera is), plus a JPEG copy in share\.
+        /// A field of view above zero replaces the camera's for this shot only.
         /// </summary>
-        private static void PlaceShot(string name, Vector3 eye, Vector3 lookAt, int width = 1280, int height = 800)
+        private static void PlaceShot(string name, Vector3 eye, Vector3 lookAt, int width = 1280, int height = 800, float fov = -1f)
         {
             Camera main = MainCamera();
             if (main == null)
@@ -636,6 +637,7 @@ namespace ClaudeRegression
             Transform t = main.transform;
             Vector3 position = t.position;
             Quaternion rotation = t.rotation;
+            float oldFov = main.fieldOfView;
             var fog = new List<KeyValuePair<FOW.FogOfWarPass, bool>>();
             try
             {
@@ -647,6 +649,8 @@ namespace ClaudeRegression
 
                 t.position = eye;
                 t.rotation = Quaternion.LookRotation(lookAt - eye, Vector3.up);
+                if (fov > 0f)
+                    main.fieldOfView = fov;
                 ShareJpg(ShootNow(name, width, height, main, withUi: false));
             }
             catch (Exception e)
@@ -660,6 +664,7 @@ namespace ClaudeRegression
 
                 t.position = position;
                 t.rotation = rotation;
+                main.fieldOfView = oldFov;
             }
         }
 

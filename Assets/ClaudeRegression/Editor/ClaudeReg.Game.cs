@@ -733,24 +733,60 @@ namespace ClaudeRegression
                     copy.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
                     InputSystem.settings = copy;
                     Note("INFO", $"Input routed to the game without a focused game view (was {current.editorInputBehaviorInPlayMode}, {current.backgroundBehavior}); " +
-                                 $"devices: {string.Join(", ", InputSystem.devices.Select(d => $"{d.layout} #{d.deviceId}{(d.enabled ? "" : " (disabled)")}"))}");
+                                 $"devices: {string.Join(", ", InputSystem.devices.Select(d => $"{d.layout} #{d.deviceId}{(DeviceBlock(d).Length == 0 ? "" : " (" + DeviceBlock(d) + ")")}"))}");
                 }
 
                 // A play session after the first finds the previous one's virtual mouse still there,
-                // but switched off: under the project's own background setting an editor without
-                // focus (always, in batchmode) disables keyboards and pointers as the domain comes
-                // back, before the setting above takes over. Events queued to a disabled device are
-                // dropped, so the pointer never moves. A player's mouse is never in that state.
-                foreach (InputDevice device in InputSystem.devices.Where(d => !d.enabled).ToList())
-                {
-                    InputSystem.EnableDevice(device);
-                    Note("INFO", $"Input device {device.layout} #{device.deviceId} was disabled (no editor focus); enabled it for the run");
-                }
+                // but put aside: under the project's own background setting an editor without focus
+                // (always, in batchmode) disables keyboards and pointers "while in background" as play
+                // mode starts, before the setting above takes over. The game's updates drop every
+                // event queued to such a device, so the pointer never moves. A player's mouse is never
+                // in that state.
+                foreach (InputDevice device in InputSystem.devices.ToList())
+                    WakeDevice(device, "the editor has no focus");
             }
             catch (Exception e)
             {
                 Note("INFO", $"(could not adjust the input settings: {e.GetType().Name}: {e.Message})");
             }
+        }
+
+        /// <summary>
+        /// What keeps a device's events from the game, from its own flags. InputDevice.enabled cannot
+        /// say: read in an editor update - every tick of this tester - it calls a device disabled
+        /// "while in background" enabled, though the game's updates drop every event queued to it
+        /// (level1 S9, 12-15: "enabled", current, and the pointer stayed at 0,0).
+        /// </summary>
+        private static string DeviceBlock(InputDevice device)
+        {
+            if (device == null)
+                return "no device";
+
+            var flags = new List<string>();
+            if (GetOr(device, "disabledInFrontend", false))
+                flags.Add("disabled");
+            if (GetOr(device, "disabledInRuntime", false))
+                flags.Add("disabled in the runtime");
+            if (GetOr(device, "disabledWhileInBackground", false))
+                flags.Add("disabled while in background");
+            return string.Join(", ", flags);
+        }
+
+        /// <summary>Lets the game's updates take a device's events again, whatever put it aside.</summary>
+        private static void WakeDevice(InputDevice device, string why)
+        {
+            if (device == null || !device.added)
+                return;
+
+            string block = DeviceBlock(device);
+            if (block.Length == 0)
+                return;
+
+            // Everywhere: clears "while in background" too, and enables it in the runtime and the frontend.
+            InputSystem.EnableDevice(device);
+            string after = DeviceBlock(device);
+            Note("INFO", $"Input device {device.layout} #{device.deviceId} was {block} ({why}); enabled it for the run" +
+                         (after.Length == 0 ? "" : $" - still {after}"));
         }
 
         /// <summary>The mouse the game reads (a virtual one is added when batchmode has none).</summary>
@@ -759,8 +795,7 @@ namespace ClaudeRegression
             if (_mouse == null || !_mouse.added)
                 _mouse = Mouse.current ?? InputSystem.AddDevice<Mouse>();
 
-            if (!_mouse.enabled)
-                InputSystem.EnableDevice(_mouse);
+            WakeDevice(_mouse, "before a mouse event");
 
             if (Mouse.current != _mouse)
                 _mouse.MakeCurrent();
@@ -787,8 +822,7 @@ namespace ClaudeRegression
             if (_keyboard == null || !_keyboard.added)
                 _keyboard = Keyboard.current ?? InputSystem.AddDevice<Keyboard>();
 
-            if (!_keyboard.enabled)
-                InputSystem.EnableDevice(_keyboard);
+            WakeDevice(_keyboard, "before a key press");
 
             InputSystem.QueueStateEvent(_keyboard, new KeyboardState(key));
             yield return Frames(3);
