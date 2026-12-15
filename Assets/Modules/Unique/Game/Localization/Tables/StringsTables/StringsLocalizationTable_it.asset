@@ -1964,6 +1964,18 @@ MonoBehaviour:
     m_Localized: "Puoi tenere una carta in pi\u00f9 alla volta"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273013101
+    m_Localized: "Clicca per tornare indietro nel tempo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013102
+    m_Localized: "Premi <b>{0}</b> per tornare indietro nel tempo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013103
+    m_Localized: "Caricamento"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

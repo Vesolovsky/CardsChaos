@@ -1945,6 +1945,18 @@ MonoBehaviour:
     m_Localized: "Podes segurar mais uma carta de cada vez"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273013101
+    m_Localized: "Clica para voltar atr\u00e1s no tempo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013102
+    m_Localized: "Prime <b>{0}</b> para voltar atr\u00e1s no tempo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013103
+    m_Localized: "A carregar"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

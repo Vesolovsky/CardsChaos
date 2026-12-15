@@ -1,6 +1,7 @@
 using Cysharp.Threading.Tasks;
 using PrimeTween;
 using System.Collections.Generic;
+using TMPro;
 using TransitionsPlus;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -65,8 +66,34 @@ namespace Vesolovsky.Game
                  "music simply dips and comes back where it left off.")]
         [SerializeField] private bool changeTrackOnSceneChange = true;
 
+        [Header("Loading label")]
+        [Tooltip("Text the \"Loading...\" line in the bottom-right corner is built from - the " +
+                 "shared VText prefab, so it gets the localized font. Shown while the wipe has the " +
+                 "screen covered. Left empty, scene changes go without the line.")]
+        [SerializeField] private TMP_Text loadingLabelPrefab;
+
+        [Tooltip("Seconds the screen has to stay covered before the line shows, so a quick load " +
+                 "never flashes it.")]
+        [SerializeField, Min(0f)] private float loadingLabelDelay = 0.3f;
+
+        [SerializeField, Min(0.01f)] private float loadingLabelFade = 0.25f;
+
+        [Tooltip("Seconds between one dot and the next.")]
+        [SerializeField, Min(0.05f)] private float loadingLabelDotSeconds = 0.4f;
+
+        [Tooltip("Font size in 1920x1080 reference pixels.")]
+        [SerializeField, Min(26f)] private float loadingLabelFontSize = 34f;
+
+        [SerializeField] private Color loadingLabelColor = new Color(0.97f, 0.92f, 0.82f, 0.9f);
+
+        [Tooltip("Distance from the right and bottom edges, in reference pixels.")]
+        [SerializeField] private Vector2 loadingLabelMargin = new Vector2(64f, 48f);
+
         // Optional: the transition is decoration and must work in a context with no audio at all.
         private IAudioService _audioService;
+
+        private SceneLoadingLabel _loadingLabel;
+        private bool _loadingLabelBuilt;
 
         [Inject]
         private void Inject([InjectOptional] IAudioService audioService)
@@ -98,6 +125,7 @@ namespace Vesolovsky.Game
             if (transitionAnimator == null)
             {
                 WarnAboutAnimator();
+                ShowLoadingLabel();
                 return;
             }
 
@@ -110,10 +138,17 @@ namespace Vesolovsky.Game
                     transitionAnimator.SetProgress(v);
                 }
             );
+
+            // Only once the wipe is closed: over a half-covered scene the line would just be noise.
+            ShowLoadingLabel();
         }
 
         public async UniTask FadeOut()
         {
+            // First thing, before anything here can return early: whatever happens to the wipe,
+            // the line must never be left standing over the scene that has just opened.
+            HideLoadingLabel();
+
             // A new scene opens on a new piece of music. The old track has already been faded to
             // silence by the closing half and is still sitting there at zero, so this steps the
             // playlist on first and then brings the next one up under the opening wipe.
@@ -144,6 +179,39 @@ namespace Vesolovsky.Game
                     transitionAnimator.SetProgress(v);
                 }
             );
+        }
+
+        private void ShowLoadingLabel()
+        {
+            // The label is decoration like the rest of this: a failure to build it must never be
+            // what stops a scene change, so it is reported and the change carries on without it.
+            try
+            {
+                if (!_loadingLabelBuilt)
+                {
+                    _loadingLabelBuilt = true;
+
+                    // One above the wipe's own canvas, so the line sits on top of the black.
+                    int sortingOrder = (transitionAnimator != null ? transitionAnimator.sortingOrder : 100) + 1;
+
+                    _loadingLabel = SceneLoadingLabel.Create(transform, loadingLabelPrefab, sortingOrder,
+                        loadingLabelFontSize, loadingLabelColor, loadingLabelMargin, loadingLabelDelay,
+                        loadingLabelFade, loadingLabelDotSeconds);
+                }
+
+                if (_loadingLabel != null)
+                    _loadingLabel.Show();
+            }
+            catch (System.Exception exception)
+            {
+                Debug.LogException(exception, this);
+            }
+        }
+
+        private void HideLoadingLabel()
+        {
+            if (_loadingLabel != null)
+                _loadingLabel.Hide();
         }
 
         private void FadeMusicTo(float target)
