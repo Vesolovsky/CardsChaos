@@ -427,7 +427,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce8c03249629f1b428e44eb88c41f48c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scaleTarget: {fileID: 0}
+  scaleTarget: {fileID: 6523625047552525164}
   highlightScale: 1.08
   inDuration: 0.15
   inEase: 27
