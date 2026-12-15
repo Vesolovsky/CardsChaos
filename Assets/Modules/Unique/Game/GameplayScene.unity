@@ -96,8 +96,10 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 0}
-  m_LightingSettings: {fileID: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: f5cb89ed6ee559740ad4cd4292043840,
+    type: 2}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: 1555144a6621f0a429453cfd5125cbe6,
+    type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -20448,7 +20450,7 @@ Light:
   m_Cookie: {fileID: 0}
   m_DrawHalo: 0
   m_Flare: {fileID: 0}
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_CullingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -149639,7 +149641,7 @@ MonoBehaviour:
     InHand:
       EnvironmentLight: 1
       Fill: {r: 0.8415094, g: 0.773236, b: 0.773236, a: 1}
-  inspectLight: {fileID: 0}
+  inspectLight: {fileID: 783046577}
   roomGlossReduction: 0.5
   hiddenLook:
     Material: {fileID: 2100000, guid: d2acf0ad67ba406bbf0214a522fdd38c, type: 2}
@@ -154687,7 +154689,7 @@ Light:
   m_Cookie: {fileID: 0}
   m_DrawHalo: 0
   m_Flare: {fileID: 0}
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_CullingMask:
     serializedVersion: 2
     m_Bits: 4294967295
