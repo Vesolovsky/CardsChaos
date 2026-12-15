@@ -149,6 +149,18 @@ namespace ClaudeRegression
             {
                 Check(RoomLevel == level, $"Room level {RoomLevel} == save level {level}");
                 yield return Shot($"room_level{level}_after_continue");
+
+                // The same moment without the UI: a room that reads darker with the HUD over it
+                // than without is being dimmed by something on a canvas.
+                try
+                {
+                    ShootNow($"room_level{level}_after_continue_world", 1280, 800, MainCamera(), withUi: false);
+                }
+                catch (Exception e)
+                {
+                    Note("INFO", $"(world-only room shot failed: {e.GetType().Name}: {e.Message})");
+                }
+
                 yield return InspectProbe("after Continue");
             }
 

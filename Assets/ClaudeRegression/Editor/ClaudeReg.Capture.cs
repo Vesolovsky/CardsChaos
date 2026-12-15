@@ -219,6 +219,8 @@ namespace ClaudeRegression
                         MeasureLabels(roots, width, height, fit);
                         FindOverlappingLabels(roots, fit);
                         FindCoveredMenuText(uiCam, fit);
+                        if (name.StartsWith("room", StringComparison.OrdinalIgnoreCase))
+                            ReportScreenCovers(roots, width, height, file);
 
                         uiCam.backgroundColor = new Color(0f, 0f, 0f, 0f);
                         uiCam.Render();
@@ -367,6 +369,10 @@ namespace ClaudeRegression
                     if (string.IsNullOrEmpty(text.text) || !IsVisible(text) || !IsUnmasked(text))
                         continue;
 
+                    // The credits roll through the screen on purpose.
+                    if (text.GetComponentInParent<Vesolovsky.Game.Credits.CreditsController>() != null)
+                        continue;
+
                     Vector2 size = text.rectTransform.rect.size;
                     var problems = new List<string>();
 
@@ -396,16 +402,23 @@ namespace ClaudeRegression
                         if (missing > 0)
                             problems.Add($"{missing} missing glyph(s) in {text.font?.name}");
 
-                        // On screen? The drawn text's corners, in shot pixels.
+                        // On screen? The drawn text's corners, in shot pixels - only the part a mask lets
+                        // through, and only for text partly on the screen: text wholly off it, or
+                        // wholly under its mask, is simply not shown (a folded label, a scrolled list).
                         Bounds b = text.textBounds;
                         if (b.size.sqrMagnitude > 0.0001f)
                         {
                             Vector3 min = text.rectTransform.TransformPoint(b.min);
                             Vector3 max = text.rectTransform.TransformPoint(b.max);
-                            Vector2 sMin = RectTransformUtility.WorldToScreenPoint(cam, min);
-                            Vector2 sMax = RectTransformUtility.WorldToScreenPoint(cam, max);
-                            if (!screen.Contains(sMin) || !screen.Contains(sMax))
-                                problems.Add($"runs off the screen ({sMin.x:0},{sMin.y:0})-({sMax.x:0},{sMax.y:0})");
+                            var drawn = Rect.MinMaxRect(Mathf.Min(min.x, max.x), Mathf.Min(min.y, max.y), Mathf.Max(min.x, max.x), Mathf.Max(min.y, max.y));
+                            if (ClipToMasks(text, ref drawn))
+                            {
+                                Vector2 sMin = RectTransformUtility.WorldToScreenPoint(cam, new Vector3(drawn.xMin, drawn.yMin, min.z));
+                                Vector2 sMax = RectTransformUtility.WorldToScreenPoint(cam, new Vector3(drawn.xMax, drawn.yMax, max.z));
+                                var onScreen = Rect.MinMaxRect(Mathf.Min(sMin.x, sMax.x), Mathf.Min(sMin.y, sMax.y), Mathf.Max(sMin.x, sMax.x), Mathf.Max(sMin.y, sMax.y));
+                                if (onScreen.Overlaps(screen) && (!screen.Contains(onScreen.min) || !screen.Contains(onScreen.max)))
+                                    problems.Add($"runs off the screen ({onScreen.xMin:0},{onScreen.yMin:0})-({onScreen.xMax:0},{onScreen.yMax:0})");
+                            }
                         }
                     }
 
@@ -509,6 +522,91 @@ namespace ClaudeRegression
         {
             s = (s ?? string.Empty).Replace("\n", "\\n");
             return s.Length > 50 ? s.Substring(0, 50) + "..." : s;
+        }
+
+        /// <summary>
+        /// Cuts a world-space rectangle down to what every RectMask2D and Mask above the label lets
+        /// through. False when nothing of it is left.
+        /// </summary>
+        private static bool ClipToMasks(TMP_Text text, ref Rect drawn)
+        {
+            var corners = new Vector3[4];
+            for (Transform t = text.transform.parent; t != null; t = t.parent)
+            {
+                // Compared with != rather than matched with "is": in the editor GetComponent hands
+                // back a stand-in object for a missing component, which "is" would take for real.
+                RectMask2D rectMask = t.GetComponent<RectMask2D>();
+                Mask stencilMask = t.GetComponent<Mask>();
+                bool clips = (rectMask != null && rectMask.enabled) || (stencilMask != null && stencilMask.enabled);
+                var rt = t as RectTransform;
+                if (!clips || rt == null)
+                    continue;
+
+                rt.GetWorldCorners(corners);
+                var maskRect = Rect.MinMaxRect(
+                    Mathf.Min(corners[0].x, corners[2].x), Mathf.Min(corners[0].y, corners[2].y),
+                    Mathf.Max(corners[0].x, corners[2].x), Mathf.Max(corners[0].y, corners[2].y));
+                float xMin = Mathf.Max(drawn.xMin, maskRect.xMin);
+                float yMin = Mathf.Max(drawn.yMin, maskRect.yMin);
+                float xMax = Mathf.Min(drawn.xMax, maskRect.xMax);
+                float yMax = Mathf.Min(drawn.yMax, maskRect.yMax);
+                if (xMax <= xMin || yMax <= yMin)
+                    return false;
+
+                drawn = Rect.MinMaxRect(xMin, yMin, xMax, yMax);
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// Big see-through graphics over a room shot - the kind that dims the whole picture. Listed
+        /// for the report, not judged.
+        /// </summary>
+        private static void ReportScreenCovers(List<Canvas> roots, int width, int height, string file)
+        {
+            float screenArea = Mathf.Max(1f, width * (float)height);
+            var corners = new Vector3[4];
+            int listed = 0;
+            foreach (Canvas root in roots)
+            {
+                Camera cam = root.worldCamera;
+                foreach (Graphic g in root.GetComponentsInChildren<Graphic>(false))
+                {
+                    if (g == null || !g.isActiveAndEnabled || g is TMP_Text)
+                        continue;
+
+                    float alpha = g.color.a * g.canvasRenderer.GetAlpha();
+                    for (Transform t = g.transform; t != null; t = t.parent)
+                    {
+                        CanvasGroup group = t.GetComponent<CanvasGroup>();
+                        if (group == null)
+                            continue;
+
+                        alpha *= group.alpha;
+                        if (group.ignoreParentGroups)
+                            break;
+                    }
+
+                    if (alpha < 0.05f)
+                        continue;
+
+                    g.rectTransform.GetWorldCorners(corners);
+                    Vector2 a = RectTransformUtility.WorldToScreenPoint(cam, corners[0]);
+                    Vector2 c = RectTransformUtility.WorldToScreenPoint(cam, corners[2]);
+                    float w = Mathf.Clamp(Mathf.Max(a.x, c.x), 0f, width) - Mathf.Clamp(Mathf.Min(a.x, c.x), 0f, width);
+                    float h = Mathf.Clamp(Mathf.Max(a.y, c.y), 0f, height) - Mathf.Clamp(Mathf.Min(a.y, c.y), 0f, height);
+                    float share = w * h / screenArea;
+                    if (share < 0.5f)
+                        continue;
+
+                    string sprite = g is Image image && image.sprite != null ? $", sprite '{image.sprite.name}'" : string.Empty;
+                    Note("INFO", $"[{file}] UI over {share:P0} of the screen: {PathOf(g.transform)} ({g.GetType().Name}, colour " +
+                                 $"{g.color.r:0.00}/{g.color.g:0.00}/{g.color.b:0.00}, alpha {alpha:0.00}{sprite})");
+                    if (++listed >= 6)
+                        return;
+                }
+            }
         }
 
         // A label inside a scroll view that is scrolled out of sight is not on the screen.

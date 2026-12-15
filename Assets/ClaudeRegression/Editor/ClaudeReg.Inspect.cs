@@ -121,6 +121,12 @@ namespace ClaudeRegression
             if (hand.SelectedCard == null && hand.Cards.Count > 0)
                 hand.Select(hand.Cards[0]);
 
+            // The close-up only moves the card while a mouse (or the pad) is there to read, and
+            // tilts it after the cursor: batchmode has no mouse of its own, so one is put in the
+            // middle of the screen, where the card hangs straight.
+            QueueMouse(new Vector2(Screen.width * 0.5f, Screen.height * 0.5f), false);
+            yield return null;
+
             Card selected = hand.SelectedCard;
             if (!Check(inspector.TryOpen(), $"Close-up [{label}]: opens on {Describe(selected)} ({source})"))
             {
@@ -130,6 +136,17 @@ namespace ClaudeRegression
 
             // The card glides to the anchor and the lamps fade in over 0.3 s.
             yield return Sleep(1.5f);
+            Transform anchor = GetOr<Transform>(hand, "inspectAnchor", null);
+            Card held = GetOr<Card>(inspector, "_card", null);
+            if (anchor != null && held != null)
+            {
+                yield return Wait(() => held == null || Vector3.Distance(held.transform.position, anchor.position) < 0.01f, 3,
+                    "card at the close-up anchor", quiet: true);
+                if (held != null)
+                    Observe(_lastWaitOk, $"Close-up [{label}]: the card is at the close-up anchor " +
+                                         $"({Vector3.Distance(held.transform.position, anchor.position):0.000} m off; anchor {F(anchor.position)}, " +
+                                         $"camera {F(cam.transform.position)})");
+            }
 
             CloseUpReading reading = ReadCloseUp(label, level, inspector, cam);
 
@@ -198,10 +215,13 @@ namespace ClaudeRegression
                              $"layer {LayerMask.LayerToName(layer)}, rendering layers {renderer.renderingLayerMask}, " +
                              $"reflection probes {renderer.reflectionProbeUsage}, drawn by {CamerasDrawing(layer)}");
 
-                RectInt area = CardArea(renderer.bounds, layer, cam);
+                RectInt area = CardArea(renderer.bounds, cam);
                 reading.Area = area;
 
-                Color32[] art = RenderWorld(cam);
+                // Drawn through the room camera with the held-card layer added: the overlay camera
+                // that normally draws it is not part of a manual render. The lights that reach the
+                // card do not depend on which camera draws it.
+                Color32[] art = RenderWorld(cam, layer);
                 Color32[] greyAsLit;
                 Color32[] grey;
 
@@ -215,7 +235,7 @@ namespace ClaudeRegression
                     block.SetTexture("_FrontTex", ProbeGrey());
                     block.SetTexture("_BackTex", ProbeGrey());
                     renderer.SetPropertyBlock(block);
-                    greyAsLit = RenderWorld(cam);
+                    greyAsLit = RenderWorld(cam, layer);
 
                     if (lamps != null)
                     {
@@ -223,7 +243,7 @@ namespace ClaudeRegression
                         Call(lamps, "Apply", fixedIntensity is float f ? f : 0.03f);
                     }
 
-                    grey = RenderWorld(cam);
+                    grey = RenderWorld(cam, layer);
                 }
                 finally
                 {
@@ -339,12 +359,12 @@ namespace ClaudeRegression
         }
 
         /// <summary>
-        /// The middle of the card on the probe render: its bounds projected through the camera that
-        /// draws it, at the probe's aspect, shrunk to the central 60% so a slight tilt stays inside.
+        /// The middle of the card on the probe render: its bounds projected through the camera the
+        /// probe renders with, at the probe's aspect, shrunk to the central 60% so a slight tilt
+        /// stays inside.
         /// </summary>
-        private static RectInt CardArea(Bounds bounds, int layer, Camera main)
+        private static RectInt CardArea(Bounds bounds, Camera view)
         {
-            Camera view = Camera.allCameras.FirstOrDefault(c => c != main && (c.cullingMask & (1 << layer)) != 0) ?? main;
             float aspect = (float)ProbeWidth / ProbeHeight;
             Matrix4x4 viewProjection = Matrix4x4.Perspective(view.fieldOfView, aspect, view.nearClipPlane, view.farClipPlane)
                                        * view.worldToCameraMatrix;
@@ -386,20 +406,27 @@ namespace ClaudeRegression
             return new RectInt(x0, y0, x1 - x0, y1 - y0);
         }
 
-        private static Color32[] RenderWorld(Camera cam)
+        private static Color32[] RenderWorld(Camera cam, int extraLayer)
         {
             var rt = new RenderTexture(ProbeWidth, ProbeHeight, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             rt.Create();
             RenderTexture before = cam.targetTexture;
+            int mask = cam.cullingMask;
+            float near = cam.nearClipPlane;
             try
             {
                 cam.targetTexture = rt;
+                if (extraLayer >= 0 && extraLayer < 32)
+                    cam.cullingMask = mask | (1 << extraLayer);
+                cam.nearClipPlane = Mathf.Min(near, 0.01f);
                 cam.Render();
                 return ReadBack(rt);
             }
             finally
             {
                 cam.targetTexture = before;
+                cam.cullingMask = mask;
+                cam.nearClipPlane = near;
                 rt.Release();
                 Object.DestroyImmediate(rt);
             }
