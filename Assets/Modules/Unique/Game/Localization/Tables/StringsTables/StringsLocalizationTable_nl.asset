@@ -2012,6 +2012,18 @@ MonoBehaviour:
     m_Localized: "Je kunt \u00e9\u00e9n kaart meer tegelijk vasthouden"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273013101
+    m_Localized: "Klik om terug te gaan in de tijd"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013102
+    m_Localized: "Druk op <b>{0}</b> om terug te gaan in de tijd"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013103
+    m_Localized: "Laden"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

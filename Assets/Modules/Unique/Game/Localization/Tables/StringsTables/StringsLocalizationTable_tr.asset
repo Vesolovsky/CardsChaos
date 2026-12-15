@@ -1957,6 +1957,18 @@ MonoBehaviour:
     m_Localized: "Ayn\u0131 anda bir kart daha tutabilirsin"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273013101
+    m_Localized: "Zamanda geri gitmek i\u00e7in t\u0131kla"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013102
+    m_Localized: "Zamanda geri gitmek i\u00e7in <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013103
+    m_Localized: "Y\u00fckleniyor"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

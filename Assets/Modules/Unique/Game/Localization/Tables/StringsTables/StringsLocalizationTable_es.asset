@@ -1939,6 +1939,18 @@ MonoBehaviour:
     m_Localized: "Puedes llevar una carta m\u00e1s a la vez"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273013101
+    m_Localized: "Haz clic para viajar atr\u00e1s en el tiempo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013102
+    m_Localized: "Pulsa <b>{0}</b> para viajar atr\u00e1s en el tiempo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013103
+    m_Localized: "Cargando"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

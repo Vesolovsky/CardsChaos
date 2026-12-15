@@ -2063,6 +2063,18 @@ MonoBehaviour:
     m_Key: ID_DeepPockets_HoldOneMoreCardAt
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273013101
+    m_Key: ID_Hint_ClickToGoBackInTime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013102
+    m_Key: ID_Hint_PressToGoBackInTime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013103
+    m_Key: ID_SceneTransition_Loading
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

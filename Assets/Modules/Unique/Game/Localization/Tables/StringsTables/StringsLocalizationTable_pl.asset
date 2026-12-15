@@ -2219,6 +2219,18 @@ MonoBehaviour:
     m_Localized: "Mo\u017cesz trzyma\u0107 o jedn\u0105 kart\u0119 wi\u0119cej"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273013101
+    m_Localized: "Kliknij, aby cofn\u0105\u0107 si\u0119 w czasie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013102
+    m_Localized: "Naci\u015bnij <b>{0}</b>, aby cofn\u0105\u0107 si\u0119 w czasie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013103
+    m_Localized: "Wczytywanie"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

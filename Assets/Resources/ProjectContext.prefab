@@ -471,6 +471,14 @@ MonoBehaviour:
   fadeMusic: 1
   musicFadeShare: 0.8
   changeTrackOnSceneChange: 1
+  loadingLabelPrefab: {fileID: 3915056215228098571, guid: 369e13869b8d13a4e932bd5747ada062,
+    type: 3}
+  loadingLabelDelay: 0.3
+  loadingLabelFade: 0.25
+  loadingLabelDotSeconds: 0.4
+  loadingLabelFontSize: 34
+  loadingLabelColor: {r: 0.97, g: 0.92, b: 0.82, a: 0.9}
+  loadingLabelMargin: {x: 64, y: 48}
 --- !u!1001 &6916066557610379830
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1948,6 +1948,18 @@ MonoBehaviour:
     m_Localized: "Du kannst eine Karte mehr gleichzeitig halten"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273013101
+    m_Localized: "Klicke, um in der Zeit zur\u00fcckzureisen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013102
+    m_Localized: "Dr\u00fccke <b>{0}</b>, um in der Zeit zur\u00fcckzureisen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273013103
+    m_Localized: "L\u00e4dt"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
