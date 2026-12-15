@@ -1273,7 +1273,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 78246479958331392
-    m_Localized: 'Voortgang verzameling: {0}/{1}'
+    m_Localized: 'Verzameling: {0}/{1}'
     m_Metadata:
       m_Items: []
   - m_Id: 78246479970914304

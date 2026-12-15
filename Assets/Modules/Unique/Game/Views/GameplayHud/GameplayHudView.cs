@@ -1,6 +1,8 @@
 using CardsChaos.Cards;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.UISystem;
@@ -145,6 +147,12 @@ namespace Vesolovsky.Game.Views
             ViewModel.HintRaised += OnHintRaised;
             ViewModel.LettersChanged += OnLettersChanged;
             ViewModel.LettersAttentionRequested += OnLettersAttentionRequested;
+
+            // The hover labels carry translated words around their keys and are written in code,
+            // so they need telling when the language changes: the language picker in Settings sets
+            // the locale straight away, and nothing else would rewrite them until the next rebind
+            // or device switch.
+            LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
 
             _wired = true;
         }
@@ -310,6 +318,12 @@ namespace Vesolovsky.Game.Views
             }
         }
 
+        private void OnSelectedLocaleChanged(Locale locale)
+        {
+            if (_wired)
+                RefreshBindings();
+        }
+
         private void RefreshBindings()
         {
             albumButton?.SetKeyDisplay(
@@ -380,6 +394,8 @@ namespace Vesolovsky.Game.Views
 
         protected override void OnDestroy()
         {
+            LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
+
             if (_wired && ViewModel != null && ViewModel.Hand != null)
             {
                 ViewModel.Hand.Changed -= OnHandChanged;

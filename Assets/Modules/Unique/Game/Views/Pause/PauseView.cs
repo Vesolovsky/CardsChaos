@@ -160,14 +160,9 @@ namespace Vesolovsky.Game.Views
             Application.wantsToQuit += OnWantsToQuit;
 
             if (_gameSettings != null)
-            {
                 _gameSettings.Applied += OnSettingsApplied;
-                RefreshSaveUi(_gameSettings.Current.AutoSave);
-            }
-            else
-            {
-                RefreshSaveUi(_saveCoordinator == null || _saveCoordinator.IsAutoSaveEnabled);
-            }
+
+            RefreshSaveUi(StatusLineAutoSave());
 
             // GameplayScene currently has one persistent pause view, so it is also the natural
             // scene-level place to start the configured gameplay music state.
@@ -259,11 +254,12 @@ namespace Vesolovsky.Game.Views
             RefreshCollectionProgress();
             RefreshPlaytime();
 
-            // Both lines are formatted in code, so nothing refreshes them when the language
-            // changes. The autosave line beside them already answered at once because the settings
-            // service raises its own event; these two had no such prompt. Held only while the menu
-            // is up (Close lets go): subscribing on every open without that piled up one more
-            // handler per pause, each keeping this view alive after its scene was gone.
+            // These lines and the autosave line under the buttons are written in code, so nothing
+            // else refreshes them when the language changes - the language picker in Settings sets
+            // the locale straight away, not through the settings' Apply, so OnSettingsApplied never
+            // hears of it. Held only while the menu is up (Close lets go): subscribing on every open
+            // without that piled up one more handler per pause, each keeping this view alive after
+            // its scene was gone.
             LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
             LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
 
@@ -724,7 +720,19 @@ namespace Vesolovsky.Game.Views
         {
             RefreshCollectionProgress();
             RefreshPlaytime();
+
+            // Without this the autosave line kept the language it was first written in: English
+            // under a Polish menu, or a Japanese line too tall for its box under an English one.
+            RefreshSaveUi(StatusLineAutoSave());
         }
+
+        /// <summary>
+        /// The auto-save state the line under the buttons reports: the applied settings, or the save
+        /// coordinator's own flag in a scene without the settings service.
+        /// </summary>
+        private bool StatusLineAutoSave() => _gameSettings != null
+            ? _gameSettings.Current.AutoSave
+            : _saveCoordinator == null || _saveCoordinator.IsAutoSaveEnabled;
 
         protected override void OnDestroy()
         {

@@ -42711,8 +42711,28 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8991031670942212005, guid: 619ba9c373a7d0a4189d6a320720deed,
         type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991031670942212005, guid: 619ba9c373a7d0a4189d6a320720deed,
+        type: 3}
+      propertyPath: m_fontSizeMin
+      value: 22
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991031670942212005, guid: 619ba9c373a7d0a4189d6a320720deed,
+        type: 3}
+      propertyPath: m_fontSizeMax
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991031670942212005, guid: 619ba9c373a7d0a4189d6a320720deed,
+        type: 3}
       propertyPath: m_VerticalAlignment
       value: 4096
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991031670942212005, guid: 619ba9c373a7d0a4189d6a320720deed,
+        type: 3}
+      propertyPath: m_enableWordWrapping
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
