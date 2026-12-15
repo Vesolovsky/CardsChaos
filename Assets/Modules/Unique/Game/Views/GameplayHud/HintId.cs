@@ -96,5 +96,9 @@
 
         // Looking at an open level portal: the key that goes through it.
         EnterPortal,
+
+        // The same, for a portal that leads back to an earlier level. Going on to the next level is
+        // a trip back in time; coming back from it is a trip back to the future.
+        EnterPortalToFuture,
     }
 }
