@@ -297,13 +297,20 @@ namespace Vesolovsky.Game.Services.Achievements
             if (tasks == null || tasks.Count == 0)
                 return false;
 
+            // Only the tasks of the level being played: the catalog holds every level's, and the
+            // other level's cannot be done here, so counting them would make this unreachable.
+            bool anyAvailable = false;
             foreach (OneTimeUpgradeDefinition task in tasks)
             {
-                if (task != null && !_upgrades.IsUnlocked(task))
+                if (task == null || !_upgrades.IsAvailable(task))
+                    continue;
+
+                anyAvailable = true;
+                if (!_upgrades.IsUnlocked(task))
                     return false;
             }
 
-            return true;
+            return anyAvailable;
         }
 
         private bool AreAllSkillsMaxed()

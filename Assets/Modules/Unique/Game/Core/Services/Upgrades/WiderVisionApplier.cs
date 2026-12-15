@@ -27,6 +27,7 @@ namespace Vesolovsky.Game.Services.Upgrades
         [SerializeField] private PermanentUpgradeDefinition definition;
 
         private IUpgradeService _upgrades;
+        private UpgradeCatalog _catalog;
         private float _baseRadius;
         private bool _baseCaptured;
 
@@ -40,9 +41,17 @@ namespace Vesolovsky.Game.Services.Upgrades
         // Injected as a method so the reference is guaranteed set before it is used; the container
         // injects scene components during context startup, well before the upgrade state is pushed.
         [Inject]
-        public void Construct(IUpgradeService upgrades)
+        public void Construct(IUpgradeService upgrades, [InjectOptional] UpgradeCatalog catalog)
         {
             _upgrades = upgrades;
+            _catalog = catalog;
+
+            // The level's own Wider Vision when its catalog has one - level 2 sells its own, at
+            // its own prices - and the one assigned here otherwise.
+            PermanentUpgradeDefinition fromCatalog =
+                catalog != null ? catalog.FindPermanent(PermanentUpgradeKind.WiderVision) : null;
+            if (fromCatalog != null)
+                definition = fromCatalog;
             _upgrades.Changed += OnChanged;
         }
 
@@ -54,7 +63,9 @@ namespace Vesolovsky.Game.Services.Upgrades
 
         private void OnChanged(UpgradeDefinition changed)
         {
-            if (changed == null || changed == definition)
+            if (changed == null
+                || changed == definition
+                || OneTimeRewards.IsOfKind(changed, OneTimeUpgradeKind.SightRadiusBonus))
                 Apply();
         }
 
@@ -73,7 +84,12 @@ namespace Vesolovsky.Game.Services.Upgrades
             }
 
             int level = _upgrades.GetLevel(definition);
-            revealer.ViewRadius = level <= 0 ? _baseRadius : definition.GetValue(level);
+            float radius = level <= 0 ? _baseRadius : definition.GetValue(level);
+
+            // Task rewards that push the fog back further ("Night vision") add on top of the level.
+            radius += Mathf.Max(0f, _upgrades.SumUnlocked(_catalog, OneTimeUpgradeKind.SightRadiusBonus));
+
+            revealer.ViewRadius = radius;
         }
     }
 }

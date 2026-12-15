@@ -36,6 +36,13 @@ namespace Vesolovsky.Game.Services.Upgrades
         /// <summary>Whether a one-time upgrade has been claimed.</summary>
         bool IsUnlocked(OneTimeUpgradeDefinition definition);
 
+        /// <summary>
+        /// Whether a one-time upgrade's task can be done in the level being played: every set it
+        /// names is one of this level's sets. Tasks counted in pages, sets or duplicates can be
+        /// done anywhere. A task that is not available is not shown and cannot be claimed.
+        /// </summary>
+        bool IsAvailable(OneTimeUpgradeDefinition definition);
+
         /// <summary>Whether a one-time upgrade's task is done and it is still waiting to be claimed.</summary>
         bool CanClaim(OneTimeUpgradeDefinition definition);
 

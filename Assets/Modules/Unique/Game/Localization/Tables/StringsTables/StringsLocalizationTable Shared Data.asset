@@ -1963,6 +1963,106 @@ MonoBehaviour:
     m_Key: ID_Set_TamedTitans
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273012741
+    m_Key: ID_SpeedLines_SpeedLines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012742
+    m_Key: ID_SpeedLines_CardMagnetSCooldownIs20
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012743
+    m_Key: ID_Globetrotter_Globetrotter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012744
+    m_Key: ID_WeddingGift_WeddingGift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012745
+    m_Key: ID_Seasoned_Seasoned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012746
+    m_Key: ID_Seasoned_CleanSweepSCooldownIs20
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012747
+    m_Key: ID_NightVision_NightVision
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012748
+    m_Key: ID_NightVision_TheGrayFogPullsBack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012749
+    m_Key: ID_SugarRush_SugarRush
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012750
+    m_Key: ID_SugarRush_GrantsYouAFasterSprint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012751
+    m_Key: ID_Instinct_Instinct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012752
+    m_Key: ID_Instinct_SmartAlbumOpenSCooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012753
+    m_Key: ID_StrongerPotion_StrongerPotion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012754
+    m_Key: ID_StrongerPotion_UnlocksLevitateRaiseUpTo15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012755
+    m_Key: ID_DigDeeper_DigDeeper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012756
+    m_Key: ID_CleanSweep_CleanSweep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012757
+    m_Key: ID_CleanSweep_SendsUpToDuplicatesFrom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012758
+    m_Key: ID_CleanSweep_CleanSweep1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012759
+    m_Key: ID_CleanSweep_CleanSweepIsReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012760
+    m_Key: ID_DeepPockets1_DeepPocketsI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012761
+    m_Key: ID_DeepPockets2_DeepPocketsII
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012762
+    m_Key: ID_DeepPockets3_DeepPocketsIII
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012763
+    m_Key: ID_DeepPockets4_DeepPocketsIV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012764
+    m_Key: ID_DeepPockets5_DeepPocketsV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012765
+    m_Key: ID_DeepPockets_HoldOneMoreCardAt
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

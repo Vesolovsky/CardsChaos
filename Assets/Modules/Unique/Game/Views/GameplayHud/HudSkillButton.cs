@@ -97,6 +97,11 @@ namespace Vesolovsky.Game.Views.GameplayHud
         [SerializeField] private string activeLabelFormat = "Active - {0}";
 
         private IGameplayHudViewModel _viewModel;
+
+        // The hover text: the level's definition may name the skill differently from the button.
+        private string LabelFormat => _viewModel != null
+            ? _viewModel.GetSkillHudFormat(skillId, ready: false, fallback: labelFormat)
+            : labelFormat;
         private bool _hovered;
         private bool _wasReady;
         private bool _wasActive;
@@ -364,9 +369,13 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
             // A button with no announcement authored says the same thing its hover text does,
             // which is already the skill's name and its key - so there is always something to say.
-            string format = string.IsNullOrEmpty(readyAnnouncementFormat)
-                ? labelFormat
-                : readyAnnouncementFormat;
+            string hover = LabelFormat;
+            string format = _viewModel.GetSkillHudFormat(
+                skillId,
+                ready: true,
+                fallback: string.IsNullOrEmpty(readyAnnouncementFormat) ? null : readyAnnouncementFormat);
+            if (string.IsNullOrEmpty(format))
+                format = hover;
 
             label.SetText(LocalizedText.Format(format, _viewModel.GetSkillKeyDisplay(skillId)));
 
@@ -425,7 +434,7 @@ namespace Vesolovsky.Game.Views.GameplayHud
 
             if (_viewModel.IsSkillReady(skillId))
             {
-                label.SetText(LocalizedText.Format(labelFormat, _viewModel.GetSkillKeyDisplay(skillId)));
+                label.SetText(LocalizedText.Format(LabelFormat, _viewModel.GetSkillKeyDisplay(skillId)));
                 _shownSeconds = -1;
             }
             else

@@ -1912,6 +1912,106 @@ MonoBehaviour:
     m_Localized: Getemde titanen
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273012741
+    m_Localized: "Snelheidslijnen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012742
+    m_Localized: "De wachttijd van de Kaartmagneet is 20% korter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012743
+    m_Localized: "Wereldreiziger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012744
+    m_Localized: "Huwelijkscadeau"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012745
+    m_Localized: "Doorgewinterd"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012746
+    m_Localized: "De wachttijd van Grote schoonmaak is 20% korter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012747
+    m_Localized: "Nachtzicht"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012748
+    m_Localized: "De grijze mist trekt verder terug en laat meer van de kamer zien"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012749
+    m_Localized: "Suikerkick"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012750
+    m_Localized: "Je kunt sneller sprinten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012751
+    m_Localized: "Instinct"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012752
+    m_Localized: "De wachttijd van Slim openen is 25% korter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012753
+    m_Localized: "Sterker drankje"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012754
+    m_Localized: "Ontgrendelt Zweven: tilt buiten de grijze mist tot 15 kaarten uit dezelfde serie op"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012755
+    m_Localized: "Dieper graven"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012756
+    m_Localized: "Grote schoonmaak"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012757
+    m_Localized: "Stuurt tot {0} dubbele kaarten uit je hand in \u00e9\u00e9n keer naar de doos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012758
+    m_Localized: "Grote schoonmaak {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012759
+    m_Localized: "Grote schoonmaak is klaar <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012760
+    m_Localized: "Diepe zakken I"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012761
+    m_Localized: "Diepe zakken II"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012762
+    m_Localized: "Diepe zakken III"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012763
+    m_Localized: "Diepe zakken IV"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012764
+    m_Localized: "Diepe zakken V"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012765
+    m_Localized: "Je kunt \u00e9\u00e9n kaart meer tegelijk vasthouden"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

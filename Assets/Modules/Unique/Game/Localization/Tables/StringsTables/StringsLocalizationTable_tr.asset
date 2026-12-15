@@ -1857,6 +1857,106 @@ MonoBehaviour:
     m_Localized: "Evcille\u015Fmi\u015F Titanlar"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273012741
+    m_Localized: "H\u0131z \u00e7izgileri"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012742
+    m_Localized: "Kart m\u0131knat\u0131s\u0131n\u0131n bekleme s\u00fcresi %20 daha k\u0131sa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012743
+    m_Localized: "D\u00fcnya gezgini"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012744
+    m_Localized: "D\u00fc\u011f\u00fcn hediyesi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012745
+    m_Localized: "Tecr\u00fcbeli"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012746
+    m_Localized: "B\u00fcy\u00fck temizli\u011fin bekleme s\u00fcresi %20 daha k\u0131sa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012747
+    m_Localized: "Gece g\u00f6r\u00fc\u015f\u00fc"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012748
+    m_Localized: "Gri sis daha da geri \u00e7ekilir ve \u00e7evrenin daha fazlas\u0131n\u0131 g\u00f6sterir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012749
+    m_Localized: "\u015eeker patlamas\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012750
+    m_Localized: "Daha h\u0131zl\u0131 ko\u015fabilmeni sa\u011flar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012751
+    m_Localized: "\u0130\u00e7g\u00fcd\u00fc"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012752
+    m_Localized: "Ak\u0131ll\u0131 a\u00e7\u0131l\u0131\u015f\u0131n bekleme s\u00fcresi %25 daha k\u0131sa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012753
+    m_Localized: "G\u00fc\u00e7l\u00fc iksir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012754
+    m_Localized: "Havaland\u0131r'\u0131 a\u00e7ar: gri sisin d\u0131\u015f\u0131ndaki, ayn\u0131 seriden en fazla 15 kart\u0131 havaya kald\u0131r\u0131r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012755
+    m_Localized: "Daha derine kaz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012756
+    m_Localized: "B\u00fcy\u00fck temizlik"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012757
+    m_Localized: "Elindeki en fazla {0} kopyay\u0131 tek seferde kutuya g\u00f6nderir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012758
+    m_Localized: "B\u00fcy\u00fck temizlik {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012759
+    m_Localized: "B\u00fcy\u00fck temizlik haz\u0131r <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012760
+    m_Localized: "Derin cepler I"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012761
+    m_Localized: "Derin cepler II"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012762
+    m_Localized: "Derin cepler III"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012763
+    m_Localized: "Derin cepler IV"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012764
+    m_Localized: "Derin cepler V"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012765
+    m_Localized: "Ayn\u0131 anda bir kart daha tutabilirsin"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

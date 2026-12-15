@@ -1857,6 +1857,106 @@ MonoBehaviour:
     m_Localized: "Titans apprivois\xE9s"
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273012741
+    m_Localized: "Lignes de vitesse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012742
+    m_Localized: "Le temps de recharge de l'aimant \u00e0 cartes est r\u00e9duit de 20 %"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012743
+    m_Localized: "Globe-trotteur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012744
+    m_Localized: "Cadeau de mariage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012745
+    m_Localized: "Aguerri"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012746
+    m_Localized: "Le temps de recharge du grand m\u00e9nage est r\u00e9duit de 20 %"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012747
+    m_Localized: "Vision nocturne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012748
+    m_Localized: "Le brouillard gris recule davantage et d\u00e9voile une plus grande partie de la pi\u00e8ce"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012749
+    m_Localized: "Coup de sucre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012750
+    m_Localized: "Te donne la capacit\u00e9 de sprinter plus vite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012751
+    m_Localized: "Instinct"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012752
+    m_Localized: "Le temps de recharge de l'ouverture cibl\u00e9e est r\u00e9duit de 25 %"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012753
+    m_Localized: "Potion renforc\u00e9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012754
+    m_Localized: "D\u00e9bloque la l\u00e9vitation\u00a0: hors du brouillard gris, soul\u00e8ve jusqu'\u00e0 15\u00a0cartes de la m\u00eame s\u00e9rie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012755
+    m_Localized: "Creuser plus profond"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012756
+    m_Localized: "Grand m\u00e9nage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012757
+    m_Localized: "Envoie d'un coup jusqu'\u00e0 {0} doublons de ta main dans la bo\u00eete"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012758
+    m_Localized: "Grand m\u00e9nage {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012759
+    m_Localized: "Le grand m\u00e9nage est pr\u00eat <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012760
+    m_Localized: "Poches profondes I"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012761
+    m_Localized: "Poches profondes II"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012762
+    m_Localized: "Poches profondes III"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012763
+    m_Localized: "Poches profondes IV"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012764
+    m_Localized: "Poches profondes V"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012765
+    m_Localized: "Tu peux tenir une carte de plus \u00e0 la fois"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

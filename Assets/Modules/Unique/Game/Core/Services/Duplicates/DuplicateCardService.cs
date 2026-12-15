@@ -54,6 +54,7 @@ namespace Vesolovsky.Game.Services.Duplicates
         // Scratch for one pass, reused so a hand change does not allocate.
         private readonly Dictionary<CardRef, int> _keepQuota = new Dictionary<CardRef, int>();
         private readonly List<Card> _ordered = new List<Card>();
+        private readonly List<Card> _sweep = new List<Card>();
 
         [Inject]
         public DuplicateCardService(
@@ -157,6 +158,46 @@ namespace Vesolovsky.Game.Services.Duplicates
             // from across the room should look like it meant to.
             return container.TryStore(
                 hand, card, target, CardStackContainer.PlacementFlight.Flourish);
+        }
+
+        public int StoreSparesFromHand(CardHand hand, int max)
+        {
+            if (hand == null || max <= 0)
+                return 0;
+
+            // A snapshot: every store takes a card out of the hand being walked.
+            _sweep.Clear();
+            _sweep.AddRange(hand.Cards);
+
+            int stored = 0;
+            foreach (Card card in _sweep)
+            {
+                if (stored >= max)
+                    break;
+
+                // Asked again for every card: storing one copy can turn its twin back into the
+                // copy the album still needs.
+                if (card == null || !card.IsHeld || SpareCountInHand(card) <= 0)
+                    continue;
+
+                if (!CardStackContainer.TryFindAutoPlacement(
+                        card,
+                        out CardStackContainer container,
+                        out CardStackContainer.SlotTarget target))
+                {
+                    // Every box is full; the rest would fail the same way.
+                    break;
+                }
+
+                if (container.TryStore(
+                        hand, card, target, CardStackContainer.PlacementFlight.Flourish))
+                {
+                    stored++;
+                }
+            }
+
+            _sweep.Clear();
+            return stored;
         }
 
         /// <summary>

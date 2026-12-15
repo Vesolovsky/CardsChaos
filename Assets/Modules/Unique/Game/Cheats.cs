@@ -81,7 +81,11 @@ namespace Vesolovsky.Game
             if (keyboard.f11Key.wasPressedThisFrame && _upgrades != null && _catalog != null)
             {
                 foreach (OneTimeUpgradeDefinition oneTime in _catalog.OneTimes)
-                    _upgrades.DebugForceUnlock(oneTime);
+                {
+                    // This level's tasks only - another level's would only clutter this level's save.
+                    if (_upgrades.IsAvailable(oneTime))
+                        _upgrades.DebugForceUnlock(oneTime);
+                }
             }
 
             bool ctrlHeld = keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed;

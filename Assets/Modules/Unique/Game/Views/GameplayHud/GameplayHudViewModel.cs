@@ -138,6 +138,16 @@ namespace Vesolovsky.Game.Views
 
         public float GetSkillCooldownNormalized(SkillId id) => _skills.GetCooldownNormalized(id);
 
+        public string GetSkillHudFormat(SkillId id, bool ready, string fallback)
+        {
+            SkillDefinition definition = _catalog.FindSkill(id);
+            string own = definition == null
+                ? null
+                : ready ? definition.HudReadyFormat : definition.HudLabelFormat;
+
+            return string.IsNullOrEmpty(own) ? fallback : own;
+        }
+
         public string GetSkillKeyDisplay(SkillId id)
         {
             SkillDefinition definition = _catalog.FindSkill(id);

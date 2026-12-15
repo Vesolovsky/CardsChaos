@@ -2119,6 +2119,106 @@ MonoBehaviour:
     m_Localized: Oswojeni tytani
     m_Metadata:
       m_Items: []
+  - m_Id: 112265228273012741
+    m_Localized: "Linie pr\u0119dko\u015bci"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012742
+    m_Localized: "Czas odnowienia Magnesu na karty kr\u00f3tszy o 20%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012743
+    m_Localized: "Obie\u017cy\u015bwiat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012744
+    m_Localized: "Prezent \u015blubny"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012745
+    m_Localized: "Do\u015bwiadczony"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012746
+    m_Localized: "Czas odnowienia Wielkich porz\u0105dk\u00f3w kr\u00f3tszy o 20%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012747
+    m_Localized: "Noktowizja"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012748
+    m_Localized: "Szara mg\u0142a cofa si\u0119 dalej i ods\u0142ania wi\u0119cej otoczenia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012749
+    m_Localized: "Cukrowy kop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012750
+    m_Localized: "Pozwala sprintowa\u0107 szybciej"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012751
+    m_Localized: "Instynkt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012752
+    m_Localized: "Czas odnowienia Sprytnego otwierania albumu kr\u00f3tszy o 25%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012753
+    m_Localized: "Mocniejsza mikstura"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012754
+    m_Localized: "Odblokowuje Lewitacj\u0119 - poza szar\u0105 mg\u0142\u0105 unosi do 15 kart z zestawu wybranej karty"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012755
+    m_Localized: "Kop g\u0142\u0119biej"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012756
+    m_Localized: "Wielkie porz\u0105dki"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012757
+    m_Localized: "Wysy\u0142a od razu do {0} duplikat\u00f3w z r\u0119ki do pude\u0142ka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012758
+    m_Localized: "Wielkie porz\u0105dki {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012759
+    m_Localized: "Wielkie porz\u0105dki gotowe <b>{0}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012760
+    m_Localized: "G\u0142\u0119bokie kieszenie I"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012761
+    m_Localized: "G\u0142\u0119bokie kieszenie II"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012762
+    m_Localized: "G\u0142\u0119bokie kieszenie III"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012763
+    m_Localized: "G\u0142\u0119bokie kieszenie IV"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012764
+    m_Localized: "G\u0142\u0119bokie kieszenie V"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 112265228273012765
+    m_Localized: "Mo\u017cesz trzyma\u0107 o jedn\u0105 kart\u0119 wi\u0119cej"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

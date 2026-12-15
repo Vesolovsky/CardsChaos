@@ -3,6 +3,7 @@ using CardsChaos.Cards;
 using UnityEngine;
 using Vesolovsky.Core.Services;
 using Vesolovsky.Game.Services.Upgrades;
+using Vesolovsky.Game.Upgrades;
 using Zenject;
 
 namespace Vesolovsky.Game.Services.Skills
@@ -43,6 +44,10 @@ namespace Vesolovsky.Game.Services.Skills
         // working skill - it falls back to the settings' radius around the camera.
         private readonly IPlayerSight _sight;
 
+        // Read for the card count: a level's Levitate task can raise more than the settings' own.
+        private readonly IUpgradeService _upgrades;
+        private readonly UpgradeCatalog _catalog;
+
         private float _cachedAt = float.NegativeInfinity;
         private bool _cachedHasTargets;
 
@@ -51,12 +56,16 @@ namespace Vesolovsky.Game.Services.Skills
             CardHand hand,
             ICameraService cameraService,
             LevitateSettings settings,
-            [InjectOptional] IPlayerSight sight)
+            [InjectOptional] IPlayerSight sight,
+            [InjectOptional] IUpgradeService upgrades,
+            [InjectOptional] UpgradeCatalog catalog)
         {
             _hand = hand;
             _cameraService = cameraService;
             _settings = settings;
             _sight = sight;
+            _upgrades = upgrades;
+            _catalog = catalog;
         }
 
         public List<Card> FindTargets()
@@ -80,11 +89,29 @@ namespace Vesolovsky.Game.Services.Skills
             targets.Sort((a, b) =>
                 HorizontalSqrDistance(a, center).CompareTo(HorizontalSqrDistance(b, center)));
 
-            int max = _settings.MaxCards;
+            int max = MaxCards();
             if (max > 0 && targets.Count > max)
                 targets.RemoveRange(max, targets.Count - max);
 
             return targets;
+        }
+
+        /// <summary>
+        /// How many cards one cast raises: the settings' count, unless the claimed Levitate task
+        /// carries a larger one of its own (level 2's "Stronger potion").
+        /// </summary>
+        private int MaxCards()
+        {
+            int max = _settings.MaxCards;
+
+            // 0 in the settings already means no cap; nothing to raise above that.
+            if (max <= 0 || _upgrades == null)
+                return max;
+
+            int rewarded = Mathf.RoundToInt(
+                _upgrades.MaxUnlocked(_catalog, OneTimeUpgradeKind.UnlockLevitate));
+
+            return Mathf.Max(max, rewarded);
         }
 
         public bool HasTargets()

@@ -48,5 +48,8 @@ namespace Vesolovsky.Game.Services.Progress
 
         /// <summary>Whether the given set has ever stood complete, every card of it at once.</summary>
         bool IsSetCompleted(string setId);
+
+        /// <summary>Whether the given set is one of the sets of the level being played.</summary>
+        bool HasSet(string setId);
     }
 }

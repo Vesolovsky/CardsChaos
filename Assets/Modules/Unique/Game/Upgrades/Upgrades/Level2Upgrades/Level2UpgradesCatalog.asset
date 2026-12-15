@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62c16f77e68f0614d915f48e963e76f7, type: 3}
+  m_Name: Level2UpgradesCatalog
+  m_EditorClassIdentifier: 
+  permanents:
+  - {fileID: 11400000, guid: 9e77798d128444f6830f634f62eee40e, type: 2}
+  - {fileID: 11400000, guid: cb20254111a748a0b58801cb2850b967, type: 2}
+  - {fileID: 11400000, guid: aebabd36481f498c9f6c8a8cc6f845ae, type: 2}
+  skills:
+  - {fileID: 11400000, guid: a8af3ed7b682473fb005f08cbd262ae5, type: 2}
+  - {fileID: 11400000, guid: d437c68dda3a434e99357fcc5f7a8f08, type: 2}
+  - {fileID: 11400000, guid: 9ac143eb34ec4cf0887406319c08d73a, type: 2}
+  - {fileID: 11400000, guid: 3e0e5dc4c13f485db68f28b8d81ee4b9, type: 2}
+  - {fileID: 11400000, guid: 0d18899dbdf4f2b413eb9b1f790616d6, type: 2}
+  oneTimes:
+  - {fileID: 11400000, guid: 3de0a25a7c1f49c68560f8fa4e66622c, type: 2}
+  - {fileID: 11400000, guid: 29f9ba717e0946e2990aa5f3cdb83d09, type: 2}
+  - {fileID: 11400000, guid: d9f7280b39b8487aa9f2e1b1a71d7396, type: 2}
+  - {fileID: 11400000, guid: 95ef1c0354374a1096a39c714d7d6430, type: 2}
+  - {fileID: 11400000, guid: 6312904b9be645f8849736323b6935bf, type: 2}
+  - {fileID: 11400000, guid: 01d8108bb0c241d0bc550354e437f6f8, type: 2}
+  - {fileID: 11400000, guid: 925252a0c4954cff95d587f812ced825, type: 2}
+  - {fileID: 11400000, guid: 3d37b65fe9e84aa9890c0b4a94bbcf06, type: 2}
+  - {fileID: 11400000, guid: 15d7a28e24f0489a95e906cc91b868a5, type: 2}
+  - {fileID: 11400000, guid: d5055685db5d4730b1f5cc030a3672a5, type: 2}
+  - {fileID: 11400000, guid: 7f70214cf0184977926320a9f2345105, type: 2}
+  - {fileID: 11400000, guid: a32009b8d86c4e5fb41c9c91088218f3, type: 2}
+  - {fileID: 11400000, guid: f7d3726d97334b1bbd03a27aeffe9ae3, type: 2}
+  - {fileID: 11400000, guid: 4e325e7b096545469a858e6f15d201d7, type: 2}
+  - {fileID: 11400000, guid: 7d21e6b40c9f4a35b8e1c7042fd93a68, type: 2}
+  carriedOver:
+  - {fileID: 11400000, guid: bc191024904c4436a20cac8061fb3f36, type: 2}
+  - {fileID: 11400000, guid: cf734b1457ec53f41a282602d0b6f66e, type: 2}
+  level2: {fileID: 0}

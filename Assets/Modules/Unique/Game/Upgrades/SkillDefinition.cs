@@ -43,7 +43,30 @@ namespace Vesolovsky.Game.Upgrades
         [Tooltip("The levels, lowest first. Level 1 both unlocks the skill and is its first use.")]
         [SerializeField] private List<Level> levels = new List<Level>();
 
+        [Tooltip("Muscle Memory only. Off: using it opens a window of 'value' seconds in which " +
+                 "thrown duplicates fly to the box. On (level 2's Clean Sweep): using it sends up " +
+                 "to 'value' duplicates from the hand to the box at once.")]
+        [SerializeField] private bool firesInstantly;
+
+        [Tooltip("Optional. The HUD button's hover text for this skill, with {0} where the key goes. " +
+                 "Empty keeps the text authored on the HUD button - set it when a level gives a " +
+                 "skill slot a skill of a different name.")]
+        [SerializeField] private string hudLabelFormat;
+
+        [Tooltip("Optional. The HUD's 'ready' announcement, with {0} where the key goes. Empty " +
+                 "keeps the HUD button's own.")]
+        [SerializeField] private string hudReadyFormat;
+
         public SkillId SkillId => skillId;
+
+        /// <summary>See the field's tooltip: whether this Muscle Memory variant acts at once.</summary>
+        public bool FiresInstantly => firesInstantly;
+
+        /// <summary>The HUD hover text to use instead of the button's own, or empty.</summary>
+        public string HudLabelFormat => hudLabelFormat;
+
+        /// <summary>The HUD ready announcement to use instead of the button's own, or empty.</summary>
+        public string HudReadyFormat => hudReadyFormat;
 
         public InputActionReference ActivationAction => activationAction;
 

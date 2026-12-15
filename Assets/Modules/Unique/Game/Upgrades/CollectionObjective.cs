@@ -113,6 +113,31 @@ namespace Vesolovsky.Game.Upgrades
             }
         }
 
+        /// <summary>
+        /// Whether the objective can be met in the level being played. One that names sets needs
+        /// every one of them to be among this level's sets - level 1's tasks are not shown in level
+        /// 2 and the other way round. The count-based kinds can be met anywhere.
+        /// </summary>
+        public bool IsAvailable(ICollectionProgress progress)
+        {
+            if (progress == null)
+                return false;
+
+            if (kind != ObjectiveKind.CompleteSpecificSets)
+                return true;
+
+            if (sets == null || sets.Count == 0)
+                return false;
+
+            foreach (CardSetDefinition set in sets)
+            {
+                if (set == null || !progress.HasSet(set.SetId))
+                    return false;
+            }
+
+            return true;
+        }
+
         public bool IsSatisfied(ICollectionProgress progress)
         {
             if (progress == null)
