@@ -721,12 +721,20 @@ namespace ClaudeRegression
             foreach (var kv in signatures)
                 Note("INFO", $"Signatures [{kv.Key}]: {string.Join(" | ", kv.Value.Select(s => s.Replace("\n", "\\n")))}");
 
+            // Piotr (12-16): an author's name is not translated, so every letter opened from the
+            // archive is signed exactly as in English, in every language.
             if (signatures.TryGetValue("en", out List<string> en))
             {
                 foreach (var kv in signatures.Where(k => k.Key != "en"))
                 {
-                    int same = kv.Value.Where((s, i) => i < en.Count && s == en[i] && s != "(none)" && !string.IsNullOrEmpty(s)).Count();
-                    Observe(same == 0, $"[{kv.Key}] signatures identical to English: {same}");
+                    var differ = kv.Value
+                        .Select((s, i) => (s, i))
+                        .Where(p => p.i < en.Count && p.s != en[p.i])
+                        .Select(p => $"letter {p.i + 1} '{p.s.Replace("\n", "\\n")}' vs '{en[p.i].Replace("\n", "\\n")}'")
+                        .ToList();
+                    Check(differ.Count == 0 && kv.Value.Count == en.Count,
+                        $"[{kv.Key}] every signature is the English one, untranslated ({kv.Value.Count - differ.Count} of {en.Count})" +
+                        (differ.Count > 0 ? ": " + string.Join("; ", differ) : ""));
                 }
             }
 
