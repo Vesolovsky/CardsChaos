@@ -1509,15 +1509,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 86898429327265792
-    m_Localized: Kies een opslagslot
+    m_Localized: Kies een opslagplek
     m_Metadata:
       m_Items: []
   - m_Id: 86898429327265793
-    m_Localized: Slot {0}
+    m_Localized: Opslagplek {0}
     m_Metadata:
       m_Items: []
   - m_Id: 86898429327265794
-    m_Localized: Leeg slot
+    m_Localized: Lege opslagplek
     m_Metadata:
       m_Items: []
   - m_Id: 86898429327265795
@@ -1525,11 +1525,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 86898429331460096
-    m_Localized: Slot {0} overschrijven?
+    m_Localized: Opslagplek {0} overschrijven?
     m_Metadata:
       m_Items: []
   - m_Id: 86898429331460097
-    m_Localized: Het spel dat in dit slot is opgeslagen, wordt gewist.
+    m_Localized: Het spel dat op deze opslagplek is opgeslagen, wordt gewist.
     m_Metadata:
       m_Items: []
   - m_Id: 86898429331460098
