@@ -29,11 +29,20 @@ namespace Vesolovsky.Game.Services.Achievements
     /// is the record of what has been earned, so a condition already met just reads back as earned
     /// and awards nothing. It is also what lets this ship after players already have saves - their
     /// existing progress is picked up the first time they launch the new build.
+    ///
+    /// The one thing written down is for the achievements that ask for everything on every level
+    /// (<see cref="GameAchievements.AsksEveryLevel"/>): only the level being played can be asked,
+    /// so each level that meets one is noted in the save
+    /// (<see cref="GameSave.AchievementLevels"/>), and the achievement awards once every level is.
+    /// That note is itself re-derived on every load of a level, so a save from before it existed
+    /// catches up the first time each level is played. Nothing is ever taken back: an achievement
+    /// already on the account stays earned whatever the levels say.
     /// </summary>
     public class AchievementTracker : IInitializable, IDisposable
     {
         private readonly IAchievementService _achievements;
         private readonly ISaveService<GameSave> _saveService;
+        private readonly ISaveCoordinator _saveCoordinator;
         private readonly ICollectionProgress _progress;
         private readonly ICardCatalog _cardCatalog;
         private readonly IPlayerStats _stats;
@@ -46,6 +55,10 @@ namespace Vesolovsky.Game.Services.Achievements
 
         private bool _subscribed;
 
+        // The level this room plays, taken from the save once it is in. Fixed for the life of the
+        // scene: a level switch reloads the room, and every per-level answer here is about this one.
+        private int _level;
+
         [Inject]
         public AchievementTracker(
             IAchievementService achievements,
@@ -56,7 +69,8 @@ namespace Vesolovsky.Game.Services.Achievements
             IUpgradeService upgrades,
             UpgradeCatalog upgradeCatalog,
             IAlphabeticalRun alphabeticalRun,
-            [InjectOptional] ILetterCollection letters)
+            [InjectOptional] ILetterCollection letters,
+            [InjectOptional] ISaveCoordinator saveCoordinator)
         {
             _achievements = achievements;
             _saveService = saveService;
@@ -67,6 +81,7 @@ namespace Vesolovsky.Game.Services.Achievements
             _upgradeCatalog = upgradeCatalog;
             _letters = letters;
             _alphabeticalRun = alphabeticalRun;
+            _saveCoordinator = saveCoordinator;
         }
 
         public void Initialize()
@@ -106,15 +121,15 @@ namespace Vesolovsky.Game.Services.Achievements
             if (canceled)
                 return;
 
-            // The set groups and the endgame set are level 1's. Level 2 plays from a catalog of its
-            // own that holds none of them, so checking them there would report every one as missing
-            // on each load of the apartment. The API names are still checked on every level.
-            bool firstLevel = GameLevels.Of(_saveService.CurrentSave) == GameLevels.First;
-            Func<string, bool> setExists = null;
-            if (firstLevel)
-                setExists = setId => _cardCatalog?.FindSet(setId) != null;
+            _level = GameLevels.Of(_saveService.CurrentSave);
 
-            GameAchievements.Validate(setExists);
+            // Checked against the catalog of the level being played: the set groups only on level 1,
+            // whose sets they are, and each level's own endgame set.
+            Func<string, bool> setExists = null;
+            if (_cardCatalog != null)
+                setExists = setId => _cardCatalog.FindSet(setId) != null;
+
+            GameAchievements.Validate(_level, setExists);
 
             _progress.SetCompleted += OnSetCompleted;
             _stats.Changed += OnStatsChanged;
@@ -167,7 +182,7 @@ namespace Vesolovsky.Game.Services.Achievements
             foreach (KeyValuePair<AchievementId, string[]> group in GameAchievements.BySetGroup)
             {
                 if (AreAllCompleted(group.Value))
-                    _achievements.Unlock(group.Key);
+                    Earn(group.Key);
             }
 
             // The whole collection, filed in the album's own A-to-Z order. The order half of it is
@@ -178,13 +193,15 @@ namespace Vesolovsky.Game.Services.Achievements
                 && _alphabeticalRun.IsIntact
                 && IsCollectionComplete())
             {
-                _achievements.Unlock(AchievementId.AlbumAlphabetical);
+                Earn(AchievementId.AlbumAlphabetical);
             }
 
-            // The one-card endgame set. Filing its card is the last move in the game, which is what
-            // this marks - not the "all cards filed" moment that slid the card out in the first place.
-            if (_progress.IsSetCompleted(GameAchievements.EndgameSetId))
-                _achievements.Unlock(AchievementId.TheCollector);
+            // The level's one-card endgame set. Filing its card is the last move in the level, which
+            // is what this marks - not the "all cards filed" moment that slid the card out in the
+            // first place.
+            string endgameSetId = GameAchievements.EndgameSetId(_level);
+            if (!string.IsNullOrEmpty(endgameSetId) && _progress.IsSetCompleted(endgameSetId))
+                Earn(AchievementId.TheCollector);
         }
 
         /// <summary>
@@ -265,22 +282,26 @@ namespace Vesolovsky.Game.Services.Achievements
         }
 
         /// <summary>
-        /// Every letter of the house read - the achievement as it shipped. Level 2's letters are
-        /// kept out of it: they live in another level's read list, so counting them would make the
-        /// achievement impossible to earn in either level.
+        /// Every letter of the level being played read. Each level keeps its own read list, so this
+        /// asks only about this level's shelf; the other level's letters count through
+        /// <see cref="Earn"/>, from when that level was played.
         /// </summary>
         private void EvaluateLetters()
         {
             if (_letters == null)
                 return;
 
-            foreach (LetterId id in LetterShelf.Level1)
+            IReadOnlyList<LetterId> shelf = LetterShelf.For(_level);
+            if (shelf == null || shelf.Count == 0)
+                return;
+
+            foreach (LetterId id in shelf)
             {
                 if (!_letters.IsCollected(id))
                     return;
             }
 
-            _achievements.Unlock(AchievementId.AllLetters);
+            Earn(AchievementId.AllLetters);
         }
 
         /// <summary>
@@ -293,10 +314,10 @@ namespace Vesolovsky.Game.Services.Achievements
                 return;
 
             if (AreAllTasksClaimed())
-                _achievements.Unlock(AchievementId.AllTasks);
+                Earn(AchievementId.AllTasks);
 
             if (AreAllSkillsMaxed())
-                _achievements.Unlock(AchievementId.AllSkillsMaxed);
+                Earn(AchievementId.AllSkillsMaxed);
         }
 
         private bool AreAllTasksClaimed()
@@ -349,6 +370,35 @@ namespace Vesolovsky.Game.Services.Achievements
         // --- Awarding ---
 
         /// <summary>
+        /// The level being played has met this achievement's condition. Most achievements award on
+        /// the spot. One that asks for every level is noted against this level in the save, and
+        /// awards only once every level has met it - in either order, so whichever level is
+        /// finished last is the one that awards it.
+        /// </summary>
+        private void Earn(AchievementId id)
+        {
+            if (!GameAchievements.AsksEveryLevel(id))
+            {
+                _achievements.Unlock(id);
+                return;
+            }
+
+            // Only ever noted against the level this room is. A save that is no longer on it - one
+            // swapped in under the room on its way out - is not this level's to speak for.
+            GameSave save = _saveService?.CurrentSave;
+            if (save == null || !_subscribed || GameLevels.Of(save) != _level)
+                return;
+
+            // Bookkeeping rather than a real change: the note is re-derived from this level's own
+            // progress the next time it loads, so losing it to a failed write costs nothing.
+            if (save.MarkLevelDone(id, _level))
+                _saveCoordinator?.MarkBookkeepingDirty();
+
+            if (save.IsEveryLevelDone(id))
+                _achievements.Unlock(id);
+        }
+
+        /// <summary>
         /// Awards a counted achievement the moment its number is reached, and does nothing at all
         /// before then. Every achievement in the game is a single moment, never a running total -
         /// so a condition still short of its target is not news, and reporting it would put a
@@ -359,7 +409,7 @@ namespace Vesolovsky.Game.Services.Achievements
             if (required <= 0 || current < required)
                 return;
 
-            _achievements.Unlock(id);
+            Earn(id);
         }
     }
 }
