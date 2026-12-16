@@ -1446,15 +1446,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 86898429327265792
-    m_Localized: Escolha um slot para salvar
+    m_Localized: "Escolha um espa\xE7o para salvar"
     m_Metadata:
       m_Items: []
   - m_Id: 86898429327265793
-    m_Localized: Slot {0}
+    m_Localized: "Espa\xE7o {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 86898429327265794
-    m_Localized: Slot vazio
+    m_Localized: "Espa\xE7o vazio"
     m_Metadata:
       m_Items: []
   - m_Id: 86898429327265795
@@ -1462,11 +1462,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 86898429331460096
-    m_Localized: Sobrescrever o slot {0}?
+    m_Localized: "Sobrescrever o espa\xE7o {0}?"
     m_Metadata:
       m_Items: []
   - m_Id: 86898429331460097
-    m_Localized: "O jogo salvo neste slot ser\xE1 apagado."
+    m_Localized: "O jogo salvo neste espa\xE7o ser\xE1 apagado."
     m_Metadata:
       m_Items: []
   - m_Id: 86898429331460098
