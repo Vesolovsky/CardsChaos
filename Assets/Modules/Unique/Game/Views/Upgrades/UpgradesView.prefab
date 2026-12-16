@@ -1409,6 +1409,10 @@ MonoBehaviour:
   stayHidden: 1
   skillPointsText: {fileID: 590143138968405300}
   backButton: {fileID: 9071654071045455629}
+  headerKicker: {fileID: 8323520027270191309}
+  headerTitle: {fileID: 5810082610341353603}
+  cjkHeaderTitleSize: 38
+  cjkHeaderKickerRaise: 1.5
   contentLayoutGroup: {fileID: 6569173340368694877}
   skillItemPrefab: {fileID: 9056695024698807454, guid: f7375ea615832d1449e73e6fe490c83f,
     type: 3}

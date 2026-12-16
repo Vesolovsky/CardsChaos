@@ -1461,15 +1461,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 86898429327265792
-    m_Localized: Scegli uno slot di salvataggio
+    m_Localized: Scegli un salvataggio
     m_Metadata:
       m_Items: []
   - m_Id: 86898429327265793
-    m_Localized: Slot {0}
+    m_Localized: Salvataggio {0}
     m_Metadata:
       m_Items: []
   - m_Id: 86898429327265794
-    m_Localized: Slot vuoto
+    m_Localized: Vuoto
     m_Metadata:
       m_Items: []
   - m_Id: 86898429327265795
@@ -1477,11 +1477,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 86898429331460096
-    m_Localized: Sovrascrivere lo slot {0}?
+    m_Localized: Sovrascrivere il salvataggio {0}?
     m_Metadata:
       m_Items: []
   - m_Id: 86898429331460097
-    m_Localized: "La partita salvata in questo slot verr\xE0 cancellata."
+    m_Localized: "La partita salvata qui verr\xE0 cancellata."
     m_Metadata:
       m_Items: []
   - m_Id: 86898429331460098
