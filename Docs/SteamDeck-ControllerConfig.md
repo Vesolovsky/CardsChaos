@@ -27,8 +27,9 @@ Steamworks musi dokładnie odpowiadać tabeli poniżej** (ta sama tabela jest w 
 | R3 | Z | zoom |
 | View | Tab | ręka/stos |
 | Menu | Escape | pauza |
+| L4 (lewy tylny) | L | listy |
 
-Tylne przyciski (L4/L5/R4/R5) i żyroskop zostają puste.
+Pozostałe tylne przyciski (L5/R4/R5) i żyroskop zostają puste.
 
 ## Kolejność wdrożenia (ważne)
 
@@ -59,6 +60,7 @@ Nazwy opcji w kliencie Steam bywają zmieniane, więc mogą się minimalnie ró�
 
 - [ ] HUD: najechanie na Album / Ulepszenia / Ręka i na skille pokazuje ikony Decka, nie klawisze.
 - [ ] Hinty: „obróć kamerę” (prawa gałka), „rzuć kartę” (X), „otwórz album” (Y), „przewijaj karty” (lewy trackpad), skille gotowe (D-pad / R1).
+- [ ] L4 otwiera i zamyka listy, a licznik listów w HUD pokazuje ikonę L4 (nie klawisz L).
 - [ ] Ustawienia → sterowanie: ikony Decka, przyciski zmiany klawiszy wyszarzone.
 - [ ] Prawa gałka obraca kamerę jednocześnie z ruchem kursora trackpadem; lewa gałka chodzi; nic się nie blokuje.
 - [ ] L2 + trackpad dalej obraca kamerę jak prawy przycisk myszy.
