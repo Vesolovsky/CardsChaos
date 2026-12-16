@@ -66,7 +66,7 @@ namespace ClaudeRegression
                         .Add("level 1 (new game): Mira's help with ten cards missing, both popups in every language", Mira1Session);
             }
 
-            return null;
+            return BuildOldSavePlan(name);
         }
     }
 }
