@@ -9,6 +9,11 @@ namespace ClaudeRegression
         {
             switch ((name ?? string.Empty).Trim().ToLowerInvariant())
             {
+                case "achlevels":
+                    return new Plan { Name = "achlevels" }
+                        .Add("new game: 'everything' achievements need both levels", AchLevelsSession1, after: AchLevelsBetween)
+                        .Add("fresh start on that save without its notes (an older save): catches up level by level", AchLevelsSession2);
+
                 case "sweep":
                     return new Plan { Name = "sweep" }
                         .Add("new game: every card of level 1 and level 2 present, reachable and pickable", SweepSession);
