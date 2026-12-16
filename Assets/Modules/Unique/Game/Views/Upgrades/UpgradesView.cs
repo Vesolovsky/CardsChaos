@@ -31,6 +31,21 @@ namespace Vesolovsky.Game.Views
         [SerializeField] private VText skillPointsText;
         [SerializeField] private VButton backButton;
 
+        [Tooltip("The small word above the title (\"UPGRADES\"). It shares the title's box, aligned to its top.")]
+        [SerializeField] private VText headerKicker;
+
+        [Tooltip("The title (\"SKILL UPGRADES\"), aligned to the bottom of the box it shares with the kicker.")]
+        [SerializeField] private VText headerTitle;
+
+        [Tooltip("The title's size in Japanese and Chinese. Their glyphs stand about a third taller than " +
+                 "Latin capitals at the same size, so at the authored size the title reached up into the " +
+                 "kicker; at this one they are as tall as the capitals are in every other language.")]
+        [SerializeField] private float cjkHeaderTitleSize = 38f;
+
+        [Tooltip("How far the kicker moves up in Japanese and Chinese, in reference pixels, so the gap " +
+                 "between the two lines matches the Latin one.")]
+        [SerializeField] private float cjkHeaderKickerRaise = 1.5f;
+
         [Header("Content")]
         [Tooltip("The layout group the rows are spawned into.")]
         [SerializeField] private Transform contentLayoutGroup;
@@ -61,6 +76,10 @@ namespace Vesolovsky.Game.Views
         private Vector3 _skillPointsShakeRest;
         private bool _skillPointsShakeRestCaptured;
 
+        private float _authoredTitleSize;
+        private Vector4 _authoredKickerMargin;
+        private bool _headerAuthoredCaptured;
+
         [Inject]
         private void InjectContainer(
             DiContainer container,
@@ -84,6 +103,7 @@ namespace Vesolovsky.Game.Views
             if (backButton != null)
                 backButton.Bind(ViewModel.Close);
 
+            FitHeaderToScript();
             BuildItems();
 
             // The HUD's upgrades button pulls the same lever the toggle key does.
@@ -107,7 +127,54 @@ namespace Vesolovsky.Game.Views
             LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
         }
 
-        private void OnSelectedLocaleChanged(Locale locale) => RefreshItems();
+        private void OnSelectedLocaleChanged(Locale locale)
+        {
+            FitHeaderToScript();
+            RefreshItems();
+        }
+
+        /// <summary>
+        /// Fits the two-line header to the script it is written in. The kicker hangs from the top
+        /// of the box the title stands on the bottom of, and the room between them was set for
+        /// Latin capitals. Japanese and Chinese glyphs stand about a third taller at the same size,
+        /// so there the title reached up into the kicker: in those two languages the title gets the
+        /// size that makes its glyphs as tall as the capitals elsewhere, and the kicker moves up a
+        /// touch, which leaves about the Latin gap between the lines. Every other language gets the
+        /// authored values back, so switching away from Japanese or Chinese undoes it.
+        /// </summary>
+        private void FitHeaderToScript()
+        {
+            if (headerTitle == null || headerKicker == null)
+                return;
+
+            if (!_headerAuthoredCaptured)
+            {
+                _authoredTitleSize = headerTitle.fontSize;
+                _authoredKickerMargin = headerKicker.margin;
+                _headerAuthoredCaptured = true;
+            }
+
+            bool cjk = IsWrittenInCjk();
+            headerTitle.fontSize = cjk ? cjkHeaderTitleSize : _authoredTitleSize;
+
+            // TMP margins run left, top, right, bottom: less top margin lifts the line.
+            Vector4 kickerMargin = _authoredKickerMargin;
+            if (cjk)
+                kickerMargin.y -= cjkHeaderKickerRaise;
+
+            headerKicker.margin = kickerMargin;
+        }
+
+        private static bool IsWrittenInCjk()
+        {
+            if (!LocalizationSettings.HasSettings || LocalizationSettings.SelectedLocale == null)
+                return false;
+
+            string code = LocalizationSettings.SelectedLocale.Identifier.Code;
+            return !string.IsNullOrEmpty(code)
+                   && (code.StartsWith("ja", System.StringComparison.OrdinalIgnoreCase)
+                       || code.StartsWith("zh", System.StringComparison.OrdinalIgnoreCase));
+        }
 
         protected override void OnDestroy()
         {
@@ -242,6 +309,7 @@ namespace Vesolovsky.Game.Views
             if (isOpen)
             {
                 AudioService.Play(AudioSFXKey.UpgradesOpen);
+                FitHeaderToScript();
                 RefreshItems();
                 Show(destroyCancellationToken).Forget();
             }
