@@ -449,12 +449,18 @@ namespace Vesolovsky.Game.Views.Album
         /// ending recorded falls back to the live tally: the finale playing for the very first
         /// time, where the ending has just been written and the two agree anyway, and old saves
         /// finished before any of this was kept.
+        ///
+        /// The last level's spread closes the whole game, so its tally is the whole game's: every
+        /// level added together (see <see cref="PlayerStatsTotals"/>). The completion date stays
+        /// that level's own - it is the day the game was finished.
         /// </summary>
         private (TypewriterText Text, string Value)[] BuildLines()
         {
             EndgameSummary ending = _endgameRecord?.Summary;
 
-            IPlayerStats s = ending != null ? new PlayerStatsSnapshot(ending.Stats) : _stats;
+            IPlayerStats s = EndsTheGame
+                ? new PlayerStatsSnapshot(WholeGameStats(ending))
+                : ending != null ? new PlayerStatsSnapshot(ending.Stats) : _stats;
             DateTime completedAt = ending?.CompletedAt ?? DateTime.Now;
 
             return new (TypewriterText Text, string Value)[]
@@ -482,6 +488,20 @@ namespace Vesolovsky.Game.Views.Album
                     "Completion date: {0}",
                     completedAt.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture))),
             };
+        }
+
+        /// <summary>
+        /// Every level's tally for the last level's spread: the one frozen with the ending, or - on
+        /// an ending recorded before that was kept, or none recorded at all - the levels added up
+        /// as they stand, with this level's own frozen tally in place of its live one when there is
+        /// one. Only called when <see cref="EndsTheGame"/>, so there is a save to read.
+        /// </summary>
+        private PlayerStatsData WholeGameStats(EndgameSummary ending)
+        {
+            if (ending?.AllLevelsStats != null)
+                return ending.AllLevelsStats;
+
+            return _saveService.CurrentSave.AllLevelsStats(ending?.Stats);
         }
 
         /// <summary>Puts every line up at once, fully typed - no reveal.</summary>

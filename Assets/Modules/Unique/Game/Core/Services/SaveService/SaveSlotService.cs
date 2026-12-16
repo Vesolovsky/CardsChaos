@@ -551,7 +551,11 @@ namespace Vesolovsky.Game.Services.Save
 
         private static SaveSlotSummary Describe(int slot, bool isActive, bool exists, bool isReadable, GameSave save)
         {
-            PlayerStatsData stats = save?.PlayerStats;
+            // A slot speaks for the whole game in it, not for the level it happens to be on, so its
+            // time and cards are every level's added together. The level's own
+            // tally stays where it is - the menu's Continue card, the pause menu and the album still
+            // read that one.
+            PlayerStatsData stats = save?.AllLevelsStats();
 
             // The same clamp the main menu's Continue line uses: a legacy or damaged tally must never
             // show more cards collected than there are.
