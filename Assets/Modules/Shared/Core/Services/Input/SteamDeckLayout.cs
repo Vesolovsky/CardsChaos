@@ -38,6 +38,10 @@ namespace Vesolovsky.Core.Services.Input
                 { "<keyboard>/shift", ControllerGlyphNames.L3 },    // Sprint
                 { "<keyboard>/z", ControllerGlyphNames.R3 },        // Zoom
 
+                // Back grips: only the upper left one is used, for the letters shelf, which has
+                // no front button left to take.
+                { "<keyboard>/l", ControllerGlyphNames.L4 },        // Letters
+
                 // D-pad: the four skills in their keyboard order, clockwise from up.
                 { "<keyboard>/1", ControllerGlyphNames.DpadUp },    // Card magnet
                 { "<keyboard>/2", ControllerGlyphNames.DpadRight }, // Hand sort
