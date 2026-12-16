@@ -389,7 +389,8 @@ namespace Vesolovsky.Game.Letters
             LetterAuthorInfo authorInfo = _settings?.GetAuthor(letter.Author);
             string name = authorInfo != null ? authorInfo.DisplayName : string.Empty;
 
-            return FirstLine(LocalizedText.Get(name));
+            // Untranslated, like the signature on the note itself: a name is the author's own.
+            return FirstLine(name);
         }
 
         /// <summary>
@@ -515,9 +516,10 @@ namespace Vesolovsky.Game.Letters
 
             LetterAuthorInfo authorInfo = _settings?.GetAuthor(letter.Author);
 
-            // Translated, as in the room and on the shelf's own rows (see Signature).
+            // The name exactly as the roster holds it, untranslated, as in the room (see
+            // LetterInspector) and on the shelf's own rows (see Signature).
             string signature = authorInfo != null && !letter.IsUnsigned
-                ? LocalizedText.Get(authorInfo.DisplayName)
+                ? authorInfo.DisplayName
                 : string.Empty;
             TMP_FontAsset font = authorInfo != null ? authorInfo.Font : null;
 
