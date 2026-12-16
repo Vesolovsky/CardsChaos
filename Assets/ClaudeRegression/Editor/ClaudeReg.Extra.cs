@@ -4,7 +4,7 @@ namespace ClaudeRegression
 {
     public static partial class ClaudeReg
     {
-        /// <summary>The plans beyond the PR checks: sweep (cards), skills (level 2 shop and skills), ui (languages), pad (gamepad and Steam Deck), inspect (close-up light), place2 (spots for cards above eye height), sweep2 (level 2 cards only), settingsfit (menu settings in every language), mira / mira1 (Mira's help on level 2 / level 1 in every language).</summary>
+        /// <summary>The plans beyond the PR checks: sweep (cards), skills (level 2 shop and skills), ui (languages), pad (gamepad and Steam Deck), inspect (close-up light), place2 (spots for cards above eye height), sweep2 (level 2 cards only), settingsfit (menu settings in every language), mira / mira1 (Mira's help on level 2 / level 1 in every language), achlevels ('everything' achievements need both levels), totals (both levels added up on the save slot and the level 2 ending, every language).</summary>
         private static Plan BuildExtraPlan(string name)
         {
             switch ((name ?? string.Empty).Trim().ToLowerInvariant())
@@ -56,6 +56,10 @@ namespace ClaudeRegression
                 case "mira":
                     return new Plan { Name = "mira" }
                         .Add("level 2: Mira's help on the rug and on the coffee table, both popups in every language, every gathered card in reach", MiraSession);
+
+                case "totals":
+                    return new Plan { Name = "totals" }
+                        .Add("level 2 fixture: save slot and end-of-game stats add both levels up, every language", TotalsSession);
 
                 case "mira1":
                     return new Plan { Name = "mira1" }
