@@ -146,6 +146,50 @@ namespace ClaudeRegression
             return text.Substring(at, Math.Min(80, text.Length - at));
         }
 
+        /// <summary>
+        /// The level's final card, once it is out: letters that arrived with the full collection
+        /// closed, the room live again, the card picked up, the album opened on the closing spread
+        /// and the card dragged into its slot. Hands back the album view and layout (null when the
+        /// closing spread never came up).
+        /// </summary>
+        private static IEnumerator AchFileFinalCard(Action<CardAlbumView, AlbumFinalCardLayout> done)
+        {
+            EpilogueCard epilogue = null;
+            yield return Wait(() => (epilogue = FinalCardInRoom()) != null && epilogue.gameObject.activeInHierarchy, 20, "final card out");
+            Card card = epilogue != null ? epilogue.GetComponent<Card>() : null;
+            CardHand hand = FindAny<CardHand>();
+            if (!Check(card != null && hand != null, $"Level {RoomLevel}'s final card is in the room"))
+            {
+                done(null, null);
+                yield break;
+            }
+
+            yield return Sleep(1.5f);
+            yield return DismissLetters();
+            yield return Wait(() => WorldInteractionLock.RoomIsLive, 30, "room live before the pickup");
+            if (!card.IsHeld)
+                Check(hand.PickUp(card), $"Picked up level {RoomLevel}'s final card");
+            yield return Sleep(1.5f);
+            yield return DismissLetters();
+            yield return Wait(() => WorldInteractionLock.RoomIsLive, 30, "room live after the pickup");
+            Check(_lastWaitOk, $"Room live again after picking up the final card");
+
+            CardAlbumView view = RoomAlbum();
+            yield return OpenAlbum(view);
+            var layout = (AlbumFinalCardLayout)Get(view, "finalLayout");
+            yield return Wait(() => layout != null && layout.AwaitingSlot != null, 10, "final layout awaiting the card");
+            if (!Check(layout != null && layout.AwaitingSlot != null, "The album opens on the closing spread with its slot waiting"))
+            {
+                done(view, null);
+                yield break;
+            }
+
+            bool filed = false;
+            yield return DragFromHandOntoSlot(view, card, layout.AwaitingSlot, r => filed = r);
+            Check(filed, $"Level {RoomLevel}'s final card filed");
+            done(view, layout);
+        }
+
         /// <summary>F3 (every card but the last filed, every duplicate boxed), then the last card filed.</summary>
         private static IEnumerator AchFill()
         {
@@ -263,9 +307,22 @@ namespace ClaudeRegression
                 yield break;
             }
 
-            yield return Wait(() => FinalCardInRoom().gameObject.activeInHierarchy, 20, "level 1 final card out");
-            yield return Sleep(1.5f);
-            yield return PickUpAndFileFinalCard(expectCredits: false);
+            // Picked up and filed directly rather than through PickUpAndFileFinalCard: step 4 has
+            // already read every level 1 letter, the certificate included, so that helper's
+            // "certificate comes with the final card" check cannot hold here.
+            AlbumFinalCardLayout layout1 = null;
+            CardAlbumView view1 = null;
+            yield return AchFileFinalCard((v, l) => { view1 = v; layout1 = l; });
+            if (layout1 != null)
+            {
+                yield return Wait(() => !layout1.IsSealed, 90, "album handed back");
+                Check(_lastWaitOk && RoomLevel == GameLevels.First, $"Level 1: the album is handed back, no Credits (scene {ActiveSceneName})");
+                yield return CloseAlbum(view1);
+                LevelPortal portal1 = PortalTo(GameLevels.Second);
+                yield return Wait(() => portal1 != null && GetOr(portal1, "_open", false), 15, "portal opens");
+                Check(_lastWaitOk, "Level 1: the portal to level 2 opens");
+            }
+
             yield return DismissLetters();
             yield return Sleep(1f);
 
@@ -339,29 +396,7 @@ namespace ClaudeRegression
             Check(!AchUnlocked(AchievementId.TheCollector), "The Collector waits for level 2's final card");
 
             // The final card, picked up directly (the real click is pr29's business), into its slot.
-            EpilogueCard epilogue = null;
-            yield return Wait(() => (epilogue = FinalCardInRoom()) != null && epilogue.gameObject.activeInHierarchy, 20, "level 2 final card out");
-            Card card = epilogue != null ? epilogue.GetComponent<Card>() : null;
-            CardHand hand = FindAny<CardHand>();
-            if (!Check(card != null && hand != null, "Level 2's final card is in the room"))
-            {
-                EndStep();
-                yield break;
-            }
-
-            yield return Sleep(1.5f);
-            if (!card.IsHeld)
-                Check(hand.PickUp(card), "Picked up level 2's final card");
-            yield return Sleep(1.5f);
-
-            CardAlbumView view = RoomAlbum();
-            yield return OpenAlbum(view);
-            var layout = (AlbumFinalCardLayout)Get(view, "finalLayout");
-            yield return Wait(() => layout != null && layout.AwaitingSlot != null, 5, "final layout awaiting the card");
-            bool filed = false;
-            if (layout != null)
-                yield return DragFromHandOntoSlot(view, card, layout.AwaitingSlot ?? (AlbumCardSlot)Get(layout, "slot"), r => filed = r);
-            Check(filed, "Level 2's final card filed");
+            yield return AchFileFinalCard((v, l) => { });
             yield return Sleep(1f);
 
             save = CurrentSave;
