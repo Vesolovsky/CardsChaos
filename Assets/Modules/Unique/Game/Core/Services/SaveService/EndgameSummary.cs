@@ -22,6 +22,18 @@ namespace Vesolovsky.Game.Services.Save
         /// <summary>The whole tally as it was, copied so the live one may carry on moving.</summary>
         public PlayerStatsData Stats { get; set; }
 
+        /// <summary>
+        /// The whole game's tally at the same moment: <see cref="Stats"/> plus every other level's,
+        /// added up as <see cref="PlayerStatsTotals.AllLevelsStats"/> does. The last level's closing
+        /// spread shows this one, because finishing it finishes the game, and the levels before it
+        /// can still be walked back into and played on afterwards - so it is frozen here with the
+        /// rest rather than added up again each time it is shown.
+        ///
+        /// Null on an ending recorded before this was kept; the spread then adds the levels up as
+        /// they stand.
+        /// </summary>
+        public PlayerStatsData AllLevelsStats { get; set; }
+
         /// <summary>When the game was finished, in the player's own local time. Written once.</summary>
         public DateTime CompletedAt { get; set; }
 
@@ -31,6 +43,7 @@ namespace Vesolovsky.Game.Services.Save
             return new EndgameSummary
             {
                 Stats = Stats?.Clone(),
+                AllLevelsStats = AllLevelsStats?.Clone(),
                 CompletedAt = CompletedAt,
             };
         }

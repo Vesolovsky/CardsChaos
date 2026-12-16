@@ -131,15 +131,23 @@ namespace Vesolovsky.Game.Services.Save
 
         public GameMode Mode;
 
-        /// <summary>Null on a save written before this was recorded.</summary>
+        /// <summary>
+        /// The latest any level was played. Null on a save written before this was recorded.
+        /// </summary>
         public DateTime? LastPlayedAt;
 
-        /// <summary>Cards correctly placed, clamped to <see cref="TotalCards"/>.</summary>
+        /// <summary>
+        /// Cards correctly placed on every level reached so far, each level clamped to its own total.
+        /// </summary>
         public int CardsCollected;
 
-        /// <summary>Every card and duplicate there is to place. Zero when the save has no count yet.</summary>
+        /// <summary>
+        /// Every card and duplicate there is to place on every level reached so far. Zero when the
+        /// save has no count yet.
+        /// </summary>
         public int TotalCards;
 
+        /// <summary>Time played on every level, added together.</summary>
         public double PlaytimeSeconds;
 
         /// <summary>Whether the game in this slot has been finished (the final card filed).</summary>

@@ -72,9 +72,14 @@ namespace Vesolovsky.Game.Services.Stats
 
             // The tracker works on this object in place, so it is the live tally rather than a
             // stale copy of it - which is why this has to be cloned rather than referenced.
+            PlayerStatsData stats = save.PlayerStats?.Clone() ?? new PlayerStatsData();
             save.Endgame = new EndgameSummary
             {
-                Stats = save.PlayerStats?.Clone() ?? new PlayerStatsData(),
+                Stats = stats,
+
+                // The whole game as it stood at the same instant, for the last level's closing
+                // spread; summed into a block of its own, so nothing live is shared with it.
+                AllLevelsStats = save.AllLevelsStats(stats),
                 CompletedAt = DateTime.Now,
             };
 
