@@ -183,6 +183,16 @@ namespace Vesolovsky.Game.Services.Save
         public Dictionary<int, LevelProgress> Levels { get; set; }
 
         /// <summary>
+        /// For the achievements that ask for something on every level (see
+        /// <see cref="GameAchievements.AsksEveryLevel"/>): by Steam API name, the levels that have
+        /// met the condition so far. Kept on the save rather than per level, so it stays put while
+        /// the levels swap in and out of <see cref="Levels"/> - a level not being played cannot be
+        /// asked, only remembered. Null on a save from before it existed; each level fills its own
+        /// entries in again the first time it is loaded.
+        /// </summary>
+        public Dictionary<string, List<int>> AchievementLevels { get; set; }
+
+        /// <summary>
         /// Deep copy for the off-thread write. Every collection is a fresh instance so the writer
         /// thread never shares one with gameplay code; the elements are safe to share because none
         /// of them (AlbumPlacement, the saved-card records) is mutated in place after it is created.
@@ -230,6 +240,7 @@ namespace Vesolovsky.Game.Services.Save
                     : new List<string>(DiscoveredSets),
                 CurrentLevel = CurrentLevel,
                 Levels = CloneLevels(Levels),
+                AchievementLevels = CloneAchievementLevels(AchievementLevels),
             };
         }
 
@@ -241,6 +252,18 @@ namespace Vesolovsky.Game.Services.Save
             var copy = new Dictionary<int, LevelProgress>(levels.Count);
             foreach (KeyValuePair<int, LevelProgress> pair in levels)
                 copy[pair.Key] = pair.Value?.Clone();
+
+            return copy;
+        }
+
+        private static Dictionary<string, List<int>> CloneAchievementLevels(Dictionary<string, List<int>> levels)
+        {
+            if (levels == null)
+                return null;
+
+            var copy = new Dictionary<string, List<int>>(levels.Count);
+            foreach (KeyValuePair<string, List<int>> pair in levels)
+                copy[pair.Key] = pair.Value == null ? null : new List<int>(pair.Value);
 
             return copy;
         }
@@ -428,6 +451,10 @@ namespace Vesolovsky.Game.Services.Save
             // And back to the first level, with no other level's progress kept anywhere.
             CurrentSave.CurrentLevel = GameLevels.First;
             CurrentSave.Levels = null;
+
+            // Nor anything any level of it had done toward an achievement. What Steam has already
+            // awarded stays awarded; the new game only starts its own way there.
+            CurrentSave.AchievementLevels = null;
         }
     }
 }

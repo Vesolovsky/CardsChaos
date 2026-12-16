@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Vesolovsky.Core.Services.Achievements;
+using Vesolovsky.Game.Services.Save;
 
 namespace Vesolovsky.Game.Services.Achievements
 {
@@ -28,8 +29,40 @@ namespace Vesolovsky.Game.Services.Achievements
         /// <summary>Duplicates boxed for the first duplicate milestone.</summary>
         public const int DuplicatesHundredTarget = 100;
 
-        /// <summary>The endgame set, whose single card finishes the collection.</summary>
-        public const string EndgameSetId = "TheCollector";
+        /// <summary>
+        /// Each level's endgame set, whose single card finishes that level's collection: the house's
+        /// "TheCollector", the apartment's Grand Collector card.
+        /// </summary>
+        private static readonly Dictionary<int, string> EndgameSets = new Dictionary<int, string>
+        {
+            { GameLevels.First, "TheCollector" },
+            { GameLevels.Second, "Level2FinalCard" },
+        };
+
+        /// <summary>The endgame set of a level, or null for a level that has none.</summary>
+        public static string EndgameSetId(int level) =>
+            EndgameSets.TryGetValue(level, out string setId) ? setId : null;
+
+        // --- Every level ---
+
+        // The achievements that ask for something to be done in full - every letter, every task,
+        // every skill at its top, every duplicate, the whole collection and its A-to-Z. Since the
+        // game has more than one level, "every" means on every level: each level is played out to
+        // the end on its own, and only once all of them have been does the achievement award.
+        // Anything not in here (the milestones, the set groups, the houses of cards) awards on the
+        // level it happens on, as it always has.
+        private static readonly HashSet<AchievementId> EveryLevel = new HashSet<AchievementId>
+        {
+            AchievementId.AllLetters,
+            AchievementId.AllTasks,
+            AchievementId.AllSkillsMaxed,
+            AchievementId.AllDuplicates,
+            AchievementId.TheCollector,
+            AchievementId.AlbumAlphabetical,
+        };
+
+        /// <summary>Whether this achievement asks for its condition on every level, not just one.</summary>
+        public static bool AsksEveryLevel(AchievementId id) => EveryLevel.Contains(id);
 
         // --- Steam API names ---
 
@@ -113,13 +146,67 @@ namespace Vesolovsky.Game.Services.Achievements
             return service != null && service.IsUnlocked(ApiName(id));
         }
 
+        // --- Levels done, in the save ---
+
+        /// <summary>
+        /// Records that <paramref name="level"/> has met this achievement's condition. True when that
+        /// is news to the save - the caller then has a change to write.
+        /// </summary>
+        public static bool MarkLevelDone(this GameSave save, AchievementId id, int level)
+        {
+            string key = ApiName(id);
+            if (save == null || string.IsNullOrEmpty(key) || !GameLevels.IsLevel(level))
+                return false;
+
+            save.AchievementLevels ??= new Dictionary<string, List<int>>();
+            if (!save.AchievementLevels.TryGetValue(key, out List<int> levels) || levels == null)
+            {
+                levels = new List<int>();
+                save.AchievementLevels[key] = levels;
+            }
+
+            if (levels.Contains(level))
+                return false;
+
+            levels.Add(level);
+            levels.Sort();
+            return true;
+        }
+
+        /// <summary>Whether <paramref name="level"/> has met this achievement's condition in this save.</summary>
+        public static bool IsLevelDone(this GameSave save, AchievementId id, int level)
+        {
+            string key = ApiName(id);
+            return save?.AchievementLevels != null
+                   && !string.IsNullOrEmpty(key)
+                   && save.AchievementLevels.TryGetValue(key, out List<int> levels)
+                   && levels != null
+                   && levels.Contains(level);
+        }
+
+        /// <summary>Whether every level of the game has met this achievement's condition in this save.</summary>
+        public static bool IsEveryLevelDone(this GameSave save, AchievementId id)
+        {
+            for (int level = GameLevels.First; level <= GameLevels.Last; level++)
+            {
+                if (!save.IsLevelDone(id, level))
+                    return false;
+            }
+
+            return true;
+        }
+
         /// <summary>
         /// Checks the table against the shipped content: every achievement has a name, no two share
         /// one, and every set named in a group actually exists. Run once at startup, so a set
         /// renamed in the project surfaces here rather than as an achievement that quietly never
         /// awards.
+        ///
+        /// The set groups are level 1's - level 2 plays from a catalog of its own that holds none of
+        /// them - so they are only checked there. The endgame set is checked on each level against
+        /// that level's own.
         /// </summary>
-        public static void Validate(Func<string, bool> setExists)
+        public static void Validate(int level, Func<string, bool> setExists)
         {
             foreach (AchievementId id in (AchievementId[])Enum.GetValues(typeof(AchievementId)))
             {
@@ -144,7 +231,24 @@ namespace Vesolovsky.Game.Services.Achievements
                 }
             }
 
+            for (int l = GameLevels.First; l <= GameLevels.Last; l++)
+            {
+                if (string.IsNullOrEmpty(EndgameSetId(l)))
+                    Debug.LogError($"[{nameof(GameAchievements)}] Level {l} has no endgame set.");
+            }
+
             if (setExists == null)
+                return;
+
+            string endgame = EndgameSetId(level);
+            if (!string.IsNullOrEmpty(endgame) && !setExists(endgame))
+            {
+                Debug.LogError(
+                    $"[{nameof(GameAchievements)}] Level {level}'s endgame set '{endgame}' is not in " +
+                    "its card catalog; the collection achievement can never be awarded.");
+            }
+
+            if (level != GameLevels.First)
                 return;
 
             foreach (KeyValuePair<AchievementId, string[]> group in SetGroups)
@@ -158,13 +262,6 @@ namespace Vesolovsky.Game.Services.Achievements
                             "which is not in the card catalog - it can never be awarded.");
                     }
                 }
-            }
-
-            if (!setExists(EndgameSetId))
-            {
-                Debug.LogError(
-                    $"[{nameof(GameAchievements)}] The endgame set '{EndgameSetId}' is not in the " +
-                    "card catalog; the collection achievement can never be awarded.");
             }
         }
     }
