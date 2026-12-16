@@ -119,6 +119,27 @@ namespace ClaudeRegression
                     CheckNoRawText(slots.gameObject, $"New Game slots [{code}]");
                     yield return Shot($"new_game_slots_{code}", sizes);
 
+                    // A slot holding a game asks first: "Overwrite slot N?", Confirm / Cancel.
+                    SaveSlotCard taken = ((SaveSlotCard[])Get(slots, "slotCards"))
+                        .FirstOrDefault(c => c.IsOccupied && c.IsClickable);
+                    if (taken != null && Click(taken.Button))
+                    {
+                        ConfirmationPopupView ask = null;
+                        yield return Wait(() => (ask = ShownPopup()) != null, 8, "overwrite question");
+                        if (Check(ask != null, $"[{code}] New Game on slot {taken.Slot} asks before overwriting"))
+                        {
+                            yield return Sleep(0.5f);
+                            RecordTexts("new_game_overwrite", ask.gameObject, code);
+                            CheckNoRawText(ask.gameObject, $"overwrite question [{code}]");
+                            Note("INFO", $"[{code}] overwrite question: {PopupTexts(ask)}");
+                            CheckPopupButtonRoom(ask, code, "overwrite question");
+                            yield return Shot($"new_game_overwrite_{code}", sizes);
+                            Click(PopupButton(ask, "decline"));
+                            yield return Wait(() => !ask.IsShown || GetOr(ask, "_answered", false), 8, "overwrite question answered", quiet: true);
+                            yield return Sleep(0.5f);
+                        }
+                    }
+
                     SaveSlotCard empty = ((SaveSlotCard[])Get(slots, "slotCards")).FirstOrDefault(c => c.IsEmpty);
                     if (empty != null && Click(empty.Button))
                     {
@@ -380,6 +401,8 @@ namespace ClaudeRegression
                 yield break;
             }
 
+            CheckCurtainColliders();
+
             // A full shelf of letters and a few cards in hand, so those screens have something on them.
             ILetterCollection collection = Resolve<ILetterCollection>();
             if (collection != null)
@@ -436,6 +459,7 @@ namespace ClaudeRegression
                     yield return Sleep(0.4f);
                     RecordTexts("save_question", popup.gameObject, code);
                     CheckNoRawText(popup.gameObject, $"save question [{code}]");
+                    CheckPopupButtonRoom(popup, code, "save question");
                     yield return Shot($"save_question_{code}", sizes);
                     Click(PopupButton(popup, "decline"));
                     yield return Wait(() => !popup.IsShown || GetOr(popup, "_answered", false), 5, "question answered", quiet: true);
@@ -474,6 +498,7 @@ namespace ClaudeRegression
                     yield return Sleep(0.8f);
                     RecordTexts("upgrades", upgrades.gameObject, code);
                     CheckNoRawText(upgrades.gameObject, $"upgrades [{code}]");
+                    CheckUpgradesHeaderGap(upgrades, code);
                     yield return Shot($"upgrades_{code}", sizes);
                     ScrollRect scroll = upgrades.GetComponentInChildren<ScrollRect>(true);
                     if (scroll != null)
