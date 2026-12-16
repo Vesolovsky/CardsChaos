@@ -71,6 +71,10 @@ namespace Vesolovsky.Game
             TMP_Text label = Instantiate(textPrefab, root.transform, false);
             label.name = "Label";
             label.raycastTarget = false;
+
+            // The shared VText prefab has rich text off, and the hidden dots below are an
+            // <alpha> tag: without this the tag is printed as text.
+            label.richText = true;
             label.text = string.Empty;
             label.fontSize = fontSize;
             label.enableAutoSizing = false;
@@ -174,7 +178,7 @@ namespace Vesolovsky.Game
                 _builder.Append('.', MaxDots - _dots);
             }
 
-            _label.SetText(_builder);
+            _label.text = _builder.ToString();
         }
     }
 }
