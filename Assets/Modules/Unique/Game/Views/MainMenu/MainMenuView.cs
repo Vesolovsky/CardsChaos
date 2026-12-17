@@ -15,6 +15,7 @@ using Vesolovsky.Core.Services.Input;
 using Vesolovsky.Core.UISystem;
 using Vesolovsky.Core.UISystem.UIComponents;
 using Vesolovsky.Game.Localization;
+using Vesolovsky.Game.MainMenu;
 using Vesolovsky.Game.Services.Save;
 using Vesolovsky.Game.Views.MainMenu;
 using Zenject;
@@ -86,13 +87,19 @@ namespace Vesolovsky.Game.Views
         // Continue is writing down the last-played slot and the room has not started loading yet.
         [NonSerialized] private bool _isContinuing;
 
+        // The menu's cards are not loaded with the menu (see LoadedLevelCardCatalog): the album
+        // waits on this for them. Optional - without it the album opens straight away, as before.
+        private IMenuCardCatalogLoading _cardCatalogLoading;
+
         [Inject]
         private void InjectMenu(
             ISceneTransition sceneTransition,
-            [InjectOptional] DynamicViewsCanvas dynamicViewsCanvas)
+            [InjectOptional] DynamicViewsCanvas dynamicViewsCanvas,
+            [InjectOptional] IMenuCardCatalogLoading cardCatalogLoading)
         {
             _sceneTransition = sceneTransition;
             _dynamicViewsCanvas = dynamicViewsCanvas;
+            _cardCatalogLoading = cardCatalogLoading;
         }
 
         /// <summary>
@@ -220,7 +227,7 @@ namespace Vesolovsky.Game.Views
                     break;
 
                 case MainMenuAction.Album:
-                    OpenPanel(CreateReadOnlyAlbumDefinition()).Forget();
+                    OpenAlbum().Forget();
                     break;
 
                 case MainMenuAction.Credits:
@@ -301,6 +308,42 @@ namespace Vesolovsky.Game.Views
             {
                 ViewModelInitData = new CardAlbumViewModelInitData { ReadOnly = true }
             };
+        }
+
+        /// <summary>
+        /// The album, once the loaded game's cards are in. The menu no longer loads them with the
+        /// scene (that is what kept the menu from appearing for over a minute), so the first visit
+        /// to the album loads them here - asynchronously, with the menu still drawing, rather than
+        /// freezing the window while the album reads them. The fan ignores every card meanwhile,
+        /// exactly as it does while any panel is coming up, so nothing can be opened twice or
+        /// leave the menu under a load in progress.
+        /// </summary>
+        private async UniTaskVoid OpenAlbum()
+        {
+            if (_isOpeningPanel || HasPanelOpen())
+                return;
+
+            if (_cardCatalogLoading != null && !_cardCatalogLoading.IsCurrentLoaded)
+            {
+                _isOpeningPanel = true;
+                bool canceled;
+
+                try
+                {
+                    canceled = await _cardCatalogLoading
+                        .WhenCurrentLoaded(destroyCancellationToken)
+                        .SuppressCancellationThrow();
+                }
+                finally
+                {
+                    _isOpeningPanel = false;
+                }
+
+                if (canceled || this == null || _isLeaving)
+                    return;
+            }
+
+            OpenPanel(CreateReadOnlyAlbumDefinition()).Forget();
         }
 
         /// <summary>
