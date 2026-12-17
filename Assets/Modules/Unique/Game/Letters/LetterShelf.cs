@@ -37,16 +37,18 @@ namespace Vesolovsky.Game.Letters
         };
 
         /// <summary>
-        /// The apartment, in story order - the order things happened, not the order they are found.
-        /// The first note the player opens (<see cref="LetterId.Level2_FromTheo"/>) stands fifth.
+        /// The apartment, in the order the story reaches the player: the chapter each note arrives
+        /// in (see the LetterChapter groups in the apartment scene), so a player with every letter
+        /// reads them top to bottom as they came. Theo's note, the first one opened, stands first;
+        /// the memories from before the break-in follow it.
         /// </summary>
         public static readonly IReadOnlyList<LetterId> Level2 = new[]
         {
+            LetterId.Level2_FromTheo,
             LetterId.Level2_DuplicatesSetAside,
             LetterId.Level2_OldTimes,
             LetterId.Level2_ShowThemTheAlbum,
             LetterId.Level2_ThatOneCard,
-            LetterId.Level2_FromTheo,
             LetterId.Level2_ComingBack,
             LetterId.Level2_TheTableCanWait,
             LetterId.Level2_TheFirstPages,
