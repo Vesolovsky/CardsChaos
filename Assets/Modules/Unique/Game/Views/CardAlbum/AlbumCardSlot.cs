@@ -49,6 +49,11 @@ namespace Vesolovsky.Game.Views.Album
                  "material, M_Card_UI_Gray. Left empty, a wrong card just looks normal.")]
         [SerializeField] private Material wrongCardMaterial;
 
+        [Tooltip("A small badge on the corner of a misplaced card. The grey wash alone is lost on " +
+                 "sets that are black and white to begin with (Love, for one), so this says it " +
+                 "in a way no card's colours can hide. Left empty, only the grey wash is shown.")]
+        [SerializeField] private GameObject wrongCardBadge;
+
         [Header("Shake")]
         [Tooltip("The flinch this slot takes when a card is dropped into it that does not belong " +
                  "there - a small physical 'no' on a misplacement.")]
@@ -170,9 +175,11 @@ namespace Vesolovsky.Game.Views.Album
 
             // A card in the wrong square is drawn grey so it reads as out of place at a glance;
             // the right card, and the fallback when no grey material is wired, is left in colour.
-            cardImage.material = HoldsCorrectCard || wrongCardMaterial == null
+            bool misplaced = !HoldsCorrectCard;
+            cardImage.material = !misplaced || wrongCardMaterial == null
                 ? _cardMaterial
                 : wrongCardMaterial;
+            SetBadge(misplaced);
 
             ShowCard(true);
         }
@@ -183,8 +190,17 @@ namespace Vesolovsky.Game.Views.Album
             cardImage.sprite = null;
             RefreshMipRequest();
             cardImage.material = _cardMaterial;
+            SetBadge(false);
 
             ShowCard(false);
+        }
+
+        // The badge is a child of the card image, so it hides and shows with the card - lifting a
+        // misplaced card off the slot takes its badge along without any help from here.
+        private void SetBadge(bool visible)
+        {
+            if (wrongCardBadge != null)
+                wrongCardBadge.SetActive(visible);
         }
 
         /// <summary>
