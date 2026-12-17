@@ -41,7 +41,8 @@ namespace Vesolovsky.Game.Views.Editor
         // Level 2's earlier scene (the tower, then the dungeon), dropped from the build list wherever
         // it is still listed.
         private const string RetiredLevel2ScenePath = "Assets/Modules/Unique/Game/Level2/Level2GameplayScene.unity";
-        private const string MainMenuScenePath = "Assets/Modules/Unique/Game/MainMenu/MainMenu.unity";
+        private const string MenuLevel2LinkPath =
+            "Assets/Modules/Unique/Game/MainMenu/Resources/MenuCardCatalogs/Level2.asset";
         private const string Level2CatalogPath = "Assets/Modules/Unique/Game/Level2/Level2CardCatalog.asset";
 
         private const string Level1DoorPath = "Enviro/Assets_Proxy_Door_Proxy_208";
@@ -359,26 +360,27 @@ namespace Vesolovsky.Game.Views.Editor
                 : new Vector3(0f, 0f, Mathf.Sign(away.z));
         }
 
+        /// <summary>
+        /// Points the main menu's level 2 link at level 2's catalog. The menu no longer holds the
+        /// catalogs itself (a scene loads everything it references before its first frame, every
+        /// card of both levels with them); it loads them through these links in the background.
+        /// </summary>
         private static void WireMainMenu(CardCatalog catalog)
         {
-            Scene scene = EditorSceneManager.OpenScene(MainMenuScenePath, OpenSceneMode.Single);
-            MainMenuSceneInstaller installer = scene.GetRootGameObjects()
-                .SelectMany(x => x.GetComponentsInChildren<MainMenuSceneInstaller>(true)).FirstOrDefault();
+            var link = AssetDatabase.LoadAssetAtPath<MenuCardCatalogLink>(MenuLevel2LinkPath);
 
-            if (installer == null)
+            if (link == null)
             {
-                Debug.LogError("[LevelFlowBuilder] The main menu has no MainMenuSceneInstaller.");
+                Debug.LogError($"[LevelFlowBuilder] No menu card catalog link at {MenuLevel2LinkPath}.");
                 return;
             }
 
-            var so = new SerializedObject(installer);
-            SerializedProperty list = so.FindProperty("laterLevelCatalogs");
-            list.arraySize = 1;
-            list.GetArrayElementAtIndex(0).objectReferenceValue = catalog;
+            var so = new SerializedObject(link);
+            so.FindProperty("catalog").objectReferenceValue = catalog;
             so.ApplyModifiedPropertiesWithoutUndo();
 
-            EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
+            EditorUtility.SetDirty(link);
+            AssetDatabase.SaveAssets();
         }
 
         /// <summary>

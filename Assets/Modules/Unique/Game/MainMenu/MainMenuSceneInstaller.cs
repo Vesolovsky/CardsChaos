@@ -33,12 +33,10 @@ namespace Vesolovsky.Game.MainMenu
     /// </summary>
     public class MainMenuSceneInstaller : MonoInstaller
     {
-        [Tooltip("The same catalog asset the gameplay scene uses. Without it the album opens empty.")]
-        [SerializeField] private CardCatalog catalog;
-
-        [Tooltip("The cards of each later level, by level: element 0 is level 2. A game that has " +
-                 "gone through a portal shows that level's album from the menu.")]
-        [SerializeField] private CardCatalog[] laterLevelCatalogs = new CardCatalog[0];
+        // No catalog fields: the catalogs are deliberately not referenced from this scene. A scene
+        // loads everything it references before its first frame, and a catalog references every
+        // card of its level - with both on the menu that was well over a minute of loading before
+        // the menu appeared. LoadedLevelCardCatalog reaches them through Resources links instead.
 
         [Tooltip("The game's input schema. Only needed so Settings can rebind keys from the menu; " +
                  "left empty the Settings screen simply offers nothing to rebind.")]
@@ -46,38 +44,28 @@ namespace Vesolovsky.Game.MainMenu
 
         public override void InstallBindings()
         {
-            if (catalog != null)
-            {
-                // The loaded game's level, read on every ask rather than once here: the save may
-                // not have finished loading when the menu is built (it then reads as level 1), and
-                // a slot switched in the menu can be on another level.
-                Container.Bind<ICardCatalog>().To<LoadedLevelCardCatalog>().AsSingle()
-                    .WithArguments(catalog, laterLevelCatalogs ?? new CardCatalog[0]);
+            // The loaded game's level, read on every ask rather than once here: the save may
+            // not have finished loading when the menu is built (it then reads as level 1), and
+            // a slot switched in the menu can be on another level. Its cards are loaded only
+            // once something asks for them (see the class for why not before).
+            Container.BindInterfacesTo<LoadedLevelCardCatalog>().AsSingle();
 
-                // The album's set order, so the menu's album lists its sets in the same order the
-                // game's does. Without it the view model falls back to catalog order, and the one
-                // collection reads one way from the menu and another from the room. Inside this
-                // guard because the order is over the catalog - there is nothing to order without.
-                Container.BindInterfacesTo<AlbumSetOrder>().AsSingle().NonLazy();
+            // The album's set order, so the menu's album lists its sets in the same order the
+            // game's does. Without it the view model falls back to catalog order, and the one
+            // collection reads one way from the menu and another from the room.
+            Container.BindInterfacesTo<AlbumSetOrder>().AsSingle().NonLazy();
 
-                // And what the list shows, so the menu's display case of a Discovery game holds
-                // only the sets that game has found, in the order its player arranged them - and
-                // can be rearranged from here too. A Classic game reads the order above unchanged.
-                // Inside the same guard for the same reason: it is a list of catalog sets.
-                Container.BindInterfacesTo<AlbumSetList>().AsSingle().NonLazy();
+            // And what the list shows, so the menu's display case of a Discovery game holds
+            // only the sets that game has found, in the order its player arranged them - and
+            // can be rearranged from here too. A Classic game reads the order above unchanged.
+            Container.BindInterfacesTo<AlbumSetList>().AsSingle().NonLazy();
 
-                // And the A-to-Z run, read off the saves. The language dropdown on the menu's own
-                // settings screen can cost the player a run just as surely as the one in the pause
-                // menu - the loaded game's, and with save slots any other Classic game's too: it
-                // has to warn first, and give the run up if they go ahead. NonLazy because the
-                // giving-up half listens for the order changing rather than waiting to be asked.
-                Container.BindInterfacesTo<SavedAlphabeticalRunGuard>().AsSingle().NonLazy();
-            }
-            else
-            {
-                Debug.LogError($"[{nameof(MainMenuSceneInstaller)}] No {nameof(CardCatalog)} " +
-                               "assigned; the album opened from the menu will have no sets.", this);
-            }
+            // And the A-to-Z run, read off the saves. The language dropdown on the menu's own
+            // settings screen can cost the player a run just as surely as the one in the pause
+            // menu - the loaded game's, and with save slots any other Classic game's too: it
+            // has to warn first, and give the run up if they go ahead. NonLazy because the
+            // giving-up half listens for the order changing rather than waiting to be asked.
+            Container.BindInterfacesTo<SavedAlphabeticalRunGuard>().AsSingle().NonLazy();
 
             if (inputActions != null)
             {
