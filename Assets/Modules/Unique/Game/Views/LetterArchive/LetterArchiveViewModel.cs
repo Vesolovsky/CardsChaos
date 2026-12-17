@@ -39,6 +39,12 @@ namespace Vesolovsky.Game.Views
     {
         public IReadOnlyList<LetterArchiveEntry> Entries { get; set; }
 
+        /// <summary>
+        /// True to stand the entries down the left column first and then the next, so the story
+        /// reads top to bottom; false for the authored order, across then down.
+        /// </summary>
+        public bool FillColumnsFirst { get; set; }
+
         /// <summary>Invoked with the row index when the player asks to read one again.</summary>
         public Action<int> OpenRequested { get; set; }
 
@@ -54,6 +60,8 @@ namespace Vesolovsky.Game.Views
         private Action _closeRequested;
 
         public IReadOnlyList<LetterArchiveEntry> Entries { get; private set; } = NoEntries;
+
+        public bool FillColumnsFirst { get; private set; }
 
         public int TotalCount => Entries.Count;
 
@@ -77,6 +85,7 @@ namespace Vesolovsky.Game.Views
             if (viewModelInitData is LetterArchiveViewModelInitData data)
             {
                 Entries = data.Entries ?? NoEntries;
+                FillColumnsFirst = data.FillColumnsFirst;
                 _openRequested = data.OpenRequested;
                 _closeRequested = data.CloseRequested;
             }

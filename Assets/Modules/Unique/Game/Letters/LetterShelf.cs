@@ -60,6 +60,14 @@ namespace Vesolovsky.Game.Letters
             LetterId.Level2_GrandCollector,
         };
 
+        /// <summary>
+        /// Whether the shelf of a level is read down its columns - the left column top to bottom,
+        /// then the next - rather than across. The apartment's notes tell one story in order, so the
+        /// player who has found them all can read them one after another the way a page is read.
+        /// The house keeps its authored layout, across then down.
+        /// </summary>
+        public static bool ReadsDownColumns(int level) => level == GameLevels.Second;
+
         /// <summary>The shelf of a level; anything that is not level 2 is the house.</summary>
         public static IReadOnlyList<LetterId> For(int level) => level == GameLevels.Second ? Level2 : Level1;
 

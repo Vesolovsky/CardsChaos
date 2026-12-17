@@ -98,6 +98,11 @@ namespace Vesolovsky.Game.Views
         // Set up only when the shelf needed it; null for a level whose letters all fit.
         [System.NonSerialized] private ScrollRect _scroll;
 
+        // For each letter (by its index in the entries), the row it stands in; -1 when it has none.
+        // The same as the index when the shelf is read across; different when it is read down its
+        // columns, because the grid still places the rows across then down.
+        [System.NonSerialized] private int[] _rowOfEntry = System.Array.Empty<int>();
+
         // The row a note was last opened from, so closing the note hands the pad's selection back
         // to where the player left it rather than to the top of the shelf.
         [System.NonSerialized] private LetterArchiveRow _lastOpened;
@@ -163,23 +168,37 @@ namespace Vesolovsky.Game.Views
             IReadOnlyList<LetterArchiveEntry> entries = ViewModel.Entries;
             string unread = LocalizedText.Get(unreadLabel);
 
+            _rowOfEntry = new int[entries.Count];
+            for (int i = 0; i < _rowOfEntry.Length; i++)
+                _rowOfEntry[i] = -1;
+
             for (int i = 0; i < rows.Length; i++)
             {
                 LetterArchiveRow row = rows[i];
                 if (row == null)
                     continue;
 
+                int entry = EntryAt(i, entries.Count, out bool keepsPlace);
+
                 // A row with no letter behind it is switched off rather than drawn empty. It only
                 // happens if the prefab and the enum disagree, which is a thing to notice in the
-                // editor, not a hole to draw in the game.
-                bool authored = i < entries.Count;
-                row.gameObject.SetActive(authored);
+                // editor, not a hole to draw in the game - or, on a shelf read down its columns,
+                // below the end of a short last column. A gap in the middle of the grid keeps its
+                // place instead, so the rows after it stay where they belong.
+                if (entry < 0)
+                {
+                    if (keepsPlace)
+                        row.ApplyBlank();
+                    else
+                        row.gameObject.SetActive(false);
 
-                if (!authored)
                     continue;
+                }
 
-                row.Apply(i, entries[i], unread);
+                row.gameObject.SetActive(true);
+                row.Apply(entry, entries[entry], unread);
                 row.Clicked += OnRowClicked;
+                _rowOfEntry[entry] = i;
             }
 
             if (rows.Length < entries.Count)
@@ -188,6 +207,40 @@ namespace Vesolovsky.Game.Views
                     $"[{nameof(LetterArchiveView)}] {entries.Count} letters but only {rows.Length} " +
                     "rows; the last ones cannot be shown.");
             }
+        }
+
+        /// <summary>
+        /// Which entry stands in the row at grid position <paramref name="slot"/> (the grid places
+        /// rows across then down), or -1 for none.
+        ///
+        /// Read across, that is the slot itself. Read down the columns, the left column holds the
+        /// first letters top to bottom and the next column carries on from there, so a player with
+        /// every letter can read the story straight through. <paramref name="keepsPlace"/> says an
+        /// empty slot has filled rows after it in the grid and must hold its space.
+        /// </summary>
+        private int EntryAt(int slot, int entryCount, out bool keepsPlace)
+        {
+            keepsPlace = false;
+
+            if (!ViewModel.FillColumnsFirst)
+                return slot < entryCount ? slot : -1;
+
+            int columnCount = ColumnCount;
+            int lineCount = Mathf.CeilToInt(entryCount / (float)columnCount);
+            int line = slot / columnCount;
+            int column = slot % columnCount;
+
+            if (line >= lineCount)
+                return -1;
+
+            int entry = column * lineCount + line;
+            if (entry < entryCount)
+                return entry;
+
+            // An empty cell on the last line is the grid's tail - nothing comes after it. Anywhere
+            // above, the next line's rows would slide back into it.
+            keepsPlace = line < lineCount - 1;
+            return -1;
         }
 
         /// <summary>
@@ -393,23 +446,25 @@ namespace Vesolovsky.Game.Views
 
         private void OnRowClicked(int index)
         {
-            if (rows != null && index >= 0 && index < rows.Length)
-                _lastOpened = rows[index];
+            int row = index >= 0 && index < _rowOfEntry.Length ? _rowOfEntry[index] : -1;
+            if (rows != null && row >= 0 && row < rows.Length)
+                _lastOpened = rows[row];
 
             ViewModel.Open(index);
         }
 
         /// <summary>
-        /// The row the pad starts on: the first letter the player has actually read, or Back when
-        /// they have read none - landing the stick on a row that does nothing would read as the
-        /// shelf being broken.
+        /// The row the pad starts on: the first letter the player has actually read, in story order,
+        /// or Back when they have read none - landing the stick on a row that does nothing would
+        /// read as the shelf being broken.
         /// </summary>
         private Selectable FirstFocus()
         {
             if (rows != null)
             {
-                foreach (LetterArchiveRow row in rows)
+                foreach (int index in _rowOfEntry)
                 {
+                    LetterArchiveRow row = index >= 0 && index < rows.Length ? rows[index] : null;
                     if (row != null && row.IsRead && row.Button != null)
                         return row.Button;
                 }

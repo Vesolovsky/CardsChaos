@@ -431,6 +431,7 @@ namespace Vesolovsky.Game.Letters
                 ViewModelInitData = new LetterArchiveViewModelInitData
                 {
                     Entries = entries,
+                    FillColumnsFirst = LetterShelf.ReadsDownColumns(GameLevels.Of(_saveService?.CurrentSave)),
                     OpenRequested = OnRowOpenRequested,
                     CloseRequested = RequestClose,
                 },

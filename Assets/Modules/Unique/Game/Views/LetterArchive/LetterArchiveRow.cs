@@ -90,6 +90,31 @@ namespace Vesolovsky.Game.Views
             _bound = true;
         }
 
+        /// <summary>
+        /// Makes the row an invisible gap that still holds its place in the grid: a shelf read down
+        /// its columns can have a cell with no letter in the middle of the layout (the end of a short
+        /// last column), and switching that row off would let the grid close the gap and pull every
+        /// later row out of place. Without a canvas group to fade, the row is switched off instead.
+        /// </summary>
+        public void ApplyBlank()
+        {
+            _index = -1;
+            IsRead = false;
+
+            if (button != null)
+                button.interactable = false;
+
+            if (group == null)
+            {
+                gameObject.SetActive(false);
+                return;
+            }
+
+            group.alpha = 0f;
+            group.interactable = false;
+            group.blocksRaycasts = false;
+        }
+
         private void Raise() => Clicked?.Invoke(_index);
 
         private void OnDestroy()
