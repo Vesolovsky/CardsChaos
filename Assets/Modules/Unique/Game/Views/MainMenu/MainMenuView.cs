@@ -167,6 +167,13 @@ namespace Vesolovsky.Game.Views
             fan.SetCardShown(MainMenuAction.Continue, hasSave);
             fan.SetCardShown(MainMenuAction.LoadGame, hasSave);
 
+            // No album in the menu. Its cards are no longer loaded with the menu - that load is
+            // what kept the menu from appearing for over a minute - and they cannot be loaded
+            // behind it either: Unity runs loads one after another, so every other screen of the
+            // menu would wait for them. Opening the album would then hold the whole fan until the
+            // cards were in. The album is in the game, where its cards already are (Piotr, 12-17).
+            fan.SetCardShown(MainMenuAction.Album, false);
+
             // The Load Game card is authored as a copy of Continue, sub-line object and all, and
             // has nothing of its own to say there. Cleared explicitly so the copied line - or
             // whatever placeholder text it was authored with - never shows on it.
