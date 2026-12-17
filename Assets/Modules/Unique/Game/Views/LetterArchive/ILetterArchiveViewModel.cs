@@ -16,6 +16,12 @@ namespace Vesolovsky.Game.Views
         /// <summary>Every letter there is, read or not, in the order the story tells them.</summary>
         IReadOnlyList<LetterArchiveEntry> Entries { get; }
 
+        /// <summary>
+        /// True when the shelf is read down its columns (left column top to bottom, then the next)
+        /// rather than across its lines. Only where the entries stand changes, not their order.
+        /// </summary>
+        bool FillColumnsFirst { get; }
+
         /// <summary>How many of them the player has read.</summary>
         int ReadCount { get; }
 
